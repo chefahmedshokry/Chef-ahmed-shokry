@@ -1,2 +1,37 @@
-# Chef-ahmed-shokry
-Official Culinary Knowledge Library of Chef Ahmed Shokry
+# Chef Ahmed Shokry — The International Culinary Knowledge Library
+موسوعة المعرفة الدولية في فنون الطهي
+
+Static HTML, CSS and JavaScript. No framework, backend or external dependency. See PROGRESS.md for what is finished.
+
+## Deploy (GitHub + Vercel)
+1. Unzip.
+2. In the GitHub repository choose **Add file → Upload files**, drag in the *contents* of the folder (keep `assets/` and `tools/`), then **Commit changes**.
+3. Vercel redeploys automatically. No build command is needed.
+4. Check the home page, Library Index, Stocks page and language button on your phone.
+
+If your computer hides `.vercelignore`, add it on GitHub with one line: `tools/`
+To undo, open Vercel → Deployments, pick the previous deployment and roll back.
+
+## File tree
+```
+index.html                      original home page (small additions)
+sauces-emulsions.html           original reference (small additions)
+stocks-broths-consommes.html    Section 03 (generated)
+library.html                    18-section index (generated)
+search.html                     search (generated)
+tools.html                      calculators (generated)
+sitemap.xml  .vercelignore  README.md  PROGRESS.md  TESTING.md
+assets/favicon.svg
+assets/css/library.css
+assets/js/library.js            language, recipe scaling and costing, quiz, print
+assets/js/tools.js              calculators
+assets/js/search.js             search
+assets/js/search-index.js       generated
+tools/build.py                  page generator, including the recipe template
+tools/lib.py                    page layout
+tools/content_stocks.py         Section 03 text and recipes
+tools/integrate.py              record of the edits to the two original pages
+```
+
+## Editing content
+Edit Section 03 in `tools/content_stocks.py`, or lessons and chapters in the two original pages, then run `python3 tools/build.py` (Python 3.12+ and Node) to refresh pages and search.
