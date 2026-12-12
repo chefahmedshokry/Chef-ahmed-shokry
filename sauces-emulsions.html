@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Bilingual professional reference to classical and modern sauces, emulsions, stocks, reductions, formulation, troubleshooting and kitchen practice.">
 <title>Sauces & Emulsions | Chef Ahmed Shokry Culinary Knowledge Library</title>
 <style>
@@ -26,10 +26,11 @@ table{width:100%;border-collapse:collapse;margin:15px 0;background:#fffdf7;font:
 .footer{background:var(--green);color:#f4efdf;padding:30px 0;font:12px Arial,sans-serif}
 .rtl{direction:rtl}.rtl .nav{direction:rtl}.rtl .hero{text-align:right}.rtl .detail{ text-align:right}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.top{font-size:9px}.nav{align-items:flex-start}}
+@media print{.top,.nav,.footer,button,.module-grid,#cards,.searchrow{display:none!important}body{background:#fff}.detail.open{border:0;box-shadow:none}}
 </style></head>
 <body><div class="top"><span id="topline">PROFESSIONAL CULINARY REFERENCE</span><span>CHEF AHMED SHOKRY · 2026</span></div>
 <div class="wrap" id="page">
-<header class="nav"><div class="brand">CHEF AHMED SHOKRY<small> CULINARY KNOWLEDGE LIBRARY</small></div><div><a class="btn" href="./index.html" id="home">Main Library</a> <button id="lang">العربية</button></div></header>
+<header class="nav"><div class="brand">CHEF AHMED SHOKRY<small> CULINARY KNOWLEDGE LIBRARY</small></div><div><a class="btn" href="./index.html" id="home">Main Library</a> <a class="btn" href="library.html">Index · الفهرس</a> <a class="btn" href="search.html">Search · البحث</a> <button id="lang">العربية</button></div></header>
 <section class="hero"><div class="eyebrow" id="eyebrow">CLASSICAL FOUNDATION · MODERN APPLICATION</div><h1 id="title">Sauces &<br>Emulsions</h1><p id="intro">A structured professional reference covering sauce theory, classical systems, emulsification, thickening, reduction, formulation, production control, troubleshooting and service.</p>
 <div class="notice" id="notice"><b>Professional use:</b> This is an educational reference, not a substitute for a property's approved recipes, allergen matrix, food-safety plan or local regulations. Formulas are starting points; validate them with your ingredients and equipment.</div></section>
 <div class="eyebrow" id="path">LEARNING CHAPTERS</div><div class="grid" id="cards"></div>
@@ -116,5 +117,6 @@ ar:[
 let lang='en';const $=id=>document.getElementById(id);
 function render(){const ar=lang==='ar';$('page').classList.toggle('rtl',ar);document.documentElement.lang=lang;$('lang').textContent=ar?'English':'العربية';$('home').textContent=ar?'المكتبة الرئيسية':'Main Library';$('topline').textContent=ar?'مرجع مهني لفنون الطهي':'PROFESSIONAL CULINARY REFERENCE';$('eyebrow').textContent=ar?'الأسس الكلاسيكية · التطبيقات الحديثة':'CLASSICAL FOUNDATION · MODERN APPLICATION';$('title').innerHTML=ar?'فن الصلصات<br>والمستحلبات':'Sauces &<br>Emulsions';$('intro').textContent=ar?'مرجع مهني منظم يغطي نظرية الصلصات والمدارس الكلاسيكية والاستحلاب والتكثيف والاختزال وبناء الوصفات وضبط الإنتاج ومعالجة العيوب والخدمة.':'A structured professional reference covering sauce theory, classical systems, emulsification, thickening, reduction, formulation, production control, troubleshooting and service.';$('notice').innerHTML=ar?'<b>للاستخدام المهني:</b> هذا مرجع تعليمي وليس بديلًا عن وصفات المنشأة المعتمدة أو مصفوفة مسببات الحساسية أو خطة سلامة الغذاء أو التشريعات المحلية. الصيغ نقاط بداية ويجب التحقق منها باستخدام مكوناتك ومعداتك.':'<b>Professional use:</b> This is an educational reference, not a substitute for a property’s approved recipes, allergen matrix, food-safety plan or local regulations. Formulas are starting points; validate them with your ingredients and equipment.';$('path').textContent=ar?'فصول التعلم':'LEARNING CHAPTERS';$('cards').innerHTML=chapters[lang].map((c,i)=>`<article class="card"><div class="meta">${String(i+1).padStart(2,'0')} · ${ar?'فصل تعليمي':'LEARNING CHAPTER'}</div><h2>${c.t}</h2><p>${c.s}</p><button onclick="openChapter(${i})">${ar?'افتح الفصل':'Open chapter'} →</button></article>`).join('');$('close').textContent=ar?'إغلاق ×':'Close ×';$('detail').classList.remove('open');$('body').innerHTML=''}
 function openChapter(i){const c=chapters[lang][i];$('body').innerHTML=`<div class="meta">${String(i+1).padStart(2,'0')} · ${lang==='ar'?'فصل تعليمي':'LEARNING CHAPTER'}</div><h2>${c.t}</h2><p class="intro">${c.s}</p>${c.b}`;$('detail').classList.add('open');$('detail').scrollIntoView({behavior:'smooth',block:'start'})}
-$('lang').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';render()});$('close').addEventListener('click',()=>$('detail').classList.remove('open'));render();
+$('lang').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('cas-lang',lang)}catch(e){}render()});try{if(localStorage.getItem('cas-lang')==='ar')lang='ar'}catch(e){}if(/[?&]lang=(ar|en)/.test(location.search)){lang=RegExp.$1;try{localStorage.setItem('cas-lang',lang)}catch(e){}}$('close').addEventListener('click',()=>$('detail').classList.remove('open'));render();
+const deep=()=>{const m=location.hash.match(/^#chapter-(\d+)$/);if(m&&chapters[lang][m[1]-1])openChapter(m[1]-1)};addEventListener('hashchange',deep);deep();
 </script></body></html>
