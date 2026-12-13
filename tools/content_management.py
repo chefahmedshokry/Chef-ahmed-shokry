@@ -96,6 +96,6 @@ QUIZ = [
 CHECKLIST = [('Runs a briefing covering allergies and one focus','يدير اجتماعًا يشمل الحساسية وهدفًا واحدًا'), ('Delegates with standard, deadline and check','يفوّض بمعيار وموعد ومراجعة'),
              ('Gives situation–behaviour–impact feedback','يقدم ملاحظة: موقف وسلوك وأثر'), ('Builds a rota from a forecast with skill cover','يبني جدولًا من التوقعات مع تغطية المهارات'),
              ('Writes a complete handover','يكتب تسليمًا مكتملًا'), ('Calculates labour and prime cost','يحسب تكلفة العمالة والتكلفة الأولية')]
-REFS = [('The Culinary Institute of America. <i>The Professional Chef</i>. Wiley.', 'https://www.wiley-vch.de/en/areas-interest/general-interest/the-professional-chef-978-0-470-42135-2'),
+REFS = [('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),
         ('Egypt. Labour Law No. 14 of 2025 (record at UNEP LEAP).', 'https://leap.unep.org/en/countries/eg/national-legislation/law-no-14-2025-promulgating-labour-law'),
         ('Escoffier, A. (1903). <i>Le Guide Culinaire</i>.', None)]

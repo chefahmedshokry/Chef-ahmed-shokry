@@ -2,6 +2,7 @@
 The second half of the cuisines is in content_cuisines_world.py."""
 from lib import t, P, H, UL, OL, NOTE, TABLE
 from recipe_kit import I, R
+from cuisine_controls import CONTROLS
 
 CHAPTERS, RECIPES = [], []
 
@@ -21,8 +22,7 @@ def cu(slug, en, ar, context, regions, pantry, techniques, repertoire, authentic
 def rc(code, en, ar, yld, portion, prep, cook, ing, method, temp, tex, app, flav, allergens, mistakes, notes, plate):
     RECIPES.append(R(code, en, ar, ('International cuisine','مطبخ عالمي'), yld, portion, prep, cook, [I(*x) for x in ing], method,
                      temp, tex, app, flav, allergens, mistakes, notes, plate, unit='g',
-                     ccp=('Cook animal foods to the stated core temperature; hold hot at 57°C or above; cool 57→21°C within 2 h and to 5°C within 6 h total.',
-                          'اطهُ الأغذية الحيوانية حتى الحرارة الداخلية المذكورة، واحفظ الساخن عند 57°م أو أعلى، وبرد من 57 إلى 21°م خلال ساعتين وإلى 5°م خلال 6 ساعات إجمالًا.'),
+                     ccp=CONTROLS[code],
                      store=('Chill promptly; ≤5°C for up to 2 days (kitchen recommendation; confirm with your food safety plan).','برد سريعًا واحفظ عند 5°م أو أقل حتى يومين (توصية مطبخية تُراجع مع خطة سلامة الغذاء).')))
 
 # ---------- method ----------

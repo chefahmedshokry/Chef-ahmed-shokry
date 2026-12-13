@@ -106,6 +106,6 @@ FORMS = [
  F('audit-checklist','Kitchen audit checklist','قائمة تدقيق المطبخ','Check point|بند الفحص','Result yes/no|النتيجة','Grade: critical/major/minor|الدرجة','Root cause|السبب','Owner and date|المسؤول والموعد','Verified|تم التحقق'),
  F('assessment-record','Assessment record','سجل التقييم','Candidate|المتدرب','Task|المهمة','Score|الدرجة','Feedback|الملاحظات','Assessor and date|المقيّم والتاريخ'),
 ]
-REFS = [('The Culinary Institute of America. <i>The Professional Chef</i>. Wiley.','https://www.wiley-vch.de/en/areas-interest/general-interest/the-professional-chef-978-0-470-42135-2'),
+REFS = [('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),
         ('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2022</i>.','https://www.fda.gov/media/164194/download'),
         ('FAO/WHO Codex. <i>General Principles of Food Hygiene</i> (CXC 1-1969).','https://openknowledge.fao.org/handle/20.500.14283/cc6125en')]

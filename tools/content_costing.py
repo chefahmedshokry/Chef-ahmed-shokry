@@ -112,5 +112,5 @@ FORMS = [
 REFS = [
  ('Kasavana, M. L., &amp; Smith, D. I. (1982). <i>Menu Engineering: A Practical Guide to Menu Analysis</i>. Hospitality Publications.', None),
  ('Dopson, L. R., &amp; Hayes, D. K. <i>Food and Beverage Cost Control</i>. Wiley.', None),
- ('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),
+ ('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),
 ]
