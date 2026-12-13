@@ -27,7 +27,7 @@ def page(filename, title_en, title_ar, desc, body, crumbs=(), extra_js=()):
     if crumbs:
         bc = '<nav class="crumbs" aria-label="Breadcrumb">' + ' <span aria-hidden="true">/</span> '.join(
             f'<a href="{u}">{t(e, a)}</a>' if u else f'<span aria-current="page">{t(e, a)}</span>' for u, e, a in crumbs) + '</nav>'
-    scripts = ''.join(f'<script src="assets/js/{s}"></script>' for s in ('library.js',) + tuple(extra_js))
+    scripts = ''.join(f'<script src="assets/js/{s}"></script>' for s in ('numbers.js', 'library.js') + tuple(extra_js))
     return f'''<!doctype html>
 <html lang="en" dir="ltr" data-lang="en">
 <head>

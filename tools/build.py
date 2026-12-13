@@ -41,7 +41,7 @@ def recipe_html(r):
     rows = ''.join(
         f'<tr data-qty="{i["qty"]}"><td>{t(i["en"], i["ar"])}</td><td><span class="qty">{i["qty"]}</span> {t(i["unit"], {"g":"جم","ml":"مل"}[i["unit"]])}</td>'
         f'<td>{t(i["pen"], i["par"]) if i["pen"] else "—"}</td>'
-        f'<td><input class="price" type="number" min="0" step="any" aria-label="Price per kg or L: {html.escape(i["en"])}"></td><td class="line">—</td></tr>' for i in r['ing'])
+        f'<td><input class="price" type="text" inputmode="decimal" data-num autocomplete="off" aria-label="Price per kg or L: {html.escape(i["en"])}"></td><td class="line">—</td></tr>' for i in r['ing'])
     def row(k_en, k_ar, v): return f'<tr><th scope="row">{t(k_en, k_ar)}</th><td>{t(*v)}</td></tr>'
     head = ''.join(f'<th scope="col">{t(a, b)}</th>' for a, b in [('Ingredient','المكوّن'),('Quantity','الكمية'),('Preparation','التجهيز'),('Price per kg or L','سعر الكجم أو اللتر'),('Cost','التكلفة')])
     steps = ''.join(f'<li>{t(*s)}</li>' for s in r['method'])
@@ -54,7 +54,7 @@ def recipe_html(r):
     return f'''<article class="recipe" id="{r['code'].lower()}" data-yield="{r['yld']}">
 <span class="tag">{r['code']}</span><h2>{t(r['en'], r['ar'])}</h2><div class="facts">{facts}</div>
 <p><b>{t('Expected yield','العائد المتوقع')}:</b> <span class="yield">{r['yld']}</span> {t(*ul)}</p>
-<label class="noprint">{t('Scale factor','معامل التوسيع')} <input class="scale" type="number" min="0.1" step="0.1" value="1"></label>
+<label class="noprint">{t('Scale factor','معامل التوسيع')} <input class="scale" type="text" inputmode="decimal" data-num autocomplete="off" value="1"></label> <span class="scalewarn" role="alert"></span>
 <div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>
 <p>{t('Ingredients priced','مكونات مسعّرة')}: <span class="priced"></span> · {t('Total cost','إجمالي التكلفة')}: <b class="total">—</b> · {t('Cost per kg','تكلفة الكيلو') if u == 'g' else t('Cost per litre','تكلفة اللتر')}: <b class="perlitre">—</b></p>
 <h4>{t('Method','طريقة العمل')}</h4><ol>{steps}</ol>
@@ -98,13 +98,13 @@ def glossary():
         extra=[('forms','Editable forms','نماذج قابلة للتعديل', forms_html(GL.FORMS))], extra_js=['sheets.js'])
 
 def cost_tools():
-    def num(label, v=''): return f'<td><input type="number" min="0" step="any" value="{v}" aria-label="{label}"></td>'
+    def num(label, v=''): return f'<td><input type="text" inputmode="decimal" data-num autocomplete="off" value="{v}" aria-label="{label}"></td>'
     def txt(label, v=''): return f'<td><input type="text" dir="auto" value="{v}" aria-label="{label}"></td>'
     head = lambda cols: ''.join(f'<th scope="col">{t(*c)}</th>' for c in cols)
     rows = ''.join('<tr>' + txt('Ingredient', n) + num('Quantity g or ml', q) + num('Price per kg or L', p) + num('Yield %', y) + '<td class="calc">—</td></tr>'
                    for n, q, p, y in [('Onion','500','30','90'), ('Chicken','1000','150','65'), ('','','','')])
     costing = f'''<div class="chapter sheet" id="recipe-costing" data-sheet="costing"><h3>{t("Recipe costing sheet","ورقة تكلفة الوصفة")}</h3>
-<label>{t("Number of portions","عدد الحصص")} <input class="portions" type="number" min="1" value="10"></label>
+<label>{t("Number of portions","عدد الحصص")} <input class="portions" type="text" inputmode="decimal" data-num autocomplete="off" value="10"></label>
 <div class="scroll"><table><thead><tr>{head([('Ingredient','المكوّن'),('Quantity (g or ml)','الكمية (جم أو مل)'),('Price per kg or L','سعر الكجم أو اللتر'),('Yield %','العائد %'),('Line cost','تكلفة البند')])}</tr></thead><tbody>{rows}</tbody></table></div>
 <p>{t("Total","الإجمالي")}: <b class="total"></b> · {t("Per portion","للحصة")}: <b class="per"></b></p>{sheet_buttons()}</div>'''
     items = ''.join('<tr>' + txt('Item', n) + num('Price', p) + num('Cost', c) + num('Units sold', q) + '<td class="cm"></td><td class="mix"></td><td class="class"></td></tr>'
@@ -192,8 +192,8 @@ def library():
 
 # ---------- calculators ----------
 def tools():
-    def inp(i, en, ar, v=''): return f'<label for="{i}">{t(en, ar)}</label><input id="{i}" type="number" step="any" value="{v}">'
-    def box(k, en, ar, inner, out): return f'<section class="chapter" data-calc="{k}" id="{k}"><h2>{t(en, ar)}</h2>{inner}<output id="{out}" aria-live="polite" style="white-space:pre-line"></output></section>'
+    def inp(i, en, ar, v=''): return f'<label for="{i}">{t(en, ar)}</label><input id="{i}" type="text" inputmode="decimal" data-num autocomplete="off"{" data-neg" if i == "t-val" else ""} value="{v}">'
+    def box(k, en, ar, inner, out): return f'<section class="chapter" data-calc="{k}" id="{k}"><h2>{t(en, ar)}</h2>{inner}<output id="{out}" aria-live="polite" style="white-space:pre-line"></output>{'<div id="s-warn" class="warnbox" role="alert" hidden></div>' if k == "scale" else ""}</section>'
     body = f'<h1>{t("Kitchen Calculators","حاسبات المطبخ")}</h1><p class="lead">{t("Calculations run in your browser; nothing is sent or saved.", "تتم الحسابات داخل متصفحك ولا يُرسل أو يُحفظ شيء.")}</p><div class="tool-grid">'
     body += box('yield','Yield and edible portion cost','العائد وتكلفة الجزء الصالح', inp('y-ap','As-purchased weight (g)','الوزن المشترى (جم)',1000)+inp('y-ep','Edible weight (g)','وزن الجزء الصالح (جم)',750)+inp('y-price','Purchase price per kg','سعر شراء الكجم',120)+inp('y-need','Edible weight needed (g)','الوزن الصالح المطلوب (جم)',3000), 'y-out')
     body += box('food','Food cost and selling price','تكلفة الطعام وسعر البيع', inp('c-cost','Plate ingredient cost','تكلفة خامات الطبق',60)+inp('c-price','Selling price (before tax and service)','سعر البيع (قبل الضريبة والخدمة)',200)+inp('c-target','Target food cost %','نسبة تكلفة الطعام المستهدفة %',30), 'c-out')

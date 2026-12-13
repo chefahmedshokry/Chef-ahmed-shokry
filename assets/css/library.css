@@ -47,3 +47,10 @@ fieldset{border:1px solid var(--line);margin:14px 0}fieldset label{cursor:pointe
 }
 .sheet td{padding:3px}.sheet input{width:100%;min-width:90px}.sheet input[type=number]{width:100%}
 @media print{body.print-one main>*:not(:has(.print-target)):not(.print-target){display:none!important}body.print-one .forms>*:not(.print-target){display:none!important}.sheet input{border:0;width:100%}}
+
+/* numeric input warnings */
+[aria-invalid="true"]{outline:2px solid #e8a13a}
+.numwarn,.scalewarn{color:#f0b458;font-size:.9rem;display:inline-block;margin-inline-start:6px}
+.warnbox{border:2px solid #e8a13a;padding:10px 14px;margin-top:10px;color:#f7d9a4}
+.unscaled{color:#f0b458}
+input[data-num]{width:130px;max-width:100%}.sheet input[data-num]{width:100%}

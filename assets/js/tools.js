@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   function ar() { return document.documentElement.dataset.lang === 'ar'; }
-  function val(id) { var v = document.getElementById(id).value.trim(); return v === '' ? NaN : Number(v); }
+  function val(id) { return CASNum.field(document.getElementById(id)); }
   function show(id, en, a) { document.getElementById(id).textContent = ar() ? a : en; }
   var need = ['Enter valid values to see the result.', 'أدخل قيمًا صحيحة لعرض النتيجة.'];
   var f = function (n, d) { return n.toFixed(d === undefined ? 2 : d); };
@@ -28,14 +28,26 @@
     },
     scale: function () {
       var from = val('s-from'), to = val('s-to'), lines = document.getElementById('s-list').value.split('\n');
+      var out = document.getElementById('s-out'), warn = document.getElementById('s-warn');
+      out.textContent = ''; warn.textContent = ''; warn.hidden = true;
       if (!(from > 0 && to > 0)) return show('s-out', need[0], need[1]);
-      var k = to / from, out = [];
-      lines.forEach(function (l) {
-        var m = l.match(/^\s*(.+?)[\s,:]+(\d+(?:\.\d+)?)\s*(g|ml|kg|l)?\s*$/i);
-        if (m) out.push(m[1] + ': ' + (Math.round(Number(m[2]) * k * 100) / 100) + ' ' + (m[3] || ''));
-        else if (l.trim()) out.push('? ' + l);
+      var k = to / from, L = ar() ? 1 : 0, total = 0, bad = [];
+      function add(parent, text, cls) { var d = document.createElement('div'); d.dir = 'auto'; d.textContent = text; if (cls) d.className = cls; parent.appendChild(d); }
+      add(out, (L ? 'معامل التوسيع ×' : 'Factor ×') + f(k, 3));
+      lines.forEach(function (line, i) {
+        if (!line.trim()) return;
+        total++;
+        var r = CASNum.parseLine(line);
+        if (r.ok) return add(out, (r.before ? r.before + ': ' : '') + CASNum.format(r.qty * k) + (r.after ? ' ' + r.after : ''));
+        var msg = (L ? 'السطر ' : 'Line ') + (i + 1) + ': ' + line.trim() + ' — ' + CASNum.REASONS[r.reason][L];
+        bad.push(msg);
+        add(out, '⚠ ' + (L ? 'لم تُحسب: ' : 'NOT SCALED: ') + line.trim(), 'unscaled');
       });
-      show('s-out', 'Factor ×' + f(k, 3) + '\n' + out.join('\n'), 'معامل التوسيع ×' + f(k, 3) + '\n' + out.join('\n'));
+      if (!bad.length) return;
+      warn.hidden = false;
+      add(warn, L ? '⚠ تحذير: ' + bad.length + ' من ' + total + ' سطر لم يُحسب. صححه قبل الاستخدام.'
+                  : '⚠ Warning: ' + bad.length + ' of ' + total + ' lines were not scaled. Correct them before use.');
+      bad.forEach(function (m) { add(warn, m); });
     },
     temp: function () {
       var v = val('t-val'), u = document.getElementById('t-unit').value;
