@@ -23,6 +23,9 @@ fish-seafood.html               Section 06 (generated)
 vegetables-plant-based.html     Section 07 (generated)
 rice-pasta-grains.html          Section 08 (generated)
 garde-manger-cold-kitchen.html  Section 09 (generated)
+bakery-bread-science.html       Section 10 (generated)
+pastry-desserts-chocolate.html  Section 11 (generated)
+modernist-cuisine.html          Section 12 (generated)
 food-safety-haccp.html          Section 14 (generated)
 menu-engineering-costing.html   Section 15 (generated)
 library.html                    18-section index (generated)
@@ -46,6 +49,9 @@ tools/content_fish.py           Section 06
 tools/content_vegetables.py     Section 07
 tools/content_grains.py         Section 08
 tools/content_garde.py          Section 09
+tools/content_bakery.py         Section 10
+tools/content_pastry.py         Section 11
+tools/content_modernist.py      Section 12
 tools/recipe_kit.py             recipe helpers
 tools/content_safety.py         Section 14
 tools/content_costing.py        Section 15
@@ -53,4 +59,4 @@ tools/integrate.py              record of the batch 1 edits to the two original 
 ```
 
 ## Editing content
-Edit Sections 03–09, 14 and 15 in `tools/content_*.py`, or lessons and chapters in the two original pages, then run `python3 tools/build.py` (Python 3.12+ and Node) to refresh pages and search.
+Edit Sections 03–12, 14 and 15 in `tools/content_*.py`, or lessons and chapters in the two original pages, then run `python3 tools/build.py` (Python 3.12+ and Node) to refresh pages and search.

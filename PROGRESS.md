@@ -11,9 +11,12 @@
 | 07 | Vegetables & Plant-Based | Written (Batch 4): 7 chapters, 4 recipes, quiz, checklist |
 | 08 | Rice, Pasta & Grains | Written (Batch 4): 6 chapters, 5 recipes, quiz, checklist |
 | 09 | Garde Manger & Cold Kitchen | Written (Batch 4): 7 chapters, 5 recipes, quiz, checklist |
-| 10–13 | Bakery, Pastry, Modernist, International | NOT started |
+| 10 | Bakery & Bread Science | Written (Batch 5): 7 chapters, 3 recipes, quiz, checklist |
+| 11 | Pastry, Desserts & Chocolate | Written (Batch 5): 8 chapters, 4 recipes, quiz, checklist |
+| 12 | Modernist Cuisine | Written (Batch 5): 6 chapters, 3 recipes, quiz, checklist |
+| 13 | International Cuisines | NOT started |
 | 14 | Food Safety, HACCP & Hygiene | Written (Batch 2): 11 chapters, 5 editable forms, quiz, checklist, references |
 | 15 | Menu Engineering, Costing & Purchasing | Written (Batch 2): 11 chapters, costing sheet, menu analyser, 4 editable forms, quiz, checklist |
 | 16–18 | Management, Production, Glossary | NOT started |
 
-Suggested next: 10–12, then 13, 16–18, then upgrade 01 and 02.
+Suggested next: 13, 16, 17, 16–18, then upgrade 01 and 02.

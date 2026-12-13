@@ -1,4 +1,4 @@
-# Testing report — Batches 1 to 4 (13 December 2026)
+# Testing report — Batches 1 to 5 (13 December 2026)
 
 Tested in Chromium (Playwright), from local files, at 1280 px and 360 px, English and Arabic.
 
@@ -9,8 +9,8 @@ Passed:
 - Search in English and Arabic.
 - Calculators, recipe scaling and costing, costing sheet, menu engineering analyser.
 - Editable forms: add row, CSV download (spreadsheet formulas neutralised), single-form print.
-- Quizzes in Sections 03–09, 14 and 15; recipe costing in grams and millilitres.
-- Text contrast (4.5:1) on opened lesson and chapter pages of the dark theme and on Sections 04–09, 14 and 15, excluding text over gradients.
+- Quizzes in Sections 03–12, 14 and 15; recipe costing in grams and millilitres.
+- Text contrast (4.5:1) on opened lesson and chapter pages of the dark theme and on Sections 04–12, 14 and 15, excluding text over gradients.
 - No console errors or failed requests.
 
 NOT tested:
