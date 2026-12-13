@@ -29,6 +29,9 @@ modernist-cuisine.html          Section 12 (generated)
 international-cuisines.html     Section 13 (generated)
 kitchen-management-leadership.html  Section 16 (generated)
 production-quality-systems.html Section 17 (generated)
+cooking-fundamentals-advanced.html  Section 01 extension (generated)
+sauces-advanced.html            Section 02 extension (generated)
+glossary-documentation-assessment.html  Section 18 (generated)
 food-safety-haccp.html          Section 14 (generated)
 menu-engineering-costing.html   Section 15 (generated)
 library.html                    18-section index (generated)
@@ -58,6 +61,9 @@ tools/content_modernist.py      Section 12
 tools/content_cuisines.py       Section 13 (with content_cuisines_world.py)
 tools/content_management.py     Section 16
 tools/content_production.py     Section 17
+tools/content_fundamentals.py   Section 01 extension
+tools/content_sauces.py         Section 02 extension
+tools/content_glossary.py       Section 18
 tools/recipe_kit.py             recipe helpers
 tools/content_safety.py         Section 14
 tools/content_costing.py        Section 15
@@ -65,4 +71,4 @@ tools/integrate.py              record of the batch 1 edits to the two original 
 ```
 
 ## Editing content
-Edit Sections 03–17 in `tools/content_*.py`, or lessons and chapters in the two original pages, then run `python3 tools/build.py` (Python 3.12+ and Node) to refresh pages and search.
+Edit Sections 03–18 and the 01/02 extensions in `tools/content_*.py`, or lessons and chapters in the two original pages, then run `python3 tools/build.py` (Python 3.12+ and Node) to refresh pages and search.

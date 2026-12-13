@@ -17,9 +17,16 @@ import content_modernist as MO
 import content_cuisines as CU
 import content_management as MG
 import content_production as PR
+import content_fundamentals as FN
+import content_sauces as SA
+import content_glossary as GL
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 def write(name, text): (ROOT / name).write_text(text, encoding='utf-8')
+
+# Defaults for recipes outside the stock section.
+EQ_GENERAL = ('Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method','ميزان ومكيال وميزان حرارة بمجس وسكاكين وألواح وأواني مناسبة لطريقة الطهي')
+MISE_GENERAL = ('Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.','اقرأ الوصفة، وزن كل المكونات، وجهّز العناصر وعنونها، ورتب المعدات قبل الطهي.')
 
 # ---------- Section 03 ----------
 def recipe_html(r):
@@ -38,7 +45,9 @@ def recipe_html(r):
     def row(k_en, k_ar, v): return f'<tr><th scope="row">{t(k_en, k_ar)}</th><td>{t(*v)}</td></tr>'
     head = ''.join(f'<th scope="col">{t(a, b)}</th>' for a, b in [('Ingredient','المكوّن'),('Quantity','الكمية'),('Preparation','التجهيز'),('Price per kg or L','سعر الكجم أو اللتر'),('Cost','التكلفة')])
     steps = ''.join(f'<li>{t(*s)}</li>' for s in r['method'])
-    spec = (row('Equipment','المعدات', r.get('equip', S.EQ_STOCK)) + row('Mise en place','التحضير المسبق', S.MISE) + row('Temperatures','درجات الحرارة', r['temp'])
+    stock = r['code'].startswith('STK')
+    equip = r.get('equip', S.EQ_STOCK if stock else EQ_GENERAL); mise = S.MISE if stock else MISE_GENERAL
+    spec = (row('Equipment','المعدات', equip) + row('Mise en place','التحضير المسبق', mise) + row('Temperatures','درجات الحرارة', r['temp'])
             + row('Critical control points','نقاط التحكم الحرجة', r.get('ccp', S.CCP)) + row('Texture','القوام', r['tex']) + row('Appearance','المظهر', r['app'])
             + row('Flavour profile','النكهة', r['flav']) + row('Plating','التقديم', plate) + row('Storage','التخزين', store)
             + row('Allergens','مسببات الحساسية', r['allergens']) + row('Common mistakes','الأخطاء الشائعة', r['mistakes']) + row("Chef's notes",'ملاحظات الشيف', r['notes']))
@@ -82,6 +91,12 @@ def forms_html(forms):
         out += f'<div class="chapter sheet" id="{fid}" data-sheet="form"><h3>{t(en, ar)}</h3><div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{row*5}</tbody></table></div>{sheet_buttons()}</div>'
     return f'<section id="forms" class="forms"><h2>{t("Editable forms","نماذج قابلة للتعديل")}</h2><p class="lead">{t("Entries stay in this browser tab only and are not saved. Print or download before leaving.", "تبقى البيانات في هذه الصفحة فقط ولا تُحفظ. اطبع أو نزّل قبل المغادرة.")}</p>{out}</section>'
 
+def glossary():
+    section('glossary-documentation-assessment.html', '18', ('Glossary, Documentation & Assessment','المعجم والنماذج والتقييم'),
+        ('Bilingual dictionary, printable working forms and written, practical and competency assessments.','معجم ثنائي اللغة ونماذج عمل قابلة للطباعة وتقييمات تحريرية وعملية وكفاءة.'), GL, ('Glossary','المعجم'),
+        'Arabic-English culinary glossary, printable kitchen forms and chef assessments.',
+        extra=[('forms','Editable forms','نماذج قابلة للتعديل', forms_html(GL.FORMS))], extra_js=['sheets.js'])
+
 def cost_tools():
     def num(label, v=''): return f'<td><input type="number" min="0" step="any" value="{v}" aria-label="{label}"></td>'
     def txt(label, v=''): return f'<td><input type="text" dir="auto" value="{v}" aria-label="{label}"></td>'
@@ -110,6 +125,10 @@ def recipe_block(M):
     return ('recipes','Standardized recipes','الوصفات القياسية', f'<section id="recipes"><h2>{t("Standardized recipes","الوصفات القياسية")}</h2><p class="lead">{t("Yields and times are estimates until tested in your kitchen. Price fields are not saved.", "العائد والمدد تقديرية حتى تختبرها في مطبخك. خانات الأسعار لا تُحفظ.")}</p>' + ''.join(recipe_html(r) for r in M.RECIPES) + '</section>')
 
 COOKING = [
+ (FN, 'cooking-fundamentals-advanced.html', '01', ('Cooking Fundamentals: Professional Extension','أساسيات الطهي: التوسعة المهنية'), ('Fundamentals extension','توسعة الأساسيات'),
+  ('Organization, mise en place, cuts, methods, temperature, flavour and recipe standardization.','التنظيم والتحضير المسبق والتقطيع وطرق الطهي والحرارة والنكهة وتوحيد الوصفات.')),
+ (SA, 'sauces-advanced.html', '02', ('Sauces & Emulsions: Professional Extension','الصلصات والمستحلبات: التوسعة المهنية'), ('Sauces extension','توسعة الصلصات'),
+  ('Derivative tables, thickener doses and standardized sauce recipes to use with the twelve chapters.','جداول المشتقات وجرعات المكثفات ووصفات قياسية للصلصات تستخدم مع الفصول الاثني عشر.')),
  (SO, 'soups-veloutes.html', '04', ('Soups, Veloutés & Soup Design','الشوربات والفيلوتيه وتصميمها'), ('Soups','الشوربات'),
   ('Classification, method, texture, balance and production of professional soups.','تصنيف الشوربات وطريقتها وقوامها وتوازنها وإنتاجها.')),
  (ME, 'meat-poultry-game.html', '05', ('Meat, Poultry & Game','اللحوم والدواجن والطرائد'), ('Meat','اللحوم'),
@@ -159,13 +178,14 @@ SECTIONS = [
  ('Rice, Pasta & Grains','الأرز والمكرونة والحبوب','rice-pasta-grains.html','new'), ('Garde Manger & Cold Kitchen','المطبخ البارد','garde-manger-cold-kitchen.html','new'), ('Bakery & Bread Science','المخبوزات وعلم الخبز','bakery-bread-science.html','new'),
  ('Pastry, Desserts & Chocolate','الحلويات والشوكولاتة','pastry-desserts-chocolate.html','new'), ('Modernist Cuisine & Molecular Techniques','المطبخ الحديث والتقنيات الجزيئية','modernist-cuisine.html','new'), ('International Cuisines & Culinary Identity','المطابخ العالمية والهوية','international-cuisines.html','new'),
  ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة','food-safety-haccp.html','new'), ('Menu Engineering, Costing & Purchasing','هندسة القوائم والتكلفة والمشتريات','menu-engineering-costing.html','new'), ('Kitchen Management & Leadership','إدارة المطبخ والقيادة','kitchen-management-leadership.html','new'),
- ('Production, Quality & Kitchen Systems','الإنتاج والجودة ونظم المطبخ','production-quality-systems.html','new'), ('Glossary, Documentation & Assessment','المعجم والنماذج والتقييم',None,'')]
+ ('Production, Quality & Kitchen Systems','الإنتاج والجودة ونظم المطبخ','production-quality-systems.html','new'), ('Glossary, Documentation & Assessment','المعجم والنماذج والتقييم','glossary-documentation-assessment.html','new')]
 def library():
     status = {'existing':('Available · original content','متاح · المحتوى الأصلي'), 'new':('Available · new','متاح · جديد'), '':('In preparation','قيد الإعداد')}
+    extension = {n: f'<p><a href="{u}">{t("Professional extension and recipes","التوسعة المهنية والوصفات")}</a></p>' for n, u in ((1, 'cooking-fundamentals-advanced.html'), (2, 'sauces-advanced.html'))}
     items = ''
     for n, (en, ar, url, st) in enumerate(SECTIONS, 1):
         name = f'<a href="{url}">{t(en, ar)}</a>' if url else t(en, ar)
-        items += f'<li class="{"" if url else "pending"}"><span class="tag">{n:02d}</span><h3>{name}</h3><p>{t(*status[st])}</p></li>'
+        items += f'<li class="{"" if url else "pending"}"><span class="tag">{n:02d}</span><h3>{name}</h3><p>{t(*status[st])}</p>{extension.get(n, "")}</li>'
     body = f'<h1>{t("Library Index","فهرس الموسوعة")}</h1><p class="lead">{t("Eighteen sections. Only sections marked available have published content.", "ثمانية عشر قسمًا. الأقسام الموسومة «متاح» فقط لها محتوى منشور.")}</p><ul class="card-list">{items}</ul>'
     write('library.html', page('library.html','Library Index','فهرس الموسوعة','Section index of the Chef Ahmed Shokry International Culinary Knowledge Library.', body,
           crumbs=[('index.html','Home','الرئيسية'), (None,'Library Index','فهرس الموسوعة')]))
@@ -206,7 +226,7 @@ def search():
         idx.append(dict(url='stocks-broths-consommes.html#'+anchor, en=dict(title=en, section='Stocks, Broths & Consommés', text=lang_only(markup,'en')), ar=dict(title=ar, section='المرق والكونسوميه', text=lang_only(markup,'ar'))))
     for s, en, ar, blocks in S.CHAPTERS: add(s, en, ar, blocks)
     for r in S.RECIPES: add(r['code'].lower(), r['code']+' · '+r['en'], r['code']+' · '+r['ar'], recipe_html(r))
-    for file, M, en_s, ar_s in (('food-safety-haccp.html', F, 'Food Safety & HACCP', 'سلامة الغذاء والهاسب'), ('menu-engineering-costing.html', C, 'Menu Engineering & Costing', 'هندسة القوائم والتكلفة')):
+    for file, M, en_s, ar_s in (('food-safety-haccp.html', F, 'Food Safety & HACCP', 'سلامة الغذاء والهاسب'), ('menu-engineering-costing.html', C, 'Menu Engineering & Costing', 'هندسة القوائم والتكلفة'), ('glossary-documentation-assessment.html', GL, 'Glossary & Assessment', 'المعجم والتقييم')):
         for slug, en, ar, blocks in M.CHAPTERS:
             idx.append(dict(url=f'{file}#{slug}', en=dict(title=en, section=en_s, text=lang_only(blocks,'en')), ar=dict(title=ar, section=ar_s, text=lang_only(blocks,'ar'))))
     for M, file, num, title, crumb, intro in COOKING:
@@ -221,7 +241,7 @@ def search():
           crumbs=[('index.html','Home','الرئيسية'), (None,'Search','البحث')], extra_js=['search-index.js','search.js']))
     return len(idx)
 
-stocks(); cooking(); safety(); costing(); library(); tools(); n = search()
-urls = ['', 'sauces-emulsions.html', 'stocks-broths-consommes.html', 'soups-veloutes.html', 'meat-poultry-game.html', 'fish-seafood.html', 'vegetables-plant-based.html', 'rice-pasta-grains.html', 'garde-manger-cold-kitchen.html', 'bakery-bread-science.html', 'pastry-desserts-chocolate.html', 'modernist-cuisine.html', 'international-cuisines.html', 'food-safety-haccp.html', 'menu-engineering-costing.html', 'kitchen-management-leadership.html', 'production-quality-systems.html', 'library.html', 'tools.html']
+stocks(); cooking(); safety(); costing(); glossary(); library(); tools(); n = search()
+urls = ['', 'sauces-emulsions.html', 'stocks-broths-consommes.html', 'soups-veloutes.html', 'meat-poultry-game.html', 'fish-seafood.html', 'vegetables-plant-based.html', 'rice-pasta-grains.html', 'garde-manger-cold-kitchen.html', 'bakery-bread-science.html', 'pastry-desserts-chocolate.html', 'modernist-cuisine.html', 'international-cuisines.html', 'food-safety-haccp.html', 'menu-engineering-costing.html', 'kitchen-management-leadership.html', 'production-quality-systems.html', 'glossary-documentation-assessment.html', 'cooking-fundamentals-advanced.html', 'sauces-advanced.html', 'library.html', 'tools.html']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://chef-ahmed-shokry.vercel.app/{u}</loc></url>' for u in urls) + '</urlset>\n')
 print('search entries', n)
