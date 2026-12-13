@@ -5,17 +5,21 @@ from lib import t, page
 import content_stocks as S
 import content_safety as F
 import content_costing as C
+import content_soups as SO
+import content_meat as ME
+import content_fish as FI
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 def write(name, text): (ROOT / name).write_text(text, encoding='utf-8')
 
 # ---------- Section 03 ----------
 def recipe_html(r):
+    u = r.get('unit', 'ml'); ul = ('g','جم') if u == 'g' else ('ml','مل')
     store = r.get('store', S.STORE); plate = r.get('plate', S.PLATE)
     hm = lambda m: (f'{m//60} h {m%60:02d} min', f'{m//60} س {m%60:02d} د') if m >= 60 else (f'{m} min', f'{m} دقيقة')
     portions = r['yld'] // r['portion']
     facts = [(('Recipe code','كود الوصفة'), t(r['code'])), (('Category','التصنيف'), t(*r['cat'])),
-             (('Portions','عدد الحصص'), t(f'{portions}')), (('Portion size','حجم الحصة'), t(f"{r['portion']} ml", f"{r['portion']} مل")),
+             (('Portions','عدد الحصص'), t(f'{portions}')), (('Portion size','حجم الحصة'), t(f"{r['portion']} {ul[0]}", f"{r['portion']} {ul[1]}")),
              (('Preparation','التحضير'), t(*hm(r['prep']))), (('Cooking','الطهي'), t(*hm(r['cook']))), (('Total, excluding cooling','الإجمالي دون التبريد'), t(*hm(r['prep']+r['cook'])))]
     facts = ''.join(f'<div><b>{t(*k)}</b>{v}</div>' for k, v in facts)
     rows = ''.join(
@@ -26,15 +30,15 @@ def recipe_html(r):
     head = ''.join(f'<th scope="col">{t(a, b)}</th>' for a, b in [('Ingredient','المكوّن'),('Quantity','الكمية'),('Preparation','التجهيز'),('Price per kg or L','سعر الكجم أو اللتر'),('Cost','التكلفة')])
     steps = ''.join(f'<li>{t(*s)}</li>' for s in r['method'])
     spec = (row('Equipment','المعدات', r.get('equip', S.EQ_STOCK)) + row('Mise en place','التحضير المسبق', S.MISE) + row('Temperatures','درجات الحرارة', r['temp'])
-            + row('Critical control points','نقاط التحكم الحرجة', S.CCP) + row('Texture','القوام', r['tex']) + row('Appearance','المظهر', r['app'])
+            + row('Critical control points','نقاط التحكم الحرجة', r.get('ccp', S.CCP)) + row('Texture','القوام', r['tex']) + row('Appearance','المظهر', r['app'])
             + row('Flavour profile','النكهة', r['flav']) + row('Plating','التقديم', plate) + row('Storage','التخزين', store)
             + row('Allergens','مسببات الحساسية', r['allergens']) + row('Common mistakes','الأخطاء الشائعة', r['mistakes']) + row("Chef's notes",'ملاحظات الشيف', r['notes']))
     return f'''<article class="recipe" id="{r['code'].lower()}" data-yield="{r['yld']}">
 <span class="tag">{r['code']}</span><h2>{t(r['en'], r['ar'])}</h2><div class="facts">{facts}</div>
-<p><b>{t('Expected yield','العائد المتوقع')}:</b> <span class="yield">{r['yld']}</span> {t('ml','مل')}</p>
+<p><b>{t('Expected yield','العائد المتوقع')}:</b> <span class="yield">{r['yld']}</span> {t(*ul)}</p>
 <label class="noprint">{t('Scale factor','معامل التوسيع')} <input class="scale" type="number" min="0.1" step="0.1" value="1"></label>
 <div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>
-<p>{t('Ingredients priced','مكونات مسعّرة')}: <span class="priced"></span> · {t('Total cost','إجمالي التكلفة')}: <b class="total">—</b> · {t('Cost per litre','تكلفة اللتر')}: <b class="perlitre">—</b></p>
+<p>{t('Ingredients priced','مكونات مسعّرة')}: <span class="priced"></span> · {t('Total cost','إجمالي التكلفة')}: <b class="total">—</b> · {t('Cost per kg','تكلفة الكيلو') if u == 'g' else t('Cost per litre','تكلفة اللتر')}: <b class="perlitre">—</b></p>
 <h4>{t('Method','طريقة العمل')}</h4><ol>{steps}</ol>
 <div class="scroll"><table><tbody>{spec}</tbody></table></div>
 <button type="button" class="print-recipe">{t('Print this recipe','اطبع هذه الوصفة')}</button></article>'''
@@ -93,6 +97,21 @@ def stocks():
         'Professional bilingual guide to stocks, broths, fumet and consommé: science, safety, yield, costing and standardized recipes.',
         extra=[('recipes','Standardized recipes','الوصفات القياسية', recipes)])
 
+def recipe_block(M):
+    return ('recipes','Standardized recipes','الوصفات القياسية', f'<section id="recipes"><h2>{t("Standardized recipes","الوصفات القياسية")}</h2><p class="lead">{t("Yields and times are estimates until tested in your kitchen. Price fields are not saved.", "العائد والمدد تقديرية حتى تختبرها في مطبخك. خانات الأسعار لا تُحفظ.")}</p>' + ''.join(recipe_html(r) for r in M.RECIPES) + '</section>')
+
+COOKING = [
+ (SO, 'soups-veloutes.html', '04', ('Soups, Veloutés & Soup Design','الشوربات والفيلوتيه وتصميمها'), ('Soups','الشوربات'),
+  ('Classification, method, texture, balance and production of professional soups.','تصنيف الشوربات وطريقتها وقوامها وتوازنها وإنتاجها.')),
+ (ME, 'meat-poultry-game.html', '05', ('Meat, Poultry & Game','اللحوم والدواجن والطرائد'), ('Meat','اللحوم'),
+  ('From anatomy and butchery to doneness, safety and yield.','من التشريح والجزارة إلى درجات النضج والسلامة والعائد.')),
+ (FI, 'fish-seafood.html', '06', ('Fish & Seafood','الأسماك والمأكولات البحرية'), ('Fish','الأسماك'),
+  ('Selection, fabrication, cooking and seafood safety.','الاختيار والتجهيز والطهي وسلامة المأكولات البحرية.')),
+]
+def cooking():
+    for M, file, num, title, crumb, intro in COOKING:
+        section(file, num, title, intro, M, crumb, intro[0] + ' Bilingual, with standardized recipes.', extra=[recipe_block(M)])
+
 def safety():
     section('food-safety-haccp.html', '14', ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة'),
         ('Hazards, hygiene, temperature control and HACCP for professional kitchens. Legal limits differ by country.','المخاطر والنظافة وضبط الحرارة والهاسب في المطابخ الاحترافية. الحدود القانونية تختلف بين الدول.'), F, ('Food Safety','سلامة الغذاء'),
@@ -108,8 +127,8 @@ def costing():
 # ---------- index of all 18 sections ----------
 SECTIONS = [
  ('Cooking Fundamentals','أساسيات الطهي','index.html#fundamentals','existing'), ('Sauces & Emulsions','الصلصات والمستحلبات','sauces-emulsions.html','existing'),
- ('Stocks, Broths & Consommés','المرق والكونسوميه','stocks-broths-consommes.html','new'), ('Soups, Veloutés & Soup Design','الشوربات والفيلوتيه وتصميمها',None,''),
- ('Meat, Poultry & Game','اللحوم والدواجن والطرائد',None,''), ('Fish & Seafood','الأسماك والمأكولات البحرية',None,''), ('Vegetables & Plant-Based Cuisine','الخضراوات والمطبخ النباتي',None,''),
+ ('Stocks, Broths & Consommés','المرق والكونسوميه','stocks-broths-consommes.html','new'), ('Soups, Veloutés & Soup Design','الشوربات والفيلوتيه وتصميمها','soups-veloutes.html','new'),
+ ('Meat, Poultry & Game','اللحوم والدواجن والطرائد','meat-poultry-game.html','new'), ('Fish & Seafood','الأسماك والمأكولات البحرية','fish-seafood.html','new'), ('Vegetables & Plant-Based Cuisine','الخضراوات والمطبخ النباتي',None,''),
  ('Rice, Pasta & Grains','الأرز والمكرونة والحبوب',None,''), ('Garde Manger & Cold Kitchen','المطبخ البارد',None,''), ('Bakery & Bread Science','المخبوزات وعلم الخبز',None,''),
  ('Pastry, Desserts & Chocolate','الحلويات والشوكولاتة',None,''), ('Modernist Cuisine & Molecular Techniques','المطبخ الحديث والتقنيات الجزيئية',None,''), ('International Cuisines & Culinary Identity','المطابخ العالمية والهوية',None,''),
  ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة','food-safety-haccp.html','new'), ('Menu Engineering, Costing & Purchasing','هندسة القوائم والتكلفة والمشتريات','menu-engineering-costing.html','new'), ('Kitchen Management & Leadership','إدارة المطبخ والقيادة',None,''),
@@ -163,13 +182,19 @@ def search():
     for file, M, en_s, ar_s in (('food-safety-haccp.html', F, 'Food Safety & HACCP', 'سلامة الغذاء والهاسب'), ('menu-engineering-costing.html', C, 'Menu Engineering & Costing', 'هندسة القوائم والتكلفة')):
         for slug, en, ar, blocks in M.CHAPTERS:
             idx.append(dict(url=f'{file}#{slug}', en=dict(title=en, section=en_s, text=lang_only(blocks,'en')), ar=dict(title=ar, section=ar_s, text=lang_only(blocks,'ar'))))
+    for M, file, num, title, crumb, intro in COOKING:
+        for slug, en, ar, blocks in M.CHAPTERS:
+            idx.append(dict(url=f'{file}#{slug}', en=dict(title=en, section=title[0], text=lang_only(blocks,'en')), ar=dict(title=ar, section=title[1], text=lang_only(blocks,'ar'))))
+        for r in M.RECIPES:
+            markup = recipe_html(r)
+            idx.append(dict(url=f'{file}#{r["code"].lower()}', en=dict(title=r['code']+' · '+r['en'], section=title[0], text=lang_only(markup,'en')), ar=dict(title=r['code']+' · '+r['ar'], section=title[1], text=lang_only(markup,'ar'))))
     write('assets/js/search-index.js', 'window.SEARCH_INDEX=' + json.dumps(idx, ensure_ascii=False) + ';\n')
     body = f'<h1>{t("Search the Library","ابحث في الموسوعة")}</h1><label for="q">{t("Words in English or Arabic","كلمات بالعربية أو الإنجليزية")}</label><input id="q" type="search" style="width:100%" autocomplete="off"><p id="count" aria-live="polite"></p><ul id="results" class="results"></ul><noscript>Search needs JavaScript. Use the Library Index.</noscript>'
     write('search.html', page('search.html','Search','البحث','Search all published sections of the library in Arabic and English.', body,
           crumbs=[('index.html','Home','الرئيسية'), (None,'Search','البحث')], extra_js=['search-index.js','search.js']))
     return len(idx)
 
-stocks(); safety(); costing(); library(); tools(); n = search()
-urls = ['', 'sauces-emulsions.html', 'stocks-broths-consommes.html', 'food-safety-haccp.html', 'menu-engineering-costing.html', 'library.html', 'tools.html']
+stocks(); cooking(); safety(); costing(); library(); tools(); n = search()
+urls = ['', 'sauces-emulsions.html', 'stocks-broths-consommes.html', 'soups-veloutes.html', 'meat-poultry-game.html', 'fish-seafood.html', 'food-safety-haccp.html', 'menu-engineering-costing.html', 'library.html', 'tools.html']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://chef-ahmed-shokry.vercel.app/{u}</loc></url>' for u in urls) + '</urlset>\n')
 print('search entries', n)
