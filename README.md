@@ -26,6 +26,9 @@ garde-manger-cold-kitchen.html  Section 09 (generated)
 bakery-bread-science.html       Section 10 (generated)
 pastry-desserts-chocolate.html  Section 11 (generated)
 modernist-cuisine.html          Section 12 (generated)
+international-cuisines.html     Section 13 (generated)
+kitchen-management-leadership.html  Section 16 (generated)
+production-quality-systems.html Section 17 (generated)
 food-safety-haccp.html          Section 14 (generated)
 menu-engineering-costing.html   Section 15 (generated)
 library.html                    18-section index (generated)
@@ -52,6 +55,9 @@ tools/content_garde.py          Section 09
 tools/content_bakery.py         Section 10
 tools/content_pastry.py         Section 11
 tools/content_modernist.py      Section 12
+tools/content_cuisines.py       Section 13 (with content_cuisines_world.py)
+tools/content_management.py     Section 16
+tools/content_production.py     Section 17
 tools/recipe_kit.py             recipe helpers
 tools/content_safety.py         Section 14
 tools/content_costing.py        Section 15
@@ -59,4 +65,4 @@ tools/integrate.py              record of the batch 1 edits to the two original 
 ```
 
 ## Editing content
-Edit Sections 03–12, 14 and 15 in `tools/content_*.py`, or lessons and chapters in the two original pages, then run `python3 tools/build.py` (Python 3.12+ and Node) to refresh pages and search.
+Edit Sections 03–17 in `tools/content_*.py`, or lessons and chapters in the two original pages, then run `python3 tools/build.py` (Python 3.12+ and Node) to refresh pages and search.
