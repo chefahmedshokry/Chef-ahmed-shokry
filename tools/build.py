@@ -8,6 +8,9 @@ import content_costing as C
 import content_soups as SO
 import content_meat as ME
 import content_fish as FI
+import content_vegetables as VG
+import content_grains as GR
+import content_garde as GD
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 def write(name, text): (ROOT / name).write_text(text, encoding='utf-8')
@@ -107,6 +110,12 @@ COOKING = [
   ('From anatomy and butchery to doneness, safety and yield.','من التشريح والجزارة إلى درجات النضج والسلامة والعائد.')),
  (FI, 'fish-seafood.html', '06', ('Fish & Seafood','الأسماك والمأكولات البحرية'), ('Fish','الأسماك'),
   ('Selection, fabrication, cooking and seafood safety.','الاختيار والتجهيز والطهي وسلامة المأكولات البحرية.')),
+ (VG, 'vegetables-plant-based.html', '07', ('Vegetables & Plant-Based Cuisine','الخضراوات والمطبخ النباتي'), ('Vegetables','الخضراوات'),
+  ('Structure, handling, cooking, colour and plant-based menus.','التركيب والتداول والطهي واللون والقوائم النباتية.')),
+ (GR, 'rice-pasta-grains.html', '08', ('Rice, Pasta & Grains','الأرز والمكرونة والحبوب'), ('Grains','الحبوب'),
+  ('Starch science, rice and pasta methods, grains and safe holding.','علم النشا وطرق الأرز والمكرونة والحبوب والحفظ الآمن.')),
+ (GD, 'garde-manger-cold-kitchen.html', '09', ('Garde Manger & Cold Kitchen','المطبخ البارد'), ('Cold Kitchen','المطبخ البارد'),
+  ('Salads, emulsions, canapés, terrines, preservation and buffets.','السلطات والمستحلبات والكانابيه والتيرين والحفظ والبوفيه.')),
 ]
 def cooking():
     for M, file, num, title, crumb, intro in COOKING:
@@ -128,8 +137,8 @@ def costing():
 SECTIONS = [
  ('Cooking Fundamentals','أساسيات الطهي','index.html#fundamentals','existing'), ('Sauces & Emulsions','الصلصات والمستحلبات','sauces-emulsions.html','existing'),
  ('Stocks, Broths & Consommés','المرق والكونسوميه','stocks-broths-consommes.html','new'), ('Soups, Veloutés & Soup Design','الشوربات والفيلوتيه وتصميمها','soups-veloutes.html','new'),
- ('Meat, Poultry & Game','اللحوم والدواجن والطرائد','meat-poultry-game.html','new'), ('Fish & Seafood','الأسماك والمأكولات البحرية','fish-seafood.html','new'), ('Vegetables & Plant-Based Cuisine','الخضراوات والمطبخ النباتي',None,''),
- ('Rice, Pasta & Grains','الأرز والمكرونة والحبوب',None,''), ('Garde Manger & Cold Kitchen','المطبخ البارد',None,''), ('Bakery & Bread Science','المخبوزات وعلم الخبز',None,''),
+ ('Meat, Poultry & Game','اللحوم والدواجن والطرائد','meat-poultry-game.html','new'), ('Fish & Seafood','الأسماك والمأكولات البحرية','fish-seafood.html','new'), ('Vegetables & Plant-Based Cuisine','الخضراوات والمطبخ النباتي','vegetables-plant-based.html','new'),
+ ('Rice, Pasta & Grains','الأرز والمكرونة والحبوب','rice-pasta-grains.html','new'), ('Garde Manger & Cold Kitchen','المطبخ البارد','garde-manger-cold-kitchen.html','new'), ('Bakery & Bread Science','المخبوزات وعلم الخبز',None,''),
  ('Pastry, Desserts & Chocolate','الحلويات والشوكولاتة',None,''), ('Modernist Cuisine & Molecular Techniques','المطبخ الحديث والتقنيات الجزيئية',None,''), ('International Cuisines & Culinary Identity','المطابخ العالمية والهوية',None,''),
  ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة','food-safety-haccp.html','new'), ('Menu Engineering, Costing & Purchasing','هندسة القوائم والتكلفة والمشتريات','menu-engineering-costing.html','new'), ('Kitchen Management & Leadership','إدارة المطبخ والقيادة',None,''),
  ('Production, Quality & Kitchen Systems','الإنتاج والجودة ونظم المطبخ',None,''), ('Glossary, Documentation & Assessment','المعجم والنماذج والتقييم',None,'')]
@@ -195,6 +204,6 @@ def search():
     return len(idx)
 
 stocks(); cooking(); safety(); costing(); library(); tools(); n = search()
-urls = ['', 'sauces-emulsions.html', 'stocks-broths-consommes.html', 'soups-veloutes.html', 'meat-poultry-game.html', 'fish-seafood.html', 'food-safety-haccp.html', 'menu-engineering-costing.html', 'library.html', 'tools.html']
+urls = ['', 'sauces-emulsions.html', 'stocks-broths-consommes.html', 'soups-veloutes.html', 'meat-poultry-game.html', 'fish-seafood.html', 'vegetables-plant-based.html', 'rice-pasta-grains.html', 'garde-manger-cold-kitchen.html', 'food-safety-haccp.html', 'menu-engineering-costing.html', 'library.html', 'tools.html']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://chef-ahmed-shokry.vercel.app/{u}</loc></url>' for u in urls) + '</urlset>\n')
 print('search entries', n)
