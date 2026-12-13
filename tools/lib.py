@@ -22,7 +22,7 @@ def TABLE(head, rows):
 def page(filename, title_en, title_ar, desc, body, crumbs=(), extra_js=()):
     nav = [('index.html', 'Home', 'الرئيسية'), ('library.html', 'Library Index', 'فهرس الموسوعة'),
            ('sauces-emulsions.html', 'Sauces', 'الصلصات'), ('stocks-broths-consommes.html', 'Stocks', 'المرق'),
-           ('tools.html', 'Calculators', 'الحاسبات'), ('search.html', 'Search', 'البحث')]
+           ('food-safety-haccp.html', 'Safety', 'السلامة'), ('menu-engineering-costing.html', 'Costing', 'التكلفة'), ('tools.html', 'Calculators', 'الحاسبات'), ('search.html', 'Search', 'البحث')]
     links = ''.join(f'<a href="{u}"{" aria-current=\"page\"" if u == filename else ""}>{t(e, a)}</a>' for u, e, a in nav)
     bc = ''
     if crumbs:

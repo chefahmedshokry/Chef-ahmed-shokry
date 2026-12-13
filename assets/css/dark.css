@@ -1,0 +1,19 @@
+/* Dark charcoal / deep green theme for the two original pages (override only; remove the <link> to restore the light theme) */
+:root{--ink:#ece7da;--muted:#b7bcae;--paper:#141a17;--card:#1d2a23;--gold:#c9ae75;--line:#3a4a40;--green:#2f4a39;--deep:#101511}
+.brand,.navlinks a,h1,h2,h3{color:var(--ink)}
+.hero-art{background:linear-gradient(145deg,#2a3b31,#17201b)}
+.library,.module-wrap{background:#18211c}
+.searchrow input{background:#0f1411;color:var(--ink)}
+.detail p,.detail li{color:#d6d3c6}
+.detail h3{color:var(--ink)}.detail h4,.detail h2+h3,#body h3{color:var(--gold)}
+.callout,.notice{background:#22322a}
+table{background:var(--card)}th{background:#22322a;color:var(--gold)}
+.tag{color:var(--gold);border-color:var(--line)}
+.meta{color:var(--gold)}
+button,.btn{color:var(--ink)}
+.primary,.card button{background:var(--green);color:#fff}
+.lang,.outline{color:var(--ink)}
+.crumbs{font:13px Arial,sans-serif;color:var(--muted);padding-top:14px}.crumbs a{color:var(--gold)}
+.totop{position:fixed;bottom:18px;inset-inline-end:18px;border:1px solid var(--gold);background:var(--card);color:var(--gold);padding:6px 13px;text-decoration:none;font-family:Arial,sans-serif}
+.rtl .totop{left:18px;right:auto}
+@media print{:root{--ink:#000;--muted:#333;--card:#fff;--paper:#fff;--line:#999;--gold:#5c471c}.detail p,.detail li{color:#000}.totop,.crumbs{display:none}}

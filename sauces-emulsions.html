@@ -27,15 +27,18 @@ table{width:100%;border-collapse:collapse;margin:15px 0;background:#fffdf7;font:
 .rtl{direction:rtl}.rtl .nav{direction:rtl}.rtl .hero{text-align:right}.rtl .detail{ text-align:right}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.top{font-size:9px}.nav{align-items:flex-start}}
 @media print{.top,.nav,.footer,button,.module-grid,#cards,.searchrow{display:none!important}body{background:#fff}.detail.open{border:0;box-shadow:none}}
-</style></head>
+</style>
+<link rel="stylesheet" href="assets/css/dark.css"></head>
 <body><div class="top"><span id="topline">PROFESSIONAL CULINARY REFERENCE</span><span>CHEF AHMED SHOKRY · 2026</span></div>
 <div class="wrap" id="page">
 <header class="nav"><div class="brand">CHEF AHMED SHOKRY<small> CULINARY KNOWLEDGE LIBRARY</small></div><div><a class="btn" href="./index.html" id="home">Main Library</a> <a class="btn" href="library.html">Index · الفهرس</a> <a class="btn" href="search.html">Search · البحث</a> <button id="lang">العربية</button></div></header>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home · الرئيسية</a> / <a href="library.html">Index · الفهرس</a> / <span aria-current="page">Sauces · الصلصات</span></nav>
 <section class="hero"><div class="eyebrow" id="eyebrow">CLASSICAL FOUNDATION · MODERN APPLICATION</div><h1 id="title">Sauces &<br>Emulsions</h1><p id="intro">A structured professional reference covering sauce theory, classical systems, emulsification, thickening, reduction, formulation, production control, troubleshooting and service.</p>
 <div class="notice" id="notice"><b>Professional use:</b> This is an educational reference, not a substitute for a property's approved recipes, allergen matrix, food-safety plan or local regulations. Formulas are starting points; validate them with your ingredients and equipment.</div></section>
 <div class="eyebrow" id="path">LEARNING CHAPTERS</div><div class="grid" id="cards"></div>
 <article class="detail" id="detail"><button id="close" style="float:inline-end">Close ×</button><div id="body"></div></article>
 </div><footer class="footer"><div class="wrap">CHEF AHMED SHOKRY · CULINARY KNOWLEDGE · PROFESSIONAL PRACTICE</div></footer>
+<a class="totop" href="#page" aria-label="Back to top">↑</a>
 <script>
 const chapters={
 en:[
