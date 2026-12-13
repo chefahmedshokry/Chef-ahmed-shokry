@@ -9,7 +9,7 @@ Static HTML, CSS and JavaScript. No framework, backend or external dependency. S
 3. Vercel redeploys automatically. No build command is needed.
 4. Check the home page, Library Index, Stocks page and language button on your phone.
 
-If your computer hides `.vercelignore`, add it on GitHub with one line: `tools/`
+Upload `.vercelignore` and `vercel.json` too (your computer may hide the first): they keep development files private and set the security headers.
 To undo, open Vercel → Deployments, pick the previous deployment and roll back.
 
 ## File tree
@@ -37,7 +37,15 @@ menu-engineering-costing.html   Section 15 (generated)
 library.html                    18-section index (generated)
 search.html                     search (generated)
 tools.html                      calculators (generated)
-sitemap.xml  .vercelignore  README.md  PROGRESS.md  TESTING.md
+404.html                        bilingual "page not found" page
+sitemap.xml  robots.txt
+vercel.json                     security headers; branches excluded from auto-deploy
+.vercelignore  _config.yml      keep development files off Vercel and GitHub Pages
+README.md  PROGRESS.md  TESTING.md
+assets/og-image.png             social sharing preview
+assets/js/numbers.js            number and ingredient-line parser (Arabic and English)
+tools/cuisine_controls.py       control points of the 20 cuisine recipes
+tests/                          regression tests (see Testing below)
 assets/favicon.svg
 assets/css/library.css
 assets/css/dark.css             dark theme for the two original pages
@@ -72,3 +80,12 @@ tools/integrate.py              record of the batch 1 edits to the two original 
 
 ## Editing content
 Edit Sections 03–18 and the 01/02 extensions in `tools/content_*.py`, or lessons and chapters in the two original pages, then run `python3 tools/build.py` (Python 3.12+ and Node) to refresh pages and search.
+
+## Testing
+Needs Node and Playwright.
+```
+node --test tests/numbers.test.js tests/content.test.js
+node tests/calculators.e2e.js
+node tests/navigation.e2e.js
+node tests/technical.e2e.js
+```

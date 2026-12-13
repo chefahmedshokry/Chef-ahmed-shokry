@@ -57,7 +57,7 @@ def recipe_html(r):
 <label class="noprint">{t('Scale factor','معامل التوسيع')} <input class="scale" type="text" inputmode="decimal" data-num autocomplete="off" value="1"></label> <span class="scalewarn" role="alert"></span>
 <div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>
 <p>{t('Ingredients priced','مكونات مسعّرة')}: <span class="priced"></span> · {t('Total cost','إجمالي التكلفة')}: <b class="total">—</b> · {t('Cost per kg','تكلفة الكيلو') if u == 'g' else t('Cost per litre','تكلفة اللتر')}: <b class="perlitre">—</b></p>
-<h4>{t('Method','طريقة العمل')}</h4><ol>{steps}</ol>
+<h3 class="sub">{t('Method','طريقة العمل')}</h3><ol>{steps}</ol>
 <div class="scroll"><table><tbody>{spec}</tbody></table></div>
 <button type="button" class="print-recipe">{t('Print this recipe','اطبع هذه الوصفة')}</button></article>'''
 
@@ -186,7 +186,7 @@ def library():
     for n, (en, ar, url, st) in enumerate(SECTIONS, 1):
         name = f'<a href="{url}">{t(en, ar)}</a>' if url else t(en, ar)
         items += f'<li class="{"" if url else "pending"}"><span class="tag">{n:02d}</span><h3>{name}</h3><p>{t(*status[st])}</p>{extension.get(n, "")}</li>'
-    body = f'<h1>{t("Library Index","فهرس الموسوعة")}</h1><p class="lead">{t("Eighteen sections. Only sections marked available have published content.", "ثمانية عشر قسمًا. الأقسام الموسومة «متاح» فقط لها محتوى منشور.")}</p><ul class="card-list">{items}</ul>'
+    body = f'<h1>{t("Library Index","فهرس الموسوعة")}</h1><p class="lead">{t("Eighteen sections. Only sections marked available have published content.", "ثمانية عشر قسمًا. الأقسام الموسومة «متاح» فقط لها محتوى منشور.")}</p><h2 class="sr">{t("Sections","الأقسام")}</h2><ul class="card-list">{items}</ul>'
     write('library.html', page('library.html','Library Index','فهرس الموسوعة','Section index of the Chef Ahmed Shokry International Culinary Knowledge Library.', body,
           crumbs=[('index.html','Home','الرئيسية'), (None,'Library Index','فهرس الموسوعة')]))
 
@@ -236,7 +236,7 @@ def search():
             markup = recipe_html(r)
             idx.append(dict(url=f'{file}#{r["code"].lower()}', en=dict(title=r['code']+' · '+r['en'], section=title[0], text=lang_only(markup,'en')), ar=dict(title=r['code']+' · '+r['ar'], section=title[1], text=lang_only(markup,'ar'))))
     write('assets/js/search-index.js', 'window.SEARCH_INDEX=' + json.dumps(idx, ensure_ascii=False) + ';\n')
-    body = f'<h1>{t("Search the Library","ابحث في الموسوعة")}</h1><label for="q">{t("Words in English or Arabic","كلمات بالعربية أو الإنجليزية")}</label><input id="q" type="search" style="width:100%" autocomplete="off"><p id="count" aria-live="polite"></p><ul id="results" class="results"></ul><noscript>Search needs JavaScript. Use the Library Index.</noscript>'
+    body = f'<h1>{t("Search the Library","ابحث في الموسوعة")}</h1><div role="search"><label for="q">{t("Words in English or Arabic","كلمات بالعربية أو الإنجليزية")}</label><input id="q" type="search" style="width:100%" autocomplete="off" aria-controls="results"></div><p id="count" aria-live="polite"></p><ul id="results" class="results"></ul><noscript>Search needs JavaScript. Use the Library Index.</noscript>'
     write('search.html', page('search.html','Search','البحث','Search all published sections of the library in Arabic and English.', body,
           crumbs=[('index.html','Home','الرئيسية'), (None,'Search','البحث')], extra_js=['search-index.js','search.js']))
     return len(idx)

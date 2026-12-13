@@ -19,6 +19,17 @@ def TABLE(head, rows):
     b = ''.join('<tr>' + ''.join(f'<td>{cell(c)}</td>' for c in r) + '</tr>' for r in rows)
     return f'<div class="scroll"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
 
+BASE = 'https://chef-ahmed-shokry.vercel.app/'
+
+def social(filename, title_en, desc):
+    url, title, d = BASE + filename, html.escape(title_en + ' | Chef Ahmed Shokry'), html.escape(desc)
+    return (f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="Chef Ahmed Shokry"><meta property="og:url" content="{url}">\n'
+            f'<meta property="og:title" content="{title}"><meta property="og:description" content="{d}">\n'
+            f'<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_EG">\n'
+            f'<meta property="og:image" content="{BASE}assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n')
+
 def page(filename, title_en, title_ar, desc, body, crumbs=(), extra_js=()):
     nav = [('index.html', 'Home', 'الرئيسية'), ('library.html', 'All Sections', 'كل الأقسام'),
            ('tools.html', 'Calculators', 'الحاسبات'), ('search.html', 'Search', 'البحث')]
@@ -34,9 +45,7 @@ def page(filename, title_en, title_ar, desc, body, crumbs=(), extra_js=()):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title_en} | Chef Ahmed Shokry</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta property="og:title" content="{title_en} | Chef Ahmed Shokry"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website">
-<link rel="canonical" href="https://chef-ahmed-shokry.vercel.app/{filename}">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+{social(filename, title_en, desc)}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/library.css">
 </head>
 <body data-title-en="{title_en} | Chef Ahmed Shokry" data-title-ar="{title_ar} | الشيف أحمد شكري">
