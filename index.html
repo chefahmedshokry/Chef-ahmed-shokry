@@ -44,13 +44,14 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font:13px Arial,sans-ser
 @media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:14px}.hero{grid-template-columns:1fr;padding:48px 0}.hero-art{min-height:300px}.book{height:250px}.grid,.booklist,.module-grid{grid-template-columns:1fr}.section-head{display:block}.top{font-size:10px}}
 @media print{.top,.nav,.footer,button,.module-grid,#cards,.searchrow{display:none!important}body{background:#fff}.detail.open{border:0;box-shadow:none}}
 </style>
+<link rel="stylesheet" href="assets/css/dark.css">
 </head>
 <body>
 <div class="top"><span id="topline">A PROFESSIONAL CULINARY KNOWLEDGE PLATFORM</span><span>EST. 2026 · EGYPT / UAE</span></div>
 <div class="wrap" id="page">
 <header class="nav"><div class="brand">CHEF AHMED SHOKRY<small id="brandSub">CULINARY KNOWLEDGE LIBRARY</small></div>
 <nav class="navlinks"><a href="#about" id="navAbout">About</a><a href="#categories" id="navCategories">Categories</a><a href="#fundamentals" id="navFundamentals">Fundamentals</a><a href="#library" id="navLibrary">Library</a><a href="library.html" id="navIndex">Index</a><a href="tools.html" id="navTools">Calculators</a><a href="search.html" id="navSearch">Search</a><a href="#contact" id="navContact">Contact</a><button class="lang" id="langBtn">العربية</button></nav></header>
-<main>
+<main id="main">
 <section class="hero"><div><div class="eyebrow" id="eyebrow">KNOWLEDGE · CRAFT · INNOVATION</div><h1 id="heroTitle">The Art & Science<br>of Culinary Excellence.</h1><p id="heroText">A professional culinary library dedicated to cooking techniques, kitchen knowledge and creative gastronomy — curated by Chef Ahmed Shokry.</p><div class="actions"><a class="btn primary" href="#fundamentals" id="explore">Explore the Library</a><a class="btn secondary" href="#about" id="discover">Discover the Chef</a></div></div>
 <div class="hero-art"><div class="book"><div class="monogram">AS</div><strong>THE CULINARY<br>KNOWLEDGE LIBRARY</strong><small>CHEF AHMED SHOKRY</small></div></div></section>
 <section class="section" id="about"><div class="eyebrow" id="aboutEyebrow">THE VISION</div><h2 id="aboutTitle">A library built for culinary professionals.</h2><p id="aboutText" style="font:15px/1.8 Arial,sans-serif;color:var(--muted);max-width:760px">A curated destination for chefs, culinary students and food enthusiasts. Explore practical references, professional methods and ideas that connect classical foundations with modern creativity.</p></section>
@@ -61,11 +62,12 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font:13px Arial,sans-ser
     <div class="eyebrow">SPECIALIST REFERENCE · مرجع متخصص</div>
     <h2 style="font-size:36px;font-weight:normal;margin:10px 0">Sauces & Emulsions | الصلصات والمستحلبات</h2>
     <p style="font:14px/1.8 Arial,sans-serif;color:var(--muted);max-width:800px">A professional bilingual reference covering classical sauces, emulsions, modern textures, production and food safety. مرجع احترافي باللغتين يغطي الصلصات الكلاسيكية والمستحلبات والقوام الحديث والإنتاج وسلامة الغذاء.</p>
-    <a class="btn primary" href="sauces-emulsions.html">Open the Reference · افتح المرجع</a> <a class="btn secondary" href="stocks-broths-consommes.html">Stocks &amp; Consommés · المرق والكونسوميه</a>
+    <a class="btn primary" href="sauces-emulsions.html">Open the Reference · افتح المرجع</a> <a class="btn secondary" href="stocks-broths-consommes.html">Stocks &amp; Consommés · المرق والكونسوميه</a> <a class="btn secondary" href="food-safety-haccp.html">Food Safety · سلامة الغذاء</a> <a class="btn secondary" href="menu-engineering-costing.html">Costing · التكلفة</a>
   </div>
 </section><section class="library" id="library"><div class="wrap"><div class="eyebrow" id="libEyebrow">THE COLLECTION</div><h2 id="libTitle" style="font-size:36px;font-weight:normal;margin:10px 0">The Culinary Library</h2><p id="libDesc" style="font:14px Arial,sans-serif;color:var(--muted)">Browse selected titles and professional resources.</p><div class="searchrow"><input id="search" type="search" placeholder="Search books and topics..."></div><div class="booklist" id="bookList"></div><p class="smallnote" id="privateNote">Private titles are displayed as previews only. Protected files require a secure members area.</p></div></section>
 </main>
 <footer class="footer" id="contact"><div class="wrap footer-inner"><div><strong>CHEF AHMED SHOKRY</strong><p id="footerText">Culinary Knowledge · Professional Practice · Creative Excellence</p></div><div><a href="#about" style="text-decoration:none" id="contactLink">Contact the Chef</a><p>© 2026 Chef Ahmed Shokry</p></div></div></footer>
+<a class="totop" href="#page" aria-label="Back to top">↑</a>
 </div>
 <script>
 const content={
@@ -109,7 +111,7 @@ $('fundEyebrow').textContent=ar?'مسار التعلم الاحترافي':'PROF
 $('libEyebrow').textContent=ar?'المجموعة':'THE COLLECTION';$('libTitle').textContent=ar?'مكتبة فنون الطهي':'The Culinary Library';$('libDesc').textContent=ar?'تصفح مجموعة مختارة من الكتب والمراجع المهنية.':'Browse selected titles and professional resources.';
 $('search').placeholder=ar?'ابحث عن كتاب أو موضوع...':'Search books and topics...';$('privateNote').textContent=ar?'تظهر الكتب الخاصة كمعاينات فقط. تتطلب الملفات المحمية نظام دخول آمنًا.':'Private titles are displayed as previews only. Protected files require a secure members area.';
 $('footerText').textContent=ar?'المعرفة في الطهي · الممارسة المهنية · الإبداع والتميز':'Culinary Knowledge · Professional Practice · Creative Excellence';$('contactLink').textContent=ar?'بيانات التواصل ستضاف لاحقًا':'Contact details will be added later';
-$('categoryGrid').innerHTML=d.cats.map((c,i)=>`<a class="tile" style="text-decoration:none" href="${['#fundamentals','sauces-emulsions.html','library.html','library.html','library.html','library.html'][i]}"><div class="num">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></a>`).join('');
+$('categoryGrid').innerHTML=d.cats.map((c,i)=>`<a class="tile" style="text-decoration:none" href="${['#fundamentals','sauces-emulsions.html','library.html','library.html','library.html','food-safety-haccp.html'][i]}"><div class="num">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></a>`).join('');
 $('moduleGrid').innerHTML=d.modules.map((m,i)=>`<article class="module-card"><div class="meta">${m.n} · ${m.level}</div><h3>${m.title}</h3><p>${m.sub}</p><button class="btn primary" onclick="openModule(${i})">${ar?'افتح الدرس':'Open lesson'} →</button></article>`).join('');
 $('bookList').innerHTML=d.books.map(b=>`<article class="bookcard"><div class="bookcover">AS</div><span class="tag">${b[2]}</span><h3>${b[0]}</h3><p>${b[1]}</p></article>`).join('');
 $('detailContent').innerHTML='';$('moduleDetail').classList.remove('open');

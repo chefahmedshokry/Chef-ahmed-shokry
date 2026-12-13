@@ -3,6 +3,8 @@
 import html, json, re, subprocess, pathlib
 from lib import t, page
 import content_stocks as S
+import content_safety as F
+import content_costing as C
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 def write(name, text): (ROOT / name).write_text(text, encoding='utf-8')
@@ -37,26 +39,71 @@ def recipe_html(r):
 <div class="scroll"><table><tbody>{spec}</tbody></table></div>
 <button type="button" class="print-recipe">{t('Print this recipe','اطبع هذه الوصفة')}</button></article>'''
 
-def stocks():
-    sec_t = ('Stocks, Broths & Consommés', 'المرق والمرقات والكونسوميه')
-    toc = [(s, en, ar) for s, en, ar, _ in S.CHAPTERS] + [('recipes','Standardized recipes','الوصفات القياسية'), ('assessment','Knowledge assessment','تقييم المعرفة'), ('references','References','المراجع')]
+def section(file, num, title, intro, M, crumb, desc, extra=(), extra_js=()):
+    """Shared layout: contents list, chapters, extra blocks (recipes, tools, forms), assessment and references."""
+    toc = [(s, en, ar) for s, en, ar, _ in M.CHAPTERS] + [(x[0], x[1], x[2]) for x in extra] + [('assessment','Knowledge assessment','تقييم المعرفة'), ('references','References','المراجع')]
     toc_html = '<ul class="toc">' + ''.join(f'<li><a href="#{s}">{n:02d} · {t(en, ar)}</a></li>' for n, (s, en, ar) in enumerate(toc, 1)) + '</ul>'
-    body = f'<div class="tag">{t("SECTION 03","القسم 03")}</div><h1>{t(*sec_t)}</h1><p class="lead">{t("The liquid foundations of the professional kitchen: what to do, why it works, how to judge it and how to correct it.", "الأسس السائلة للمطبخ الاحترافي: ماذا تفعل، ولماذا ينجح، وكيف تقيّمه وتصححه.")}</p>{toc_html}'
-    for n, (s, en, ar, blocks) in enumerate(S.CHAPTERS, 1):
+    body = f'<div class="tag">{t("SECTION "+num,"القسم "+num)}</div><h1>{t(*title)}</h1><p class="lead">{t(*intro)}</p>{toc_html}'
+    for n, (s, en, ar, blocks) in enumerate(M.CHAPTERS, 1):
         body += f'<section class="chapter" id="{s}"><h2>{n:02d} · {t(en, ar)}</h2>{blocks}</section>'
-    body += f'<section id="recipes"><h2>{t("Standardized recipes","الوصفات القياسية")}</h2><p class="lead">{t("Quantities are net of trimming. Yields are estimates until you test them on your own equipment. Price fields are not saved.", "الكميات صافية بعد التشذيب. العائد تقديري حتى تختبره على معداتك. خانات الأسعار لا تُحفظ.")}</p>' + ''.join(recipe_html(r) for r in S.RECIPES) + '</section>'
+    body += ''.join(x[3] for x in extra)
     qs = ''
-    for n, (q, opts, ans, why) in enumerate(S.QUIZ, 1):
+    for n, (q, opts, ans, why) in enumerate(M.QUIZ, 1):
         o = ''.join(f'<label><input type="radio" name="q{n}" value="{i}"> {t(*x)}</label>' for i, x in enumerate(opts))
         qs += f'<fieldset data-answer="{ans}"><legend>{n}. {t(*q)} <b class="mark"></b></legend>{o}<p class="why" hidden>{t("Answer","الإجابة")}: {t(*opts[ans])}. {t(*why)}</p></fieldset>'
-    checks = ''.join(f'<label><input type="checkbox"> {t(*c)}</label>' for c in S.CHECKLIST)
+    checks = ''.join(f'<label><input type="checkbox"> {t(*c)}</label>' for c in M.CHECKLIST)
     body += f'''<section class="chapter" id="assessment"><h2>{t("Knowledge assessment","تقييم المعرفة")}</h2><form id="quiz">{qs}<button type="submit">{t("Check answers","تحقق من الإجابات")}</button> <button type="reset">{t("Reset","إعادة")}</button> <b id="score" aria-live="polite"></b></form>
 <h3>{t("Practical assessment checklist","قائمة التقييم العملي")}</h3>{checks}<p>{t("Candidate: ____________   Assessor: ____________   Date: ________", "المتدرب: ____________   المقيّم: ____________   التاريخ: ________")}</p></section>'''
-    refs = ''.join(f'<li dir="ltr" lang="en">{txt}' + (f' <a href="{u}" rel="noopener">{u}</a>' if u else '') + '</li>' for txt, u in S.REFS)
-    body += f'<section class="chapter" id="references"><h2>{t("References","المراجع")}</h2><ul style="overflow-wrap:anywhere">{refs.replace(chr(60)+"li dir=\"ltr\" lang=\"en\">", "<li dir=\"ltr\">")}</ul><p>{t("Books without a link are cited by edition; ratios, times and sensory standards here are professional practice guidance and should be validated in your kitchen. References accessed 12 December 2026.", "الكتب دون رابط مذكورة بالإصدار. النسب والمدد والمعايير الحسية هنا إرشادات مهنية يجب التحقق منها في مطبخك. تاريخ الاطلاع 12 ديسمبر 2026.")}</p></section>'
-    write('stocks-broths-consommes.html', page('stocks-broths-consommes.html', sec_t[0], sec_t[1],
-          'Professional bilingual guide to stocks, broths, fumet and consommé: science, safety, yield, costing and standardized recipes.', body,
-          crumbs=[('index.html','Home','الرئيسية'), ('library.html','Library Index','فهرس الموسوعة'), (None,'Stocks','المرق')]))
+    refs = ''.join('<li dir="ltr">' + txt + (f' <a href="{u}" rel="noopener">{u}</a>' if u else '') + '</li>' for txt, u in M.REFS)
+    body += f'<section class="chapter" id="references"><h2>{t("References","المراجع")}</h2><ul style="overflow-wrap:anywhere">{refs}</ul><p>{t("Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed 12 December 2026.", "الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية 12 ديسمبر 2026.")}</p></section>'
+    write(file, page(file, title[0], title[1], desc, body, crumbs=[('index.html','Home','الرئيسية'), ('library.html','Library Index','فهرس الموسوعة'), (None, *crumb)], extra_js=extra_js))
+
+def sheet_buttons():
+    return f'<p class="noprint"><button type="button" class="add">{t("Add row","أضف سطرًا")}</button> <button type="button" class="print-sheet">{t("Print","طباعة")}</button> <button type="button" class="csv">{t("Download CSV","تنزيل CSV")}</button></p>'
+def field(label): return f'<td><input type="text" dir="auto" aria-label="{label}"></td>'
+def forms_html(forms):
+    out = ''
+    for fid, en, ar, cols in forms:
+        head = ''.join(f'<th scope="col">{t(*c)}</th>' for c in cols)
+        row = '<tr>' + ''.join(field(c[0]) for c in cols) + '</tr>'
+        out += f'<div class="chapter sheet" id="{fid}" data-sheet="form"><h3>{t(en, ar)}</h3><div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{row*5}</tbody></table></div>{sheet_buttons()}</div>'
+    return f'<section id="forms" class="forms"><h2>{t("Editable forms","نماذج قابلة للتعديل")}</h2><p class="lead">{t("Entries stay in this browser tab only and are not saved. Print or download before leaving.", "تبقى البيانات في هذه الصفحة فقط ولا تُحفظ. اطبع أو نزّل قبل المغادرة.")}</p>{out}</section>'
+
+def cost_tools():
+    def num(label, v=''): return f'<td><input type="number" min="0" step="any" value="{v}" aria-label="{label}"></td>'
+    def txt(label, v=''): return f'<td><input type="text" dir="auto" value="{v}" aria-label="{label}"></td>'
+    head = lambda cols: ''.join(f'<th scope="col">{t(*c)}</th>' for c in cols)
+    rows = ''.join('<tr>' + txt('Ingredient', n) + num('Quantity g or ml', q) + num('Price per kg or L', p) + num('Yield %', y) + '<td class="calc">—</td></tr>'
+                   for n, q, p, y in [('Onion','500','30','90'), ('Chicken','1000','150','65'), ('','','','')])
+    costing = f'''<div class="chapter sheet" id="recipe-costing" data-sheet="costing"><h3>{t("Recipe costing sheet","ورقة تكلفة الوصفة")}</h3>
+<label>{t("Number of portions","عدد الحصص")} <input class="portions" type="number" min="1" value="10"></label>
+<div class="scroll"><table><thead><tr>{head([('Ingredient','المكوّن'),('Quantity (g or ml)','الكمية (جم أو مل)'),('Price per kg or L','سعر الكجم أو اللتر'),('Yield %','العائد %'),('Line cost','تكلفة البند')])}</tr></thead><tbody>{rows}</tbody></table></div>
+<p>{t("Total","الإجمالي")}: <b class="total"></b> · {t("Per portion","للحصة")}: <b class="per"></b></p>{sheet_buttons()}</div>'''
+    items = ''.join('<tr>' + txt('Item', n) + num('Price', p) + num('Cost', c) + num('Units sold', q) + '<td class="cm"></td><td class="mix"></td><td class="class"></td></tr>'
+                    for n, p, c, q in [('A',480,150,120), ('B',320,80,260), ('C',520,210,60), ('D',260,100,60)])
+    menu = f'''<div class="chapter sheet" id="menu-analysis"><h3>{t("Menu engineering analyser","محلل هندسة القوائم")}</h3><p>{t("Analyse one category at a time. The example values can be replaced.","حلل فئة واحدة في كل مرة. يمكنك استبدال القيم التوضيحية.")}</p>
+<div class="scroll"><table><thead><tr>{head([('Item','الصنف'),('Price','السعر'),('Food cost','التكلفة'),('Units sold','المباع'),('CM','الهامش'),('Mix','المزيج'),('Class','التصنيف')])}</tr></thead><tbody>{items}</tbody></table></div>
+<button type="button" class="add">{t("Add item","أضف صنفًا")}</button><output aria-live="polite"></output></div>'''
+    return f'<section id="templates" class="forms"><h2>{t("Calculation templates","قوالب الحساب")}</h2>{costing}{menu}</section>'
+
+def stocks():
+    recipes = f'<section id="recipes"><h2>{t("Standardized recipes","الوصفات القياسية")}</h2><p class="lead">{t("Quantities are net of trimming. Yields are estimates until you test them on your own equipment. Price fields are not saved.", "الكميات صافية بعد التشذيب. العائد تقديري حتى تختبره على معداتك. خانات الأسعار لا تُحفظ.")}</p>' + ''.join(recipe_html(r) for r in S.RECIPES) + '</section>'
+    section('stocks-broths-consommes.html', '03', ('Stocks, Broths & Consommés','المرق والمرقات والكونسوميه'),
+        ('The liquid foundations of the professional kitchen: what to do, why it works, how to judge it and how to correct it.','الأسس السائلة للمطبخ الاحترافي: ماذا تفعل، ولماذا ينجح، وكيف تقيّمه وتصححه.'), S, ('Stocks','المرق'),
+        'Professional bilingual guide to stocks, broths, fumet and consommé: science, safety, yield, costing and standardized recipes.',
+        extra=[('recipes','Standardized recipes','الوصفات القياسية', recipes)])
+
+def safety():
+    section('food-safety-haccp.html', '14', ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة'),
+        ('Hazards, hygiene, temperature control and HACCP for professional kitchens. Legal limits differ by country.','المخاطر والنظافة وضبط الحرارة والهاسب في المطابخ الاحترافية. الحدود القانونية تختلف بين الدول.'), F, ('Food Safety','سلامة الغذاء'),
+        'Bilingual professional food safety and HACCP guide with temperature references, allergen management and editable logs.',
+        extra=[('forms','Editable forms','نماذج قابلة للتعديل', forms_html(F.FORMS))], extra_js=['sheets.js'])
+
+def costing():
+    section('menu-engineering-costing.html', '15', ('Menu Engineering, Costing & Purchasing','هندسة القوائم والتكلفة والمشتريات'),
+        ('From butcher test to profit report: worked examples and working templates. All prices are illustrative and currency-neutral.','من اختبار الجزارة إلى تقرير الربحية: أمثلة محسوبة وقوالب عملية. جميع الأسعار افتراضية ودون عملة محددة.'), C, ('Costing','التكلفة'),
+        'Bilingual guide to recipe costing, yield, menu engineering, purchasing, inventory and food cost variance with working templates.',
+        extra=[('templates','Calculation templates','قوالب الحساب', cost_tools()), ('forms','Editable forms','نماذج قابلة للتعديل', forms_html(C.FORMS))], extra_js=['sheets.js'])
 
 # ---------- index of all 18 sections ----------
 SECTIONS = [
@@ -65,7 +112,7 @@ SECTIONS = [
  ('Meat, Poultry & Game','اللحوم والدواجن والطرائد',None,''), ('Fish & Seafood','الأسماك والمأكولات البحرية',None,''), ('Vegetables & Plant-Based Cuisine','الخضراوات والمطبخ النباتي',None,''),
  ('Rice, Pasta & Grains','الأرز والمكرونة والحبوب',None,''), ('Garde Manger & Cold Kitchen','المطبخ البارد',None,''), ('Bakery & Bread Science','المخبوزات وعلم الخبز',None,''),
  ('Pastry, Desserts & Chocolate','الحلويات والشوكولاتة',None,''), ('Modernist Cuisine & Molecular Techniques','المطبخ الحديث والتقنيات الجزيئية',None,''), ('International Cuisines & Culinary Identity','المطابخ العالمية والهوية',None,''),
- ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة',None,''), ('Menu Engineering, Costing & Purchasing','هندسة القوائم والتكلفة والمشتريات',None,''), ('Kitchen Management & Leadership','إدارة المطبخ والقيادة',None,''),
+ ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة','food-safety-haccp.html','new'), ('Menu Engineering, Costing & Purchasing','هندسة القوائم والتكلفة والمشتريات','menu-engineering-costing.html','new'), ('Kitchen Management & Leadership','إدارة المطبخ والقيادة',None,''),
  ('Production, Quality & Kitchen Systems','الإنتاج والجودة ونظم المطبخ',None,''), ('Glossary, Documentation & Assessment','المعجم والنماذج والتقييم',None,'')]
 def library():
     status = {'existing':('Available · original content','متاح · المحتوى الأصلي'), 'new':('Available · new','متاح · جديد'), '':('In preparation','قيد الإعداد')}
@@ -113,13 +160,16 @@ def search():
         idx.append(dict(url='stocks-broths-consommes.html#'+anchor, en=dict(title=en, section='Stocks, Broths & Consommés', text=lang_only(markup,'en')), ar=dict(title=ar, section='المرق والكونسوميه', text=lang_only(markup,'ar'))))
     for s, en, ar, blocks in S.CHAPTERS: add(s, en, ar, blocks)
     for r in S.RECIPES: add(r['code'].lower(), r['code']+' · '+r['en'], r['code']+' · '+r['ar'], recipe_html(r))
+    for file, M, en_s, ar_s in (('food-safety-haccp.html', F, 'Food Safety & HACCP', 'سلامة الغذاء والهاسب'), ('menu-engineering-costing.html', C, 'Menu Engineering & Costing', 'هندسة القوائم والتكلفة')):
+        for slug, en, ar, blocks in M.CHAPTERS:
+            idx.append(dict(url=f'{file}#{slug}', en=dict(title=en, section=en_s, text=lang_only(blocks,'en')), ar=dict(title=ar, section=ar_s, text=lang_only(blocks,'ar'))))
     write('assets/js/search-index.js', 'window.SEARCH_INDEX=' + json.dumps(idx, ensure_ascii=False) + ';\n')
     body = f'<h1>{t("Search the Library","ابحث في الموسوعة")}</h1><label for="q">{t("Words in English or Arabic","كلمات بالعربية أو الإنجليزية")}</label><input id="q" type="search" style="width:100%" autocomplete="off"><p id="count" aria-live="polite"></p><ul id="results" class="results"></ul><noscript>Search needs JavaScript. Use the Library Index.</noscript>'
     write('search.html', page('search.html','Search','البحث','Search all published sections of the library in Arabic and English.', body,
           crumbs=[('index.html','Home','الرئيسية'), (None,'Search','البحث')], extra_js=['search-index.js','search.js']))
     return len(idx)
 
-stocks(); library(); tools(); n = search()
-urls = ['', 'sauces-emulsions.html', 'stocks-broths-consommes.html', 'library.html', 'tools.html']
+stocks(); safety(); costing(); library(); tools(); n = search()
+urls = ['', 'sauces-emulsions.html', 'stocks-broths-consommes.html', 'food-safety-haccp.html', 'menu-engineering-costing.html', 'library.html', 'tools.html']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://chef-ahmed-shokry.vercel.app/{u}</loc></url>' for u in urls) + '</urlset>\n')
 print('search entries', n)
