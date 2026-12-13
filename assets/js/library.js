@@ -19,23 +19,28 @@
   document.querySelectorAll('.recipe').forEach(function (card) {
     var factor = card.querySelector('.scale'), rows = card.querySelectorAll('tr[data-qty]');
     function update() {
-      var f = parseFloat(factor.value), total = 0, priced = 0;
-      if (!(f > 0)) f = 1;
+      var f = CASNum.field(factor), total = 0, priced = 0, note = card.querySelector('.scalewarn');
+      var empty = !factor.value.trim(), valid = f > 0;
+      note.textContent = valid ? '' : (root.dataset.lang === 'ar'
+        ? (empty ? 'أدخل معامل التوسيع. المعروض هو الكميات الأصلية.' : '⚠ معامل غير صالح: لم تُحسب الكميات.')
+        : (empty ? 'Enter a scale factor. Original quantities are shown.' : '⚠ Invalid factor: quantities are not calculated.'));
+      if (empty) f = 1; else if (!valid) f = NaN;
       rows.forEach(function (tr) {
-        var qty = parseFloat(tr.dataset.qty) * f, price = parseFloat(tr.querySelector('.price').value);
-        tr.querySelector('.qty').textContent = num(qty);
-        var line = price >= 0 ? qty / 1000 * price : NaN;
+        var qty = parseFloat(tr.dataset.qty) * f, price = CASNum.field(tr.querySelector('.price'));
+        tr.querySelector('.qty').textContent = isNaN(qty) ? '—' : num(qty);
+        var line = price >= 0 && qty > 0 ? qty / 1000 * price : NaN;
         tr.querySelector('.line').textContent = isNaN(line) ? '—' : line.toFixed(2);
         if (!isNaN(line)) { total += line; priced++; }
       });
       var y = parseFloat(card.dataset.yield) * f;
-      card.querySelector('.yield').textContent = num(y);
+      card.querySelector('.yield').textContent = isNaN(y) ? '—' : num(y);
       card.querySelector('.total').textContent = priced ? total.toFixed(2) : '—';
       card.querySelector('.perlitre').textContent = priced && y ? (total / (y / 1000)).toFixed(2) : '—';
       card.querySelector('.priced').textContent = priced + ' / ' + rows.length;
     }
     factor.addEventListener('input', update);
     card.querySelectorAll('.price').forEach(function (i) { i.addEventListener('input', update); });
+    document.addEventListener('langchange', update);
     var p = card.querySelector('.print-recipe');
     p.addEventListener('click', function () {
       document.body.classList.add('print-one'); card.classList.add('print-target'); window.print();

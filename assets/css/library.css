@@ -47,3 +47,20 @@ fieldset{border:1px solid var(--line);margin:14px 0}fieldset label{cursor:pointe
 }
 .sheet td{padding:3px}.sheet input{width:100%;min-width:90px}.sheet input[type=number]{width:100%}
 @media print{body.print-one main>*:not(:has(.print-target)):not(.print-target){display:none!important}body.print-one .forms>*:not(.print-target){display:none!important}.sheet input{border:0;width:100%}}
+
+/* numeric input warnings */
+[aria-invalid="true"]{outline:2px solid #e8a13a}
+.numwarn,.scalewarn{color:#f0b458;font-size:.9rem;display:inline-block;margin-inline-start:6px}
+.warnbox{border:2px solid #e8a13a;padding:10px 14px;margin-top:10px;color:#f7d9a4}
+.unscaled{color:#f0b458}
+input[data-num]{width:130px;max-width:100%}.sheet input[data-num]{width:100%}
+
+.recipe h3.sub{font-size:17px;color:var(--gold);margin:20px 0 6px}
+/* touch targets and mobile navigation */
+.navlinks a,.crumbs a{display:inline-block;min-height:24px;padding-block:4px}
+.toc a,.refs a,.results a{display:inline-block;min-height:24px}
+input[type=checkbox],input[type=radio]{width:24px;height:24px;vertical-align:middle}
+label:has(>input[type=radio],>input[type=checkbox]){min-height:24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:700px){.navlinks{row-gap:0}.navlinks a,.navlinks button{min-height:44px;padding-block:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

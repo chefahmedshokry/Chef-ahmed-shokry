@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Chef Ahmed Shokry — bilingual professional culinary knowledge library and hotel-standard cooking fundamentals.">
+<link rel="canonical" href="https://chef-ahmed-shokry.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chef Ahmed Shokry"><meta property="og:url" content="https://chef-ahmed-shokry.vercel.app/">
+<meta property="og:title" content="Chef Ahmed Shokry | Culinary Knowledge Library"><meta property="og:description" content="Chef Ahmed Shokry — bilingual professional culinary knowledge library and hotel-standard cooking fundamentals.">
+<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:image" content="https://chef-ahmed-shokry.vercel.app/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Chef Ahmed Shokry, Culinary Knowledge Library">
+<meta name="twitter:card" content="summary_large_image">
 <title>Chef Ahmed Shokry | Culinary Knowledge Library</title>
 <style>
 :root{--ink:#20251f;--muted:#687066;--paper:#f5f2e9;--card:#fffdf7;--gold:#a88b52;--line:#ded8c9;--green:#35483b;--deep:#28382e}
@@ -24,7 +30,7 @@
 .section{padding:55px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
 .section h2{font-size:34px;font-weight:normal;margin:9px 0}.section-head p{font:13px Arial,sans-serif;color:var(--muted);max-width:440px;line-height:1.7}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{background:var(--card);border:1px solid var(--line);padding:25px;min-height:180px}
-.tile .num{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.15em}.tile h3{font-size:23px;font-weight:normal;margin:22px 0 10px}.tile p{font:13px/1.7 Arial,sans-serif;color:var(--muted);margin:0}
+.tile .num{color:var(--gold);font:11px Arial,sans-serif;letter-spacing:.15em}.tile h3{font-size:23px;font-weight:normal;margin:22px 0 10px}.tile p{font:13px/1.7 Arial,sans-serif;color:var(--muted);margin:0}.tilelinks{display:flex;flex-direction:column;margin-top:12px}.tilelinks a{color:var(--gold);font:13px Arial,sans-serif;display:block;padding:8px 0;min-height:24px}
 .library{background:#eae5d9;padding:55px 0}.searchrow{display:flex;gap:12px;margin:20px 0}.searchrow input{flex:1;padding:14px;border:1px solid var(--line);background:#fffdf7;font:14px Arial,sans-serif}
 .booklist{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.bookcard{background:var(--card);padding:20px;border:1px solid var(--line)}.bookcover{height:135px;background:var(--green);color:#e9d8af;display:flex;align-items:center;justify-content:center;text-align:center;font-size:25px;margin-bottom:15px}
 .bookcard h3{font-size:19px;font-weight:normal;margin:6px 0}.bookcard p{font:12px Arial,sans-serif;color:var(--muted)}.tag{display:inline-block;color:#78623a;border:1px solid #d5c49c;padding:5px 8px;font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
@@ -43,15 +49,21 @@ table{border-collapse:collapse;width:100%;margin:14px 0;font:13px Arial,sans-ser
 .smallnote{font:11px/1.7 Arial,sans-serif;color:var(--muted)}
 @media(max-width:760px){.nav{align-items:flex-start;flex-direction:column}.navlinks{gap:14px}.hero{grid-template-columns:1fr;padding:48px 0}.hero-art{min-height:300px}.book{height:250px}.grid,.booklist,.module-grid{grid-template-columns:1fr}.section-head{display:block}.top{font-size:10px}}
 @media print{.top,.nav,.footer,button,.module-grid,#cards,.searchrow{display:none!important}body{background:#fff}.detail.open{border:0;box-shadow:none}}
+.skip{position:absolute;inset-inline-start:8px;top:-60px;background:#fff;color:#111;padding:10px 14px;z-index:20}.skip:focus{top:8px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #c9ac73;outline-offset:2px}
+.navlinks a,.crumbs a,#contactLink{display:inline-block;min-height:24px;padding:5px 2px}
+@media(max-width:700px){.navlinks{row-gap:0}.navlinks a{padding:11px 4px;min-height:44px}.navlinks button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="assets/css/dark.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div class="top"><span id="topline">A PROFESSIONAL CULINARY KNOWLEDGE PLATFORM</span><span>EST. 2026 · EGYPT / UAE</span></div>
 <div class="wrap" id="page">
 <header class="nav"><div class="brand">CHEF AHMED SHOKRY<small id="brandSub">CULINARY KNOWLEDGE LIBRARY</small></div>
-<nav class="navlinks"><a href="#about" id="navAbout">About</a><a href="#categories" id="navCategories">Categories</a><a href="#fundamentals" id="navFundamentals">Fundamentals</a><a href="#library" id="navLibrary">Library</a><a href="library.html" id="navIndex">Index</a><a href="tools.html" id="navTools">Calculators</a><a href="search.html" id="navSearch">Search</a><a href="#contact" id="navContact">Contact</a><button class="lang" id="langBtn">العربية</button></nav></header>
-<main id="main">
+<nav class="navlinks" aria-label="Main"><a href="#about" id="navAbout">About</a><a href="#categories" id="navCategories">Categories</a><a href="#fundamentals" id="navFundamentals">Fundamentals</a><a href="#library" id="navLibrary">Library</a><a href="library.html" id="navIndex">Index</a><a href="tools.html" id="navTools">Calculators</a><a href="search.html" id="navSearch">Search</a><a href="#contact" id="navContact">Contact</a><button class="lang" id="langBtn">العربية</button></nav></header>
+<main id="main" tabindex="-1">
 <section class="hero"><div><div class="eyebrow" id="eyebrow">KNOWLEDGE · CRAFT · INNOVATION</div><h1 id="heroTitle">The Art & Science<br>of Culinary Excellence.</h1><p id="heroText">A professional culinary library dedicated to cooking techniques, kitchen knowledge and creative gastronomy — curated by Chef Ahmed Shokry.</p><div class="actions"><a class="btn primary" href="#fundamentals" id="explore">Explore the Library</a><a class="btn secondary" href="#about" id="discover">Discover the Chef</a></div></div>
 <div class="hero-art"><div class="book"><div class="monogram">AS</div><strong>THE CULINARY<br>KNOWLEDGE LIBRARY</strong><small>CHEF AHMED SHOKRY</small></div></div></section>
 <section class="section" id="about"><div class="eyebrow" id="aboutEyebrow">THE VISION</div><h2 id="aboutTitle">A library built for culinary professionals.</h2><p id="aboutText" style="font:15px/1.8 Arial,sans-serif;color:var(--muted);max-width:760px">A curated destination for chefs, culinary students and food enthusiasts. Explore practical references, professional methods and ideas that connect classical foundations with modern creativity.</p></section>
@@ -99,7 +111,7 @@ modules:[
 ]}
 };
 let lang='en';const $=id=>document.getElementById(id);
-function render(){const ar=lang==='ar';const d=content[lang];$('page').classList.toggle('rtl',ar);document.documentElement.lang=lang;$('langBtn').textContent=ar?'English':'العربية';
+function render(){const ar=lang==='ar';const d=content[lang];$('page').classList.toggle('rtl',ar);document.documentElement.lang=lang;document.querySelector('.skip').textContent=ar?'انتقل إلى المحتوى':'Skip to content';document.documentElement.dir=ar?'rtl':'ltr';document.title=ar?'الشيف أحمد شكري | مكتبة المعرفة في فنون الطهي':'Chef Ahmed Shokry | Culinary Knowledge Library';$('search').setAttribute('aria-label',ar?'ابحث في المكتبة':'Search the library');$('langBtn').textContent=ar?'English':'العربية';
 $('topline').textContent=ar?'منصة معرفية احترافية لفنون الطهي':'A PROFESSIONAL CULINARY KNOWLEDGE PLATFORM';$('brandSub').textContent=ar?'مكتبة المعرفة في فنون الطهي':'CULINARY KNOWLEDGE LIBRARY';
 $('navAbout').textContent=ar?'عن الشيف':'About';$('navCategories').textContent=ar?'الأقسام':'Categories';$('navFundamentals').textContent=ar?'أساسيات الطهي':'Fundamentals';$('navLibrary').textContent=ar?'المكتبة':'Library';$('navContact').textContent=ar?'تواصل':'Contact';$('navIndex').textContent=ar?'الفهرس':'Index';$('navTools').textContent=ar?'الحاسبات':'Calculators';$('navSearch').textContent=ar?'البحث':'Search';
 $('eyebrow').textContent=ar?'المعرفة · الحرفة · الابتكار':'KNOWLEDGE · CRAFT · INNOVATION';$('heroTitle').innerHTML=ar?'فن وعلم<br>التميز في الطهي.':'The Art & Science<br>of Culinary Excellence.';
@@ -111,7 +123,9 @@ $('fundEyebrow').textContent=ar?'مسار التعلم الاحترافي':'PROF
 $('libEyebrow').textContent=ar?'المجموعة':'THE COLLECTION';$('libTitle').textContent=ar?'مكتبة فنون الطهي':'The Culinary Library';$('libDesc').textContent=ar?'تصفح مجموعة مختارة من الكتب والمراجع المهنية.':'Browse selected titles and professional resources.';
 $('search').placeholder=ar?'ابحث عن كتاب أو موضوع...':'Search books and topics...';$('privateNote').textContent=ar?'تظهر الكتب الخاصة كمعاينات فقط. تتطلب الملفات المحمية نظام دخول آمنًا.':'Private titles are displayed as previews only. Protected files require a secure members area.';
 $('footerText').textContent=ar?'المعرفة في الطهي · الممارسة المهنية · الإبداع والتميز':'Culinary Knowledge · Professional Practice · Creative Excellence';$('contactLink').textContent=ar?'بيانات التواصل ستضاف لاحقًا':'Contact details will be added later';
-$('categoryGrid').innerHTML=d.cats.map((c,i)=>`<a class="tile" style="text-decoration:none" href="${['#fundamentals','sauces-emulsions.html','meat-poultry-game.html','library.html','library.html','food-safety-haccp.html'][i]}"><div class="num">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></a>`).join('');
+const L=lang==='ar'?1:0, one=['#fundamentals','sauces-emulsions.html',null,null,'kitchen-management-leadership.html','food-safety-haccp.html'];
+const two={2:[['meat-poultry-game.html','Meat, Poultry & Game','اللحوم والدواجن والصيد'],['fish-seafood.html','Fish & Seafood','الأسماك والمأكولات البحرية']],3:[['bakery-bread-science.html','Bakery & Bread','المخبوزات والخبز'],['pastry-desserts-chocolate.html','Pastry & Desserts','الحلويات والشوكولاتة']]};
+$('categoryGrid').innerHTML=d.cats.map((c,i)=>{const body=`<div class="num">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p>`;return two[i]?`<div class="tile">${body}<div class="tilelinks">${two[i].map(x=>`<a href="${x[0]}">${x[1+L]} →</a>`).join('')}</div></div>`:`<a class="tile" style="text-decoration:none" href="${one[i]}">${body}</a>`}).join('');
 $('moduleGrid').innerHTML=d.modules.map((m,i)=>`<article class="module-card"><div class="meta">${m.n} · ${m.level}</div><h3>${m.title}</h3><p>${m.sub}</p><button class="btn primary" onclick="openModule(${i})">${ar?'افتح الدرس':'Open lesson'} →</button></article>`).join('');
 $('bookList').innerHTML=d.books.map(b=>`<article class="bookcard"><div class="bookcover">AS</div><span class="tag">${b[2]}</span><h3>${b[0]}</h3><p>${b[1]}</p></article>`).join('');
 $('detailContent').innerHTML='';$('moduleDetail').classList.remove('open');

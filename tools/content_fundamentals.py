@@ -88,5 +88,5 @@ QUIZ = [
 ]
 CHECKLIST = [('Writes and follows a station time plan','يكتب خطة زمنية للمحطة ويتبعها'),('Produces the standard cuts evenly','ينتج القطعيات بالتساوي'),('Chooses and controls a dry, moist or combination method','يختار طريقة جافة أو رطبة أو مركبة ويضبطها'),
              ('Probes and logs temperatures','يقيس الحرارة ويسجلها'),('Standardizes and scales a recipe','يوحد وصفة ويوسعها')]
-REFS = [('The Culinary Institute of America. <i>The Professional Chef</i>. Wiley.','https://www.wiley-vch.de/en/areas-interest/general-interest/the-professional-chef-978-0-470-42135-2'),
+REFS = [('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),
         ('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2022</i>.','https://www.fda.gov/media/164194/download')]

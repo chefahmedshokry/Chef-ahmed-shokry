@@ -92,4 +92,4 @@ CHECKLIST = [('Builds a production sheet from a forecast','يعد ورقة إن�
              ('Records waste by type','يسجل الهدر حسب النوع'), ('Writes a finding with cause, owner and date','يكتب ملاحظة تدقيق بالسبب والمسؤول والموعد')]
 REFS = [('U.S. FDA. <i>Food Code 2022</i>.', 'https://www.fda.gov/media/164194/download'),
         ('FAO/WHO Codex. <i>General Principles of Food Hygiene</i> (CXC 1-1969).', 'https://openknowledge.fao.org/handle/20.500.14283/cc6125en'),
-        ('The Culinary Institute of America. <i>The Professional Chef</i>. Wiley.', 'https://www.wiley-vch.de/en/areas-interest/general-interest/the-professional-chef-978-0-470-42135-2')]
+        ('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1')]

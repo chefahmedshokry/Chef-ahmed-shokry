@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   function isAr() { return document.documentElement.dataset.lang === 'ar'; }
-  function num(el) { var v = el.value.trim(); return v === '' ? NaN : Number(v); }
+  function num(el) { return CASNum.field(el); }
   function fx(n) { return isFinite(n) ? n.toFixed(2) : '—'; }
 
   // Editable forms: add row, print, CSV export, optional line calculations
@@ -9,15 +9,17 @@
     var body = box.querySelector('tbody'), template = body.rows[0].cloneNode(true), kind = box.dataset.sheet;
     function calc() {
       if (kind !== 'costing') return;
-      var total = 0;
+      var total = 0, skipped = 0;
       Array.prototype.forEach.call(body.rows, function (r) {
         var i = r.querySelectorAll('input'), qty = num(i[1]), price = num(i[2]), y = num(i[3]);
         var cost = qty >= 0 && price >= 0 && y > 0 && y <= 100 ? qty / 1000 * price / (y / 100) : NaN;
+        // a row with something typed that cannot be used is flagged, so the total is not read as complete
+        if (!isFinite(cost) && (i[1].value + i[2].value).trim()) skipped++;
         r.querySelector('.calc').textContent = fx(cost);
         if (isFinite(cost)) total += cost;
       });
       var portions = num(box.querySelector('.portions'));
-      box.querySelector('.total').textContent = fx(total);
+      box.querySelector('.total').textContent = fx(total) + (skipped ? (isAr() ? ' ⚠ ناقص: ' + skipped + ' بند لم يُحسب' : ' ⚠ incomplete: ' + skipped + ' row(s) not counted') : '');
       box.querySelector('.per').textContent = portions > 0 ? fx(total / portions) : '—';
     }
     box.addEventListener('input', calc);
@@ -50,6 +52,7 @@
       a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
       a.download = box.id + '.csv'; document.body.appendChild(a); a.click(); a.remove();
     });
+    document.addEventListener('langchange', calc);
     calc();
   });
 
