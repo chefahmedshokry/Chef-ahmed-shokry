@@ -14,9 +14,11 @@
 | 10 | Bakery & Bread Science | Written (Batch 5): 7 chapters, 3 recipes, quiz, checklist |
 | 11 | Pastry, Desserts & Chocolate | Written (Batch 5): 8 chapters, 4 recipes, quiz, checklist |
 | 12 | Modernist Cuisine | Written (Batch 5): 6 chapters, 3 recipes, quiz, checklist |
-| 13 | International Cuisines | NOT started |
+| 13 | International Cuisines | Written (Batch 6): 21 chapters (method + 20 cuisines), 20 recipes, quiz, checklist |
 | 14 | Food Safety, HACCP & Hygiene | Written (Batch 2): 11 chapters, 5 editable forms, quiz, checklist, references |
 | 15 | Menu Engineering, Costing & Purchasing | Written (Batch 2): 11 chapters, costing sheet, menu analyser, 4 editable forms, quiz, checklist |
-| 16–18 | Management, Production, Glossary | NOT started |
+| 16 | Kitchen Management & Leadership | Written (Batch 6): 9 chapters, quiz, checklist |
+| 17 | Production, Quality & Kitchen Systems | Written (Batch 6): 8 chapters, quiz, checklist |
+| 18 | Glossary, Documentation & Assessment | NOT started |
 
-Suggested next: 13, 16, 17, 16–18, then upgrade 01 and 02.
+Suggested next: 18, then upgrade 01 and 02.

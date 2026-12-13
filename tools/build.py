@@ -14,6 +14,9 @@ import content_garde as GD
 import content_bakery as BK
 import content_pastry as PA
 import content_modernist as MO
+import content_cuisines as CU
+import content_management as MG
+import content_production as PR
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 def write(name, text): (ROOT / name).write_text(text, encoding='utf-8')
@@ -65,7 +68,7 @@ def section(file, num, title, intro, M, crumb, desc, extra=(), extra_js=()):
     body += f'''<section class="chapter" id="assessment"><h2>{t("Knowledge assessment","تقييم المعرفة")}</h2><form id="quiz">{qs}<button type="submit">{t("Check answers","تحقق من الإجابات")}</button> <button type="reset">{t("Reset","إعادة")}</button> <b id="score" aria-live="polite"></b></form>
 <h3>{t("Practical assessment checklist","قائمة التقييم العملي")}</h3>{checks}<p>{t("Candidate: ____________   Assessor: ____________   Date: ________", "المتدرب: ____________   المقيّم: ____________   التاريخ: ________")}</p></section>'''
     refs = ''.join('<li dir="ltr">' + txt + (f' <a href="{u}" rel="noopener">{u}</a>' if u else '') + '</li>' for txt, u in M.REFS)
-    body += f'<section class="chapter" id="references"><h2>{t("References","المراجع")}</h2><ul style="overflow-wrap:anywhere">{refs}</ul><p>{t("Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed 12 December 2026.", "الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية 12 ديسمبر 2026.")}</p></section>'
+    body += f'<section class="chapter" id="references"><h2>{t("References","المراجع")}</h2><ul style="overflow-wrap:anywhere">{refs}</ul><p>{t("Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.", "الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية ديسمبر 2026.")}</p></section>'
     write(file, page(file, title[0], title[1], desc, body, crumbs=[('index.html','Home','الرئيسية'), ('library.html','Library Index','فهرس الموسوعة'), (None, *crumb)], extra_js=extra_js))
 
 def sheet_buttons():
@@ -125,10 +128,16 @@ COOKING = [
   ('Ingredient functionality, creams, doughs, frozen desserts and chocolate.','وظائف المكونات والكريمات والعجائن والمجمدات والشوكولاتة.')),
  (MO, 'modernist-cuisine.html', '12', ('Modernist Cuisine & Molecular Techniques','المطبخ الحديث والتقنيات الجزيئية'), ('Modernist','المطبخ الحديث'),
   ('Hydrocolloids, spherification, foams and precision, with their limits and hazards.','الغرويات والتكوير والرغاوي والدقة، مع حدودها ومخاطرها.')),
+ (CU, 'international-cuisines.html', '13', ('International Cuisines & Culinary Identity','المطابخ العالمية والهوية'), ('Cuisines','المطابخ العالمية'),
+  ('Twenty cuisines: history, regions, pantry, technique, repertoire, authenticity and a standardized recipe for each.','عشرون مطبخًا: التاريخ والأقاليم والمؤونة والتقنيات والأطباق والأصالة ووصفة قياسية لكل منها.')),
+ (MG, 'kitchen-management-leadership.html', '16', ('Kitchen Management & Leadership','إدارة المطبخ والقيادة'), ('Management','الإدارة'),
+  ('Brigade, leadership, hiring, training, performance, scheduling and labour cost.','البريجاد والقيادة والتوظيف والتدريب والأداء والجدولة وتكلفة العمالة.')),
+ (PR, 'production-quality-systems.html', '17', ('Production, Quality & Kitchen Systems','الإنتاج والجودة ونظم المطبخ'), ('Production','الإنتاج'),
+  ('Production planning, service systems, equipment, quality control, waste, audits and KPIs.','تخطيط الإنتاج وأنظمة الخدمة والمعدات وضبط الجودة والهدر والتدقيق ومؤشرات الأداء.')),
 ]
 def cooking():
     for M, file, num, title, crumb, intro in COOKING:
-        section(file, num, title, intro, M, crumb, intro[0] + ' Bilingual, with standardized recipes.', extra=[recipe_block(M)])
+        section(file, num, title, intro, M, crumb, intro[0] + (' Bilingual, with standardized recipes.' if M.RECIPES else ' Bilingual professional guide.'), extra=[recipe_block(M)] if M.RECIPES else [])
 
 def safety():
     section('food-safety-haccp.html', '14', ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة'),
@@ -148,9 +157,9 @@ SECTIONS = [
  ('Stocks, Broths & Consommés','المرق والكونسوميه','stocks-broths-consommes.html','new'), ('Soups, Veloutés & Soup Design','الشوربات والفيلوتيه وتصميمها','soups-veloutes.html','new'),
  ('Meat, Poultry & Game','اللحوم والدواجن والطرائد','meat-poultry-game.html','new'), ('Fish & Seafood','الأسماك والمأكولات البحرية','fish-seafood.html','new'), ('Vegetables & Plant-Based Cuisine','الخضراوات والمطبخ النباتي','vegetables-plant-based.html','new'),
  ('Rice, Pasta & Grains','الأرز والمكرونة والحبوب','rice-pasta-grains.html','new'), ('Garde Manger & Cold Kitchen','المطبخ البارد','garde-manger-cold-kitchen.html','new'), ('Bakery & Bread Science','المخبوزات وعلم الخبز','bakery-bread-science.html','new'),
- ('Pastry, Desserts & Chocolate','الحلويات والشوكولاتة','pastry-desserts-chocolate.html','new'), ('Modernist Cuisine & Molecular Techniques','المطبخ الحديث والتقنيات الجزيئية','modernist-cuisine.html','new'), ('International Cuisines & Culinary Identity','المطابخ العالمية والهوية',None,''),
- ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة','food-safety-haccp.html','new'), ('Menu Engineering, Costing & Purchasing','هندسة القوائم والتكلفة والمشتريات','menu-engineering-costing.html','new'), ('Kitchen Management & Leadership','إدارة المطبخ والقيادة',None,''),
- ('Production, Quality & Kitchen Systems','الإنتاج والجودة ونظم المطبخ',None,''), ('Glossary, Documentation & Assessment','المعجم والنماذج والتقييم',None,'')]
+ ('Pastry, Desserts & Chocolate','الحلويات والشوكولاتة','pastry-desserts-chocolate.html','new'), ('Modernist Cuisine & Molecular Techniques','المطبخ الحديث والتقنيات الجزيئية','modernist-cuisine.html','new'), ('International Cuisines & Culinary Identity','المطابخ العالمية والهوية','international-cuisines.html','new'),
+ ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة','food-safety-haccp.html','new'), ('Menu Engineering, Costing & Purchasing','هندسة القوائم والتكلفة والمشتريات','menu-engineering-costing.html','new'), ('Kitchen Management & Leadership','إدارة المطبخ والقيادة','kitchen-management-leadership.html','new'),
+ ('Production, Quality & Kitchen Systems','الإنتاج والجودة ونظم المطبخ','production-quality-systems.html','new'), ('Glossary, Documentation & Assessment','المعجم والنماذج والتقييم',None,'')]
 def library():
     status = {'existing':('Available · original content','متاح · المحتوى الأصلي'), 'new':('Available · new','متاح · جديد'), '':('In preparation','قيد الإعداد')}
     items = ''
@@ -213,6 +222,6 @@ def search():
     return len(idx)
 
 stocks(); cooking(); safety(); costing(); library(); tools(); n = search()
-urls = ['', 'sauces-emulsions.html', 'stocks-broths-consommes.html', 'soups-veloutes.html', 'meat-poultry-game.html', 'fish-seafood.html', 'vegetables-plant-based.html', 'rice-pasta-grains.html', 'garde-manger-cold-kitchen.html', 'bakery-bread-science.html', 'pastry-desserts-chocolate.html', 'modernist-cuisine.html', 'food-safety-haccp.html', 'menu-engineering-costing.html', 'library.html', 'tools.html']
+urls = ['', 'sauces-emulsions.html', 'stocks-broths-consommes.html', 'soups-veloutes.html', 'meat-poultry-game.html', 'fish-seafood.html', 'vegetables-plant-based.html', 'rice-pasta-grains.html', 'garde-manger-cold-kitchen.html', 'bakery-bread-science.html', 'pastry-desserts-chocolate.html', 'modernist-cuisine.html', 'international-cuisines.html', 'food-safety-haccp.html', 'menu-engineering-costing.html', 'kitchen-management-leadership.html', 'production-quality-systems.html', 'library.html', 'tools.html']
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>https://chef-ahmed-shokry.vercel.app/{u}</loc></url>' for u in urls) + '</urlset>\n')
 print('search entries', n)
