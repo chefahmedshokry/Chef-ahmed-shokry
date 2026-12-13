@@ -2,8 +2,8 @@
 
 | # | Section | Status |
 |---|---------|--------|
-| 01 | Cooking Fundamentals | Original 8 lessons preserved. Expansion to the new standard: NOT started |
-| 02 | Sauces & Emulsions | Original 12 chapters preserved. Improvements (gastrique, recipe template, references): NOT started |
+| 01 | Cooking Fundamentals | Original 8 lessons preserved. Extension page (Batch 7): 7 chapters, 3 recipes, quiz, checklist |
+| 02 | Sauces & Emulsions | Original 12 chapters preserved. Extension page (Batch 7): 6 chapters, 11 recipes, quiz, checklist, references |
 | 03 | Stocks, Broths & Consommés | Written (Batch 1): 9 chapters, 8 recipes, quiz, practical checklist, references |
 | 04 | Soups, Veloutés & Soup Design | Written (Batch 3): 7 chapters, 7 recipes, quiz, checklist |
 | 05 | Meat, Poultry & Game | Written (Batch 3): 10 chapters, 5 recipes, quiz, checklist |
@@ -19,6 +19,11 @@
 | 15 | Menu Engineering, Costing & Purchasing | Written (Batch 2): 11 chapters, costing sheet, menu analyser, 4 editable forms, quiz, checklist |
 | 16 | Kitchen Management & Leadership | Written (Batch 6): 9 chapters, quiz, checklist |
 | 17 | Production, Quality & Kitchen Systems | Written (Batch 6): 8 chapters, quiz, checklist |
-| 18 | Glossary, Documentation & Assessment | NOT started |
+| 18 | Glossary, Documentation & Assessment | Written (Batch 7): 8 glossaries, abbreviations, 13 editable forms, written, practical and competency assessments |
 
-Suggested next: 18, then upgrade 01 and 02.
+All 18 sections now have content.
+
+Still open against the original brief:
+- Not every topic carries all 25 content items; many are covered at overview level (the glossary is a core list, not an exhaustive dictionary).
+- No photographs or diagrams of dishes or techniques.
+- Recipes are not kitchen-tested; no independent Arabic/English or cultural review.
