@@ -4,7 +4,8 @@
     "deploymentEnabled": {
       "phase-1-fixes": false,
       "phase-2": false,
-      "feature/chef-profile": false
+      "feature/chef-profile": false,
+      "phase-4-career-center": false
     }
   },
   "headers": [

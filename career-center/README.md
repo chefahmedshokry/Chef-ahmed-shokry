@@ -2,43 +2,42 @@
 
 Self-contained module in `career-center/`. The site links to it from the homepage and page headers (approved by the owner, 14 December 2026).
 
-## Implementation plan
+## What it does
 
-| Part | Decision |
+| Area | Detail |
 |---|---|
-| Files | `index.html`, `cv.css`, `js/i18n.js` (texts), `js/model.js` (data, validation, CV outline), `js/app.js` (screen) |
-| Dependencies | None. No build step, no libraries, no network requests (enforced by a page CSP: `connect-src 'none'`) |
-| Languages | Interface language and CV language are chosen separately. The Arabic and English CV are two independent versions; details can be copied from one to the other. Nothing is machine-translated |
-| Templates | Classic, Accent, Compact. All single column, real text, standard headings, no photo, tables, icons or graphics |
-| Content | Personal details, summary, employment with achievements (hotel/restaurant fields), skills, certifications, education, languages |
-| PDF | The browser's own "Print → Save as PDF", with a print stylesheet that prints only the CV |
-| Privacy | Data lives in the open tab. Saving on the device is off until the chef ticks it. JSON export/import for backup. Delete-everything button |
-| Cost | Free. No accounts, payments, ads or locked features |
-| Tests | `tests/model.test.js` (Node), `tests/cv.e2e.js` (Playwright, Chromium) |
-| Out of scope | Job listings, recruitment, coaching, integration into the main website, deployment |
+| Steps | Target, personal, summary, experience, skills, education, extras, review, with a progress bar |
+| Templates | Executive Luxury, Modern Hospitality, Professional Classic, Minimal International, Elegant Two-Column |
+| Positions | Nine targets. Each sets the section order, a suggested template and suggested wording. No content is added |
+| Sections | Personal details, headline, summary, jobs (responsibilities and achievements), specialisations, kitchen sections, leadership, food safety and HACCP, education, certifications, languages, awards, references |
+| Writing assistant | Offline, rule based (not AI): summary draft from entered facts, safer openings, common spelling slips in English and Arabic, achievement builder. Nothing changes until applied |
+| PDF | Browser "Print → Save as PDF": A4, page-number footer, Arabic font bundled (`fonts/`, DejaVu, see licence) |
+| Privacy | No upload; saving on the device is opt-in; backup file; delete everything. Free, no accounts or payments |
 
-## Run
+Data saved by the first release opens unchanged (templates `accent` and `compact` map to Modern and Minimal).
 
-    python3 -m http.server 8000        # from the repository root
-    # open http://localhost:8000/career-center/
+## Optional AI integration (not included)
 
-## Test
+Full grammar correction and free rewriting would need a language model. A paid API is deliberately not used. If it is ever added it should be opt-in, show exactly what text is sent, keep the API key on a server (never in this public repository), and keep the rule that no facts are invented.
 
+## Run and test
+
+    python3 -m http.server 8000        # from the repository root, then open /career-center/
     node --test career-center/tests/model.test.js
-    node career-center/tests/cv.e2e.js
+    node career-center/tests/cv.e2e.js [--shots DIR]     # needs Playwright and poppler-utils
 
-## Test results (14 December 2026, Chromium)
+## ATS and accessibility
 
-- Module: 9 of 9 model tests, 238 of 238 browser checks (English and Arabic at 320, 390 and 1280 px; print/PDF; saving, backup and deletion; hostile input; blocked storage; no network requests carrying CV data).
-- Existing site suite, run with this module present: links 1,332, technical 978, search/reading state 252, navigation and calculators with 0 failures.
-- Two existing checks fail on a clean copy of `main` (cd527f6) as well, without this module: the content test `each of the 20 cuisine recipes has its own control point` (CUI-003), and 5 of 50 content snapshots. They belong to the Phase 2 audit and were not touched.
+- Real text, standard headings, no tables, images, icons or letter spacing in the CV.
+- Two-Column can be read in the wrong order by automated systems (seen with `pdftotext`); use a single-column template for portals.
+- Every field has a label, errors are announced, steps are keyboard operable, the page direction follows the language.
 
 ## Known limitations
 
-- Arabic PDF text extraction is unreliable: `pdftotext` returns some letter pairs (lam-alef) and diacritics out of order, so an applicant tracking system may misread an Arabic PDF. Prefer the English CV, or the text download, for automated portals.
-- "ATS-friendly" describes the layout. No commercial applicant tracking system has been used to test it.
-- Tested in Chromium only. Not tested: Safari, Firefox, real phones, screen readers, a physical printer.
-- PDF export depends on the browser's print window; browsers inside other apps may not open it.
-- Saving on the device uses browser storage, which the browser may clear. The backup file is the lasting copy.
-- No photo, no cover letter, no Word export, no reordering of entries or sections (jobs sort by date).
-- Nothing is translated or spell-checked. Arabic interface text has had no independent editorial review.
+- Arabic PDF text extraction is unreliable: lam-alef and some diacritics come out reordered. The page looks right, but software may misread it. Prefer the English CV for online portals.
+- No commercial applicant tracking system was tested.
+- Tested only in Chromium with emulated phone sizes. Not tested on real iPhone or Android devices, Safari, Firefox, a screen reader or a physical printer.
+- The page-number footer needs a browser that supports CSS page margin boxes (recent Chrome and Edge); others print without it.
+- Spelling help covers a short list of common slips; it is not a grammar checker.
+- No photo, cover letter or Word export; jobs sort by date; sections cannot be dragged into another order.
+- Arabic interface wording has had no independent editorial review.

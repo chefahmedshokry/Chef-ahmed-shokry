@@ -4,18 +4,23 @@
   'use strict';
   var VERSION = 1;
   var APP = 'chef-career-center';
-  var TEMPLATES = ['classic', 'accent', 'compact'];
+  var TEMPLATES = ['executive', 'modern', 'classic', 'minimal', 'twocolumn'];
+  var OLD_TEMPLATES = { accent: 'modern', compact: 'minimal' };   // names used by the first release
+  var POS = typeof module !== 'undefined' && module.exports ? require('./positions.js') : root.CVPositions;
+  var SIDE = ['skills', 'certifications', 'languages', 'awards'];  // narrow column of the two-column template
   var MAX_ITEMS = 30;
   var SHORT = 200, LONG = 3000;
 
-  var PERSONAL = ['name', 'title', 'email', 'phone', 'location', 'link', 'nationality', 'visa', 'availability'];
+  var PERSONAL = ['name', 'title', 'headline', 'email', 'phone', 'location', 'link', 'nationality', 'visa', 'availability'];
   var LISTS = {
-    experience: ['title', 'employer', 'place', 'type', 'startMonth', 'startYear', 'endMonth', 'endYear', 'current', 'team', 'achievements'],
+    experience: ['title', 'employer', 'place', 'type', 'startMonth', 'startYear', 'endMonth', 'endYear', 'current', 'team', 'duties', 'achievements'],
     certifications: ['name', 'issuer', 'year'],
     education: ['qualification', 'school', 'year'],
-    languages: ['name', 'level']
+    languages: ['name', 'level'],
+    awards: ['name', 'event', 'year'],
+    references: ['name', 'role', 'contact']
   };
-  var SKILLS = ['cuisines', 'kitchen', 'safety', 'management'];
+  var SKILLS = ['cuisines', 'sections', 'kitchen', 'management', 'safety'];
   var TYPES = ['', 'hotel', 'restaurant', 'catering', 'other'];
   var LEVELS = ['', 'native', 'fluent', 'good', 'basic'];
 
@@ -33,7 +38,7 @@
     return o;
   }
   function emptyVersion() {
-    var v = { personal: {}, summary: '', skills: {} };
+    var v = { position: '', personal: {}, summary: '', skills: {}, refsOnRequest: false };
     PERSONAL.forEach(function (k) { v.personal[k] = ''; });
     SKILLS.forEach(function (k) { v.skills[k] = ''; });
     Object.keys(LISTS).forEach(function (l) { v[l] = []; });
@@ -47,7 +52,7 @@
     var src = obj(raw), o = emptyItem(list);
     LISTS[list].forEach(function (k) {
       if (k === 'current') o[k] = src[k] === true;
-      else o[k] = str(src[k], k === 'achievements' ? LONG : SHORT);
+      else o[k] = str(src[k], k === 'achievements' || k === 'duties' ? LONG : SHORT);
     });
     if (list === 'experience') {
       o.type = oneOf(o.type, TYPES);
@@ -61,6 +66,8 @@
     var src = obj(raw), v = emptyVersion();
     PERSONAL.forEach(function (k) { v.personal[k] = str(obj(src.personal)[k]); });
     v.summary = str(src.summary, LONG);
+    v.position = oneOf(src.position, POS.ids);
+    v.refsOnRequest = src.refsOnRequest === true;
     SKILLS.forEach(function (k) { v.skills[k] = str(obj(src.skills)[k], LONG); });
     Object.keys(LISTS).forEach(function (l) {
       if (Array.isArray(src[l])) v[l] = src[l].slice(0, MAX_ITEMS).map(function (i) { return cleanItem(l, i); });
@@ -73,7 +80,8 @@
     if (src.app !== APP || src.version !== VERSION || !src.versions) return null;
     var s = emptyState();
     s.cvLang = src.cvLang === 'ar' ? 'ar' : 'en';
-    s.template = TEMPLATES.indexOf(src.template) >= 0 ? src.template : 'classic';
+    var tpl = OLD_TEMPLATES.hasOwnProperty(src.template) ? OLD_TEMPLATES[src.template] : src.template;
+    s.template = TEMPLATES.indexOf(tpl) >= 0 ? tpl : 'classic';
     s.versions.en = cleanVersion(obj(src.versions).en);
     s.versions.ar = cleanVersion(obj(src.versions).ar);
     return s;
@@ -116,24 +124,26 @@
     var v = state.versions[state.cvLang], p = v.personal;
     var cv = {
       name: p.name.trim(),
-      title: p.title.trim(),
+      title: p.headline.trim() || p.title.trim(),
       contact: [p.email, p.phone, p.location, p.link].map(function (s) { return s.trim(); }).filter(Boolean),
       details: [['nationality', p.nationality], ['visa', p.visa], ['availability', p.availability]]
-        .filter(function (d) { return d[1].trim(); }).map(function (d) { return t[d[0]] + ': ' + d[1].trim(); }),
+        .filter(function (d) { return d[1].trim(); }).map(function (d) { return t['cv_' + d[0]] + ': ' + d[1].trim(); }),
       sections: []
     };
-    function add(id, data) { data.id = id; data.heading = t['h_' + id]; cv.sections.push(data); }
+    function add(id, data) { data.id = id; data.heading = t['h_' + id]; data.side = SIDE.indexOf(id) >= 0; cv.sections.push(data); }
 
     if (v.summary.trim()) add('summary', { paragraph: v.summary.trim() });
 
-    var jobs = sortExperience(v.experience.filter(function (e) { return e.title || e.employer || e.achievements; }));
+    var jobs = sortExperience(v.experience.filter(function (e) { return e.title || e.employer || e.duties || e.achievements; }));
     if (jobs.length) add('experience', { entries: jobs.map(function (e) {
       return {
         title: e.title.trim() || e.employer.trim(),
         meta: join([e.title ? e.employer.trim() : '', e.type ? t['type_' + e.type] : '', e.place.trim()]),
         dates: range(e, t),
         note: e.team.trim(),
-        bullets: lines(e.achievements)
+        duties: lines(e.duties),
+        bullets: lines(e.achievements),
+        bulletsLabel: lines(e.duties).length && lines(e.achievements).length ? t.keyAchievements : ''
       };
     }) });
 
@@ -150,6 +160,15 @@
     var langs = v.languages.filter(function (l) { return l.name.trim(); });
     if (langs.length) add('languages', { items: langs.map(function (l) { return join([l.name.trim(), l.level ? t['level_' + l.level] : '']); }) });
 
+    var awards = v.awards.filter(function (a) { return a.name.trim(); });
+    if (awards.length) add('awards', { items: awards.map(function (a) { return join([a.name.trim(), a.event.trim(), a.year.trim()]); }) });
+
+    var refs = v.references.filter(function (r) { return r.name.trim(); });
+    if (refs.length) add('references', { items: refs.map(function (r) { return join([r.name.trim(), r.role.trim(), r.contact.trim()]); }) });
+    else if (v.refsOnRequest) add('references', { paragraph: t.refsOnRequest });
+
+    var order = v.position ? POS.list[v.position].order : POS.defaultOrder;
+    cv.sections.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
     return cv;
   }
 
@@ -161,6 +180,8 @@
       (s.entries || []).forEach(function (e) {
         out.push(e.title);
         [e.meta, e.dates, e.note].filter(Boolean).forEach(function (l) { out.push(l); });
+        e.duties.forEach(function (b) { out.push('- ' + b); });
+        if (e.bulletsLabel) out.push(e.bulletsLabel + ':');
         e.bullets.forEach(function (b) { out.push('- ' + b); });
         out.push('');
       });
@@ -170,22 +191,27 @@
     return out.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
   }
 
+  function validEmail(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s).trim()); }
+  function validPhone(s) { var x = String(s).trim(); return /^\+?[0-9٠-٩ ()./-]+$/.test(x) && (x.match(/[0-9٠-٩]/g) || []).length >= 7; }
+  function endsEarly(e) {
+    if (e.current || !e.startYear || !e.endYear) return false;
+    if (e.startYear !== e.endYear) return Number(e.startYear) > Number(e.endYear);
+    return !!(e.startMonth && e.endMonth) && Number(e.startMonth) > Number(e.endMonth);
+  }
+
   /* Writing tips. They are advice only and never block printing or saving. */
   function checks(state) {
     var v = state.versions[state.cvLang], p = v.personal, out = [];
     if (!p.name.trim()) out.push('noName');
     if (!p.email.trim() && !p.phone.trim()) out.push('noContact');
-    if (p.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim())) out.push('badEmail');
+    if (p.email.trim() && !validEmail(p.email)) out.push('badEmail');
+    if (p.phone.trim() && !validPhone(p.phone)) out.push('badPhone');
     if (!p.title.trim()) out.push('noTitle');
     if (!v.summary.trim()) out.push('noSummary');
     else if (v.summary.trim().length > 700) out.push('longSummary');
     if (!v.experience.length) out.push('noExperience');
     if (v.experience.some(function (e) { return (e.title || e.employer) && !e.startYear; })) out.push('noDates');
-    if (v.experience.some(function (e) {
-      if (e.current || !e.startYear || !e.endYear) return false;
-      if (e.startYear !== e.endYear) return Number(e.startYear) > Number(e.endYear);
-      return !!(e.startMonth && e.endMonth) && Number(e.startMonth) > Number(e.endMonth);
-    })) out.push('badDates');
+    if (v.experience.some(endsEarly)) out.push('badDates');
     if (v.experience.some(function (e) { return e.achievements.trim(); }) &&
         !v.experience.some(function (e) { return /[0-9٠-٩]/.test(e.achievements); })) out.push('noNumbers');
     return out;
@@ -196,7 +222,7 @@
     TYPES: TYPES, LEVELS: LEVELS, MAX_ITEMS: MAX_ITEMS,
     emptyState: emptyState, emptyVersion: emptyVersion, emptyItem: emptyItem, clean: clean, parse: parse,
     cleanVersion: cleanVersion, isEmpty: isEmpty, lines: lines, skillList: skillList,
-    sortExperience: sortExperience, outline: outline, toText: toText, checks: checks
+    sortExperience: sortExperience, validEmail: validEmail, validPhone: validPhone, endsEarly: endsEarly, outline: outline, toText: toText, checks: checks
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CVModel = api;

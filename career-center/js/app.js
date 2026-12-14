@@ -1,7 +1,9 @@
 /* Screen logic. User text is only ever written with textContent / value, never as HTML. */
 (function () {
   'use strict';
-  var M = window.CVModel, TEXT = window.CVText;
+  var M = window.CVModel, TEXT = window.CVText, W = window.CVWriter, POS = window.CVPositions;
+  var STEPS = ['start', 'personal', 'summary', 'experience', 'skills', 'credentials', 'extras', 'review'];
+  var step = 0;
   var KEY = 'chefCareerCenter.cv.v1';
   var $ = function (id) { return document.getElementById(id); };
 
@@ -53,9 +55,24 @@
     if (opts.numeric) input.setAttribute('inputmode', 'numeric');
     if (opts.name) input.setAttribute('data-name', opts.name);
     input.value = value;
-    input.addEventListener(opts.options ? 'change' : 'input', function () { onInput(input.value); changed(); });
+    if (!opts.options && !opts.ltr && !opts.numeric) { input.setAttribute('spellcheck', 'true'); input.setAttribute('lang', state.cvLang); }
+    var error = opts.check ? el('p', { class: 'error', id: id + '-e', role: 'alert' }) : null;
+    function validate() {
+      if (!error) return;
+      var bad = input.value.trim() && !opts.check[0](input.value);
+      error.textContent = bad ? t(opts.check[1]) : '';
+      input.setAttribute('aria-invalid', String(!!bad));
+      input.setAttribute('aria-describedby', id + '-e');
+    }
+    if (!opts.local) input.addEventListener(opts.options ? 'change' : 'input', function () {
+      onInput(input.value); changed();
+      if (error && error.textContent) validate();
+      refreshDates();
+    });
+    input.addEventListener('blur', validate);
+    validate();
     return el('div', { class: 'field' + (opts.wide ? ' wide' : '') }, [
-      el('label', { for: id, text: label }), input,
+      el('label', { for: id, text: label }), input, error,
       opts.hint ? el('p', { class: 'hint', text: opts.hint }) : null
     ]);
   }
@@ -66,7 +83,96 @@
     d.addEventListener('toggle', function () { open[id] = d.open; });
     return d;
   }
-  var open = { certifications: false, education: false, languages: false };
+  var open = { certifications: false, education: false, languages: false, awards: false, references: false };
+
+  function refreshDates() {
+    document.querySelectorAll('#s-experience .item').forEach(function (box, i) {
+      var e = version().experience[i], out = box.querySelector('[data-error=dates]');
+      if (e && out) out.textContent = M.endsEarly(e) ? t('fieldDates') : '';
+    });
+  }
+
+  /* ---------- writing assistant ---------- */
+  function reviewBox(getText, setText) {
+    var out = el('div', { class: 'suggestions', 'aria-live': 'polite' });
+    var run = el('button', { type: 'button', class: 'check-wording', text: t('check') });
+    function show() {
+      out.textContent = '';
+      var found = W.review(getText(), state.cvLang);
+      if (!found.length) { out.appendChild(el('p', { class: 'hint', text: t('checkOk') })); return; }
+      found.forEach(function (s) {
+        var row = el('div', { class: 'suggestion' }, [
+          el('p', { dir: 'auto', class: 'was', text: s.line }),
+          s.fixed ? el('p', { dir: 'auto', class: 'now', text: s.fixed }) : null,
+          el('p', { class: 'hint', text: s.issues.map(function (k) { return t('iss_' + k); }).join(' ') })
+        ]);
+        if (s.fixed) {
+          var apply = el('button', { type: 'button', class: 'apply', text: t('apply') });
+          apply.addEventListener('click', function () { setText(W.applyLine(getText(), s.index, s.fixed)); changed(); show(); });
+          row.appendChild(apply);
+        }
+        out.appendChild(row);
+      });
+    }
+    run.addEventListener('click', show);
+    return el('div', { class: 'wide' }, [run, out]);
+  }
+
+  function areaSetter(item, key, name, host) {
+    return function (value) { item[key] = value; var a = host().querySelector('[data-name="' + name + '"]'); if (a) a.value = value; };
+  }
+
+  function assistant(item) {
+    var box = el('details', { class: 'assistant wide' }, [el('summary', { text: t('writer') })]);
+    var host = function () { return box.parentNode; };
+    var parts = { verb: '', what: '', result: '' };
+    var note = el('p', { class: 'error', role: 'alert' });
+    var verb = field(t('verb'), '', function () {}, { options: [['', t('verb_')]].concat(W.VERBS[state.cvLang].map(function (v) { return [v, v]; })), name: 'builder.verb', local: true });
+    var what = field(t('what'), '', function () {}, { name: 'builder.what', local: true });
+    var result = field(t('result'), '', function () {}, { name: 'builder.result', local: true });
+    var add = el('button', { type: 'button', class: 'add-line wide', text: t('addLine') });
+    add.addEventListener('click', function () {
+      parts.verb = verb.querySelector('select').value; parts.what = what.querySelector('input').value; parts.result = result.querySelector('input').value;
+      var sentence = W.achievement(parts, state.cvLang);
+      if (!sentence) { note.textContent = t('builderNeed'); return; }
+      note.textContent = '';
+      areaSetter(item, 'achievements', 'experience.achievements', host)((item.achievements.trim() ? item.achievements.replace(/\s+$/, '') + '\n' : '') + sentence);
+      verb.querySelector('select').value = ''; what.querySelector('input').value = ''; result.querySelector('input').value = '';
+      changed();
+    });
+    var inner = el('div', { class: 'grid' }, [el('p', { class: 'hint wide', text: t('writerNote') + ' ' + t('spellNote') })]);
+    ['duties', 'achievements'].forEach(function (key) {
+      var wrap = reviewBox(function () { return item[key]; }, areaSetter(item, key, 'experience.' + key, host));
+      wrap.querySelector('button').textContent = t('check') + ' — ' + t(key).replace(/ \(.*/, '');
+      wrap.querySelector('button').setAttribute('data-check', key);
+      inner.appendChild(wrap);
+    });
+    inner.appendChild(el('h4', { class: 'wide', text: t('builder') }));
+    [verb, what, result, add, note].forEach(function (n) { inner.appendChild(n); });
+    box.appendChild(inner);
+    return box;
+  }
+
+  function summaryAssistant() {
+    var v = version();
+    var area = function () { return document.querySelector('[data-name="summary"]'); };
+    var out = el('div', { class: 'wide', 'aria-live': 'polite' });
+    var draft = el('button', { type: 'button', id: 'draft', text: t('draftSummary') });
+    draft.addEventListener('click', function () {
+      out.textContent = '';
+      var s = W.summary(v, state.cvLang, new Date());
+      if (!s) { out.appendChild(el('p', { class: 'error', text: t('draftNone') })); return; }
+      var use = el('button', { type: 'button', id: 'useDraft', text: t('useDraft') });
+      use.addEventListener('click', function () {
+        if (v.summary.trim() && !confirm(t('draftReplace'))) return;
+        v.summary = s; area().value = s; out.textContent = ''; changed();
+      });
+      out.appendChild(el('p', { class: 'now', dir: 'auto', text: s }));
+      out.appendChild(use);
+    });
+    var wording = reviewBox(function () { return v.summary; }, function (x) { v.summary = x; area().value = x; });
+    return el('div', { class: 'assistant-box wide' }, [el('p', { class: 'hint', text: t('writerNote') }), draft, out, wording]);
+  }
 
   function months() {
     return [['', '—']].concat(t('months').map(function (m, i) { return [String(i + 1), m]; }));
@@ -90,12 +196,17 @@
         f('startMonth', t('startMonth'), { options: months() }), f('startYear', t('startYear'), { numeric: true, ltr: true }),
         endM, endY,
         el('label', { class: 'check wide' }, [box, el('span', { text: t('current') })]),
+        el('p', { class: 'error wide', 'data-error': 'dates', role: 'alert', text: M.endsEarly(item) ? t('fieldDates') : '' }),
         f('team', t('team'), { wide: true }),
-        f('achievements', t('achievements'), { rows: 5, wide: true, hint: t('achievementsHint') })
+        f('duties', t('duties'), { rows: 4, wide: true }),
+        f('achievements', t('achievements'), { rows: 4, wide: true, hint: t('achievementsHint') }),
+        assistant(item)
       ];
     }
     if (list === 'certifications') return [f('name', t('certName')), f('issuer', t('issuer')), f('year', t('year'), { ltr: true })];
     if (list === 'education') return [f('qualification', t('qualification')), f('school', t('school')), f('year', t('year'), { ltr: true })];
+    if (list === 'awards') return [f('name', t('awardName')), f('event', t('event')), f('year', t('year'), { ltr: true })];
+    if (list === 'references') return [f('name', t('refName')), f('role', t('refRole')), f('contact', t('refContact'))];
     return [f('name', t('langName')), f('level', t('level'), { options: M.LEVELS.map(function (k) { return [k, t('level_' + k)]; }) })];
   }
 
@@ -128,7 +239,9 @@
       var wrap = field(t('skill_' + k), v.skills[k], function (x) { v.skills[k] = x; }, { rows: 2, wide: true, name: 'skills.' + k });
       var area = wrap.querySelector('textarea');
       // Suggestions follow the CV language, because that is the language being typed.
-      var chips = el('div', { class: 'chips' }, TEXT[state.cvLang]['sug_' + k].map(function (s) {
+      var extra = v.position ? POS.list[v.position].terms[state.cvLang][k] || [] : [];
+      var terms = extra.concat(TEXT[state.cvLang]['sug_' + k].filter(function (x) { return extra.indexOf(x) < 0; }));
+      var chips = el('div', { class: 'chips' }, terms.map(function (s) {
         var b = el('button', { type: 'button', class: 'chip', text: '+ ' + s });
         b.addEventListener('click', function () {
           if (M.skillList(area.value).indexOf(s) >= 0) return;
@@ -143,25 +256,100 @@
     })));
   }
 
+  function startStep() {
+    var v = version();
+    var pos = field(t('position'), v.position, function (x) {
+      var before = v.position ? POS.list[v.position][state.cvLang] : '';
+      v.position = x;
+      if (x) {
+        if (!v.personal.title.trim() || v.personal.title === before) v.personal.title = POS.list[x][state.cvLang];
+        state.template = POS.list[x].template; $('template').value = state.template;
+      }
+      setTimeout(function () { renderForm(); renderPreview(); var s = document.querySelector('[data-name=position]'); if (s) s.focus(); }, 0);
+    }, { options: [['', t('position_')]].concat(POS.ids.map(function (k) { return [k, POS.list[k][state.cvLang]]; })), name: 'position', hint: t('positionHint'), wide: true });
+    return el('div', { class: 'panel grid' }, [pos]);
+  }
+
   function renderForm() {
     var v = version(), form = $('form');
     counter = 0;
     form.textContent = '';
     var types = { email: 'email', phone: 'tel' };
-    form.appendChild(section('personal', M.PERSONAL.map(function (k) {
+    var checks = { email: [M.validEmail, 'fieldEmail'], phone: [M.validPhone, 'fieldPhone'] };
+    var panes = {};
+    STEPS.forEach(function (id) { panes[id] = el('div', { class: 'step', 'data-step': id }, [el('h2', { tabindex: '-1', text: t('step_' + id) })]); form.appendChild(panes[id]); });
+    panes.start.appendChild(startStep());
+    panes.personal.appendChild(section('personal', M.PERSONAL.map(function (k) {
       return field(t(k), v.personal[k], function (x) { v.personal[k] = x; },
-        { type: types[k], ltr: k === 'email' || k === 'phone' || k === 'link', list: k === 'title' ? 'titles' : null, name: 'personal.' + k });
+        { type: types[k], ltr: k === 'email' || k === 'phone' || k === 'link', list: k === 'title' ? 'titles' : null, name: 'personal.' + k,
+          check: checks[k], hint: k === 'headline' ? t('headlineHint') : null });
     })));
-    form.appendChild(section('summary', [field(t('f_summary'), v.summary, function (x) { v.summary = x; },
-      { rows: 5, wide: true, hint: t('summaryHint'), name: 'summary' })]));
-    form.appendChild(repeatable('experience'));
-    form.appendChild(skillsSection());
-    ['certifications', 'education', 'languages'].forEach(function (l) { form.appendChild(repeatable(l)); });
+    panes.summary.appendChild(section('summary', [field(t('f_summary'), v.summary, function (x) { v.summary = x; },
+      { rows: 6, wide: true, hint: t('summaryHint'), name: 'summary' }), summaryAssistant()]));
+    panes.experience.appendChild(repeatable('experience'));
+    panes.skills.appendChild(skillsSection());
+    ['education', 'certifications', 'languages'].forEach(function (l) { panes.credentials.appendChild(repeatable(l)); });
+    panes.extras.appendChild(repeatable('awards'));
+    var refs = repeatable('references');
+    var box = el('input', { type: 'checkbox', 'data-name': 'refsOnRequest', checked: v.refsOnRequest });
+    box.addEventListener('change', function () { v.refsOnRequest = box.checked; changed(); });
+    refs.querySelector('.grid').insertBefore(el('label', { class: 'check wide' }, [box, el('span', { text: t('refsOption') })]), refs.querySelector('.grid').firstChild);
+    refs.querySelector('.grid').insertBefore(el('p', { class: 'hint wide', text: t('refsWarn') }), refs.querySelector('.grid').firstChild);
+    panes.extras.appendChild(refs);
+    var print = el('button', { type: 'button', class: 'primary', id: 'printReview', text: t('print') });
+    print.addEventListener('click', function () { $('print').click(); });
+    var see = el('button', { type: 'button', text: t('preview') });
+    see.addEventListener('click', function () { view('preview'); });
+    panes.review.appendChild(el('div', { class: 'panel' }, [el('h3', { text: t('f_tips') }), el('ul', { id: 'tips' }), el('div', { class: 'row' }, [print, see])]));
+    var back = el('button', { type: 'button', id: 'prev', text: t('prev') });
+    var next = el('button', { type: 'button', id: 'next', class: 'primary', text: t('next') });
+    back.addEventListener('click', function () { go(step - 1, true); });
+    next.addEventListener('click', function () { go(step + 1, true); });
+    form.appendChild(el('div', { class: 'stepnav' }, [back, next]));
     form.appendChild(el('datalist', { id: 'titles' }, TEXT[state.cvLang].titles.map(function (x) { return el('option', { value: x }); })));
+    go(step);
+  }
+
+  /* ---------- steps ---------- */
+  function renderProgress() {
+    var list = $('progress');
+    list.textContent = '';
+    STEPS.forEach(function (id, i) {
+      var b = el('button', { type: 'button', 'data-go': id, text: (i + 1) + '. ' + t('step_' + id) });
+      if (i === step) b.setAttribute('aria-current', 'step');
+      b.addEventListener('click', function () { go(i, true); });
+      list.appendChild(el('li', {}, [b]));
+    });
+    $('meter').max = STEPS.length; $('meter').value = step + 1;
+    $('stepOf').textContent = t('stepOf').replace('{n}', step + 1).replace('{total}', STEPS.length);
+  }
+  function go(i, focus) {
+    step = Math.max(0, Math.min(STEPS.length - 1, i));
+    document.querySelectorAll('.step').forEach(function (p) { p.hidden = p.getAttribute('data-step') !== STEPS[step]; });
+    $('prev').disabled = step === 0;
+    $('next').hidden = step === STEPS.length - 1;
+    renderProgress();
+    if (focus) { view('edit'); document.querySelector('.step:not([hidden]) h2').focus({ preventScroll: false }); }
   }
 
   /* ---------- preview ---------- */
   function outline() { return M.outline(state, TEXT[state.cvLang]); }
+
+  function bulletList(items) {
+    return items.length ? el('ul', {}, items.map(function (b) { return el('li', {}, [el('bdi', { text: b })]); })) : null;
+  }
+
+  /* Printed footer with the name and page number. Browsers without page margin boxes simply omit it. */
+  var footerRule = null;
+  function pageFooter(name) {
+    var sheet = document.querySelector('link[href="cv.css"]').sheet;
+    if (!sheet) return;
+    var safe = name.replace(/["\\\n\r]/g, ' ').slice(0, 80);
+    try {
+      if (footerRule !== null) sheet.deleteRule(footerRule);
+      footerRule = sheet.insertRule('@page { @bottom-center { content: "' + (safe ? safe + '  ·  ' : '') + '\\2066 " counter(page) " / " counter(pages) "\\2069 "; font: 8pt "CV Arabic", Arial, sans-serif; color: #555; } }', sheet.cssRules.length);
+    } catch (e) { footerRule = null; }
+  }
 
   function renderPreview() {
     var cv = outline(), box = $('cv');
@@ -187,6 +375,9 @@
       }
       if (cv.details.length) head.appendChild(el('p', { class: 'contact', text: cv.details.join(' | ') }));
       box.appendChild(head);
+      var two = state.template === 'twocolumn';
+      var main = two ? el('div', { class: 'col-main' }) : box, side = two ? el('div', { class: 'col-side' }) : box;
+      if (two) box.appendChild(el('div', { class: 'cols' }, [main, side]));
       cv.sections.forEach(function (s) {
         var sec = el('section', { 'data-section': s.id }, [el('h2', { text: s.heading })]);
         if (s.paragraph) sec.appendChild(el('p', { class: 'para', dir: 'auto', text: s.paragraph }));
@@ -196,18 +387,23 @@
             e.meta ? el('p', { class: 'meta', text: e.meta }) : null,
             e.dates ? el('p', { class: 'dates', text: e.dates }) : null,
             e.note ? el('p', { class: 'note', dir: 'auto', text: e.note }) : null,
-            e.bullets.length ? el('ul', {}, e.bullets.map(function (b) { return el('li', {}, [el('bdi', { text: b })]); })) : null
+            bulletList(e.duties),
+            e.bulletsLabel ? el('p', { class: 'sub', text: e.bulletsLabel }) : null,
+            bulletList(e.bullets)
           ]));
         });
         (s.groups || []).forEach(function (g) {
           sec.appendChild(el('p', { class: 'group' }, [el('strong', { text: g.label + ': ' }),
             document.createTextNode(g.items.join(state.cvLang === 'ar' ? '، ' : ', '))]));
         });
-        if (s.items) sec.appendChild(el('ul', {}, s.items.map(function (i) { return el('li', { text: i }); })));
-        box.appendChild(sec);
+        if (s.items) sec.appendChild(el('ul', {}, s.items.map(function (i) { return el('li', {}, [el('bdi', { text: i })]); })));
+        (s.side ? side : main).appendChild(sec);
       });
     }
+    $('tplNote').textContent = t('tplNote_' + state.template);
+    pageFooter(cv.name);
     var tips = $('tips'), found = M.checks(state);
+    if (!tips) return;
     tips.textContent = '';
     (found.length ? found : ['allGood']).forEach(function (k) { tips.appendChild(el('li', { 'data-tip': k, text: t(k) })); });
   }
@@ -216,6 +412,7 @@
   function applyUi() {
     document.documentElement.lang = ui;
     document.documentElement.dir = ui === 'ar' ? 'rtl' : 'ltr';
+    document.querySelector('.progress').setAttribute('aria-label', t('steps'));
     document.querySelectorAll('[data-t]').forEach(function (n) { n.textContent = t(n.getAttribute('data-t')); });
     $('status').textContent = $('status').getAttribute('data-key') ? t($('status').getAttribute('data-key')) : '';
   }
