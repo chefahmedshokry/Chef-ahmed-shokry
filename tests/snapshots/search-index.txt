@@ -6,7 +6,7 @@ index.html#lesson-5 | Browning, Maillard Reaction & Caramelisation | تفاعل�
 index.html#lesson-6 | Stocks, Broths & Foundational Liquids | المرق والأسهم والسوائل الأساسية | 23830162b0945c33 | 6306457a03ba7e2a
 index.html#lesson-7 | Eggs, Dairy, Starches & Basic Binding | البيض والألبان والنشويات ومواد الربط | e63b99b963b71f16 | 9f5179900ae2c066
 index.html#lesson-8 | Temperature, Doneness & Service Control | درجات الحرارة والنضج وضبط الخدمة | e0040d988c31c975 | e3fe8eb697139614
-sauces-emulsions.html#chapter-1 | 01 · Sauce architecture & culinary function | 01 · بنية الصلصة ووظيفتها في الطبق | a5bd50fce56c4a23 | 54f0479fa9a592c5
+sauces-emulsions.html#chapter-1 | 01 · Sauce architecture & culinary function | 01 · بنية الصلصة ووظيفتها في الطبق | a5bd50fce56c4a23 | 6346bf1a907d7e43
 sauces-emulsions.html#chapter-2 | 02 · The five French mother sauces | 02 · الصلصات الأم الفرنسية الخمس | 1e6e3e8dabad0af4 | ce00c0c5f43f3ace
 sauces-emulsions.html#chapter-3 | 03 · Stocks, jus, fond and reduction | 03 · المرق والـJus والاختزال | 1f4cdd7f864d51f0 | 284581f924f1df5e
 sauces-emulsions.html#chapter-4 | 04 · Thickening systems & texture engineering | 04 · أنظمة التكثيف وهندسة القوام | c56f857494f84fdc | a425b99afe46a8e5
