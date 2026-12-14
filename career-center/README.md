@@ -55,3 +55,14 @@ A bilingual, browser-only cover-letter drafting tool is being introduced at `cov
 - Do not use the optional local save on a shared/public device. Browser storage can be cleared by the user or browser.
 
 The builder is an initial Phase 5 increment and must pass manual and automated checks before merge or production deployment.
+
+
+## Phase 5B – Interview Preparation
+
+A bilingual, browser-only interview practice tool is available at `interview-prep.html`.
+
+- 20 role-filtered questions across culinary technique, food safety/HACCP, leadership, operations/cost, and behavioural interviews.
+- English and Arabic question wording, with coaching prompts to help structure evidence-based answers.
+- User-written answers and self-assessed readiness are optional and saved locally only when the user opts in.
+- Export answers as JSON; print a preparation sheet; clear locally stored answers.
+- No account, network requests, paid API, or AI-generated claims. Users are instructed to use only verifiable personal experience.
