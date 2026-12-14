@@ -380,6 +380,9 @@ States the CCPs, limits and corrective actions of the station
 Candidate: ____________ Assessor: ____________ Date: ________
 References
 U.S. Food and Drug Administration. Food Code 2026. https://www.fda.gov/food/fda-food-code/food-code-2026
+U.S. Food and Drug Administration. Summary of Changes in the 2026 FDA Food Code. https://www.fda.gov/food/fda-food-code/summary-changes-2026-fda-food-code
+U.S. Food and Drug Administration. Summary of Changes in the 2026 FDA Food Code. https://www.fda.gov/food/fda-food-code/summary-changes-2026-fda-food-code
+U.S. Food and Drug Administration. Food Code 2022 (previous edition for comparison). https://www.fda.gov/media/164194/download
 U.S. Food and Drug Administration. The FASTER Act: Sesame Is the Ninth Major Food Allergen. https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen
 Regulation (EU) No 1169/2011, Annex II (UK retained version). https://www.legislation.gov.uk/eur/2011/1169/annex/II
 FAO/WHO Codex Alimentarius. General Principles of Food Hygiene, CXC 1-1969. https://openknowledge.fao.org/handle/20.500.14283/cc6125en
@@ -750,6 +753,9 @@ library.html
 #forms
 #assessment
 #references
+https://www.fda.gov/food/fda-food-code/food-code-2026
+https://www.fda.gov/food/fda-food-code/summary-changes-2026-fda-food-code
+https://www.fda.gov/food/fda-food-code/summary-changes-2026-fda-food-code
 https://www.fda.gov/media/164194/download
 https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen
 https://www.legislation.gov.uk/eur/2011/1169/annex/II
