@@ -77,3 +77,14 @@ A bilingual, browser-only job application tracker is available at `job-tracker.h
 - Optional local saving uses browser `localStorage`; no account, network request, server upload or paid API is required.
 - Records are kept on the current browser/device only. Export a backup before clearing browser data or moving to another device.
 - Do not store passwords, passport details or other sensitive identity documents in this tool.
+
+
+## Phase 5D – Chef Job Opportunities
+
+A bilingual, browser-only directory is available at `job-opportunities.html`.
+
+- Curated links to official hotel career pages and established hospitality/job-search platforms.
+- Search by employer, keyword, region and source type.
+- Includes recruitment-scam prevention guidance and links to CV, cover letter, interview preparation and job tracking tools.
+- This is a directory, not a live vacancy feed; users must confirm availability and apply through the employer's official process.
+- External links open separately; no account, tracking backend, server upload or paid API is used by this page.
