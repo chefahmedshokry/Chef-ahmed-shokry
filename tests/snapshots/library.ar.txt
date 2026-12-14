@@ -1,0 +1,109 @@
+=== head
+فهرس الموسوعة | الشيف أحمد شكري
+Section index of the Chef Ahmed Shokry International Culinary Knowledge Library.
+lang=ar dir=rtl
+=== page
+انتقل إلى المحتوى
+CHEF AHMED SHOKRYموسوعة المعرفة الدولية في فنون الطهي
+الرئيسيةكل الأقسامالحاسباتالبحث
+English
+الرئيسية / فهرس الموسوعة
+فهرس الموسوعة
+ثمانية عشر قسمًا. الأقسام الموسومة «متاح» فقط لها محتوى منشور.
+الأقسام
+01
+أساسيات الطهي
+متاح · المحتوى الأصلي
+التوسعة المهنية والوصفات
+02
+الصلصات والمستحلبات
+متاح · المحتوى الأصلي
+التوسعة المهنية والوصفات
+03
+المرق والكونسوميه
+متاح · جديد
+04
+الشوربات والفيلوتيه وتصميمها
+متاح · جديد
+05
+اللحوم والدواجن والطرائد
+متاح · جديد
+06
+الأسماك والمأكولات البحرية
+متاح · جديد
+07
+الخضراوات والمطبخ النباتي
+متاح · جديد
+08
+الأرز والمكرونة والحبوب
+متاح · جديد
+09
+المطبخ البارد
+متاح · جديد
+10
+المخبوزات وعلم الخبز
+متاح · جديد
+11
+الحلويات والشوكولاتة
+متاح · جديد
+12
+المطبخ الحديث والتقنيات الجزيئية
+متاح · جديد
+13
+المطابخ العالمية والهوية
+متاح · جديد
+14
+سلامة الغذاء والهاسب والنظافة
+متاح · جديد
+15
+هندسة القوائم والتكلفة والمشتريات
+متاح · جديد
+16
+إدارة المطبخ والقيادة
+متاح · جديد
+17
+الإنتاج والجودة ونظم المطبخ
+متاح · جديد
+18
+المعجم والنماذج والتقييم
+متاح · جديد
+CHEF AHMED SHOKRY
+المعرفة. الحرفة. الابتكار.
+مرجع تعليمي. ليس اعتمادًا رسميًا ولا تشريعًا؛ اتبع القانون المحلي وخطة الهاسب المعتمدة.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+index.html#fundamentals
+cooking-fundamentals-advanced.html
+sauces-emulsions.html
+sauces-advanced.html
+stocks-broths-consommes.html
+soups-veloutes.html
+meat-poultry-game.html
+fish-seafood.html
+vegetables-plant-based.html
+rice-pasta-grains.html
+garde-manger-cold-kitchen.html
+bakery-bread-science.html
+pastry-desserts-chocolate.html
+modernist-cuisine.html
+international-cuisines.html
+food-safety-haccp.html
+menu-engineering-costing.html
+kitchen-management-leadership.html
+production-quality-systems.html
+glossary-documentation-assessment.html
+#main
+--- anchors
+langBtn
+main

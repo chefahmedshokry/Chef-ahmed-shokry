@@ -1,0 +1,1303 @@
+=== head
+Stocks, Broths & Consommés | Chef Ahmed Shokry
+Professional bilingual guide to stocks, broths, fumet and consommé: science, safety, yield, costing and standardized recipes.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Stocks
+SECTION 03
+Stocks, Broths & Consommés
+The liquid foundations of the professional kitchen: what to do, why it works, how to judge it and how to correct it.
+01 · Definitions and classification
+02 · Ingredient functionality
+03 · Scientific principles: extraction, gelatin and clarity
+04 · Equipment, mise en place and bone preparation
+05 · Master method, skimming, straining and degreasing
+06 · Cooling, storage, reheating and HACCP
+07 · Yield, reduction, production and costing
+08 · Quality standards, sensory evaluation and troubleshooting
+09 · Consommé clarification
+10 · Standardized recipes
+11 · Knowledge assessment
+12 · References
+01 · Definitions and classification
+A stock is a flavoured liquid made by simmering bones or shells with vegetables and aromatics in water. It is a foundation, so it is normally left unsalted. A broth is made mainly from meat, poultry or vegetables, is seasoned, and can be served as it is. Usage differs between kitchens and countries, so define the terms in your recipe file.
+Term
+Meaning
+Typical use
+White stock
+Bones not roasted; pale and clean
+Velouté, soups, poaching
+Brown stock
+Bones and vegetables browned first
+Brown sauces, jus, braising
+Fumet
+Short-cooked, aromatic fish stock
+Fish sauces and poaching
+Court-bouillon
+Acidulated aromatic poaching liquid, no bones required
+Fish and shellfish
+Remouillage
+Second, weaker extraction of used bones
+Starting liquid for the next stock
+Glace
+Stock reduced to a syrupy concentrate
+Finishing sauces
+Consommé
+Stock or broth fortified and clarified
+Clear soup
+Practical application: Before production, write on the prep sheet which liquid is required, for which dishes, how many litres, and by when. “Make stock” is not a production instruction.
+02 · Ingredient functionality
+Ingredient
+What it contributes
+Control point
+Bones with joints, feet, wing tips
+Collagen, which becomes gelatin and gives body
+Fresh smell; kept at 5°C or below; no spoiled trim
+Meat and trim
+Savoury taste and aroma, little body
+Trim excess fat and bloody parts
+Cold water
+Extraction medium; gradual heating lets proteins gather as scum
+About 2 parts water to 1 part bones by weight as a start
+Mirepoix
+Sweetness and aroma. Common ratio: 50% onion, 25% carrot, 25% celery
+About 10% of bone weight; cut size matches cooking time
+White mirepoix
+Onion, leek, celery, parsnip or mushroom; no carrot colour
+For very pale stocks
+Sachet / bouquet garni
+Parsley stems, thyme, bay, peppercorns
+Add for the final 45–60 min of long stocks
+Tomato product
+Colour, acidity and savoury depth in brown stock
+Brown gently; burnt paste is bitter
+Salt
+Normally omitted
+Reduction would concentrate it
+Halal and alcohol note: Classical fumet and shellfish stock often use white wine, and some consommés are finished with fortified wine. These are not halal. The recipes here are written without alcohol; lemon juice supplies the acidity. Use bones from halal-slaughtered animals where the operation serves halal food, and keep them specified and traceable.
+03 · Scientific principles: extraction, gelatin and clarity
+Collagen to gelatin
+Connective tissue and bone contain collagen. In hot water it slowly unwinds and dissolves as gelatin. Younger animals have collagen that dissolves more readily, which is one reason veal bones give a full body. Time, temperature, surface area and the bone mix all affect the result. A good meat stock usually gels softly when chilled.
+Why a gentle simmer
+Aim for a few small bubbles breaking at the surface, about 85–95°C. A rolling boil breaks up coagulated protein and fat into tiny particles that stay suspended, so the stock turns cloudy and greasy. Cooking too cool for long periods is a safety risk and extracts slowly.
+Why different times
+Stock
+Usual simmering window
+Reason
+Veal, beef
+6–8 h
+Dense bones and collagen
+Chicken
+3–4 h
+Smaller, thinner bones
+Fish
+20–30 min
+Delicate aroma; long cooking can turn it chalky or bitter
+Vegetable
+30–45 min
+Aroma fades and flavours turn stewed
+Shellfish
+30–45 min
+Flavour extracts quickly
+These windows are professional starting points, not rules. Pot shape, heat source, bone size and pressure equipment change them. Taste and record.
+04 · Equipment, mise en place and bone preparation
+Equipment
+Tall, narrow stockpot with a tap for large volumes: less evaporation and easier draining.
+Perforated basket or rack to keep bones off the base.
+Heavy roasting trays, ladle, skimmer, fine chinois and muslin.
+Calibrated probe, timer, scale and measuring jug.
+Blast chiller, or ice bath and cooling paddle; shallow covered containers; labels.
+Mise en place
+Check delivery date, smell and temperature of bones; reject doubtful product.
+Saw or chop large bones to about 8–10 cm using trained staff and approved equipment.
+Wash and cut vegetables on boards separate from raw meat.
+Tie the sachet; prepare cooling equipment and labels before cooking starts.
+Preparing bones: rinse or blanch
+For a clean white stock, cover the bones with cold water, bring to the boil, drain and rinse away the scum, then restart with fresh cold water. Some chefs skip this and skim carefully instead to keep more flavour; choose one method and standardise it. Do not rinse raw poultry under a running tap: splashing spreads bacteria. Blanching avoids that risk.
+Roasting for brown stock
+Spread dry bones in one layer; roast at 210–220°C until deep golden brown, typically 40–60 minutes, turning once.
+Roast or pan-brown the mirepoix separately; add tomato paste late and cook until brick red.
+Pour off fat, then deglaze the tray with water and add the dissolved fond to the pot. Never add blackened residue.
+05 · Master method, skimming, straining and degreasing
+Load bones into the pot and cover with cold water by about 5 cm.
+Heat gradually to a simmer. Skim the grey foam, especially in the first 30–45 minutes.
+Keep bones submerged; add hot water only if needed. Do not stir.
+Add mirepoix and sachet at the planned time so they finish with the stock.
+Taste, then ladle or drain gently through a chinois lined with muslin. Do not press the solids.
+Degrease: skim hot with a ladle, or chill and lift off the solid fat.
+Cool immediately by the approved two-stage procedure, label and store.
+Chef tips: Start the chill-down plan before the stock is ready. Draw from the tap instead of lifting a heavy hot pot. Keep a tasting spoon record at the same dilution and salt level so batches can be compared fairly.
+06 · Cooling, storage, reheating and HACCP
+Stock is a moist, protein-containing, low-acid food that supports bacterial growth. Simmering does not destroy all spores; Clostridium perfringens and Bacillus cereus can grow if cooling is slow. Law differs by country: the two published examples below are not universal limits.
+Stage
+US FDA Food Code 2022
+Dubai Municipality Food Code 2013
+Cooling, first stage
+57°C to 21°C within 2 h
+60°C to 20°C or less within 2 h
+Cooling, total
+To 5°C or less within 6 h total
+Then to 5°C or less within a further 4 h
+Reheating for hot holding
+At least 74°C for 15 s, within 2 h
+Above 75°C, within 1 h
+Hot holding
+57°C or above
+At least 60°C
+The Dubai figures come from the 2013 edition. Confirm the current edition with the authority. In Egypt, follow National Food Safety Authority requirements and your approved HACCP plan.
+Rapid cooling method
+Strain into shallow pans, or stand the closed tap-drained pot in an ice bath and stir with a clean cooling paddle.
+Move to the blast chiller. Cover once cold, or cover loosely during chilling while protected from contamination.
+Record time and temperature at start, at the first limit and at the final limit.
+Corrective action: if a limit is missed, follow the HACCP plan (normally discard) and record the cause.
+Shelf life
+A cautious kitchen recommendation is up to 3 days at 5°C or below (fish and shellfish stock: 1–2 days) and frozen at −18°C for up to 3 months for quality. This is a recommendation, not a legal allowance: use the shorter of your validated shelf life and local rules. For reference, the FDA Food Code limits date-marked ready-to-eat food held at 5°C to 7 days; that is a ceiling in its scope, not a quality target.
+Allergens
+Fish and crustacean stocks are major allergens. Celery is a declarable allergen in the EU and UK. Egg whites used in consommé must be declared even though the raft is removed. Keep separate, labelled equipment or a validated cleaning step, and never substitute a fish stock into another dish without telling service.
+07 · Yield, reduction, production and costing
+Yield % = usable litres ÷ starting water litres × 100. Example: 7 L strained from 10 L water is 70%. Bones retain water and the pot evaporates, so record both.
+Reduction factor = starting volume ÷ final volume. Reducing 4 L to 1 L is a factor of 4; anything non-volatile, including salt, is about four times as concentrated.
+Costing considerations
+Worked example with illustrative prices: bones 5 kg at 40 per kg = 200; vegetables and aromatics = 45; energy and labour are recorded separately if your costing policy includes them. Ingredient cost 245 ÷ 8 L yield = 30.63 per litre. A 100 ml portion of sauce base costs 3.06. Each recipe below has price fields that calculate this with your own prices.
+Production planning
+Forecast litres from portions: portions × millilitres per portion, plus reduction loss and an agreed safety margin.
+Schedule long stocks when a chef is present and the cooling equipment will be free.
+Freeze in labelled portions sized to one production use.
+08 · Quality standards, sensory evaluation and troubleshooting
+Attribute
+Standard
+How to check
+Aroma
+Clean, typical of the main ingredient
+Smell hot from a spoon or cup
+Appearance
+Clear or lightly translucent; correct colour; no fat pools
+White cup against a white background
+Flavour
+Full, no sour, burnt or bitter note
+Season a 50 ml sample with a fixed pinch of salt
+Body
+Light cling on the lips; meat stocks gel softly when cold
+Chill 30 ml in a cup
+Problem
+Likely cause
+Correction now
+Prevention
+Cloudy
+Boiling, stirring, poor skimming
+Strain cold; clarify if a clear result is needed
+Cold start, gentle simmer
+Weak flavour
+Too much water or too short
+Reduce after straining
+Weigh bones and water
+No body
+Few collagen-rich parts
+Reduce gently
+Add feet or joints
+Bitter
+Burnt bones or paste; overcooked vegetables
+Usually cannot be fixed; do not reduce
+Control roasting; time the mirepoix
+Greasy
+Fat not removed
+Chill and lift fat
+Trim and skim
+Sour smell
+Spoilage or slow cooling
+Discard. Do not reboil.
+Rapid cooling and date labels
+Production and service applications
+White stock: velouté, risotto and pilaf, soups. Brown stock: jus, braises, demi-glace. Fumet: fish velouté and poaching. Vegetable stock: vegan soups and grains. Shellfish stock: bisque and seafood sauces. Consommé: banquet first course, poured over garnish at the table.
+09 · Consommé clarification
+A clarification mixture of lean minced meat (or fish, or vegetables), egg white, finely chopped mirepoix and an acid ingredient is mixed well, rested cold and whisked into cold stock. As the temperature rises, the proteins coagulate, trap suspended particles and float as a raft. The meat also restores flavour.
+Stir gently and continuously while heating so nothing catches, until about 45–50°C.
+Stop stirring. Let the raft form, then make a small vent with a ladle.
+Simmer very gently and baste the raft through the vent.
+Drain from the tap or ladle through the vent into muslin. Do not break the raft.
+Blot surface fat with kitchen paper, then season.
+Broken raft rescue: strain, chill the liquid rapidly to cold, whisk in fresh cold egg white and repeat gently. The quality standard is a clear liquid through which the pattern on the bowl is sharply visible.
+Standardized recipes
+Quantities are net of trimming. Yields are estimates until you test them on your own equipment. Price fields are not saved.
+STK-001
+White Chicken Stock
+Recipe codeSTK-001
+CategoryWhite stock
+Portions8
+Portion size1000 ml
+Preparation30 min
+Cooking4 h 00 min
+Total, excluding cooling4 h 30 min
+Expected yield: 8000 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Chicken carcasses, necks and feet
+5000 g
+Trimmed; blanched and drained
+—
+Cold water
+10000 ml
+Potable
+—
+Onion
+500 g
+2–3 cm
+—
+Carrot
+250 g
+2–3 cm
+—
+Celery
+250 g
+2–3 cm
+—
+Leek
+200 g
+Split, washed
+—
+Parsley stems
+30 g
+Washed
+—
+Fresh thyme
+5 g
+Tied
+—
+Bay leaf
+1 g
+Whole
+—
+Black peppercorns
+5 g
+Lightly cracked
+—
+Ingredients priced: 0 / 10 · Total cost: — · Cost per litre: —
+Method
+Blanch bones: cover with cold water, boil, drain, rinse the pot and bones.
+Add the measured cold water and bring slowly to a simmer (85–95°C); skim.
+Simmer 3 hours.
+Add vegetables and sachet; simmer 45–60 minutes.
+Strain without pressing, degrease and cool at once.
+Equipment
+Stockpot, skimmer, ladle, chinois, muslin, probe, scale, cooling containers
+Mise en place
+Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and labels.
+Temperatures
+Simmer 85–95°C
+Critical control points
+CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+Texture
+Light body; soft gel when cold
+Appearance
+Pale gold, clear
+Flavour profile
+Clean chicken, gentle vegetable sweetness
+Plating
+Base preparation; not plated on its own.
+Storage
+Cool rapidly; label; up to 3 days at ≤5°C or 3 months at −18°C (kitchen recommendation; local rules prevail).
+Allergens
+Celery
+Common mistakes
+Boiling hard; adding vegetables at the start of a long cook.
+Chef's notes
+Feet add gelatin. For brown chicken stock, roast the raw carcasses at 210–220°C and follow the brown method without blanching.
+Print this recipe
+STK-002
+White Veal Stock
+Recipe codeSTK-002
+CategoryWhite stock
+Portions7
+Portion size1000 ml
+Preparation40 min
+Cooking7 h 00 min
+Total, excluding cooling7 h 40 min
+Expected yield: 7500 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Veal bones, joints included
+5000 g
+8–10 cm; blanched
+—
+Cold water
+10000 ml
+Potable
+—
+Onion
+500 g
+4 cm
+—
+Carrot
+250 g
+4 cm
+—
+Celery
+250 g
+4 cm
+—
+Parsley stems
+30 g
+Washed
+—
+Fresh thyme
+5 g
+Tied
+—
+Bay leaf
+1 g
+Whole
+—
+Black peppercorns
+5 g
+Lightly cracked
+—
+Ingredients priced: 0 / 9 · Total cost: — · Cost per litre: —
+Method
+Blanch, drain and rinse the bones.
+Cover with the measured cold water; heat slowly to a simmer; skim.
+Simmer 5–6 hours, keeping bones covered.
+Add mirepoix and sachet for the final 60–90 minutes.
+Strain, degrease and cool at once.
+Equipment
+Stockpot, skimmer, ladle, chinois, muslin, probe, scale, cooling containers
+Mise en place
+Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and labels.
+Temperatures
+Simmer 85–95°C
+Critical control points
+CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+Texture
+Rich body; gels well
+Appearance
+Ivory, clear
+Flavour profile
+Neutral, rounded
+Plating
+Base preparation; not plated on its own.
+Storage
+Cool rapidly; label; up to 3 days at ≤5°C or 3 months at −18°C (kitchen recommendation; local rules prevail).
+Allergens
+Celery
+Common mistakes
+Too little water cover; skipping early skimming.
+Chef's notes
+A neutral base that lets sauce flavours lead. Bones may be used again for remouillage.
+Print this recipe
+STK-003
+Brown Beef or Veal Stock
+Recipe codeSTK-003
+CategoryBrown stock
+Portions7
+Portion size1000 ml
+Preparation45 min
+Cooking9 h 00 min
+Total, excluding cooling9 h 45 min
+Expected yield: 7000 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Beef or veal bones
+5000 g
+8–10 cm, dry
+—
+Cold water
+11000 ml
+Potable
+—
+Onion
+500 g
+4 cm
+—
+Carrot
+250 g
+4 cm
+—
+Celery
+250 g
+4 cm
+—
+Tomato paste
+200 g
+—
+—
+Neutral oil
+50 ml
+For mirepoix
+—
+Parsley stems
+30 g
+Washed
+—
+Fresh thyme
+5 g
+Tied
+—
+Bay leaf
+1 g
+Whole
+—
+Black peppercorns
+5 g
+Lightly cracked
+—
+Ingredients priced: 0 / 11 · Total cost: — · Cost per litre: —
+Method
+Roast bones at 220°C for 45–60 minutes, turning once, until deep brown.
+Transfer to the pot; add cold water; heat slowly to a simmer and skim.
+Deglaze the tray with some measured water and add to the pot.
+Simmer 6–7 hours.
+Brown mirepoix in oil; add tomato paste and cook to brick red; add with sachet for the final 2 hours.
+Strain, degrease and cool at once.
+Equipment
+Stockpot, skimmer, ladle, chinois, muslin, probe, scale, cooling containers
+Mise en place
+Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and labels.
+Temperatures
+Oven 220°C; simmer 85–95°C
+Critical control points
+CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+Texture
+Full body
+Appearance
+Deep amber-brown, not black
+Flavour profile
+Roasted, savoury, no bitterness
+Plating
+Base preparation; not plated on its own.
+Storage
+Cool rapidly; label; up to 3 days at ≤5°C or 3 months at −18°C (kitchen recommendation; local rules prevail).
+Allergens
+Celery
+Common mistakes
+Scorched tray residue or tomato paste.
+Chef's notes
+For veal jus, use veal bones only and include browned trim near the end.
+Print this recipe
+STK-004
+Fish Fumet
+Recipe codeSTK-004
+CategoryFish stock
+Portions8
+Portion size500 ml
+Preparation30 min
+Cooking35 min
+Total, excluding cooling1 h 05 min
+Expected yield: 4000 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Bones and heads of lean white fish
+2500 g
+Gills and blood removed; soaked briefly in iced water, drained
+—
+Cold water
+4500 ml
+Potable
+—
+Onion
+200 g
+Thin slices
+—
+Leek, white part
+150 g
+Thin slices
+—
+Fennel
+100 g
+Thin slices
+—
+Celery
+100 g
+Thin slices
+—
+Mushroom trim
+100 g
+Clean
+—
+Butter
+30 g
+—
+—
+Lemon juice
+30 ml
+Strained
+—
+Parsley stems
+20 g
+—
+—
+White peppercorns
+3 g
+Cracked
+—
+Ingredients priced: 0 / 11 · Total cost: — · Cost per litre: —
+Method
+Sweat vegetables in butter without colour, about 5 minutes.
+Add bones, cover and sweat 2–3 minutes until just opaque.
+Add cold water, lemon juice and aromatics; bring to a simmer; skim.
+Simmer 20–25 minutes only.
+Rest 10 minutes, ladle through muslin, cool immediately.
+Equipment
+Stockpot, skimmer, ladle, chinois, muslin, probe, scale, cooling containers
+Mise en place
+Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and labels.
+Temperatures
+Simmer 85–95°C
+Critical control points
+CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+Texture
+Light, slightly gelatinous
+Appearance
+Nearly colourless
+Flavour profile
+Fresh sea aroma, delicate
+Plating
+Base preparation; not plated on its own.
+Storage
+Cool rapidly; 1–2 days at ≤5°C or frozen up to 3 months.
+Allergens
+Fish, milk, celery
+Common mistakes
+Using oily fish; boiling; cooking for hours.
+Chef's notes
+Make close to use. Store 1–2 days at ≤5°C, not 3. Replace butter with oil for a dairy-free version.
+Print this recipe
+STK-005
+Vegetable Stock
+Recipe codeSTK-005
+CategoryVegetable stock
+Portions8
+Portion size500 ml
+Preparation25 min
+Cooking50 min
+Total, excluding cooling1 h 15 min
+Expected yield: 4000 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Cold water
+5000 ml
+Potable
+—
+Onion
+600 g
+1–2 cm
+—
+Carrot
+400 g
+1–2 cm
+—
+Celery
+300 g
+1–2 cm
+—
+Leek
+400 g
+Sliced
+—
+Fennel
+200 g
+Sliced
+—
+Mushrooms
+200 g
+Sliced
+—
+Tomato
+200 g
+Chopped
+—
+Garlic
+20 g
+Crushed
+—
+Olive or neutral oil
+30 ml
+—
+—
+Parsley stems
+30 g
+Washed
+—
+Fresh thyme
+5 g
+Tied
+—
+Bay leaf
+1 g
+Whole
+—
+Black peppercorns
+5 g
+Lightly cracked
+—
+Ingredients priced: 0 / 14 · Total cost: — · Cost per litre: —
+Method
+Sweat vegetables in oil 8 minutes without colour.
+Add cold water and sachet; bring to a simmer.
+Simmer 30–40 minutes.
+Infuse off heat 10 minutes, strain and cool.
+Equipment
+Stockpot, skimmer, ladle, chinois, muslin, probe, scale, cooling containers
+Mise en place
+Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and labels.
+Temperatures
+Simmer 85–95°C
+Critical control points
+CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+Texture
+Light; no gelatin
+Appearance
+Light amber
+Flavour profile
+Sweet, herbal, savoury
+Plating
+Base preparation; not plated on its own.
+Storage
+Cool rapidly; label; up to 3 days at ≤5°C or 3 months at −18°C (kitchen recommendation; local rules prevail).
+Allergens
+Celery
+Common mistakes
+Cabbage family or starchy potato; long cooking.
+Chef's notes
+Suitable for vegan menus. Dried mushroom or kombu add depth; validate iodine-sensitive or allergen requirements first.
+Print this recipe
+STK-006
+Shellfish Stock
+Recipe codeSTK-006
+CategoryShellfish stock
+Portions6
+Portion size500 ml
+Preparation30 min
+Cooking1 h 00 min
+Total, excluding cooling1 h 30 min
+Expected yield: 3000 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Shrimp, lobster or crab shells
+2000 g
+Fresh; crushed; no sand or gills
+—
+Cold water
+4000 ml
+Potable
+—
+Olive or neutral oil
+60 ml
+—
+—
+Onion
+300 g
+1–2 cm
+—
+Carrot
+150 g
+1–2 cm
+—
+Celery
+150 g
+1–2 cm
+—
+Fennel
+100 g
+Diced
+—
+Tomato paste
+80 g
+—
+—
+Fresh tomato
+300 g
+Chopped
+—
+Parsley stems
+30 g
+Washed
+—
+Fresh thyme
+5 g
+Tied
+—
+Bay leaf
+1 g
+Whole
+—
+Black peppercorns
+5 g
+Lightly cracked
+—
+Ingredients priced: 0 / 13 · Total cost: — · Cost per litre: —
+Method
+Sear shells in hot oil, or roast at 200°C for 15 minutes, until red and fragrant.
+Add mirepoix and fennel; cook 5 minutes; add paste and cook 2 minutes.
+Add tomato, cold water and sachet; simmer and skim.
+Simmer 35–45 minutes.
+Strain through a fine chinois; cool immediately.
+Equipment
+Stockpot, skimmer, ladle, chinois, muslin, probe, scale, cooling containers
+Mise en place
+Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and labels.
+Temperatures
+Simmer 85–95°C
+Critical control points
+CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+Texture
+Light to medium
+Appearance
+Orange-red
+Flavour profile
+Sweet shellfish, roasted notes
+Plating
+Base preparation; not plated on its own.
+Storage
+Cool rapidly; 1–2 days at ≤5°C or frozen up to 3 months.
+Allergens
+Crustaceans, celery
+Common mistakes
+Burning shells; using stale shells with ammonia smell.
+Chef's notes
+This is the base for bisque. Keep equipment segregated or validated-clean.
+Print this recipe
+STK-007
+Chicken Broth (to serve)
+Recipe codeSTK-007
+CategoryBroth
+Portions20
+Portion size200 ml
+Preparation30 min
+Cooking2 h 30 min
+Total, excluding cooling3 h 00 min
+Expected yield: 4000 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Whole chicken, or legs and thighs
+2500 g
+Cleaned and trimmed
+—
+Cold water
+5500 ml
+Potable
+—
+Onion
+300 g
+3 cm
+—
+Carrot
+200 g
+3 cm
+—
+Celery
+150 g
+3 cm
+—
+Parsley stems
+30 g
+Washed
+—
+Fresh thyme
+5 g
+Tied
+—
+Bay leaf
+1 g
+Whole
+—
+Black peppercorns
+5 g
+Lightly cracked
+—
+Fine salt
+30 g
+Add gradually to taste
+—
+Ingredients priced: 0 / 10 · Total cost: — · Cost per litre: —
+Method
+Cover chicken with cold water; heat slowly; skim.
+Simmer 45 minutes; add vegetables and sachet.
+Remove chicken when fully cooked (verify core temperature to local standard); cool meat rapidly for another use.
+Return bones; simmer to 2½ hours total.
+Strain, degrease, season; serve hot or cool at once.
+Equipment
+Stockpot, skimmer, ladle, chinois, muslin, probe, scale, cooling containers
+Mise en place
+Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and labels.
+Temperatures
+Simmer 85–95°C; chicken core per local code (FDA: 74°C)
+Critical control points
+CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+Texture
+Light, silky
+Appearance
+Golden, clear
+Flavour profile
+Seasoned, full chicken
+Plating
+Warm cup; 200 ml with a small garnish and fresh herbs.
+Storage
+Cool rapidly; label; up to 3 days at ≤5°C or 3 months at −18°C (kitchen recommendation; local rules prevail).
+Allergens
+Celery
+Common mistakes
+Leaving cooked meat in the pot for hours; salting heavily early.
+Chef's notes
+Yields 20 portions of 200 ml. Plate with a separately cooked garnish to keep the liquid clear.
+Print this recipe
+STK-008
+Classic Beef Consommé
+Recipe codeSTK-008
+CategoryConsommé
+Portions20
+Portion size150 ml
+Preparation45 min
+Cooking1 h 45 min
+Total, excluding cooling2 h 30 min
+Expected yield: 3000 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Cold degreased beef or brown stock
+4000 ml
+Below 5°C
+—
+Lean beef, minced
+750 g
+Kept at ≤5°C
+—
+Pasteurised egg white
+200 g
+—
+—
+Onion
+100 g
+Fine dice; half may be charred
+—
+Carrot
+75 g
+Fine dice
+—
+Celery
+75 g
+Fine dice
+—
+Leek
+50 g
+Fine slices
+—
+Tomato
+150 g
+Crushed
+—
+Parsley stems
+15 g
+Chopped
+—
+Black peppercorns
+3 g
+Cracked
+—
+Fine salt
+20 g
+Adjust at the end
+—
+Ingredients priced: 0 / 11 · Total cost: — · Cost per litre: —
+Method
+Mix meat, egg white, vegetables and aromatics; rest covered at ≤5°C for 30 minutes.
+Whisk into cold stock in the pot.
+Heat, stirring gently, to 45–50°C; then stop.
+Let the raft form; make a vent; simmer very gently 60–75 minutes, basting.
+Drain through muslin, blot fat, season.
+Equipment
+Stockpot, skimmer, ladle, chinois, muslin, probe, scale, cooling containers
+Mise en place
+Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and labels.
+Temperatures
+Very gentle simmer, about 85–95°C
+Critical control points
+CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+Texture
+Light yet full
+Appearance
+Brilliant amber, completely clear
+Flavour profile
+Concentrated beef
+Plating
+Arrange garnish in a warm bowl; pour 150 ml consommé at the table, above 60°C or your hot-holding limit.
+Storage
+Cool rapidly; label; up to 3 days at ≤5°C or 3 months at −18°C (kitchen recommendation; local rules prevail).
+Allergens
+Egg, celery
+Common mistakes
+Warm stock at the start; stirring after the raft forms; boiling.
+Chef's notes
+20 portions of 150 ml. Discard the used raft; do not repurpose it for service without a validated procedure.
+Print this recipe
+Knowledge assessment
+1. Why start a stock with cold water?
+To shorten cooking
+To allow gradual extraction and let proteins gather as skimmable scum
+To add salt
+Answer: To allow gradual extraction and let proteins gather as skimmable scum. Gradual heating supports a clearer result.
+2. A chilled chicken stock does not gel at all. The best prevention next time?
+Add collagen-rich feet or joints and check the water ratio
+Boil harder
+Add more carrot
+Answer: Add collagen-rich feet or joints and check the water ratio. Body comes mainly from gelatin and concentration.
+3. Usual simmering time for fish fumet?
+4 hours
+20–30 minutes
+8 hours
+Answer: 20–30 minutes. Long cooking damages its delicate flavour.
+4. Under the FDA Food Code, the first cooling stage is:
+57°C to 21°C within 2 hours
+57°C to 5°C within 8 hours
+Any time if reboiled
+Answer: 57°C to 21°C within 2 hours. Your local code and HACCP plan govern your kitchen.
+5. When do you stop stirring a consommé?
+Never
+As the raft begins to set, about 45–50°C
+After boiling 10 minutes
+Answer: As the raft begins to set, about 45–50°C. Stirring later breaks the raft.
+6. 4 L reduced to 1 L. What happens to salt concentration?
+Unchanged
+About four times higher
+Halved
+Answer: About four times higher. Water leaves; salt stays.
+7. A stored stock smells sour. You should:
+Reboil and use
+Add lemon
+Discard and investigate cooling and dating
+Answer: Discard and investigate cooling and dating. Reboiling does not make spoiled or toxin-affected food safe.
+8. 7 L strained from 10 L starting water is a yield of:
+30%
+70%
+143%
+Answer: 70%. 7 ÷ 10 × 100.
+Check answers
+Reset
+Practical assessment checklist
+Bones checked for smell, temperature and source
+Weights and water measured against the recipe
+Gentle simmer maintained and skimmed
+Strained without pressing and degreased
+Two-stage cooling recorded
+Label shows name, date, time, use-by and allergens
+Yield, cost per litre and sensory result recorded
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+U.S. Food and Drug Administration. Food Code 2022, §§3-403.11, 3-501.14, 3-501.16, 3-501.17. https://www.fda.gov/media/164194/download
+Dubai Municipality. Food Code (2013 edition), sections 3.2.10, 3.2.11, 3.2.13. https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+FAO/WHO Codex Alimentarius. General Principles of Food Hygiene, CXC 1-1969. https://openknowledge.fao.org/handle/20.500.14283/cc6125en
+World Health Organization. Five Keys to Safer Food Manual. https://www.who.int/publications/i/item/9789241594639
+McGee, H. (2004). On Food and Cooking: The Science and Lore of the Kitchen. Scribner.
+The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+Gisslen, W. Professional Cooking, 10th ed. Wiley.
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: text = 1
+aria-label: Price per kg or L: Chicken carcasses, necks and feet
+value: text = 
+aria-label: Price per kg or L: Cold water
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Carrot
+value: text = 
+aria-label: Price per kg or L: Celery
+value: text = 
+aria-label: Price per kg or L: Leek
+value: text = 
+aria-label: Price per kg or L: Parsley stems
+value: text = 
+aria-label: Price per kg or L: Fresh thyme
+value: text = 
+aria-label: Price per kg or L: Bay leaf
+value: text = 
+aria-label: Price per kg or L: Black peppercorns
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Veal bones, joints included
+value: text = 
+aria-label: Price per kg or L: Cold water
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Carrot
+value: text = 
+aria-label: Price per kg or L: Celery
+value: text = 
+aria-label: Price per kg or L: Parsley stems
+value: text = 
+aria-label: Price per kg or L: Fresh thyme
+value: text = 
+aria-label: Price per kg or L: Bay leaf
+value: text = 
+aria-label: Price per kg or L: Black peppercorns
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Beef or veal bones
+value: text = 
+aria-label: Price per kg or L: Cold water
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Carrot
+value: text = 
+aria-label: Price per kg or L: Celery
+value: text = 
+aria-label: Price per kg or L: Tomato paste
+value: text = 
+aria-label: Price per kg or L: Neutral oil
+value: text = 
+aria-label: Price per kg or L: Parsley stems
+value: text = 
+aria-label: Price per kg or L: Fresh thyme
+value: text = 
+aria-label: Price per kg or L: Bay leaf
+value: text = 
+aria-label: Price per kg or L: Black peppercorns
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Bones and heads of lean white fish
+value: text = 
+aria-label: Price per kg or L: Cold water
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Leek, white part
+value: text = 
+aria-label: Price per kg or L: Fennel
+value: text = 
+aria-label: Price per kg or L: Celery
+value: text = 
+aria-label: Price per kg or L: Mushroom trim
+value: text = 
+aria-label: Price per kg or L: Butter
+value: text = 
+aria-label: Price per kg or L: Lemon juice
+value: text = 
+aria-label: Price per kg or L: Parsley stems
+value: text = 
+aria-label: Price per kg or L: White peppercorns
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Cold water
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Carrot
+value: text = 
+aria-label: Price per kg or L: Celery
+value: text = 
+aria-label: Price per kg or L: Leek
+value: text = 
+aria-label: Price per kg or L: Fennel
+value: text = 
+aria-label: Price per kg or L: Mushrooms
+value: text = 
+aria-label: Price per kg or L: Tomato
+value: text = 
+aria-label: Price per kg or L: Garlic
+value: text = 
+aria-label: Price per kg or L: Olive or neutral oil
+value: text = 
+aria-label: Price per kg or L: Parsley stems
+value: text = 
+aria-label: Price per kg or L: Fresh thyme
+value: text = 
+aria-label: Price per kg or L: Bay leaf
+value: text = 
+aria-label: Price per kg or L: Black peppercorns
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Shrimp, lobster or crab shells
+value: text = 
+aria-label: Price per kg or L: Cold water
+value: text = 
+aria-label: Price per kg or L: Olive or neutral oil
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Carrot
+value: text = 
+aria-label: Price per kg or L: Celery
+value: text = 
+aria-label: Price per kg or L: Fennel
+value: text = 
+aria-label: Price per kg or L: Tomato paste
+value: text = 
+aria-label: Price per kg or L: Fresh tomato
+value: text = 
+aria-label: Price per kg or L: Parsley stems
+value: text = 
+aria-label: Price per kg or L: Fresh thyme
+value: text = 
+aria-label: Price per kg or L: Bay leaf
+value: text = 
+aria-label: Price per kg or L: Black peppercorns
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Whole chicken, or legs and thighs
+value: text = 
+aria-label: Price per kg or L: Cold water
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Carrot
+value: text = 
+aria-label: Price per kg or L: Celery
+value: text = 
+aria-label: Price per kg or L: Parsley stems
+value: text = 
+aria-label: Price per kg or L: Fresh thyme
+value: text = 
+aria-label: Price per kg or L: Bay leaf
+value: text = 
+aria-label: Price per kg or L: Black peppercorns
+value: text = 
+aria-label: Price per kg or L: Fine salt
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Cold degreased beef or brown stock
+value: text = 
+aria-label: Price per kg or L: Lean beef, minced
+value: text = 
+aria-label: Price per kg or L: Pasteurised egg white
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Carrot
+value: text = 
+aria-label: Price per kg or L: Celery
+value: text = 
+aria-label: Price per kg or L: Leek
+value: text = 
+aria-label: Price per kg or L: Tomato
+value: text = 
+aria-label: Price per kg or L: Parsley stems
+value: text = 
+aria-label: Price per kg or L: Black peppercorns
+value: text = 
+aria-label: Price per kg or L: Fine salt
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#definitions
+#ingredients
+#science
+#equipment
+#method
+#safety
+#yield
+#quality
+#consomme
+#recipes
+#assessment
+#references
+https://www.fda.gov/media/164194/download
+https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+https://openknowledge.fao.org/handle/20.500.14283/cc6125en
+https://www.who.int/publications/i/item/9789241594639
+https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+#main
+--- anchors
+langBtn
+main
+definitions
+ingredients
+science
+equipment
+method
+safety
+yield
+quality
+consomme
+recipes
+stk-001
+stk-002
+stk-003
+stk-004
+stk-005
+stk-006
+stk-007
+stk-008
+assessment
+quiz
+score
+references

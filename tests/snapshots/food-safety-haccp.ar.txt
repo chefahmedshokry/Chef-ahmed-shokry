@@ -1,0 +1,781 @@
+=== head
+سلامة الغذاء والهاسب والنظافة | الشيف أحمد شكري
+Bilingual professional food safety and HACCP guide with temperature references, allergen management and editable logs.
+lang=ar dir=rtl
+=== page
+انتقل إلى المحتوى
+CHEF AHMED SHOKRYموسوعة المعرفة الدولية في فنون الطهي
+الرئيسيةكل الأقسامالحاسباتالبحث
+English
+الرئيسية / فهرس الموسوعة / سلامة الغذاء
+القسم 14
+سلامة الغذاء والهاسب والنظافة
+المخاطر والنظافة وضبط الحرارة والهاسب في المطابخ الاحترافية. الحدود القانونية تختلف بين الدول.
+01 · أسس سلامة الغذاء وأنواع المخاطر
+02 · ميكروبيولوجيا الغذاء والأمراض المنقولة بالغذاء
+03 · المخاطر الكيميائية والفيزيائية
+04 · إدارة مسببات الحساسية
+05 · النظافة الشخصية وغسل اليدين والإبلاغ عن المرض
+06 · ضوابط الاستلام والتخزين
+07 · التلوث المتبادل والتنظيف والتطهير
+08 · مكافحة الآفات
+09 · ضبط الحرارة: الطهي والتبريد وإعادة التسخين والحفظ
+10 · الهاسب: المبادئ وخطة تطبيقية
+11 · التوثيق والتتبع وسحب المنتجات والتفتيش
+12 · الأخطاء الشائعة والإجراءات التصحيحية
+13 · نماذج قابلة للتعديل
+14 · تقييم المعرفة
+15 · المراجع
+01 · أسس سلامة الغذاء وأنواع المخاطر
+سلامة الغذاء هي ضمان ألا يضر الغذاء المستهلك عند تحضيره وتناوله بالطريقة المقصودة. وصحة الغذاء هي الظروف والممارسات التي تحقق ذلك. والخطر Hazard عامل في الغذاء يمكن أن يسبب ضررًا، أما درجة المخاطرة Risk فهي احتمال حدوث الضرر وشدته.
+الخطر
+أمثلة
+الضوابط الرئيسية
+بيولوجي
+بكتيريا وفيروسات وطفيليات وسموم ميكروبية
+الزمن والحرارة والنظافة والمصادر الآمنة
+كيميائي
+مواد التنظيف وبقايا المبيدات والسموم الطبيعية والإضافات الزائدة
+موردون معتمدون وتخزين منفصل معلّم وجرعات مقاسة
+فيزيائي
+زجاج ومعدن وبلاستيك وشظايا عظام وحصى وشعر
+الصيانة والغربلة وسياسة الزجاج والشفرات والفحص
+مسببات الحساسية
+حليب أو بيض أو مكسرات أو سمسم وغيرها دون إعلان
+المصفوفة والفصل والتواصل الدقيق
+المفاتيح الخمسة لمنظمة الصحة العالمية: حافظ على النظافة؛ افصل النيئ عن المطهو؛ اطهُ جيدًا؛ احفظ الطعام عند حرارة آمنة؛ استخدم ماءً وخامات آمنة. استخدمها في الإيجاز اليومي، لكن المطبخ التجاري يحتاج أيضًا إلى نظام موثق.
+02 · ميكروبيولوجيا الغذاء والأمراض المنقولة بالغذاء
+تتكاثر البكتيريا في الغذاء، أما الفيروسات والطفيليات فلا تتكاثر فيه لكنه ينقلها. ويعتمد نمو البكتيريا على الغذاء والحموضة والزمن والحرارة والأكسجين والرطوبة، وأكثر ما يتحكم فيه المطبخ مباشرة هو الزمن والحرارة. والغذاء الذي يبدو سليمًا في الشكل والرائحة قد يسبب المرض.
+الكائن
+مصادره المعتادة في المطبخ
+الضابط الأساسي
+<i>Salmonella</i>
+الدواجن والبيض واللحوم والخضراوات والعاملون المرضى
+الطهي ومنع التلوث المتبادل
+<i>Campylobacter</i>
+الدواجن النيئة والحليب غير المبستر
+عدم غسل الدواجن النيئة وتمام الطهي
+STEC <i>(E. coli)</i>
+اللحم البقري المفروم والخضراوات النيئة
+طهي المفروم تمامًا وغسل الخضراوات
+<i>Listeria monocytogenes</i>
+الأغذية المبردة الجاهزة والجبن الطري والسمك المدخن
+ينمو في الثلاجة: قلّل الصلاحية ونظف المصارف وآلات التقطيع
+<i>Clostridium perfringens</i>
+الكميات الكبيرة من اليخنات والصلصات واللحوم
+تبريد سريع وإعادة تسخين جيدة
+<i>Bacillus cereus</i>
+الأرز المطهو والمكرونة والنشويات
+حفظ ساخن أو تبريد سريع؛ السم قد يقاوم إعادة التسخين
+<i>Staphylococcus aureus</i>
+اليدان والأنف وجروح الجلد
+غسل اليدين وتغطية الجروح وتقليل اللمس
+<i>Clostridium botulinum</i>
+التعليب الخاطئ والثوم في الزيت والتفريغ دون تحقق
+عملية متحقق منها فقط مع التبريد
+نوروفيروس والتهاب الكبد A
+العاملون المرضى والمحار والماء الملوث
+استبعاد المرضى وغسل اليدين ومحار من مصدر معتمد
+الطفيليات (مثل Anisakis)
+السمك النيئ أو قليل الطهي
+التجميد المتحقق منه أو الطهي
+الاستجابة المهنية لشكوى مرضية
+سجّل الشخص وما تناوله ومتى والأعراض ووقت بدئها.
+احتجز المتبقي من الطعام وعلّمه ولا تتلف الدليل.
+أبلغ الإدارة ومسؤول سلامة الغذاء واتبع واجبات الإخطار القانونية.
+راجع السجلات وبلاغات مرض العاملين والموردين. لا تخمّن للضيف ولا تقر بسبب قبل التحقيق.
+03 · المخاطر الكيميائية والفيزيائية
+خزّن الكيماويات أسفل الغذاء وبعيدًا عنه في عبوات أصلية أو معرّفة بوضوح، ولا تستخدم عبوة غذاء لمادة كيميائية أو العكس.
+احتفظ بصحائف بيانات السلامة وخفف فقط حسب تعليمات العبوة.
+السموم الطبيعية: البطاطس الخضراء أو المنبتة، والفاصوليا الحمراء النيئة أو غير تامة الطهي، وبعض الأسماك (الهيستامين وسيجواتيرا)، والفطر البري تحتاج ضوابط خاصة. الطهي لا يقضي على الهيستامين.
+اعتمد قائمة موردين معتمدين للفطر والمأكولات البحرية.
+الضوابط الفيزيائية: أغطية للمصابيح، ومنع الزجاج المكشوف في مناطق التحضير، وعدّ الشفرات، وأدوات سليمة، ونخل الدقيق، ومنع سلك الجلي المعدني، وإجراء مسجل للكسر.
+عند كسر الزجاج: أوقف العمل واعزل المنطقة وأتلف كل طعام مكشوف ونظّف وافحص وسجّل قبل استئناف العمل.
+04 · إدارة مسببات الحساسية
+قد تسبب الحساسية الغذائية تفاعلًا شديدًا وسريعًا من كمية ضئيلة جدًا. والطهي لا يزيل مسببات الحساسية بصورة يُعتمد عليها، ونزع المكوّن الظاهر من الطبق الجاهز لا يجعله آمنًا.
+الاتحاد الأوروبي وبريطانيا: 14 مسببًا
+الولايات المتحدة: 9 رئيسية
+الحبوب المحتوية على الجلوتين، القشريات، البيض، الأسماك، الفول السوداني، الصويا، الحليب، المكسرات، الكرفس، الخردل، السمسم، ثاني أكسيد الكبريت والكبريتيت (أكثر من 10 ملجم/كجم أو لتر)، الترمس، الرخويات
+الحليب، البيض، الأسماك، القشريات، المكسرات، القمح، الفول السوداني، الصويا، السمسم
+تختلف القوائم بين الدول. طبّق القائمة المطلوبة في بلد التشغيل، وسجّل أي مسبب إضافي يبلغ عنه الضيف.
+إجراء الخدمة
+يسجل آخذ الطلب الحساسية ورقم المائدة ويبلغ الشيف المسؤول مباشرة.
+يراجع الشيف الوصفة الحالية والملصقات بما فيها المرق والمعاجين والزيوت واستخدام المقلاة.
+اغسل اليدين واستخدم أدوات منظفة أو مخصصة وحضّر منفصلًا وغطِّ.
+شخص محدد يسلّم الطبق ويؤكده للضيف.
+إن تعذر إعداده بأمان فصرّح بذلك. وعند حدوث تفاعل اتصل بالطوارئ فورًا.
+05 · النظافة الشخصية وغسل اليدين والإبلاغ عن المرض
+غسل اليدين (قانون FDA: 20 ثانية على الأقل)
+اشطف بماء جارٍ دافئ.
+ضع الصابون وافرك اليدين وما بين الأصابع والإبهامين وتحت الأظافر والساعدين المكشوفين 10–15 ثانية.
+اشطف جيدًا.
+جفف بمنديل أحادي الاستخدام أو مجفف معتمد، وتجنب إعادة التلوث من الصنبور والأبواب.
+متى: قبل البدء، وبعد دورة المياه والاستراحة والتدخين والسعال والنفايات والتنظيف ولمس الوجه، وبين العمل على النيئ والجاهز للأكل، وقبل ارتداء قفاز جديد. القفاز لا يغني عن غسل اليدين.
+أبلغ قبل الوردية وأثناءها
+القيء، الإسهال، اليرقان، التهاب الحلق المصحوب بحمى، أو جرح مفتوح ملتهب؛ وتشخيص نوروفيروس أو التهاب الكبد A أو Shigella أو STEC أو حمى التيفود أو Salmonella غير التيفية. يقيّد المدير العامل أو يستبعده وفق القانون المحلي. ومن القواعد الشائعة في القيء والإسهال الابتعاد حتى مرور 24–48 ساعة على الأقل دون أعراض؛ تأكد من القاعدة عندكم.
+زي نظيف وغطاء شعر وأظافر قصيرة نظيفة ودون حلي في اليدين إلا ما يسمح به القانون المحلي.
+غطِّ الجروح بضمادة مقاومة للماء ظاهرة اللون وقفاز.
+تذوق بملعقة نظيفة كل مرة.
+06 · ضوابط الاستلام والتخزين
+عند الاستلام
+استلم في موعد مخطط ومعك المسبار والميزان والمواصفة.
+افحص نظافة السيارة واعتماد المورد والعبوات والتواريخ والملصقات.
+الغذاء المبرد عالي الخطورة: 5°م أو أقل (FDA) ما لم يسمح القانون بغير ذلك للصنف. المجمد يكون صلبًا دون آثار ذوبان.
+ارفض وسجّل السبب وأبلغ المشتريات.
+خزّن المبرد والمجمد أولًا.
+ترتيب غرفة التبريد من الأعلى للأسفل
+الأغذية الجاهزة للأكل والمطهوة
+الخضراوات والفاكهة المغسولة
+السمك والمأكولات البحرية النيئة
+قطع البقري والعجل والضأن النيئة
+اللحم المفروم النيئ
+الدواجن النيئة
+احفظ الخضراوات غير المغسولة منفصلة ومحمية. خزّن الطعام مغطى وملصقًا ومرفوعًا عن الأرض. طبّق FEFO (الأقرب انتهاءً يخرج أولًا) وFIFO.
+07 · التلوث المتبادل والتنظيف والتطهير
+التنظيف يزيل الأوساخ وبقايا الطعام. والتطهير يقلل الميكروبات إلى مستوى آمن. ولا يمكن تطهير سطح متسخ بفاعلية.
+أزل الطعام واكشط البقايا.
+اغسل بالمنظف.
+اشطف.
+طهّر بالتركيز والحرارة وزمن التلامس المذكورة على العبوة وتحقق بشرائط الاختبار.
+اترك ليجف بالهواء واحمِه.
+العنصر
+التكرار
+التحقق
+الألواح والسكاكين والمسبار
+بين المهام وبعد الطعام النيئ
+نظري وشرائط اختبار
+آلة التقطيع والمفرمة
+تفكك بعد استخدام النيئ وعلى فترات محددة وفق القانون (شائعًا كل 4 ساعات عند الاستمرار)
+فحص المشرف وخطة المسحات
+الأرضيات والمصارف
+يوميًا وعند الحاجة
+قائمة الإغلاق
+الشفاطات وغرف التبريد وماكينة الثلج
+حسب المخاطر وتعليمات الشركة
+سجل موقع
+امنع التلوث المتبادل بالفصل المكاني أو الزمني، والترميز اللوني حيث يفيد، وضبط قطع القماش، وعدم وضع المطهو على صينية حملت النيئ.
+08 · مكافحة الآفات
+تقوم الإدارة المتكاملة للآفات على منع الدخول، وإزالة الغذاء والماء والمأوى، والمراقبة، والمعالجة بواسطة شركة مرخصة فقط.
+سد الفتحات واستخدم غالقات الأبواب والشبك.
+افحص التوريدات وأتلف المخزون المصاب.
+غطِّ النفايات وأزلها ونظف تحت المعدات.
+احتفظ بسجل المشاهدات وخريطة المصائد وتقارير الشركة. لا ترش المبيدات حول غذاء مكشوف.
+09 · ضبط الحرارة: الطهي والتبريد وإعادة التسخين والحفظ
+الأرقام التالية من قانون الغذاء الأمريكي FDA 2022. وهي مرجع منشور وليست قانونًا عالميًا. استخدم حدود بلدك وخطة الهاسب المعتمدة.
+الغذاء أو الخطوة
+مرجع FDA
+الدواجن والحشوات والأغذية المحشوة
+74°م لحظيًا
+اللحم والسمك المفروم
+68°م لمدة 17 ثانية
+السمك واللحم السليم؛ البيض المطهو حسب الطلب
+63°م لمدة 15 ثانية
+قطع التحمير الكبيرة
+جدول زمن وحرارة، مثل 62.8°م لمدة 4 دقائق
+أغذية نباتية للحفظ الساخن
+57°م
+غذاء حيواني نيئ مطهو بالميكروويف
+74°م في جميع الأجزاء ثم يترك مغطى دقيقتين
+التبريد
+من 57°م إلى 21°م خلال ساعتين، وإلى 5°م خلال 6 ساعات إجمالًا
+إعادة التسخين للحفظ الساخن
+74°م لمدة 15 ثانية خلال ساعتين
+الحفظ الساخن / البارد
+57°م أو أعلى / 5°م أو أقل
+قتل الطفيليات بالتجميد (سمك يقدم نيئًا أو قليل الطهي)
+−20°م أو أقل لمدة 7 أيام على الأقل (168 ساعة)، أو
+−35°م أو أقل حتى التصلب ثم عند −35°م لمدة 15 ساعة على الأقل، أو
+−35°م أو أقل حتى التصلب ثم عند −20°م أو أقل لمدة 24 ساعة على الأقل.
+يتضمن القانون استثناءات لبعض الأنواع ومتطلبات توثيق. والتجميد لا يقضي على كل البكتيريا.
+معايرة المسبار (نقطة الثلج)
+املأ وعاء بثلج مجروش وأضف ماءً نظيفًا وقلّب.
+اغمر جزء الاستشعار دون لمس الجوانب وانتظر الثبات.
+يجب أن يقرأ 0°م ضمن السماحية في إجرائكم (غالبًا ±1°م). اضبطه أو أوقفه وسجّل.
+10 · الهاسب: المبادئ وخطة تطبيقية
+الهاسب (تحليل المخاطر ونقاط التحكم الحرجة) يحدد المخاطر المهمة ويتحكم فيها عند خطوات محددة. ويقوم على البرامج التمهيدية: اعتماد الموردين والنظافة والتنظيف ومكافحة الآفات والصيانة وضبط الحساسية والتدريب.
+خمس خطوات تمهيدية
+تكوين فريق الهاسب.
+وصف المنتج.
+تحديد الاستخدام المقصود والمستهلكين.
+رسم مخطط التدفق.
+تأكيد المخطط في الموقع.
+المبادئ السبعة
+تحليل المخاطر وتحديد إجراءات التحكم.
+تحديد نقاط التحكم الحرجة.
+وضع حدود حرجة متحقق منها.
+وضع نظام مراقبة.
+وضع الإجراءات التصحيحية.
+التحقق من صلاحية الخطة ووضع إجراءات التحقق.
+إنشاء التوثيق والسجلات.
+مثال تطبيقي: دجاج مطهو ومبرد للولائم
+مثال توضيحي بحدود FDA. الخطة الفعلية تحتاج منتجك ومعداتك وقانون بلدك.
+نقطة التحكم
+الخطر
+الحد الحرج
+المراقبة
+الإجراء التصحيحي
+التحقق
+الطهي
+بقاء الممرضات
+74°C
+قياس أسمك قطعة في كل دفعة
+متابعة الطهي وإعادة القياس
+مراجعة يومية ومعايرة
+التبريد
+إنبات الأبواغ ونموها
+21°م خلال ساعتين و5°م خلال 6 ساعات
+سجل الزمن والحرارة
+قبل ساعتين: أعد التسخين إلى 74°م وابدأ مرة واحدة إن سمحت الخطة، وإلا أتلف
+توقيع المشرف
+إعادة التسخين
+النمو أثناء الحفظ
+74°م خلال ساعتين
+قياس كل دفعة
+تابع إن كان ضمن الوقت وإلا أتلف
+مراجعة السجل
+نقطة التحكم الحرجة خطوة يكون التحكم فيها أساسيًا. ليست كل مهمة مهمة نقطة حرجة؛ فكثير منها تضبطه البرامج التمهيدية.
+11 · التوثيق والتتبع وسحب المنتجات والتفتيش
+تُظهر السجلات ما حدث فعلًا. اكتبها وقت الفحص ووقّعها ولا تملأها بأثر رجعي، واحتفظ بها المدة التي يفرضها القانون.
+التتبع: خطوة للخلف وخطوة للأمام
+احتفظ بالمورد والمنتج ورقم التشغيلة وتاريخ التوريد، وللمنتج المحضر كود الدفعة وتاريخ الإنتاج وأين قُدّم أو أُرسل.
+إجراء السحب
+تحقق من الإشعار وحدد التشغيلات.
+اعزل المخزون والأطباق المصنعة منه وعلّمها «ممنوع الاستخدام».
+أبلغ الإدارة والجهة المختصة عند الوجوب.
+أعد أو أتلف حسب التعليمات وطابق الكميات وسجّل.
+نفّذ سحبًا تجريبيًا دوريًا وقِس زمنه.
+جولة التفتيش
+حرارة غرف التبريد والحفظ الساخن تطابق السجلات.
+كل وعاء ملصق وضمن الصلاحية.
+أحواض غسل اليدين مجهزة وغير معاقة.
+النيئ مفصول عن الجاهز والكيماويات بعيدة.
+لكل ملاحظة مسؤول وموعد وإغلاق.
+الجهة المختصة في مصر هي الهيئة القومية لسلامة الغذاء (المنشأة بالقانون رقم 1 لسنة 2017)، وفي دبي بلدية دبي. راجع متطلباتهما السارية.
+12 · الأخطاء الشائعة والإجراءات التصحيحية
+الموقف
+الإجراء الفوري
+معالجة السبب
+غرفة التبريد 9°م
+افحص حرارة الطعام والمدة وانقله وأتلف حسب الخطة
+الباب والإطار والتحميل وطلب الصيانة وإضافة إنذار
+شوربة 35°م بعد 3 ساعات
+أتلف: تجاوزت حد التبريد الأول
+أوانٍ ضحلة وحمام ثلج وجدولة
+وعاء دون ملصق
+أتلف ما لم تثبت هويته ووقته من السجلات
+ملصقات في كل محطة
+أداة واحدة للنيئ والمطهو
+احتجز المطهو وقيّمه أو أتلفه
+أدوات إضافية وإعادة تدريب
+عامل يتقيأ أثناء العمل
+أعده للمنزل وأتلف المكشوف ونظف بإجراء مضاد للفيروسات
+ثقافة الإبلاغ وحقيبة الانسكاب
+نماذج قابلة للتعديل
+تبقى البيانات في هذه الصفحة فقط ولا تُحفظ. اطبع أو نزّل قبل المغادرة.
+سجل درجات الحرارة
+التاريخ والوقت
+الوحدة أو الغذاء
+القراءة °م
+الحد
+الإجراء
+التوقيع
+أضف سطرًا
+طباعة
+تنزيل CSV
+سجل التبريد
+الغذاء والدفعة
+وقت البدء / °م
+بعد ساعتين: °م
+الوقت النهائي / °م
+الإجراء التصحيحي
+التوقيع
+أضف سطرًا
+طباعة
+تنزيل CSV
+سجل الاستلام
+التاريخ
+المورد
+المنتج والتشغيلة
+الحرارة °م
+قبول / رفض والسبب
+التوقيع
+أضف سطرًا
+طباعة
+تنزيل CSV
+جدول التنظيف
+المنطقة أو العنصر
+التكرار
+المادة والتخفيف
+زمن التلامس
+المنفذ
+المراجع
+أضف سطرًا
+طباعة
+تنزيل CSV
+ورقة عمل الهاسب
+الخطوة
+الخطر
+إجراء التحكم
+الحد الحرج
+المراقبة
+الإجراء التصحيحي
+أضف سطرًا
+طباعة
+تنزيل CSV
+تقييم المعرفة
+1. أي كائن ينمو في حرارة الثلاجة؟
+Listeria monocytogenes
+نوروفيروس
+Anisakis
+الإجابة: Listeria monocytogenes. قلّل صلاحية المبردات ونظف المصارف وآلات التقطيع.
+2. مرجع FDA لطهي الدواجن؟
+63°م
+68°م
+74°م
+الإجابة: 74°م. تحقق من حدك المحلي.
+3. أين توضع الدواجن النيئة في غرفة التبريد؟
+الرف العلوي
+الرف السفلي
+بجوار السلطات
+الإجابة: الرف السفلي. حتى لا تتساقط السوائل على غيرها.
+4. ما الترتيب الصحيح؟
+تطهير ثم غسل
+كشط وغسل وشطف وتطهير وتجفيف بالهواء
+مسح بقماش جاف فقط
+الإجابة: كشط وغسل وشطف وتطهير وتجفيف بالهواء. الأوساخ تعطل المطهر.
+5. ضيف لديه حساسية سمسم والطبق بتتبيلة زيت سمسم. ماذا تفعل؟
+تمسح التتبيلة
+تحضر طبقًا آمنًا جديدًا منفصلًا أو تعتذر بصراحة
+تقلل التتبيلة
+الإجابة: تحضر طبقًا آمنًا جديدًا منفصلًا أو تعتذر بصراحة. الآثار قد تسبب تفاعلًا.
+6. أي مما يلي مبدأ من مبادئ الهاسب؟
+وضع حدود حرجة
+تحديد أسعار القائمة
+جدولة العاملين
+الإجابة: وضع حدود حرجة. هو المبدأ الثالث.
+7. مدة غسل اليدين على الأقل (FDA):
+5 ثوانٍ
+20 ثانية
+دقيقتان
+الإجابة: 20 ثانية. منها 10–15 ثانية فرك قوي.
+8. وصل دجاج مبرد بحرارة 11°م. ماذا تفعل؟
+تستلمه وتبرده سريعًا
+ترفضه وتسجل
+تطهوه فورًا دون تسجيل
+الإجابة: ترفضه وتسجل. تجاوز حد الاستلام.
+تحقق من الإجابات
+إعادة
+قائمة التقييم العملي
+يغسل اليدين بشكل صحيح في المواقف المطلوبة
+يعاير المسبار ويطهره
+يستلم ويرفض التوريد بشكل صحيح
+يرتب غرفة التبريد حسب المخاطر
+يستكمل سجل التبريد على مرحلتين
+ينفذ طلب حساسية من البداية للنهاية
+يذكر نقاط التحكم والحدود والإجراءات التصحيحية لمحطته
+المتدرب: ____________ المقيّم: ____________ التاريخ: ________
+المراجع
+U.S. Food and Drug Administration. Food Code 2022. https://www.fda.gov/media/164194/download
+U.S. Food and Drug Administration. The FASTER Act: Sesame Is the Ninth Major Food Allergen. https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen
+Regulation (EU) No 1169/2011, Annex II (UK retained version). https://www.legislation.gov.uk/eur/2011/1169/annex/II
+FAO/WHO Codex Alimentarius. General Principles of Food Hygiene, CXC 1-1969. https://openknowledge.fao.org/handle/20.500.14283/cc6125en
+World Health Organization. Five Keys to Safer Food Manual. https://www.who.int/publications/i/item/9789241594639
+Egypt. Law No. 1 of 2017 establishing the National Food Safety Authority (UNEP LEAP record). https://leap.unep.org/en/countries/eg/national-legislation/law-no1-2017-establishing-national-food-safety-authority-nfsa
+Dubai Municipality. Food Code (2013 edition). https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية ديسمبر 2026.
+CHEF AHMED SHOKRY
+المعرفة. الحرفة. الابتكار.
+مرجع تعليمي. ليس اعتمادًا رسميًا ولا تشريعًا؛ اتبع القانون المحلي وخطة الهاسب المعتمدة.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+aria-label: Date and time
+value: text = 
+aria-label: Unit or food
+value: text = 
+aria-label: Reading °C
+value: text = 
+aria-label: Limit
+value: text = 
+aria-label: Action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date and time
+value: text = 
+aria-label: Unit or food
+value: text = 
+aria-label: Reading °C
+value: text = 
+aria-label: Limit
+value: text = 
+aria-label: Action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date and time
+value: text = 
+aria-label: Unit or food
+value: text = 
+aria-label: Reading °C
+value: text = 
+aria-label: Limit
+value: text = 
+aria-label: Action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date and time
+value: text = 
+aria-label: Unit or food
+value: text = 
+aria-label: Reading °C
+value: text = 
+aria-label: Limit
+value: text = 
+aria-label: Action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date and time
+value: text = 
+aria-label: Unit or food
+value: text = 
+aria-label: Reading °C
+value: text = 
+aria-label: Limit
+value: text = 
+aria-label: Action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Food and batch
+value: text = 
+aria-label: Start time / °C
+value: text = 
+aria-label: At 2 h: °C
+value: text = 
+aria-label: Final time / °C
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Food and batch
+value: text = 
+aria-label: Start time / °C
+value: text = 
+aria-label: At 2 h: °C
+value: text = 
+aria-label: Final time / °C
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Food and batch
+value: text = 
+aria-label: Start time / °C
+value: text = 
+aria-label: At 2 h: °C
+value: text = 
+aria-label: Final time / °C
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Food and batch
+value: text = 
+aria-label: Start time / °C
+value: text = 
+aria-label: At 2 h: °C
+value: text = 
+aria-label: Final time / °C
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Food and batch
+value: text = 
+aria-label: Start time / °C
+value: text = 
+aria-label: At 2 h: °C
+value: text = 
+aria-label: Final time / °C
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Product and lot
+value: text = 
+aria-label: Temperature °C
+value: text = 
+aria-label: Accept / reject and reason
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Product and lot
+value: text = 
+aria-label: Temperature °C
+value: text = 
+aria-label: Accept / reject and reason
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Product and lot
+value: text = 
+aria-label: Temperature °C
+value: text = 
+aria-label: Accept / reject and reason
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Product and lot
+value: text = 
+aria-label: Temperature °C
+value: text = 
+aria-label: Accept / reject and reason
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Product and lot
+value: text = 
+aria-label: Temperature °C
+value: text = 
+aria-label: Accept / reject and reason
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Area or item
+value: text = 
+aria-label: Frequency
+value: text = 
+aria-label: Chemical and dilution
+value: text = 
+aria-label: Contact time
+value: text = 
+aria-label: Done by
+value: text = 
+aria-label: Checked by
+value: text = 
+aria-label: Area or item
+value: text = 
+aria-label: Frequency
+value: text = 
+aria-label: Chemical and dilution
+value: text = 
+aria-label: Contact time
+value: text = 
+aria-label: Done by
+value: text = 
+aria-label: Checked by
+value: text = 
+aria-label: Area or item
+value: text = 
+aria-label: Frequency
+value: text = 
+aria-label: Chemical and dilution
+value: text = 
+aria-label: Contact time
+value: text = 
+aria-label: Done by
+value: text = 
+aria-label: Checked by
+value: text = 
+aria-label: Area or item
+value: text = 
+aria-label: Frequency
+value: text = 
+aria-label: Chemical and dilution
+value: text = 
+aria-label: Contact time
+value: text = 
+aria-label: Done by
+value: text = 
+aria-label: Checked by
+value: text = 
+aria-label: Area or item
+value: text = 
+aria-label: Frequency
+value: text = 
+aria-label: Chemical and dilution
+value: text = 
+aria-label: Contact time
+value: text = 
+aria-label: Done by
+value: text = 
+aria-label: Checked by
+value: text = 
+aria-label: Step
+value: text = 
+aria-label: Hazard
+value: text = 
+aria-label: Control measure
+value: text = 
+aria-label: Critical limit
+value: text = 
+aria-label: Monitoring
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Step
+value: text = 
+aria-label: Hazard
+value: text = 
+aria-label: Control measure
+value: text = 
+aria-label: Critical limit
+value: text = 
+aria-label: Monitoring
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Step
+value: text = 
+aria-label: Hazard
+value: text = 
+aria-label: Control measure
+value: text = 
+aria-label: Critical limit
+value: text = 
+aria-label: Monitoring
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Step
+value: text = 
+aria-label: Hazard
+value: text = 
+aria-label: Control measure
+value: text = 
+aria-label: Critical limit
+value: text = 
+aria-label: Monitoring
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Step
+value: text = 
+aria-label: Hazard
+value: text = 
+aria-label: Control measure
+value: text = 
+aria-label: Critical limit
+value: text = 
+aria-label: Monitoring
+value: text = 
+aria-label: Corrective action
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#hazards
+#microbiology
+#chemical-physical
+#allergens
+#hygiene
+#receiving-storage
+#cross-cleaning
+#pests
+#temperatures
+#haccp
+#records-recall
+#troubleshooting
+#forms
+#assessment
+#references
+https://www.fda.gov/media/164194/download
+https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen
+https://www.legislation.gov.uk/eur/2011/1169/annex/II
+https://openknowledge.fao.org/handle/20.500.14283/cc6125en
+https://www.who.int/publications/i/item/9789241594639
+https://leap.unep.org/en/countries/eg/national-legislation/law-no1-2017-establishing-national-food-safety-authority-nfsa
+https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+#main
+--- anchors
+langBtn
+main
+hazards
+microbiology
+chemical-physical
+allergens
+hygiene
+receiving-storage
+cross-cleaning
+pests
+temperatures
+haccp
+records-recall
+troubleshooting
+forms
+temperature-log
+cooling-log
+receiving-log
+cleaning-schedule
+haccp-worksheet
+assessment
+quiz
+score
+references

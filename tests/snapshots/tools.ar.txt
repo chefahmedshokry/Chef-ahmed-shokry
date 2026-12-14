@@ -1,0 +1,91 @@
+=== head
+حاسبات المطبخ | الشيف أحمد شكري
+Yield, food cost, recipe scaling and temperature calculators for professional kitchens.
+lang=ar dir=rtl
+=== page
+انتقل إلى المحتوى
+CHEF AHMED SHOKRYموسوعة المعرفة الدولية في فنون الطهي
+الرئيسيةكل الأقسامالحاسباتالبحث
+English
+الرئيسية / الحاسبات
+حاسبات المطبخ
+تتم الحسابات داخل متصفحك ولا يُرسل أو يُحفظ شيء.
+العائد وتكلفة الجزء الصالح
+الوزن المشترى (جم)
+وزن الجزء الصالح (جم)
+سعر شراء الكجم
+الوزن الصالح المطلوب (جم)
+نسبة العائد 75.0% · تكلفة كجم الصالح 160.00 · اشترِ 4000 جم
+تكلفة الطعام وسعر البيع
+تكلفة خامات الطبق
+سعر البيع (قبل الضريبة والخدمة)
+نسبة تكلفة الطعام المستهدفة %
+نسبة تكلفة الطعام 30.0% · هامش المساهمة 140.00 · سعر البيع للنسبة المستهدفة (قبل الضريبة والخدمة) 200.00
+توسيع الوصفة
+الحصص الأصلية
+الحصص المطلوبة
+مكوّن في كل سطر: الاسم ثم الكمية ثم الوحدة
+Onion 500 g Water 2000 ml
+التوسيع خطي؛ راجع التتبيل والتبخر وحجم الوعاء ووقت الطهي كلًا على حدة.
+معامل التوسيع ×2.500
+Onion: 1250 g
+Water: 5000 ml
+تحويل الحرارة
+درجة الحرارة
+من
+°C
+°F
+165.2 °F
+CHEF AHMED SHOKRY
+المعرفة. الحرفة. الابتكار.
+مرجع تعليمي. ليس اعتمادًا رسميًا ولا تشريعًا؛ اتبع القانون المحلي وخطة الهاسب المعتمدة.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: y-ap = 1000
+value: y-ep = 750
+value: y-price = 120
+value: y-need = 3000
+value: c-cost = 60
+value: c-price = 200
+value: c-target = 30
+value: s-from = 10
+value: s-to = 25
+value: s-list = Onion 500 g
+Water 2000 ml
+value: t-val = 74
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+#main
+--- anchors
+langBtn
+main
+yield
+y-ap
+y-ep
+y-price
+y-need
+y-out
+food
+c-cost
+c-price
+c-target
+c-out
+scale
+s-from
+s-to
+s-list
+s-out
+s-warn
+temp
+t-val
+t-unit
+t-out

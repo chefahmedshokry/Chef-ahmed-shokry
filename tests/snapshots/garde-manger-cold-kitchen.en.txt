@@ -1,0 +1,616 @@
+=== head
+Garde Manger & Cold Kitchen | Chef Ahmed Shokry
+Salads, emulsions, canapés, terrines, preservation and buffets. Bilingual, with standardized recipes.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Cold Kitchen
+SECTION 09
+Garde Manger & Cold Kitchen
+Salads, emulsions, canapés, terrines, preservation and buffets.
+01 · Cold kitchen organisation
+02 · Salads, dressings and vinaigrettes
+03 · Canapés, hors d’oeuvres and sandwiches
+04 · Terrines, pâtés, rillettes and charcuterie
+05 · Pickling, curing, smoking and preservation principles
+06 · Cold plating, buffet display and holding
+07 · Cold kitchen HACCP
+08 · Standardized recipes
+09 · Knowledge assessment
+10 · References
+01 · Cold kitchen organisation
+Garde manger is the station for cold preparations: salads, cold sauces, canapés, terrines and buffet work. Much of its food has no later cooking step, so hygiene and temperature are the controls.
+Separate area, boards and knives for ready-to-eat food.
+Work in small chilled batches; return to refrigeration quickly.
+No bare-hand contact with ready-to-eat food where law forbids it.
+Label with preparation time, use-by and allergens.
+02 · Salads, dressings and vinaigrettes
+A salad has a base, body, dressing and garnish. A vinaigrette is a temporary emulsion, commonly 3 parts oil to 1 part acid, adjusted by taste. Mustard or honey slows separation. A mayonnaise is a stable emulsion of oil in a small water phase held by egg-yolk emulsifiers.
+Use pasteurised egg for mayonnaise and other uncooked sauces.
+Problem
+Cause
+Fix
+Broken mayonnaise
+Oil added too fast
+Whisk slowly into a new yolk or a spoon of water
+Watery salad
+Wet leaves, early salting
+Dry well; dress late
+03 · Canapés, hors d’oeuvres and sandwiches
+A canapé is one bite on a base with a spread, a main item and a garnish. Hors d’oeuvres are small preparations served before the meal. Plan 4–6 pieces per guest for a short reception and 10–12 when it replaces a meal, then adjust from your own records.
+Barrier of fat or a crisp base prevents sogginess.
+Build in batches and hold covered at ≤5°C.
+Sandwiches: bread, spread to the edge, even filling, sharp cut, labelled allergens.
+04 · Terrines, pâtés, rillettes and charcuterie
+Product
+Definition
+Key control
+Terrine
+Forcemeat or layers cooked in a mould, served cold
+Core temperature, then rapid chill and press
+Pâté
+Seasoned paste of meat, fish or vegetables
+Liver: cook fully (poultry 74°C)
+Rillettes
+Slow-cooked meat shredded in its fat
+Fat cap is not preservation
+Cold cuts / charcuterie
+Cooked, cured, smoked or fermented meats
+Buy from approved producers; clean slicer
+Traditional charcuterie often uses pork and alcohol, which are not halal. Use certified halal poultry, beef or lamb, or fish and vegetables, and label clearly.
+05 · Pickling, curing, smoking and preservation principles
+Preservation controls microbial growth through acidity, water activity (salt, sugar, drying), temperature, competing cultures, heat and packaging, often combined as hurdles.
+Quick (refrigerator) pickles are kept cold and are not shelf stable.
+Curing with nitrite requires measured commercial curing mixes and a validated, approved process.
+Hot smoking cooks and flavours; cold smoking does not cook.
+Under the FDA Food Code, smoking or curing for preservation, acidifying to make food shelf stable and reduced-oxygen packaging need a variance and/or HACCP plan.
+Never store garlic or herbs in oil at room temperature (botulism).
+06 · Cold plating, buffet display and holding
+Cold holding 5°C or below (FDA). Ice or refrigerated display must reach the food, not just the air around it.
+Time as a control (FDA 3-501.19): a written procedure allows up to 4 hours out of temperature control, marked and then discarded; cold food may go to 6 hours only if it starts at 5°C and never exceeds 21°C.
+Replace small platters; never top up.
+One utensil per dish, sneeze guard, allergen cards, attendant.
+Design with height, colour contrast, negative space and clear flow.
+07 · Cold kitchen HACCP
+Step
+Hazard
+Control
+Receiving
+Contaminated or warm food
+Approved supplier, ≤5°C
+Washing produce
+Pathogens, soil
+Potable water, labelled sanitizer
+Assembly
+Cross-contamination, growth
+Clean tools, short time out of refrigeration
+Cooling cooked items
+Spores
+2-stage cooling
+Display
+Growth, guest contamination
+≤5°C or time control
+Standardized recipes
+Yields and times are estimates until tested in your kitchen. Price fields are not saved.
+GM-001
+Classic Vinaigrette
+Recipe codeGM-001
+CategoryDressing
+Portions40
+Portion size20 ml
+Preparation10 min
+Cooking0 min
+Total, excluding cooling10 min
+Expected yield: 800 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Olive oil
+600 ml
+—
+—
+Vinegar or lemon juice
+200 ml
+—
+—
+Mustard
+30 g
+—
+—
+Salt
+10 g
+—
+—
+Black pepper
+2 g
+—
+—
+Ingredients priced: 0 / 5 · Total cost: — · Cost per litre: —
+Method
+Whisk acid, mustard and salt.
+Add oil in a thin stream while whisking.
+Taste on a leaf; re-whisk before use.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Cold
+Critical control points
+Keep ≤5°C; limit time out of refrigeration.
+Texture
+Light emulsion
+Appearance
+Opaque gold
+Flavour profile
+Sharp, peppery
+Plating
+20 ml per salad.
+Storage
+Chilled up to 3 days; without fresh aromatics.
+Allergens
+Mustard
+Common mistakes
+Adding oil too fast.
+Chef's notes
+40 portions of 20 ml.
+Print this recipe
+GM-002
+Mayonnaise with Pasteurised Egg
+Recipe codeGM-002
+CategoryEmulsion
+Portions33
+Portion size30 g
+Preparation15 min
+Cooking0 min
+Total, excluding cooling15 min
+Expected yield: 1000 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Pasteurised egg yolk
+80 g
+—
+—
+Mustard
+20 g
+—
+—
+Lemon juice
+40 ml
+—
+—
+Neutral oil
+850 ml
+—
+—
+Salt
+10 g
+—
+—
+Water
+20 ml
+—
+—
+Ingredients priced: 0 / 6 · Total cost: — · Cost per kg: —
+Method
+Whisk yolk, mustard, half the lemon and salt.
+Add oil drop by drop until thick, then in a thread.
+Adjust with water and remaining lemon; chill at once.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Cold ingredients, clean bowl
+Critical control points
+Keep ≤5°C; limit time out of refrigeration.
+Texture
+Thick, glossy
+Appearance
+Pale cream
+Flavour profile
+Mild, lemony
+Plating
+30 g in a ramekin.
+Storage
+Keep at ≤5°C; use within 1 day (kitchen recommendation).
+Allergens
+Egg, mustard
+Common mistakes
+Oil too fast; unpasteurised egg.
+Chef's notes
+About 33 portions of 30 g.
+Print this recipe
+GM-003
+Cucumber-Labneh Canapés
+Recipe codeGM-003
+CategoryCanapé
+Portions40
+Portion size18 g
+Preparation30 min
+Cooking0 min
+Total, excluding cooling30 min
+Expected yield: 720 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Cucumber rounds (40)
+400 g
+—
+—
+Labneh
+280 g
+—
+—
+Za’atar
+12 g
+—
+—
+Olive oil
+20 ml
+—
+—
+Sun-dried tomato
+60 g
+—
+—
+Ingredients priced: 0 / 5 · Total cost: — · Cost per kg: —
+Method
+Dry cucumber rounds.
+Season labneh; pipe.
+Top with tomato and za’atar close to service.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+≤5°C
+Critical control points
+Keep ≤5°C; limit time out of refrigeration.
+Texture
+Crisp and creamy
+Appearance
+Green, white, red
+Flavour profile
+Fresh, herbal
+Plating
+One bite on a chilled tray.
+Storage
+Keep at ≤5°C; use within 1 day (kitchen recommendation).
+Allergens
+Milk, sesame
+Common mistakes
+Wet base; early assembly.
+Chef's notes
+40 pieces of about 18 g.
+Print this recipe
+GM-004
+Chicken and Herb Terrine
+Recipe codeGM-004
+CategoryTerrine
+Portions12
+Portion size90 g
+Preparation45 min
+Cooking1 h 15 min
+Total, excluding cooling2 h 00 min
+Expected yield: 1100 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Chicken thigh, minced cold
+800 g
+—
+—
+Chicken breast strips
+300 g
+—
+—
+Pasteurised egg white
+60 g
+—
+—
+Cold cream
+150 ml
+—
+—
+Pistachio
+60 g
+—
+—
+Parsley and tarragon
+30 g
+—
+—
+Salt
+20 g
+—
+—
+White pepper
+3 g
+—
+—
+Ingredients priced: 0 / 8 · Total cost: — · Cost per kg: —
+Method
+Keep everything near 4°C.
+Process thigh with salt, egg white and cream; fold herbs and nuts.
+Layer with breast strips in a lined mould.
+Cook covered in a water bath at 150°C oven until 74°C core.
+Rest, then chill in ice water; press; refrigerate overnight.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Oven 150°C bath; core 74°C
+Critical control points
+CCP: core 74°C; two-stage cooling; record.
+Texture
+Firm, moist, slices clean
+Appearance
+Pale with green and nut mosaic
+Flavour profile
+Herbal poultry
+Plating
+One 90 g slice with pickle.
+Storage
+Up to 3 days at ≤5°C.
+Allergens
+Egg, milk, tree nuts
+Common mistakes
+Warm mixture; skipping the probe.
+Chef's notes
+Cooled 57→21°C in 2 h, 5°C within 6 h.
+Print this recipe
+GM-005
+Quick Pickled Vegetables
+Recipe codeGM-005
+CategoryPickle
+Portions30
+Portion size50 g
+Preparation25 min
+Cooking10 min
+Total, excluding cooling35 min
+Expected yield: 1500 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Mixed vegetables
+1000 g
+—
+—
+Vinegar (5% acidity)
+500 ml
+—
+—
+Water
+500 ml
+—
+—
+Sugar
+60 g
+—
+—
+Salt
+30 g
+—
+—
+Spices
+10 g
+—
+—
+Ingredients priced: 0 / 6 · Total cost: — · Cost per kg: —
+Method
+Wash and cut vegetables.
+Boil vinegar, water, sugar, salt and spices.
+Pour over in a clean heat-proof container.
+Cool promptly; refrigerate at least 24 h.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Boiling brine; store ≤5°C
+Critical control points
+Keep ≤5°C; limit time out of refrigeration.
+Texture
+Crisp
+Appearance
+Bright colours
+Flavour profile
+Sour-sweet
+Plating
+50 g drained.
+Storage
+Refrigerated only, up to 2 weeks (kitchen recommendation).
+Allergens
+Check spice label
+Common mistakes
+Treating it as shelf stable.
+Chef's notes
+Drained yield is approximate.
+Print this recipe
+Knowledge assessment
+1. A classic vinaigrette ratio is about:
+1 oil : 3 acid
+3 oil : 1 acid
+10 : 1
+Answer: 3 oil : 1 acid. Adjust to taste.
+2. Mayonnaise in a professional kitchen should use:
+Cracked raw eggs
+Pasteurised egg
+No acid
+Answer: Pasteurised egg. It is not cooked.
+3. Does a fat cap preserve rillettes at room temperature?
+Yes
+No
+For a week
+Answer: No. Keep refrigerated.
+4. Garlic in oil at room temperature risks:
+Botulism
+Nothing
+Histamine
+Answer: Botulism. Low oxygen, low acid.
+Check answers
+Reset
+Practical assessment checklist
+Makes a stable mayonnaise and vinaigrette
+Produces a terrine with recorded core temperature and cooling
+Sets up and controls a cold buffet
+Labels allergens on every item
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+U.S. FDA. Food Code 2022, §§3-501.16, 3-501.19, 3-502.11, 3-502.12. https://www.fda.gov/media/164194/download
+U.S. FDA. Bad Bug Book, 2nd ed. https://www.fda.gov/media/83271/download
+The Culinary Institute of America. Garde Manger: The Art and Craft of the Cold Kitchen. Wiley.
+McGee, H. (2004). On Food and Cooking. Scribner.
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: text = 1
+aria-label: Price per kg or L: Olive oil
+value: text = 
+aria-label: Price per kg or L: Vinegar or lemon juice
+value: text = 
+aria-label: Price per kg or L: Mustard
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Black pepper
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Pasteurised egg yolk
+value: text = 
+aria-label: Price per kg or L: Mustard
+value: text = 
+aria-label: Price per kg or L: Lemon juice
+value: text = 
+aria-label: Price per kg or L: Neutral oil
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Water
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Cucumber rounds (40)
+value: text = 
+aria-label: Price per kg or L: Labneh
+value: text = 
+aria-label: Price per kg or L: Za’atar
+value: text = 
+aria-label: Price per kg or L: Olive oil
+value: text = 
+aria-label: Price per kg or L: Sun-dried tomato
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Chicken thigh, minced cold
+value: text = 
+aria-label: Price per kg or L: Chicken breast strips
+value: text = 
+aria-label: Price per kg or L: Pasteurised egg white
+value: text = 
+aria-label: Price per kg or L: Cold cream
+value: text = 
+aria-label: Price per kg or L: Pistachio
+value: text = 
+aria-label: Price per kg or L: Parsley and tarragon
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: White pepper
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Mixed vegetables
+value: text = 
+aria-label: Price per kg or L: Vinegar (5% acidity)
+value: text = 
+aria-label: Price per kg or L: Water
+value: text = 
+aria-label: Price per kg or L: Sugar
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Spices
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#organisation
+#salads-dressings
+#canapes
+#forcemeats
+#preservation
+#buffet
+#haccp-cold
+#recipes
+#assessment
+#references
+https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/83271/download
+#main
+--- anchors
+langBtn
+main
+organisation
+salads-dressings
+canapes
+forcemeats
+preservation
+buffet
+haccp-cold
+recipes
+gm-001
+gm-002
+gm-003
+gm-004
+gm-005
+assessment
+quiz
+score
+references

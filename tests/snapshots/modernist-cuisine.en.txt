@@ -1,0 +1,413 @@
+=== head
+Modernist Cuisine & Molecular Techniques | Chef Ahmed Shokry
+Hydrocolloids, spherification, foams and precision, with their limits and hazards. Bilingual, with standardized recipes.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Modernist
+SECTION 12
+Modernist Cuisine & Molecular Techniques
+Hydrocolloids, spherification, foams and precision, with their limits and hazards.
+01 · Principles of modernist cuisine and safe practice
+02 · Hydrocolloids: dosage, hydration and behaviour
+03 · Spherification and reverse spherification
+04 · Foams, espumas, emulsions and fluid gels
+05 · Dehydration, vacuum, sous vide and precision temperature
+06 · Texture modification and scientific troubleshooting
+07 · Standardized recipes
+08 · Knowledge assessment
+09 · References
+01 · Principles of modernist cuisine and safe practice
+Modernist cooking applies food science and measured control to texture, temperature and form. It serves flavour; a technique that does not improve the dish is decoration. No method here is safe or suitable for every ingredient.
+Weigh powders on a 0.01 g or 0.1 g scale.
+Buy food-grade products with specification; follow the permitted-use rules of your country.
+Dose as % of the total liquid weight: 0.5% of 1000 g = 5 g.
+Check ingredient source for halal status (for example gelatin or some emulsifiers).
+02 · Hydrocolloids: dosage, hydration and behaviour
+Agent
+Typical dose
+Hydration
+Behaviour and limits
+Agar-agar
+0.3–1.5%
+Boil
+Sets about 35–45°C, melts about 85°C+; firm, brittle; high acid weakens
+Gellan (low or high acyl)
+0.1–1%
+Heat, about 85–95°C; sensitive to ions
+Low acyl firm and brittle; high acyl elastic
+Xanthan
+0.05–0.5%
+Cold or hot with high shear
+Thickens and suspends; slimy if overdosed
+Sodium alginate
+0.4–1%
+Disperse with shear; rest to de-aerate; soft water
+Gels with calcium; struggles in very acidic or calcium-rich liquid
+Soy or sunflower lecithin
+0.3–1%
+Disperse and blend
+Light airs, emulsions; soy is an allergen
+Doses are starting ranges; the product specification and a test batch decide.
+03 · Spherification and reverse spherification
+Direct
+Reverse
+In the flavoured liquid
+Sodium alginate
+Calcium salt (often calcium lactate gluconate, about 2%)
+In the bath
+Calcium salt, about 0.5–1% calcium chloride or 1–2% lactate
+Alginate, about 0.5%
+Gelling
+Continues inward: serve at once
+Stops after rinsing: holds longer; suits dairy and alcohol-free calcium-rich liquids
+Calcium chloride tastes bitter; rinse in clean water. Acidity below about pH 3.6 may need sodium citrate to raise pH before alginate works.
+04 · Foams, espumas, emulsions and fluid gels
+Espuma: a base with fat, protein, starch or gelatin charged in a siphon with N₂O. Fill to the maker’s limit, strain finely, use rated equipment and never open under pressure.
+Air: lecithin liquid blended at the surface; fragile, serve immediately.
+Fluid gel: set an agar or gellan gel, then blend to a smooth, pourable sauce that holds on the plate.
+05 · Dehydration, vacuum, sous vide and precision temperature
+Dehydration removes water at controlled low heat; not a kill step for raw animal food. Store airtight.
+Vacuum compression and infusion change texture of fruit and vegetables.
+Sous vide requires validated time–temperature, probe checks, rapid ice-bath chilling and HACCP: vacuum favours Clostridium botulinum and Listeria control failures.
+Liquid nitrogen causes cold burns and displaces oxygen: trained staff, ventilation, eye and hand protection, no sealed vessels, and nothing served while still boiling off.
+06 · Texture modification and scientific troubleshooting
+Problem
+Likely cause
+Test
+Gel does not set
+Not fully hydrated; under-dosed; acid
+Boil; weigh; add acid after
+Lumps of powder
+Added too fast
+Premix with sugar; high shear
+Spheres tail or break
+Wrong viscosity or height
+Adjust thickness; drop close to bath
+Foam collapses
+Too little stabiliser or warm
+Change one variable and record
+Standardized recipes
+Yields and times are estimates until tested in your kitchen. Price fields are not saved.
+MOD-001
+Mango Fluid Gel
+Recipe codeMOD-001
+CategoryFluid gel
+Portions16
+Portion size30 g
+Preparation20 min
+Cooking5 min
+Total, excluding cooling25 min
+Expected yield: 480 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Mango purée (pasteurised)
+400 g
+—
+—
+Water
+100 ml
+—
+—
+Sugar
+20 g
+—
+—
+Agar-agar
+3.5 g
+—
+—
+Lime juice
+10 ml
+—
+—
+Ingredients priced: 0 / 5 · Total cost: — · Cost per kg: —
+Method
+Disperse agar with sugar into water; boil 2 minutes.
+Whisk in warmed purée.
+Chill until fully set.
+Blend with lime until smooth; pass; remove air.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Boil, then ≤5°C
+Critical control points
+Food-grade additives weighed; chill perishables to ≤5°C.
+Texture
+Smooth, holds a dot
+Appearance
+Glossy orange
+Flavour profile
+Bright mango
+Plating
+30 g dots.
+Storage
+≤5°C, 1 day (kitchen recommendation).
+Allergens
+None intended; check labels
+Common mistakes
+Blending before set.
+Chef's notes
+About 0.66% agar.
+Print this recipe
+MOD-002
+Reverse Yoghurt Spheres
+Recipe codeMOD-002
+CategorySpherification
+Portions10
+Portion size30 g
+Preparation30 min
+Cooking0 min
+Total, excluding cooling30 min
+Expected yield: 300 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Yoghurt
+300 g
+—
+—
+Calcium lactate gluconate
+6 g
+—
+—
+Water for bath
+1000 ml
+—
+—
+Sodium alginate for bath
+5 g
+—
+—
+Ingredients priced: 0 / 4 · Total cost: — · Cost per kg: —
+Method
+Blend alginate into water; chill 8 h to hydrate and de-aerate.
+Mix calcium into yoghurt; rest.
+Spoon yoghurt into bath without touching, 2–3 minutes.
+Lift, rinse in clean water, hold in oil or yoghurt liquid chilled.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Cold, ≤5°C
+Critical control points
+Food-grade additives weighed; chill perishables to ≤5°C.
+Texture
+Thin skin, liquid centre
+Appearance
+White, smooth
+Flavour profile
+Tangy
+Plating
+One sphere per spoon.
+Storage
+≤5°C, 1 day (kitchen recommendation).
+Allergens
+Milk
+Common mistakes
+Spheres touching; air bubbles.
+Chef's notes
+Bath ingredients are not all consumed; yield is about 10 spheres.
+Print this recipe
+MOD-003
+Parmesan Espuma
+Recipe codeMOD-003
+CategoryEspuma
+Portions12
+Portion size40 g
+Preparation20 min
+Cooking10 min
+Total, excluding cooling30 min
+Expected yield: 500 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Cream
+350 ml
+—
+—
+Milk
+100 ml
+—
+—
+Hard cheese (check rennet)
+120 g
+—
+—
+Salt
+2 g
+—
+—
+Ingredients priced: 0 / 4 · Total cost: — · Cost per kg: —
+Method
+Warm cream and milk; melt in cheese without boiling.
+Blend; pass through fine chinois.
+Fill a 0.5 L siphon to its limit; charge per maker.
+Hold warm (≥57°C) or chilled; shake and dispense.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Do not boil; hold ≥57°C
+Critical control points
+Food-grade additives weighed; chill perishables to ≤5°C.
+Texture
+Light, creamy
+Appearance
+Ivory
+Flavour profile
+Savoury cheese
+Plating
+40 g on a warm dish.
+Storage
+≤5°C, 1 day (kitchen recommendation).
+Allergens
+Milk
+Common mistakes
+Unstrained base blocks the siphon.
+Chef's notes
+Never exceed the siphon fill line or heat above its rating.
+Print this recipe
+Knowledge assessment
+1. 0.5% xanthan in 400 g liquid equals:
+0.2 g
+2 g
+20 g
+Answer: 2 g. 400 × 0.005.
+2. In reverse spherification the bath contains:
+Calcium
+Alginate
+Gelatin
+Answer: Alginate. Calcium is in the food.
+3. Agar needs:
+Boiling to hydrate
+Cold water only
+Freezing
+Answer: Boiling to hydrate. Then it sets on cooling.
+4. Liquid nitrogen in a sealed container:
+Is recommended
+Is dangerous and must not be done
+Keeps food safe
+Answer: Is dangerous and must not be done. Pressure can burst it.
+Check answers
+Reset
+Practical assessment checklist
+Calculates and weighs doses accurately
+Produces a stable fluid gel
+Uses a siphon safely
+States limits and allergens
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+Myhrvold, N., Young, C., & Bilet, M. (2011). Modernist Cuisine: The Art and Science of Cooking. The Cooking Lab.
+FAO/WHO Codex. General Standard for Food Additives (GSFA Online). https://www.fao.org/gsfaonline/index.html
+McGee, H. (2004). On Food and Cooking. Scribner.
+U.S. FDA. Food Code 2022, §§3-502.11, 3-502.12. https://www.fda.gov/media/164194/download
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: text = 1
+aria-label: Price per kg or L: Mango purée (pasteurised)
+value: text = 
+aria-label: Price per kg or L: Water
+value: text = 
+aria-label: Price per kg or L: Sugar
+value: text = 
+aria-label: Price per kg or L: Agar-agar
+value: text = 
+aria-label: Price per kg or L: Lime juice
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Yoghurt
+value: text = 
+aria-label: Price per kg or L: Calcium lactate gluconate
+value: text = 
+aria-label: Price per kg or L: Water for bath
+value: text = 
+aria-label: Price per kg or L: Sodium alginate for bath
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Cream
+value: text = 
+aria-label: Price per kg or L: Milk
+value: text = 
+aria-label: Price per kg or L: Hard cheese (check rennet)
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#principles
+#hydrocolloids
+#spherification
+#foams-gels
+#temperature-vacuum
+#troubleshooting
+#recipes
+#assessment
+#references
+https://www.fao.org/gsfaonline/index.html
+https://www.fda.gov/media/164194/download
+#main
+--- anchors
+langBtn
+main
+principles
+hydrocolloids
+spherification
+foams-gels
+temperature-vacuum
+troubleshooting
+recipes
+mod-001
+mod-002
+mod-003
+assessment
+quiz
+score
+references

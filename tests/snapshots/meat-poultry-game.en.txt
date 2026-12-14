@@ -1,0 +1,781 @@
+=== head
+Meat, Poultry & Game | Chef Ahmed Shokry
+From anatomy and butchery to doneness, safety and yield. Bilingual, with standardized recipes.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Meat
+SECTION 05
+Meat, Poultry & Game
+From anatomy and butchery to doneness, safety and yield.
+01 · Meat structure and anatomy
+02 · Primary and secondary cuts
+03 · Poultry and game
+04 · Butchery and portioning
+05 · Aging, marinating, brining and tenderising
+06 · Denaturation, collagen and Maillard reaction
+07 · Cooking methods
+08 · Doneness, carryover and resting
+09 · Safety, storage, yield and costing
+10 · Quality standards and troubleshooting
+11 · Standardized recipes
+12 · Knowledge assessment
+13 · References
+01 · Meat structure and anatomy
+Meat is mainly muscle: water, protein, fat and connective tissue. Fibres are bundled and wrapped in collagen; elastin (silverskin, gristle) does not soften usefully with cooking. Muscles that work hard (shin, neck, shoulder) carry more connective tissue and flavour and suit slow moist cooking; little-used muscles (tenderloin, loin) are tender and suit quick cooking. Marbling is fat inside the muscle.
+Always cut across the grain when slicing cooked meat: shorter fibres chew more easily.
+02 · Primary and secondary cuts
+Primal names and boundaries differ between Egyptian, US, British and French butchery. Specify with a photo and the supplier’s code, not a name alone.
+Beef / veal area
+Sub-cuts
+Best methods
+Chuck (shoulder)
+Chuck eye, flat iron, blade
+Braise, stew; flat iron grill
+Rib
+Ribeye, rib roast
+Roast, grill
+Loin
+Striploin, tenderloin, T-bone
+Sear, grill, roast
+Round (hind leg)
+Topside, silverside, knuckle
+Roast slowly, thin slices, mince
+Brisket, shin, short plate
+Brisket, shank, short ribs
+Braise, smoke
+Lamb / mutton
+Methods
+Shoulder, neck
+Slow roast, stew
+Rack, loin
+Roast, grill
+Leg
+Roast; boneless grill
+Shank
+Braise
+Lamb is from a young sheep; mutton is from an older one, with firmer texture and stronger flavour that suits longer cooking.
+03 · Poultry and game
+Bird or meat
+Character
+Handling note
+Chicken
+Lean breast, darker legs
+Legs benefit from a higher final temperature for texture
+Duck
+Thick skin fat, red breast
+Score skin, render slowly
+Turkey
+Large, lean
+Cook parts separately; allow long chilled thawing
+Quail
+Small, delicate
+Fast high heat; watch small bones
+Game (venison, rabbit)
+Very lean, pronounced flavour
+Legal, approved and traceable source only
+Pork and halal labelling
+NOT HALAL — pork. Pork appears in many international cuisines and is described here for professional knowledge only. It is not permissible in halal kitchens. Label it clearly, segregate storage, equipment and fryer oil, and never serve it unannounced.
+Pork product (not halal)
+Halal alternative
+Bacon
+Beef or turkey rashers, halal certified
+Pork belly
+Beef short rib or lamb breast
+Lard
+Tallow, ghee or vegetable shortening
+Pork gelatin
+Certified halal bovine or fish gelatin, or agar
+Wild boar is also not halal. For other game and slaughtered animals, halal status depends on the species and method of slaughter; require certification.
+04 · Butchery and portioning
+Chill meat at 5°C or below and take out only what you can cut in about 30 minutes.
+Use a sharp knife, stable board and cut-resistant glove where required.
+Follow natural seams; remove silverskin with the blade angled upward.
+Portion by weight; group by thickness.
+Weigh portions, usable trim, bone and fat; record the yield.
+Label and return to the cold room.
+05 · Aging, marinating, brining and tenderising
+Technique
+What happens
+Professional control
+Wet aging
+Enzymes tenderise in vacuum pack
+0–4°C; supplier dates and validated shelf life
+Dry aging
+Enzymes plus moisture loss concentrate flavour
+Dedicated chamber with controlled temperature, humidity and airflow; validated plan. Not in a kitchen fridge
+Marinade
+Flavours mainly the surface; acid softens the surface
+Always at ≤5°C; discard used marinade or boil before use
+Brine
+Salt improves water holding and seasoning
+About 5% salt by water weight; poultry pieces 1–4 h at ≤5°C
+Dry brine
+Salt draws moisture that is reabsorbed
+About 1–1.5% of meat weight
+Mechanical / enzyme
+Cuts fibres or digests protein
+Pierced meat is treated as non-intact: cook as minced
+Curing with nitrite salts is a separate, regulated process; do not improvise it.
+06 · Denaturation, collagen and Maillard reaction
+Protein denaturation: myosin begins to set around 50°C; actin denatures around 65–70°C and squeezes out much more juice.
+Collagen conversion: slowly becomes gelatin, much faster above about 70°C; tough cuts need hours.
+Maillard reaction: amino acids and sugars form brown colour and aroma, rapidly on dry surfaces above about 140°C.
+Searing builds flavour; it does not “seal in” juices.
+07 · Cooking methods
+Method
+How to execute
+Check
+Roasting
+Dry surface, season, rack; 200–220°C to colour or 120–160°C for even cooking
+Probe thickest point
+Grilling
+Clean hot bars, light oil on food, two heat zones
+Colour and core
+Pan-searing
+Heavy pan, dry meat, do not crowd, baste
+Deep even crust
+Braising
+Sear, add liquid to one third to half, cover, 150–160°C oven
+Fork tender
+Stewing
+Even pieces fully covered, gentle simmer
+Tender, sauce balanced
+Sous vide
+Vacuum, precise bath, then sear; validated time–temperature and chill plan
+Requires HACCP (anaerobic hazards)
+08 · Doneness, carryover and resting
+Whole beef / lamb steak preference
+Typical final core
+Rare
+50–52°C
+Medium-rare
+55–57°C
+Medium
+60–63°C
+Medium-well
+65–68°C
+Well done
+70°C +
+These are culinary preferences, not safety limits. FDA cooking references: intact meat 63°C for 15 s, minced 68°C for 17 s, poultry 74°C. USDA consumer advice: whole cuts 63°C plus 3 minutes rest, minced 71°C, poultry 74°C. Undercooked service needs legal permission, intact cuts and a consumer advisory. Never serve minced or injected meat pink without a validated process.
+Carryover: the core keeps rising after removal, about 2–3°C for a steak and 5°C or more for a large roast, depending on size and oven heat. Rest small cuts about 5 minutes and roasts 15–30 minutes, then carve.
+09 · Safety, storage, yield and costing
+Receive chilled meat at 5°C or below; reject slime, off odour or damaged packs.
+Store raw meat below ready-to-eat food; poultry lowest.
+Thaw in the refrigerator, never on the bench.
+Chef guidance for fresh raw meat: minced and poultry 1–2 days, whole red-meat cuts 3 days at ≤5°C, unless a validated date says otherwise.
+Cool cooked meat: cut large joints, FDA 57→21°C in 2 h, 5°C within 6 h.
+Cooking yield % = cooked weight ÷ raw trimmed weight × 100. Braises often lose 30–45% and roasts 15–30%; test your own. Portion cost = raw trimmed cost per kg ÷ cooking yield × cooked portion (kg). Example: 400 per kg ÷ 0.65 × 0.180 = 110.77.
+10 · Quality standards and troubleshooting
+Judge colour, crust, juiciness, tenderness, seasoning and slicing against a reference photo and a probe record.
+Problem
+Cause
+Prevention
+Dry
+Overcooked; no rest
+Probe early; allow carryover
+Pale, steamed
+Wet surface, crowded pan
+Dry meat; batches
+Tough braise
+Not cooked long enough
+Continue gently
+Raw at bone
+Very hot oven, frozen core
+Thaw fully; moderate heat
+Burnt marinade
+Sugar on high heat
+Wipe off; glaze late
+Standardized recipes
+Yields and times are estimates until tested in your kitchen. Price fields are not saved.
+MPG-001
+Brined Roast Chicken
+Recipe codeMPG-001
+CategoryRoast
+Portions8
+Portion size300 g
+Preparation30 min
+Cooking1 h 15 min
+Total, excluding cooling1 h 45 min
+Expected yield: 2400 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Whole chickens (2 × 1.4 kg)
+2800 g
+—
+—
+Water for brine
+3000 ml
+—
+—
+Salt for brine
+150 g
+—
+—
+Butter, softened
+100 g
+—
+—
+Garlic
+20 g
+—
+—
+Fresh thyme
+8 g
+—
+—
+Lemon
+150 g
+—
+—
+Ingredients priced: 0 / 7 · Total cost: — · Cost per kg: —
+Method
+Dissolve salt, chill the brine to 5°C, submerge chickens 2–4 hours refrigerated.
+Drain, discard brine, dry well. Do not rinse.
+Spread herb-garlic butter under the skin; put lemon in the cavity; truss.
+Roast on a rack at 200°C until 74°C at the thigh and breast, about 60–75 minutes.
+Rest 15 minutes; quarter.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Oven 200°C; core 74°C
+Critical control points
+CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+Texture
+Juicy, tender
+Appearance
+Golden crisp skin
+Flavour profile
+Lemon, herb, garlic
+Plating
+One quarter with pan juices and seasonal vegetables.
+Storage
+Cool rapidly; up to 3 days at ≤5°C (kitchen recommendation).
+Allergens
+Milk
+Common mistakes
+Stuffing raw cavity; skipping drying.
+Chef's notes
+8 portions of a quarter bird; bone-in weight.
+Print this recipe
+MPG-002
+Seared Beef Tenderloin with Pan Jus
+Recipe codeMPG-002
+CategoryPan-sear
+Portions8
+Portion size200 g
+Preparation20 min
+Cooking30 min
+Total, excluding cooling50 min
+Expected yield: 1600 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Trimmed tenderloin, 8 portions
+1600 g
+—
+—
+Neutral oil
+30 ml
+—
+—
+Butter
+60 g
+—
+—
+Shallot
+80 g
+—
+—
+Brown stock (STK-003)
+800 ml
+—
+—
+Salt
+18 g
+—
+—
+Black pepper
+4 g
+—
+—
+Thyme
+4 g
+—
+—
+Ingredients priced: 0 / 8 · Total cost: — · Cost per kg: —
+Method
+Dry and season the steaks.
+Sear in hot oil on all sides; add butter and thyme and baste.
+Finish in a 180°C oven to the ordered core temperature; rest 5 minutes.
+Sweat shallot in the pan, add stock, reduce to about 250 ml, strain.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Sear high; oven 180°C; core per doneness and law
+Critical control points
+CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+Texture
+Tender
+Appearance
+Deep brown crust
+Flavour profile
+Roasted beef, savoury jus
+Plating
+Sliced or whole with 30 ml jus.
+Storage
+Cool rapidly; up to 3 days at ≤5°C (kitchen recommendation).
+Allergens
+Milk, celery (stock)
+Common mistakes
+Cold core; reducing salted stock.
+Chef's notes
+Yield is raw portion weight; cooked weight is lower.
+Print this recipe
+MPG-003
+Braised Beef Short Ribs
+Recipe codeMPG-003
+CategoryBraise
+Portions10
+Portion size180 g
+Preparation40 min
+Cooking4 h 00 min
+Total, excluding cooling4 h 40 min
+Expected yield: 1800 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Bone-in short ribs
+3500 g
+—
+—
+Onion
+400 g
+—
+—
+Carrot
+200 g
+—
+—
+Celery
+200 g
+—
+—
+Tomato paste
+80 g
+—
+—
+Brown stock
+2000 ml
+—
+—
+Pomegranate molasses
+60 ml
+—
+—
+Salt
+30 g
+—
+—
+Oil
+60 ml
+—
+—
+Ingredients priced: 0 / 9 · Total cost: — · Cost per kg: —
+Method
+Season and sear the ribs in batches.
+Brown vegetables and paste; deglaze with some stock and molasses.
+Return meat, add stock, cover.
+Braise at 155°C for 3–4 hours until tender.
+Lift meat, strain, degrease and reduce the sauce.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Oven 155°C, covered
+Critical control points
+CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+Texture
+Yields to a fork
+Appearance
+Glossy dark
+Flavour profile
+Rich, sweet-sour
+Plating
+About 180 g meat with 60 ml sauce on purée.
+Storage
+Cool rapidly; up to 3 days at ≤5°C (kitchen recommendation).
+Allergens
+Celery
+Common mistakes
+Boiling instead of gentle braising.
+Chef's notes
+Better reheated the next day after safe cooling. Test your yield.
+Print this recipe
+MPG-004
+Egyptian-style Grilled Kofta
+Recipe codeMPG-004
+CategoryGrill
+Portions8
+Portion size150 g
+Preparation30 min
+Cooking15 min
+Total, excluding cooling45 min
+Expected yield: 1200 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Beef mince (about 20% fat)
+800 g
+—
+—
+Lamb mince
+400 g
+—
+—
+Onion, grated and squeezed
+150 g
+—
+—
+Parsley
+60 g
+—
+—
+Salt
+20 g
+—
+—
+Black pepper
+4 g
+—
+—
+Seven-spice
+6 g
+—
+—
+Ingredients priced: 0 / 7 · Total cost: — · Cost per kg: —
+Method
+Keep meat at ≤5°C; mix all until tacky without warming.
+Rest 30 minutes chilled.
+Form on flat skewers with even thickness.
+Grill over medium-high heat, turning, to 71°C (above the FDA 68°C/17 s reference).
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Core 71°C
+Critical control points
+CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+Texture
+Juicy, cohesive
+Appearance
+Even char marks
+Flavour profile
+Onion, parsley, spice
+Plating
+150 g raw per portion with tahini (sesame) served separately and declared.
+Storage
+Cool rapidly; up to 3 days at ≤5°C (kitchen recommendation).
+Allergens
+Check spice blend label
+Common mistakes
+Wet onion; warm mix; pink centre.
+Chef's notes
+Cooked yield is lower than raw; record it.
+Print this recipe
+MPG-005
+Crisp-skin Duck Breast with Orange
+Recipe codeMPG-005
+CategoryPan-roast
+Portions8
+Portion size180 g
+Preparation20 min
+Cooking30 min
+Total, excluding cooling50 min
+Expected yield: 1440 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Duck breasts (8)
+1600 g
+—
+—
+Orange juice
+300 ml
+—
+—
+Brown chicken stock
+300 ml
+—
+—
+Honey
+40 g
+—
+—
+Red wine vinegar (check halal specification)
+20 ml
+—
+—
+Salt
+20 g
+—
+—
+Butter
+30 g
+—
+—
+Ingredients priced: 0 / 7 · Total cost: — · Cost per kg: —
+Method
+Score skin without cutting meat; salt.
+Start skin-side down in a cold pan; render over medium-low until crisp, 12–15 minutes.
+Turn, finish in the oven to the required core; rest 8 minutes.
+Reduce juice, stock, honey and vinegar to a light syrup; mount with butter.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Oven 180°C; core 74°C (poultry reference)
+Critical control points
+CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+Texture
+Crisp skin, tender
+Appearance
+Mahogany, glossy sauce
+Flavour profile
+Rich, citrus
+Plating
+Sliced across, 30 ml sauce.
+Storage
+Cool rapidly; up to 3 days at ≤5°C (kitchen recommendation).
+Allergens
+Milk, celery
+Common mistakes
+High heat at start; rubbery skin.
+Chef's notes
+Pink duck is served in many kitchens; do so only where law and a validated process allow.
+Print this recipe
+Knowledge assessment
+1. Which cut suits braising best?
+Tenderloin
+Shin
+Ribeye
+Answer: Shin. Rich in collagen.
+2. Searing mainly:
+Seals juices
+Builds colour and flavour
+Makes meat safe inside
+Answer: Builds colour and flavour. Maillard reaction.
+3. FDA reference for minced meat?
+55°C
+63°C / 15 s
+68°C / 17 s
+Answer: 68°C / 17 s. USDA consumer advice is 71°C.
+4. Carryover cooking is:
+Core rising after removal
+Reheating leftovers
+Searing twice
+Answer: Core rising after removal. Remove slightly early.
+5. Used raw marinade should be:
+Served as sauce
+Discarded or boiled
+Reused tomorrow
+Answer: Discarded or boiled. It carries raw-meat bacteria.
+Check answers
+Reset
+Practical assessment checklist
+Identifies cuts and matches them to methods
+Performs a butcher test and records yield
+Probes and records correctly
+Produces an even sear and rests the meat
+Segregates non-halal items and labels them
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+U.S. FDA. Food Code 2022, §§3-401.11, 3-501.14, 3-502.12. https://www.fda.gov/media/164194/download
+USDA FSIS. Safe Minimum Internal Temperature Chart. https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart
+McGee, H. (2004). On Food and Cooking. Scribner.
+The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: text = 1
+aria-label: Price per kg or L: Whole chickens (2 × 1.4 kg)
+value: text = 
+aria-label: Price per kg or L: Water for brine
+value: text = 
+aria-label: Price per kg or L: Salt for brine
+value: text = 
+aria-label: Price per kg or L: Butter, softened
+value: text = 
+aria-label: Price per kg or L: Garlic
+value: text = 
+aria-label: Price per kg or L: Fresh thyme
+value: text = 
+aria-label: Price per kg or L: Lemon
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Trimmed tenderloin, 8 portions
+value: text = 
+aria-label: Price per kg or L: Neutral oil
+value: text = 
+aria-label: Price per kg or L: Butter
+value: text = 
+aria-label: Price per kg or L: Shallot
+value: text = 
+aria-label: Price per kg or L: Brown stock (STK-003)
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Black pepper
+value: text = 
+aria-label: Price per kg or L: Thyme
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Bone-in short ribs
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Carrot
+value: text = 
+aria-label: Price per kg or L: Celery
+value: text = 
+aria-label: Price per kg or L: Tomato paste
+value: text = 
+aria-label: Price per kg or L: Brown stock
+value: text = 
+aria-label: Price per kg or L: Pomegranate molasses
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Oil
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Beef mince (about 20% fat)
+value: text = 
+aria-label: Price per kg or L: Lamb mince
+value: text = 
+aria-label: Price per kg or L: Onion, grated and squeezed
+value: text = 
+aria-label: Price per kg or L: Parsley
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Black pepper
+value: text = 
+aria-label: Price per kg or L: Seven-spice
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Duck breasts (8)
+value: text = 
+aria-label: Price per kg or L: Orange juice
+value: text = 
+aria-label: Price per kg or L: Brown chicken stock
+value: text = 
+aria-label: Price per kg or L: Honey
+value: text = 
+aria-label: Price per kg or L: Red wine vinegar (check halal specification)
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Butter
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#anatomy
+#cuts
+#poultry-game
+#butchery
+#preparation
+#science
+#methods
+#doneness
+#safety-yield
+#troubleshooting
+#recipes
+#assessment
+#references
+https://www.fda.gov/media/164194/download
+https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart
+https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+#main
+--- anchors
+langBtn
+main
+anatomy
+cuts
+poultry-game
+butchery
+preparation
+science
+methods
+doneness
+safety-yield
+troubleshooting
+recipes
+mpg-001
+mpg-002
+mpg-003
+mpg-004
+mpg-005
+assessment
+quiz
+score
+references

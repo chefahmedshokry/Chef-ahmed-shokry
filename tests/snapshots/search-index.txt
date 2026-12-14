@@ -1,0 +1,264 @@
+index.html#lesson-1 | The Professional Kitchen & Mise en Place | المطبخ الاحترافي والتحضير المسبق | fe5b9df9762b9812 | 3981d471bc663436
+index.html#lesson-2 | Heat Transfer & Cooking Methods | انتقال الحرارة وطرق الطهي | b2aca051079f7e4e | 292b834e77ee6a9b
+index.html#lesson-3 | Knife Skills & Precision Cuts | مهارات السكاكين ودقة التقطيع | e4d94120a3aec134 | d409aaaab8c04e7b
+index.html#lesson-4 | Ingredients, Seasoning & Flavour Building | المكونات والتتبيل وبناء النكهة | 49300f701c132a63 | 3fa68c836894fb70
+index.html#lesson-5 | Browning, Maillard Reaction & Caramelisation | تفاعلات التحمير ومايار والكرملة | 1966e6a68a0cfa26 | c0eae159b20803a4
+index.html#lesson-6 | Stocks, Broths & Foundational Liquids | المرق والأسهم والسوائل الأساسية | 23830162b0945c33 | 6306457a03ba7e2a
+index.html#lesson-7 | Eggs, Dairy, Starches & Basic Binding | البيض والألبان والنشويات ومواد الربط | e63b99b963b71f16 | 9f5179900ae2c066
+index.html#lesson-8 | Temperature, Doneness & Service Control | درجات الحرارة والنضج وضبط الخدمة | e0040d988c31c975 | e3fe8eb697139614
+sauces-emulsions.html#chapter-1 | 01 · Sauce architecture & culinary function | 01 · بنية الصلصة ووظيفتها في الطبق | a5bd50fce56c4a23 | 54f0479fa9a592c5
+sauces-emulsions.html#chapter-2 | 02 · The five French mother sauces | 02 · الصلصات الأم الفرنسية الخمس | 1e6e3e8dabad0af4 | ce00c0c5f43f3ace
+sauces-emulsions.html#chapter-3 | 03 · Stocks, jus, fond and reduction | 03 · المرق والـJus والاختزال | 1f4cdd7f864d51f0 | 284581f924f1df5e
+sauces-emulsions.html#chapter-4 | 04 · Thickening systems & texture engineering | 04 · أنظمة التكثيف وهندسة القوام | c56f857494f84fdc | a425b99afe46a8e5
+sauces-emulsions.html#chapter-5 | 05 · Emulsion science & stability | 05 · علم الاستحلاب والثبات | e7f2abb922d00a99 | a57169d3edf52e18
+sauces-emulsions.html#chapter-6 | 06 · Classic emulsified sauces | 06 · الصلصات المستحلبة الكلاسيكية | 504a884d958c6cb6 | 5ee086f258ae9696
+sauces-emulsions.html#chapter-7 | 07 · Modern sauces, gels, foams & plant-based systems | 07 · الصلصات الحديثة والجل والفقاعات والأنظمة النباتية | efea4c61c8664764 | d844f2f8c6a0605e
+sauces-emulsions.html#chapter-8 | 08 · Global sauce traditions & flavour systems | 08 · مدارس الصلصات العالمية | 5f0a040c0bb0bbf0 | e22b1d53056cead3
+sauces-emulsions.html#chapter-9 | 09 · Recipe formulation, scaling & yield control | 09 · بناء الوصفة والتوسيع والعائد والتكلفة | 528aef8542250879 | e4ad8b0f04885142
+sauces-emulsions.html#chapter-10 | 10 · Troubleshooting & corrective action | 10 · تشخيص العيوب والإجراءات التصحيحية | 2747f74034af9b37 | 8fbdc426b7117a79
+sauces-emulsions.html#chapter-11 | 11 · Production, service, holding & food safety | 11 · الإنتاج والخدمة والحفظ وسلامة الغذاء | 0238260f2de16f53 | 2ca537db48f83635
+sauces-emulsions.html#chapter-12 | 12 · Professional assessment & reference toolkit | 12 · التقييم المهني وأدوات المراجعة | 5d0395ad5b7b2940 | 18c45637a1b1200f
+stocks-broths-consommes.html#definitions | Definitions and classification | التعريفات والتصنيف | 963ac12369706ffc | 07941eed6cc3f353
+stocks-broths-consommes.html#ingredients | Ingredient functionality | وظائف المكونات | 8882e05b4b97bbeb | c07c2fbe32a61a1b
+stocks-broths-consommes.html#science | Scientific principles: extraction, gelatin and clarity | المبادئ العلمية: الاستخلاص والجيلاتين والصفاء | a60ccbb392a0dab2 | 4832d3b8469b9346
+stocks-broths-consommes.html#equipment | Equipment, mise en place and bone preparation | المعدات والتحضير المسبق وتجهيز العظام | 91470fc4c980d927 | 94a49dea4b6d3b4a
+stocks-broths-consommes.html#method | Master method, skimming, straining and degreasing | الطريقة الرئيسية: الكشط والتصفية وإزالة الدهن | 93f8fc7dafcfc5ff | 0ee3e93ccc41a20a
+stocks-broths-consommes.html#safety | Cooling, storage, reheating and HACCP | التبريد والتخزين وإعادة التسخين والهاسب | bd6eb4e8a724bfc8 | d9e179a00bb8e72f
+stocks-broths-consommes.html#yield | Yield, reduction, production and costing | العائد والاختزال والإنتاج والتكلفة | 8e5650f9436dbc3c | eac0fa2b0be7ccd1
+stocks-broths-consommes.html#quality | Quality standards, sensory evaluation and troubleshooting | معايير الجودة والتقييم الحسي ومعالجة العيوب | a9482743e2c70971 | ab36309cf9a0b8c1
+stocks-broths-consommes.html#consomme | Consommé clarification | ترويق الكونسوميه | ea91913d6d263bdb | f32a5454c5a501c5
+stocks-broths-consommes.html#stk-001 | STK-001 · White Chicken Stock | STK-001 · مرق دجاج أبيض | 39a2f7cfb56fb637 | 97812c7f9961cf22
+stocks-broths-consommes.html#stk-002 | STK-002 · White Veal Stock | STK-002 · مرق عجل أبيض | 0038713345840b1f | 2b910917ddea953b
+stocks-broths-consommes.html#stk-003 | STK-003 · Brown Beef or Veal Stock | STK-003 · مرق بني بقري أو عجل | 33d47afd98e3c048 | fc4f62a0129a0301
+stocks-broths-consommes.html#stk-004 | STK-004 · Fish Fumet | STK-004 · فوميه السمك | f64b93bf4475452f | 27908ea5f6ea61ad
+stocks-broths-consommes.html#stk-005 | STK-005 · Vegetable Stock | STK-005 · مرق خضراوات | 7ebf879b446906d9 | efae0b4cbf0369ce
+stocks-broths-consommes.html#stk-006 | STK-006 · Shellfish Stock | STK-006 · مرق القشريات | d4308f794f8b85c4 | 8101b6f9f8fcd295
+stocks-broths-consommes.html#stk-007 | STK-007 · Chicken Broth (to serve) | STK-007 · مرقة دجاج للتقديم | 90c9f470bed7b49a | 899c38259fd8729a
+stocks-broths-consommes.html#stk-008 | STK-008 · Classic Beef Consommé | STK-008 · كونسوميه بقري كلاسيكي | 50e1f50ca8411302 | d5c39f4290e0585b
+food-safety-haccp.html#hazards | Food safety foundations and hazard types | أسس سلامة الغذاء وأنواع المخاطر | f1b6624d654226d3 | 06331c393ac87c2d
+food-safety-haccp.html#microbiology | Food microbiology and foodborne illness | ميكروبيولوجيا الغذاء والأمراض المنقولة بالغذاء | 5a2da488e77451d5 | 92ca2ffc536f60da
+food-safety-haccp.html#chemical-physical | Chemical and physical hazards | المخاطر الكيميائية والفيزيائية | 4ad120d50c1415cb | 813d61d3948d1b3c
+food-safety-haccp.html#allergens | Allergen management | إدارة مسببات الحساسية | 5d2893e5c6411126 | 50e0d86f58bebf91
+food-safety-haccp.html#hygiene | Personal hygiene, handwashing and illness reporting | النظافة الشخصية وغسل اليدين والإبلاغ عن المرض | 69f2d4a71d9b40de | 1604a4f090ac64af
+food-safety-haccp.html#receiving-storage | Receiving and storage controls | ضوابط الاستلام والتخزين | b92990984629ad09 | 7e06a1dc6d93c555
+food-safety-haccp.html#cross-cleaning | Cross-contamination, cleaning and sanitizing | التلوث المتبادل والتنظيف والتطهير | 492f95d89ee5d496 | 6a1c73d96aeafa4a
+food-safety-haccp.html#pests | Pest control | مكافحة الآفات | 23d0f7f16c10fa9b | bdb7025159d301ed
+food-safety-haccp.html#temperatures | Temperature control: cooking, cooling, reheating and holding | ضبط الحرارة: الطهي والتبريد وإعادة التسخين والحفظ | 80f1f6b5216f7a22 | 6fd89b6be5977f16
+food-safety-haccp.html#haccp | HACCP: principles and a worked plan | الهاسب: المبادئ وخطة تطبيقية | 97c3d8e7d9ce3a92 | 8cee898159e0a84c
+food-safety-haccp.html#records-recall | Documentation, traceability, recalls and inspection | التوثيق والتتبع وسحب المنتجات والتفتيش | f93e31d6eb18797d | 8efba8ecf2f285e7
+food-safety-haccp.html#troubleshooting | Common failures and corrective actions | الأخطاء الشائعة والإجراءات التصحيحية | f67951785952bea8 | e4d92a90eb80c73f
+menu-engineering-costing.html#standard-recipes | Standardized recipes and recipe yield | الوصفات القياسية وعائد الوصفة | b6133de4b000e398 | 6235b40b9b963b91
+menu-engineering-costing.html#yield | Yield percentage, as-purchased and edible portion cost | نسبة العائد وتكلفة المشترى والجزء الصالح | 05bc2f07e2c2d7bf | 58c6e85e722e8594
+menu-engineering-costing.html#pricing | Food cost percentage, selling price and contribution margin | نسبة تكلفة الطعام وسعر البيع وهامش المساهمة | b69b0a14abbafce2 | 007fc15df3c11743
+menu-engineering-costing.html#menu-engineering | Menu engineering, menu mix and profitability | هندسة القوائم ومزيج المبيعات والربحية | 476aaed91f0968c5 | 293c8f7d0b5a4527
+menu-engineering-costing.html#portion | Portion control | ضبط الحصص | f2f23b550898a49c | 0eb6914a2baee291
+menu-engineering-costing.html#purchasing | Purchasing specifications and supplier evaluation | مواصفات الشراء وتقييم الموردين | 6b9dd09188a10d7f | 344b98ba2e010d29
+menu-engineering-costing.html#inventory | Receiving, inventory, par stock, FIFO and FEFO | الاستلام والمخزون وحد الأمان وFIFO وFEFO | 0dfe4a760174bb37 | 36faacead1467cd2
+menu-engineering-costing.html#waste | Waste control | التحكم في الهدر | 3aa3d9fbd7a2c4ff | 595b0a32d3264870
+menu-engineering-costing.html#forecasting | Production forecasting and budgeting | توقع الإنتاج وإعداد الموازنة | 8cfb800b5689f6a5 | a85fade1f2e741dc
+menu-engineering-costing.html#variance | Food cost analysis, variance and profitability reporting | تحليل التكلفة والانحرافات وتقارير الربحية | 2d63a373ffaa5f2c | 19812c05211e609b
+menu-engineering-costing.html#mistakes | Common mistakes and troubleshooting | الأخطاء الشائعة ومعالجتها | d825e8c3f40d23dd | 9d37a20c9a48b0e7
+glossary-documentation-assessment.html#methods-terms | Cooking methods | طرق الطهي | 2bae3178d170f3bf | e96f02f3681441e5
+glossary-documentation-assessment.html#french-terms | French–English culinary terminology | المصطلحات الفرنسية والإنجليزية | e1d7c99f0c53569e | a79188d552c76b87
+glossary-documentation-assessment.html#equipment-terms | Kitchen equipment | معدات المطبخ | c823de197e3609b5 | 91becec5eb254360
+glossary-documentation-assessment.html#ingredient-terms | Ingredients | المكونات | 2c6181d2119159a0 | f738ba35a96e137d
+glossary-documentation-assessment.html#butchery-terms | Butchery | الجزارة | bd8adbc618720dc1 | b5128aebfc0e86bd
+glossary-documentation-assessment.html#pastry-terms | Pastry and bakery | الحلويات والمخبوزات | 722b14fe11ec4efa | 821753aa4cc1a818
+glossary-documentation-assessment.html#sauce-terms | Sauces | الصلصات | b94fba8b7321c117 | c4da62ecff7b19d5
+glossary-documentation-assessment.html#science-terms | Food science | علم الغذاء | 1a4de4a1922fe1bd | f2955a319237e0a8
+glossary-documentation-assessment.html#abbreviations | Abbreviations | الاختصارات | 29dbd8a98ad8057a | a589a4082f52b8c8
+glossary-documentation-assessment.html#written-exam | Written examination | الاختبار التحريري | 62db8e5d702bbfa8 | b81709886a834dcf
+glossary-documentation-assessment.html#practical-exam | Practical assessments | التقييم العملي | 28a3fb84b4060ac4 | 5572d99f53f75eac
+glossary-documentation-assessment.html#advanced-competency | Advanced chef competency assessment | تقييم كفاءة الشيف المتقدم | 7f577092832fdfcc | 14c4ae50019b0ba5
+cooking-fundamentals-advanced.html#terminology | Culinary terminology and kitchen organization | المصطلحات وتنظيم المطبخ | b8456eb19adf06c8 | 33abf4196633e951
+cooking-fundamentals-advanced.html#mise-time | Mise en place, time management and workflow | التحضير المسبق وإدارة الوقت ومسار العمل | 5263c48abb81d4e5 | a7dc3761062e2ad7
+cooking-fundamentals-advanced.html#cuts | Knife skills and classical cutting dimensions | مهارات السكين وأبعاد التقطيع الكلاسيكية | b53720d17f7a5f46 | 2b674cdf67cbb90a
+cooking-fundamentals-advanced.html#methods | Heat transfer and dry, moist and combination methods | انتقال الحرارة وطرق الطهي الجافة والرطبة والمركبة | 6c82037af5cd2580 | a1ea2be3ccff0cf9
+cooking-fundamentals-advanced.html#temperature | Temperature control | ضبط الحرارة | c18d4c98f4660e9c | 634acf757d7384c7
+cooking-fundamentals-advanced.html#flavour | Seasoning, flavour and texture development | التتبيل وبناء النكهة والقوام | f751bb73240c5d77 | 2afdaf19d729fe0c
+cooking-fundamentals-advanced.html#standardization | Recipe standardization | توحيد الوصفات | 5567800e9ab26b19 | 9076b96e9fb96d40
+cooking-fundamentals-advanced.html#fnd-001 | FND-001 · Roasted Seasonal Vegetables (dry heat) | FND-001 · خضار موسمية محمرة (حرارة جافة) | c5281898a676f4a7 | 6b0533e815661776
+cooking-fundamentals-advanced.html#fnd-002 | FND-002 · Poached Chicken Breast (moist heat) | FND-002 · صدر دجاج مسلوق بهدوء (حرارة رطبة) | 20c0b26a6da65fc4 | 8271b68aa0f5b14c
+cooking-fundamentals-advanced.html#fnd-003 | FND-003 · Braised Beef (combination method) | FND-003 · لحم بقري مسبك (طريقة مركبة) | be5a005571a4cd3a | 821ae79da39ca9b4
+sauces-advanced.html#mothers | Mother sauces and their derivatives | الصلصات الأم ومشتقاتها | 200ca72d33e17cd2 | 8351d8f0f342199d
+sauces-advanced.html#thickeners | Roux, slurry, liaison and other thickeners | الرو والمحلول النشوي واللييزون والمكثفات | ce0ba80297619738 | 6f898017d87a16c0
+sauces-advanced.html#emulsions | Emulsified sauces: hollandaise, béarnaise, mayonnaise and beurre blanc | الصلصات المستحلبة: الهولنديز والبيارنيز والمايونيز وبير بلان | c94df399ae294baf | 0175f7565e398f4b
+sauces-advanced.html#gastrique-jus-gravy | Gastrique, jus and gravies | الجاستريك والجوس والجريفي | 11f3ce75eab898d9 | 980da04b0456d154
+sauces-advanced.html#modern | Modern sauces, foams and gels | الصلصات الحديثة والرغاوي والهلام | 015263dc23a6ccca | e6d89a1d691d219a
+sauces-advanced.html#production | Troubleshooting, production and holding | المشكلات والإنتاج والحفظ | 4a58b1f0c3a297b6 | 5a10566c58d758d9
+sauces-advanced.html#sau-001 | SAU-001 · Béchamel | SAU-001 · بشاميل | 42a4f4a8b88b271d | 5624abe5c3e3f8a5
+sauces-advanced.html#sau-002 | SAU-002 · Chicken Velouté | SAU-002 · فيلوتيه الدجاج | 88ef32f316abef7d | f9274a32391769d1
+sauces-advanced.html#sau-003 | SAU-003 · Espagnole | SAU-003 · إسبانيول | c234b27598c7d856 | 7bd5f2f7c066f0a6
+sauces-advanced.html#sau-004 | SAU-004 · Classic Tomato Sauce | SAU-004 · صلصة الطماطم الأساسية | c1d3085767f3cd41 | b4ecd1db6d460471
+sauces-advanced.html#sau-005 | SAU-005 · Hollandaise | SAU-005 · هولنديز | 3279538909ecc25f | 88da365965a1246e
+sauces-advanced.html#sau-006 | SAU-006 · Béarnaise | SAU-006 · بيارنيز | 831380fdf0764e42 | edf6f65d91bb0534
+sauces-advanced.html#sau-007 | SAU-007 · Mayonnaise | SAU-007 · مايونيز | 667b12ee327b09e1 | 65f0dc137d71dc45
+sauces-advanced.html#sau-008 | SAU-008 · Beurre Blanc (alcohol-free) | SAU-008 · بير بلان دون كحول | 9706536927adbbde | ece6519f780c7869
+sauces-advanced.html#sau-009 | SAU-009 · Gastrique | SAU-009 · جاستريك | b72bb25c774fd032 | fd197ba2136c8f82
+sauces-advanced.html#sau-010 | SAU-010 · Jus Lié | SAU-010 · جوس ليه | 3060d6a36858b76d | c3b8f59018dbf872
+sauces-advanced.html#sau-011 | SAU-011 · Pan Gravy | SAU-011 · جريفي | 5aa56e9dc45850f9 | c29286050e579083
+soups-veloutes.html#classification | Classification of soups | تصنيف الشوربات | 344c6a1da20f3a12 | 10dea9311263b0b9
+soups-veloutes.html#bases | Bases, thickening and ingredient functionality | الأساسات والتكثيف ووظائف المكونات | 4f0731638189dbd3 | 78422252177aa770
+soups-veloutes.html#technique | Master method, texture and body | الطريقة الرئيسية والقوام | 3f79cfb08a8bdbdc | a8b4e8e729dee387
+soups-veloutes.html#balance | Flavour balancing and garnishing | موازنة النكهة والتزيين | 873e0132b240b714 | 44171f086425db91
+soups-veloutes.html#regional | Regional and international soups | شوربات إقليمية وعالمية | c806e6d0b1d4a698 | e8d8b1084f47041d
+soups-veloutes.html#production | Production planning, holding, service and safety | تخطيط الإنتاج والحفظ والخدمة والسلامة | 1d10b6d4c1757730 | ff3be65bd1be3182
+soups-veloutes.html#faults | Common faults and corrections | العيوب الشائعة وتصحيحها | 0e0ec68112b0f7cb | 9bf4705f74a13e77
+soups-veloutes.html#sou-001 | SOU-001 · Cream of Mushroom (velouté method) | SOU-001 · كريمة الفطر بطريقة الفيلوتيه | f5698f812523a22f | 6e6aa57578601f1e
+soups-veloutes.html#sou-002 | SOU-002 · Egyptian-style Lentil Soup | SOU-002 · شوربة العدس على الطريقة المصرية | 74f9afad7c21af68 | a6ac756fe4933c55
+soups-veloutes.html#sou-003 | SOU-003 · Roasted Pumpkin Purée Soup | SOU-003 · شوربة القرع العسلي المحمر | e775556aae77bba1 | 83c82d2d62319201
+soups-veloutes.html#sou-004 | SOU-004 · Shrimp Bisque | SOU-004 · بيسك الجمبري | 9e8a2fbd2e079501 | d805a9dff49afd00
+soups-veloutes.html#sou-005 | SOU-005 · Seafood Chowder | SOU-005 · تشاودر المأكولات البحرية | 9df48838db57a8f5 | b34d059509ce5e0b
+soups-veloutes.html#sou-006 | SOU-006 · Onion Soup Gratinée (alcohol-free) | SOU-006 · شوربة البصل بالجبن دون كحول | 0a8eaa0935978d89 | 2711c6b20a7f6486
+soups-veloutes.html#sou-007 | SOU-007 · Egyptian Molokhia | SOU-007 · الملوخية المصرية | 063375fddf46608d | 74e8e465b7d4e25b
+meat-poultry-game.html#anatomy | Meat structure and anatomy | تركيب اللحم وتشريحه | 5820fefd03007093 | ddc0ae61950f8242
+meat-poultry-game.html#cuts | Primary and secondary cuts | القطعيات الرئيسية والفرعية | 6d794cb487575ffd | e971db706467fa92
+meat-poultry-game.html#poultry-game | Poultry and game | الدواجن والطرائد | c10fdc4c3b751785 | 50f00aa424e7716d
+meat-poultry-game.html#butchery | Butchery and portioning | الجزارة وتقطيع الحصص | 1ada5603bdac5f00 | a8236b4e31bb96a9
+meat-poultry-game.html#preparation | Aging, marinating, brining and tenderising | التعتيق والتتبيل والنقع الملحي والتطرية | 1a6baa8fabb0a6de | c39382c7ce90a74d
+meat-poultry-game.html#science | Denaturation, collagen and Maillard reaction | تغير البروتين والكولاجين وتفاعل ميلارد | 5583d5244c367ddd | cce505cae34de7aa
+meat-poultry-game.html#methods | Cooking methods | طرق الطهي | ee21bf0995b52752 | ce624479c7a2cd25
+meat-poultry-game.html#doneness | Doneness, carryover and resting | درجات النضج والحرارة المتبقية والراحة | 177f4f2792137c8a | bf8bf8eed6540053
+meat-poultry-game.html#safety-yield | Safety, storage, yield and costing | السلامة والتخزين والعائد والتكلفة | 703fef1d9cf7d60c | 36d02631bd16b5f7
+meat-poultry-game.html#troubleshooting | Quality standards and troubleshooting | معايير الجودة ومعالجة العيوب | 4e53bdaac02cedc2 | 3e964428f08c112a
+meat-poultry-game.html#mpg-001 | MPG-001 · Brined Roast Chicken | MPG-001 · دجاج محمر منقوع ملحيًا | d42ef7c948ba205e | 55eb8d516f6661e1
+meat-poultry-game.html#mpg-002 | MPG-002 · Seared Beef Tenderloin with Pan Jus | MPG-002 · فيليه بقري مشوح مع صلصة الجو | d8e5ed1e833396bb | 7e38b22cd2f34607
+meat-poultry-game.html#mpg-003 | MPG-003 · Braised Beef Short Ribs | MPG-003 · ريش بقري مطهوة ببطء | 2ebc2348214dcc9f | c70a26c92474da01
+meat-poultry-game.html#mpg-004 | MPG-004 · Egyptian-style Grilled Kofta | MPG-004 · كفتة مشوية على الطريقة المصرية | e2683086337eb8d5 | 77099efaca5ed7b0
+meat-poultry-game.html#mpg-005 | MPG-005 · Crisp-skin Duck Breast with Orange | MPG-005 · صدر بط مقرمش بالبرتقال | 1cd1c62f73b2193c | 0fd7e29a35e35671
+fish-seafood.html#classification | Classification of fish and seafood | تصنيف الأسماك والمأكولات البحرية | 47337530b7d83b8a | 1d2d5ebf66ac6bc1
+fish-seafood.html#freshness | Identification and freshness assessment | التعرف وتقييم الطزاجة | b9cf3e624bc23b51 | dd72cbbd8a1da8f0
+fish-seafood.html#storage | Receiving and storage | الاستلام والتخزين | d71640da89f07bff | a7554391fb996b53
+fish-seafood.html#filleting | Filleting, skinning, pin bones and portioning | التخلية وإزالة الجلد والأشواك وتقسيم الحصص | bc5f24465220546f | a512e6360cab3009
+fish-seafood.html#methods | Cooking methods | طرق الطهي | 208f7700182f6e5d | 9a8487ffad196a5c
+fish-seafood.html#safety | Seafood safety and raw preparations | سلامة المأكولات البحرية والتحضيرات النيئة | 481aeff6f5f05622 | 499ec493e877f3cb
+fish-seafood.html#allergens | Allergens and cross-contamination | مسببات الحساسية والتلوث المتبادل | e23099dbf0643cb5 | e7bbe6e368dd7f58
+fish-seafood.html#yield | Yield, cost control and quality troubleshooting | العائد وضبط التكلفة ومعالجة العيوب | 67898ef5cf8026a5 | 076b916b46064da3
+fish-seafood.html#fsh-001 | FSH-001 · Crisp-skin Sea Bass with Lemon Butter | FSH-001 · قاروص بجلد مقرمش مع زبدة الليمون | ef80616c559cf950 | e6d16bb65545f295
+fish-seafood.html#fsh-002 | FSH-002 · Gently Poached Salmon | FSH-002 · سلمون مسلوق برفق | e789b8c5fb5c6afd | c354f261e5b5d638
+fish-seafood.html#fsh-003 | FSH-003 · Egyptian Sayadeya | FSH-003 · صيادية السمك | 5d02a757f20674c2 | 43958e30d2636c8c
+fish-seafood.html#fsh-004 | FSH-004 · Fried Calamari | FSH-004 · كاليماري مقلي | fa0e397d6daf27ec | 597200aff5390d3d
+fish-seafood.html#fsh-005 | FSH-005 · Steamed Mussels with Herbs (alcohol-free) | FSH-005 · بلح البحر بالأعشاب دون كحول | c01b1a5c899d25c4 | c86955bac35efd60
+vegetables-plant-based.html#classification | Vegetable classification and botanical structure | تصنيف الخضراوات وتركيبها النباتي | 445d1ebc5672b660 | 7cfa40a3226437ea
+vegetables-plant-based.html#season-storage | Seasonality, storage and cleaning | الموسمية والتخزين والتنظيف | c30588d42b3734e3 | 4dc53d3ef4ff1b51
+vegetables-plant-based.html#cuts | Preparation and knife cuts | التحضير وأشكال التقطيع | da0d35e86eab9a54 | cc0ad5b38bae5c9f
+vegetables-plant-based.html#cooking | Cooking methods | طرق الطهي | 4fe3a286b8906a52 | a532bdf43a3dc3f1
+vegetables-plant-based.html#colour-nutrients | Colour preservation and nutrient retention | حفظ اللون والقيمة الغذائية | 8263f4ed39ffe478 | e58ab96fe77a1378
+vegetables-plant-based.html#proteins-mushrooms | Plant-based proteins, legumes and mushrooms | البروتينات النباتية والبقول والفطر | 49c4609752366478 | 09764af1711c7562
+vegetables-plant-based.html#menus | Vegan and vegetarian menu development | تطوير قوائم النباتيين | 6730d7ab6a3a050c | 4e2f71e8a0dae1ee
+vegetables-plant-based.html#veg-001 | VEG-001 · Glazed Carrots | VEG-001 · جزر ملمّع | 100c3e6ee7cafa75 | 4d49b826dcf1516f
+vegetables-plant-based.html#veg-002 | VEG-002 · Roasted Eggplant with Tahini | VEG-002 · باذنجان مشوي بالطحينة | a42a5e733f0b6ea8 | 2eb35ba14302b7cc
+vegetables-plant-based.html#veg-003 | VEG-003 · Egyptian Ta’ameya (fava falafel) | VEG-003 · طعمية الفول المصرية | b4069a7e477bf3b2 | 2e5015b917dc50a8
+vegetables-plant-based.html#veg-004 | VEG-004 · Lentil and Mushroom Ragout | VEG-004 · راجو العدس والفطر | 6fbf84563bf57a16 | 4861bcaffe5efe3e
+rice-pasta-grains.html#starch | Rice starch science: amylose and amylopectin | علم نشا الأرز: الأميلوز والأميلوبكتين | ec297a0648cb16ba | e6ada6bb5ac36ae6
+rice-pasta-grains.html#varieties | Rice varieties | أنواع الأرز | bc11d1c54324bdab | a20b7915123ebc94
+rice-pasta-grains.html#rice-methods | Rice methods: absorption, steaming, pilaf, risotto and biryani | طرق الأرز: الامتصاص والبخار والبيلاف والريزوتو والبرياني | 982f0bdb5653ad4b | 9d2e1f3a4c614e88
+rice-pasta-grains.html#pasta | Pasta: fresh, dried, hydration and gluten | المكرونة: الطازجة والجافة والترطيب والجلوتين | 3924ee3995ce6d69 | f1ec875d2fe66455
+rice-pasta-grains.html#grains | Couscous, bulgur, quinoa, barley, farro and others | الكسكس والبرغل والكينوا والشعير والفارو وغيرها | 5e83bb4ce7bebf01 | 05e92b18f326ef7d
+rice-pasta-grains.html#safety-yield | Safety, holding, yield and portion control | السلامة والحفظ والعائد وضبط الحصص | e09d62dbc72cfb97 | bca8ee25e4b824ae
+rice-pasta-grains.html#rpg-001 | RPG-001 · Egyptian Rice with Vermicelli | RPG-001 · الأرز المصري بالشعرية | c392ad9ca95a2d66 | bb6998e8df75b84d
+rice-pasta-grains.html#rpg-002 | RPG-002 · Basmati Pilaf | RPG-002 · بيلاف بسمتي | 5eac64ea817f6db0 | e48150c269b57eca
+rice-pasta-grains.html#rpg-003 | RPG-003 · Mushroom Risotto (alcohol-free) | RPG-003 · ريزوتو الفطر دون كحول | 77f6dd06df935317 | 1578f34f6c7bc6d2
+rice-pasta-grains.html#rpg-004 | RPG-004 · Fresh Egg Pasta | RPG-004 · مكرونة طازجة بالبيض | 360b0a3e11d0ec0d | c4be00888d2cab8c
+rice-pasta-grains.html#rpg-005 | RPG-005 · Tabbouleh | RPG-005 · تبولة | 76e1164ba8568144 | e201996cd0cd6637
+garde-manger-cold-kitchen.html#organisation | Cold kitchen organisation | تنظيم المطبخ البارد | 76b574bb7ee6ff84 | 5fc0552b5d8ff59b
+garde-manger-cold-kitchen.html#salads-dressings | Salads, dressings and vinaigrettes | السلطات والتتبيلات والفينيجريت | e1636c938a978575 | 7bb3a77fc188c168
+garde-manger-cold-kitchen.html#canapes | Canapés, hors d’oeuvres and sandwiches | الكانابيه والمقبلات والساندوتشات | 69d8f250a4b3aa33 | 9b09f2e9c522bb69
+garde-manger-cold-kitchen.html#forcemeats | Terrines, pâtés, rillettes and charcuterie | التيرين والباتيه والرييت والشاركوتيري | a19ff7b685849640 | 6d6b45bcdf0bb5e1
+garde-manger-cold-kitchen.html#preservation | Pickling, curing, smoking and preservation principles | التخليل والتقديد والتدخين ومبادئ الحفظ | db5643be3da66d21 | 66ba72b6c21b5e69
+garde-manger-cold-kitchen.html#buffet | Cold plating, buffet display and holding | التقديم البارد وعرض البوفيه والحفظ | c282295b61012a93 | b8d2c73c95182608
+garde-manger-cold-kitchen.html#haccp-cold | Cold kitchen HACCP | هاسب المطبخ البارد | f61ee6735f0722ec | 9d97e3aafb661e12
+garde-manger-cold-kitchen.html#gm-001 | GM-001 · Classic Vinaigrette | GM-001 · فينيجريت كلاسيكي | dfdbc17a0a6cb89a | 54ad9218a7d5d684
+garde-manger-cold-kitchen.html#gm-002 | GM-002 · Mayonnaise with Pasteurised Egg | GM-002 · مايونيز ببيض مبستر | 3b4c058d47177077 | 221b67020a12e6ff
+garde-manger-cold-kitchen.html#gm-003 | GM-003 · Cucumber-Labneh Canapés | GM-003 · كانابيه اللبنة والخيار | 193cff75aaeed52b | 47b64eba72e3eab9
+garde-manger-cold-kitchen.html#gm-004 | GM-004 · Chicken and Herb Terrine | GM-004 · تيرين الدجاج والأعشاب | f6796784f3e0f3be | 48db35c80f0e6938
+garde-manger-cold-kitchen.html#gm-005 | GM-005 · Quick Pickled Vegetables | GM-005 · مخلل خضار سريع | 9e58cf6733a4b694 | ec9155ccd5e9e8b9
+bakery-bread-science.html#flour | Flour types, wheat structure and gluten | أنواع الدقيق وتركيب القمح والجلوتين | 733c1d8f12079b04 | db2eae9032f49a43
+bakery-bread-science.html#percentages | Baker’s percentage, hydration and dough temperature | النسبة الخبازية والترطيب وحرارة العجين | 6518e9434c3cae45 | e04c4282f362df62
+bakery-bread-science.html#fermentation | Yeast, preferments, sourdough and fermentation | الخميرة والعجائن المبدئية والعجين الحامض والتخمر | 61b55c89bfa2b4e5 | 4e1ef76563c50d19
+bakery-bread-science.html#process | Mixing, kneading, folding, shaping and scoring | الخلط والعجن والطي والتشكيل والتشريط | 8f47c14bdf4db60c | a1a0f225d5b40433
+bakery-bread-science.html#baking | Baking: temperature, steam, crust and crumb | الخبز: الحرارة والبخار والقشرة واللب | f47b25e49cceaece | 512437d41c54d15d
+bakery-bread-science.html#enriched-flat | Enriched doughs, flatbreads and artisan breads | العجائن الغنية والخبز المسطح والحرفي | 0565fedf3e829088 | ea32925cd2a818f8
+bakery-bread-science.html#troubleshooting | Quality standards and troubleshooting | معايير الجودة ومعالجة العيوب | 513a4d27aa7b1e49 | e5b30f90d0492d8c
+bakery-bread-science.html#bky-001 | BKY-001 · Lean Crusty Bread (poolish) | BKY-001 · خبز مقرمش بالبوليش | 07136c396138f8a8 | 0f8b972c5c18e411
+bakery-bread-science.html#bky-002 | BKY-002 · Egyptian Baladi Bread | BKY-002 · العيش البلدي المصري | c7fa7550d39e6b00 | 341f91b8d5834888
+bakery-bread-science.html#bky-003 | BKY-003 · Brioche | BKY-003 · بريوش | f9e91a6f9014954d | 8043efa68c73fd52
+pastry-desserts-chocolate.html#functionality | Pastry fundamentals and ingredient functionality | أساسيات الحلواني ووظائف المكونات | 66fda8928f3e73a2 | deb83c7eca29293f
+pastry-desserts-chocolate.html#sugar | Sugar science and sugar work | علم السكر والعمل بالسكر | cd0253d352483da1 | e6f6793b4ffdc700
+pastry-desserts-chocolate.html#gels-eggs | Eggs, dairy, gelatin, pectin and starch | البيض والألبان والجيلاتين والبكتين والنشا | 50711a10224935e1 | d37856fd023d254b
+pastry-desserts-chocolate.html#creams | Custards, crèmes, mousses and ganache | الكاسترد والكريمات والموس والجاناش | 500a9ab55204ac01 | f60524f90eeee527
+pastry-desserts-chocolate.html#cakes-doughs | Cakes, choux, shortcrust, puff pastry and croissants | الكيك وعجينة الشو والعجائن القصيرة والمورقة والكرواسون | 41312745187fd2fd | a31a122f97728668
+pastry-desserts-chocolate.html#frozen | Ice creams, sorbets and frozen desserts | الآيس كريم والسوربيه والحلويات المجمدة | 5b2dbd39918006b7 | 9f92d95c90f75fc7
+pastry-desserts-chocolate.html#chocolate | Chocolate tempering and crystallisation | تقسية الشوكولاتة وتبلورها | 036b0ca87aa8181a | 2f3aae28caf515b8
+pastry-desserts-chocolate.html#plating-storage | Dessert plating, storage, shelf life and troubleshooting | تقديم الحلوى والتخزين ومعالجة العيوب | 4180701b134f6b3f | 0886a3462087d78a
+pastry-desserts-chocolate.html#pdc-001 | PDC-001 · Pastry Cream | PDC-001 · كريم باتسيير | 60bc7003ee06f722 | 2bb874c64984892a
+pastry-desserts-chocolate.html#pdc-002 | PDC-002 · Dark Chocolate Mousse | PDC-002 · موس الشوكولاتة الداكنة | 1011c1548682d837 | c4aa5c07b3c2caa6
+pastry-desserts-chocolate.html#pdc-003 | PDC-003 · Choux Pastry | PDC-003 · عجينة الشو | fbead0d6e9c0e13a | 1b3535bd73a3b892
+pastry-desserts-chocolate.html#pdc-004 | PDC-004 · Om Ali | PDC-004 · أم علي | 7e49e3d06bb4394e | 6ec019823d0b069f
+modernist-cuisine.html#principles | Principles of modernist cuisine and safe practice | مبادئ المطبخ الحديث والعمل الآمن | e99bfa5fa68c7c1b | 4d2f9b900ff4fe54
+modernist-cuisine.html#hydrocolloids | Hydrocolloids: dosage, hydration and behaviour | الغرويات المائية: الجرعة والترطيب والسلوك | 2699e0244e91a448 | 461d10ac498bf4ad
+modernist-cuisine.html#spherification | Spherification and reverse spherification | التكوير المباشر والعكسي | 38641f20efa7f8ab | 1b368cea45dcaea0
+modernist-cuisine.html#foams-gels | Foams, espumas, emulsions and fluid gels | الرغاوي والإسبوما والمستحلبات والهلام السائل | e03fb96f07a9624e | e6c268b9662f8644
+modernist-cuisine.html#temperature-vacuum | Dehydration, vacuum, sous vide and precision temperature | التجفيف والتفريغ والسو فيد والتحكم الدقيق | b10d383354098526 | d5db8b41d5bdd283
+modernist-cuisine.html#troubleshooting | Texture modification and scientific troubleshooting | تعديل القوام ومعالجة المشكلات علميًا | b86ad6bf6df9a868 | 59d4501937c455af
+modernist-cuisine.html#mod-001 | MOD-001 · Mango Fluid Gel | MOD-001 · هلام المانجو السائل | 3140d6ecb604cf53 | b89c2b7493499786
+modernist-cuisine.html#mod-002 | MOD-002 · Reverse Yoghurt Spheres | MOD-002 · كرات الزبادي بالتكوير العكسي | d2f222886873e111 | 442565d5f02f4b19
+modernist-cuisine.html#mod-003 | MOD-003 · Parmesan Espuma | MOD-003 · إسبوما البارميزان | 0fc9fb1f3649c7f3 | f8f72a79a9b8e689
+international-cuisines.html#approach | How to study a cuisine professionally | كيف تدرس مطبخًا دراسة مهنية | 25451d643c75e10f | 42da18acdc8fb1cd
+international-cuisines.html#egyptian | Egyptian cuisine | المطبخ المصري | 393bbbde648287a1 | 7a86f0c0d8a3fddf
+international-cuisines.html#levantine | Levantine cuisine: the shared table | المطبخ الشامي: المائدة المشتركة | ebc689fd48924c3d | 25263fd0e55855f1
+international-cuisines.html#lebanese | Lebanese cuisine | المطبخ اللبناني | 2cdb4626f41ed8f9 | 5ae2cc9d0c46a785
+international-cuisines.html#syrian | Syrian cuisine | المطبخ السوري | aa214542180c07b0 | 2a89cc56a3448cf8
+international-cuisines.html#palestinian | Palestinian cuisine | المطبخ الفلسطيني | 98dd7710ac2d9408 | 2c86b6a7feb93a40
+international-cuisines.html#jordanian | Jordanian cuisine | المطبخ الأردني | cca73f257135c779 | 76ad4d8400635674
+international-cuisines.html#gulf | Gulf cuisine | المطبخ الخليجي | 0c35bd05f9b0d484 | 34162730c7ee5344
+international-cuisines.html#moroccan | Moroccan cuisine | المطبخ المغربي | fa96bf3108020303 | 5d1f1ab5b9f10ab2
+international-cuisines.html#tunisian | Tunisian cuisine | المطبخ التونسي | 2cfd0eb7156bba61 | bdef623c86994f03
+international-cuisines.html#italian | Italian cuisine | المطبخ الإيطالي | 490ee49cf6b86ce0 | f28733a88ce99065
+international-cuisines.html#french | French cuisine | المطبخ الفرنسي | 818d5aad63406fc8 | ad8254c6dfe73655
+international-cuisines.html#spanish | Spanish cuisine | المطبخ الإسباني | a53a904d423265c1 | d5a4768bf04dcb6c
+international-cuisines.html#greek | Greek cuisine | المطبخ اليوناني | 4d4e956805eed6f9 | b7eac3997acf2949
+international-cuisines.html#turkish | Turkish cuisine | المطبخ التركي | ef89240fe294f846 | e4e599f1751ecf4b
+international-cuisines.html#indian | Indian cuisine | المطبخ الهندي | eebba12b9514a6c6 | 1f0b4ec9c566884c
+international-cuisines.html#japanese | Japanese cuisine | المطبخ الياباني | 12ae0018bc94da34 | 2e1e1e03cf16a6c0
+international-cuisines.html#chinese | Chinese cuisine | المطبخ الصيني | 92678fb3ce306829 | 8fc967460e9593df
+international-cuisines.html#thai | Thai cuisine | المطبخ التايلندي | 7fe88b46ee3bd050 | 171e09fc06e8cfe7
+international-cuisines.html#mexican | Mexican cuisine | المطبخ المكسيكي | ae196936b54468b4 | d4e42fef007f03cb
+international-cuisines.html#american | American cuisine (United States) | المطبخ الأمريكي (الولايات المتحدة) | 37060dd4b49ced38 | df361a2a13e0cc00
+international-cuisines.html#cui-001 | CUI-001 · Koshari | CUI-001 · الكشري | 611f9e53233dbd42 | adc91a24bd7d2a92
+international-cuisines.html#cui-002 | CUI-002 · Hummus bi Tahina | CUI-002 · حمص بالطحينة | f0d18c8e6b77bd9c | 21d26ba05f4bd7d7
+international-cuisines.html#cui-003 | CUI-003 · Tabbouleh | CUI-003 · تبولة | 1728c419bd858232 | cfab16eb2d2a9ebb
+international-cuisines.html#cui-004 | CUI-004 · Muhammara | CUI-004 · محمرة | 891cd96582a8d3f2 | 8f41288f0f83a473
+international-cuisines.html#cui-005 | CUI-005 · Musakhan | CUI-005 · مسخن | 495ce35ecbf39b18 | c2769456b910b8d9
+international-cuisines.html#cui-006 | CUI-006 · Mansaf | CUI-006 · منسف | 46e507ee44e8ad1b | 0ad6fee18fac5571
+international-cuisines.html#cui-007 | CUI-007 · Chicken Machboos | CUI-007 · مكبوس دجاج | 3369928c37fc8534 | ad0105c9d2320179
+international-cuisines.html#cui-008 | CUI-008 · Chicken Tagine with Preserved Lemon and Olives | CUI-008 · طاجين الدجاج بالليمون المصير والزيتون | 23c0c991d8212376 | 2d83c1d3011e2cc4
+international-cuisines.html#cui-009 | CUI-009 · Lablabi | CUI-009 · لبلابي | b117e61949c6ac03 | 133639adc639f279
+international-cuisines.html#cui-010 | CUI-010 · Tonnarelli Cacio e Pepe | CUI-010 · مكرونة كاتشو إي بيبي | 780166997ca5c247 | 7ec4c5b5317401ea
+international-cuisines.html#cui-011 | CUI-011 · Gratin Dauphinois | CUI-011 · جراتان دوفينوا | 6ec48b652963fc70 | e998e5c320679f22
+international-cuisines.html#cui-012 | CUI-012 · Andalusian Gazpacho | CUI-012 · جزباتشو أندلسي | ed9880353a161113 | aef03b5021dc07cd
+international-cuisines.html#cui-013 | CUI-013 · Fasolada | CUI-013 · فاسولادا (شوربة الفاصوليا) | ace42bfe2cc79960 | 642768b1cf6629ef
+international-cuisines.html#cui-014 | CUI-014 · İmam Bayıldı | CUI-014 · إمام بايلدي (باذنجان محشي بالزيت) | 64550f3e3917a951 | a332b553bbf75d3d
+international-cuisines.html#cui-015 | CUI-015 · Tarka Dal | CUI-015 · دال تاركا | 1485af9bc9e3b03f | 16999ef30c88392a
+international-cuisines.html#cui-016 | CUI-016 · Oyakodon (alcohol-free) | CUI-016 · أوياكودون دون كحول | 6bfb95c5e4ccdbef | ea6190b5a98ea97f
+international-cuisines.html#cui-017 | CUI-017 · Mapo Tofu with Beef | CUI-017 · مابو توفو باللحم البقري | 7e2a4c5a8458085b | d8c880b26ec3c25a
+international-cuisines.html#cui-018 | CUI-018 · Som Tam | CUI-018 · سوم تام (سلطة البابايا الخضراء) | 245bfdd9b95563af | bcc5210c652f982b
+international-cuisines.html#cui-019 | CUI-019 · Salsa Verde Cocida | CUI-019 · الصلصة المكسيكية الخضراء المطبوخة | 81b476193fe2755a | f7748fa00fbe59d1
+international-cuisines.html#cui-020 | CUI-020 · Skillet Cornbread | CUI-020 · خبز الذرة في المقلاة | 0a0c43cc6bb031f8 | 73f55f9bc37d7047
+kitchen-management-leadership.html#brigade | Brigade and hierarchy | البريجاد والتسلسل الوظيفي | e797b69a00e4573d | 5ab973ab43bdfc92
+kitchen-management-leadership.html#leadership | Leadership, communication and delegation | القيادة والتواصل والتفويض | a0d728d0212ba5ab | 66239b114e59e1ad
+kitchen-management-leadership.html#recruitment | Recruitment, interviewing and probation | الاستقطاب والمقابلات وفترة الاختبار | ba468af7ce2fa0f3 | 7bbf754bce2a28c9
+kitchen-management-leadership.html#training | Training and staff development | التدريب وتطوير العاملين | 27287489c0d27451 | 55d58df952662273
+kitchen-management-leadership.html#performance | Performance, motivation and discipline | الأداء والتحفيز والانضباط | db8feb2344f2b0e1 | 1f7fb3c1dab03b0e
+kitchen-management-leadership.html#conflict | Conflict, wellbeing and respect at work | النزاعات وسلامة العاملين والاحترام | 7dd51428416c281c | 717692417a4ee664
+kitchen-management-leadership.html#scheduling | Scheduling and labour cost | الجدولة وتكلفة العمالة | c4ce90db6c707ed9 | 15e9a569fb10ca10
+kitchen-management-leadership.html#briefings | Briefings, handover, meetings and planning | الاجتماعات القصيرة والتسليم والتخطيط | 5cec910f69f6bd7c | fe3136a43d1238de
+kitchen-management-leadership.html#luxury | Luxury hotel standards | معايير الفنادق الفاخرة | ede98b7e84e23107 | 448db11e401b2b61
+production-quality-systems.html#planning | Daily production planning, production sheets and prep lists | تخطيط الإنتاج اليومي وأوراق الإنتاج وقوائم التحضير | fb4105ecd2ff44ec | 7ed6ec5053ef8553
+production-quality-systems.html#par-batch | Par stock, batch cooking and central production | المخزون القياسي والطهي على دفعات والمطبخ المركزي | a946d088422f2e9c | 00ec902b20b5c454
+production-quality-systems.html#service-styles | Banquet, à la carte, buffet, room service and events | الولائم والقائمة والبوفيه وخدمة الغرف والمناسبات | e701bd0124ac2832 | 95a3081cb9d29aa1
+production-quality-systems.html#coordination | Service coordination, opening and closing | تنسيق الخدمة والفتح والإغلاق | ae1d5dd62e3aec6f | a3bfdd023a08cf7b
+production-quality-systems.html#equipment | Equipment management and preventive maintenance | إدارة المعدات والصيانة الوقائية | daa0603fc9c25359 | b78baf73cc2534c7
+production-quality-systems.html#quality | Quality control, sensory evaluation and plating standards | ضبط الجودة والتقييم الحسي ومعايير التقديم | 5e8ba170e7db2f07 | e38becae61960d01
+production-quality-systems.html#compliance | Recipe compliance and waste monitoring | مطابقة الوصفات ومراقبة الهدر | 3746cc5fc15663b2 | da6b80531e37922f
+production-quality-systems.html#audits | Audits, KPIs and continuous improvement | التدقيق ومؤشرات الأداء والتحسين المستمر | a0f9bcc632d5bf79 | 93787c5372e85979

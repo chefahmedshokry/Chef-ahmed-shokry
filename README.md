@@ -88,4 +88,6 @@ node --test tests/numbers.test.js tests/content.test.js
 node tests/calculators.e2e.js
 node tests/navigation.e2e.js
 node tests/technical.e2e.js
+node tests/snapshot.js
 ```
+`snapshot.js` protects the content: it fails if any Arabic or English text, link or anchor differs from `tests/snapshots`. Run it with `--update` only after a content change has been approved.
