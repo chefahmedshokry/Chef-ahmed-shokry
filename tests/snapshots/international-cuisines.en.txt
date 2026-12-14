@@ -1006,7 +1006,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Serve at ≤5°C.
 Critical control points
-No cooking step: wash and sanitise herbs, tomatoes and onion before cutting. Keep cut salad at 5°C or below, dress close to service and discard what has been out of control.
+No cooking step: thoroughly wash herbs, tomatoes and onion with potable water before cutting. Use a chemical produce wash only if specifically approved for that use and follow its label, concentration and contact time. Do not use equipment or surface sanitizers on produce unless approved for produce. Keep cut salad at 5°C or below, dress close to service and discard food when time-temperature control cannot be verified.
 Texture
 Light, separate, juicy.
 Appearance
