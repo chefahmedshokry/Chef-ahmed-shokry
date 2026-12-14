@@ -64,3 +64,7 @@ label:has(>input[type=radio],>input[type=checkbox]){min-height:24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:700px){.navlinks{row-gap:0}.navlinks a,.navlinks button{min-height:44px;padding-block:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* search filters */
+.filters{display:flex;flex-wrap:wrap;gap:0 16px}.filters[hidden]{display:none}.filters>div{flex:1 1 220px;min-width:0}.filters select{width:100%;min-height:36px}
+#more,#clear{min-height:36px;margin:6px 0}#more[hidden],#clear[hidden]{display:none}

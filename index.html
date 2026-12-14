@@ -111,6 +111,7 @@ modules:[
 ]}
 };
 let lang='en';const $=id=>document.getElementById(id);
+let openLesson=null;
 function render(){const ar=lang==='ar';const d=content[lang];$('page').classList.toggle('rtl',ar);document.documentElement.lang=lang;document.querySelector('.skip').textContent=ar?'انتقل إلى المحتوى':'Skip to content';document.documentElement.dir=ar?'rtl':'ltr';document.title=ar?'الشيف أحمد شكري | مكتبة المعرفة في فنون الطهي':'Chef Ahmed Shokry | Culinary Knowledge Library';$('search').setAttribute('aria-label',ar?'ابحث في المكتبة':'Search the library');$('langBtn').textContent=ar?'English':'العربية';
 $('topline').textContent=ar?'منصة معرفية احترافية لفنون الطهي':'A PROFESSIONAL CULINARY KNOWLEDGE PLATFORM';$('brandSub').textContent=ar?'مكتبة المعرفة في فنون الطهي':'CULINARY KNOWLEDGE LIBRARY';
 $('navAbout').textContent=ar?'عن الشيف':'About';$('navCategories').textContent=ar?'الأقسام':'Categories';$('navFundamentals').textContent=ar?'أساسيات الطهي':'Fundamentals';$('navLibrary').textContent=ar?'المكتبة':'Library';$('navContact').textContent=ar?'تواصل':'Contact';$('navIndex').textContent=ar?'الفهرس':'Index';$('navTools').textContent=ar?'الحاسبات':'Calculators';$('navSearch').textContent=ar?'البحث':'Search';
@@ -128,10 +129,11 @@ const two={2:[['meat-poultry-game.html','Meat, Poultry & Game','اللحوم و�
 $('categoryGrid').innerHTML=d.cats.map((c,i)=>{const body=`<div class="num">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p>`;return two[i]?`<div class="tile">${body}<div class="tilelinks">${two[i].map(x=>`<a href="${x[0]}">${x[1+L]} →</a>`).join('')}</div></div>`:`<a class="tile" style="text-decoration:none" href="${one[i]}">${body}</a>`}).join('');
 $('moduleGrid').innerHTML=d.modules.map((m,i)=>`<article class="module-card"><div class="meta">${m.n} · ${m.level}</div><h3>${m.title}</h3><p>${m.sub}</p><button class="btn primary" onclick="openModule(${i})">${ar?'افتح الدرس':'Open lesson'} →</button></article>`).join('');
 $('bookList').innerHTML=d.books.map(b=>`<article class="bookcard"><div class="bookcover">AS</div><span class="tag">${b[2]}</span><h3>${b[0]}</h3><p>${b[1]}</p></article>`).join('');
-$('detailContent').innerHTML='';$('moduleDetail').classList.remove('open');
+if(openLesson===null){$('detailContent').innerHTML='';$('moduleDetail').classList.remove('open')}else showLesson(openLesson);
 }
-function openModule(i){const m=content[lang].modules[i];$('detailContent').innerHTML=`<div class="meta">${m.n} · ${m.level}</div><h3>${m.title}</h3><p style="font:13px Arial,sans-serif;color:var(--muted)">${m.sub}</p>${m.body}`;$('moduleDetail').classList.add('open');$('moduleDetail').scrollIntoView({behavior:'smooth',block:'start'});}
-$('closeDetail').addEventListener('click',()=>$('moduleDetail').classList.remove('open'));
+function openModule(i){openLesson=i;showLesson(i);$('moduleDetail').scrollIntoView({behavior:'smooth',block:'start'});}
+function showLesson(i){const m=content[lang].modules[i];$('detailContent').innerHTML=`<div class="meta">${m.n} · ${m.level}</div><h3>${m.title}</h3><p style="font:13px Arial,sans-serif;color:var(--muted)">${m.sub}</p>${m.body}`;$('moduleDetail').classList.add('open')}
+$('closeDetail').addEventListener('click',()=>{openLesson=null;$('moduleDetail').classList.remove('open')});
 $('langBtn').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('cas-lang',lang)}catch(e){}render()});try{if(localStorage.getItem('cas-lang')==='ar')lang='ar'}catch(e){}if(/[?&]lang=(ar|en)/.test(location.search)){lang=RegExp.$1;try{localStorage.setItem('cas-lang',lang)}catch(e){}}render();
 $('search').addEventListener('keydown',e=>{if(e.key==='Enter')location.href='search.html?q='+encodeURIComponent(e.target.value)});
 $('search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.bookcard').forEach(c=>c.hidden=!!q&&!c.textContent.toLowerCase().includes(q))});
