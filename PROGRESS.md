@@ -27,3 +27,11 @@ Still open against the original brief:
 - Not every topic carries all 25 content items; many are covered at overview level (the glossary is a core list, not an exhaustive dictionary).
 - No photographs or diagrams of dishes or techniques.
 - Recipes are not kitchen-tested; no independent Arabic/English or cultural review.
+
+## Stage 3 — Food safety and HACCP content corrections (14 December 2026)
+
+- Updated Section 14 source content to cite the FDA Food Code 2026 model code and its official summary; clarified that local adoption and the approved HACCP plan govern.
+- Added 2026 guidance on written employee illness policies, cooling-method provisions and chemical sanitizer verification.
+- Corrected recipe-specific controls for produce washing, intact lamb temperature verification and dried white beans.
+- Updated the Fasolada method so a 10-minute pre-boil is not presented as a universal validated limit for all dried beans.
+- Changes are on `phase-2` only. Generated HTML pages have not yet been rebuilt; browser, snapshot and regression tests remain pending. No merge or deployment has occurred.
