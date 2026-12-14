@@ -35,3 +35,4 @@ Still open against the original brief:
 - Corrected recipe-specific controls for produce washing, intact lamb temperature verification and dried white beans.
 - Updated the Fasolada method so a 10-minute pre-boil is not presented as a universal validated limit for all dried beans.
 - Changes are on `phase-2` only. Generated HTML pages have not yet been rebuilt; browser, snapshot and regression tests remain pending. No merge or deployment has occurred.
+- Added a manual GitHub Actions validation workflow at `.github/workflows/phase-2-validation.yml`. It rebuilds the site and runs unit/browser tests, compares snapshots without auto-updating them, and uploads the built site as a review artifact. It has not been run yet; no generated pages have been committed from this workflow.
