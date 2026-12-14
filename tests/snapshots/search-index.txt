@@ -230,7 +230,7 @@ international-cuisines.html#cui-002 | CUI-002 · Hummus bi Tahina | CUI-002 · �
 international-cuisines.html#cui-003 | CUI-003 · Tabbouleh | CUI-003 · تبولة | 2535c315a975144c | 215099c34653001a
 international-cuisines.html#cui-004 | CUI-004 · Muhammara | CUI-004 · محمرة | 891cd96582a8d3f2 | 8f41288f0f83a473
 international-cuisines.html#cui-005 | CUI-005 · Musakhan | CUI-005 · مسخن | 495ce35ecbf39b18 | c2769456b910b8d9
-international-cuisines.html#cui-006 | CUI-006 · Mansaf | CUI-006 · منسف | 46e507ee44e8ad1b | 0ad6fee18fac5571
+international-cuisines.html#cui-006 | CUI-006 · Mansaf | CUI-006 · منسف | 166753319696b54b | e3d91b1c31f49e9b
 international-cuisines.html#cui-007 | CUI-007 · Chicken Machboos | CUI-007 · مكبوس دجاج | 3369928c37fc8534 | ad0105c9d2320179
 international-cuisines.html#cui-008 | CUI-008 · Chicken Tagine with Preserved Lemon and Olives | CUI-008 · طاجين الدجاج بالليمون المصير والزيتون | 23c0c991d8212376 | 2d83c1d3011e2cc4
 international-cuisines.html#cui-009 | CUI-009 · Lablabi | CUI-009 · لبلابي | b117e61949c6ac03 | 133639adc639f279
