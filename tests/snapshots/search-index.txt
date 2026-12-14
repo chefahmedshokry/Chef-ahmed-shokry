@@ -242,7 +242,7 @@ international-cuisines.html#cui-014 | CUI-014 · İmam Bayıldı | CUI-014 · إ
 international-cuisines.html#cui-015 | CUI-015 · Tarka Dal | CUI-015 · دال تاركا | 1485af9bc9e3b03f | 16999ef30c88392a
 international-cuisines.html#cui-016 | CUI-016 · Oyakodon (alcohol-free) | CUI-016 · أوياكودون دون كحول | 6bfb95c5e4ccdbef | ea6190b5a98ea97f
 international-cuisines.html#cui-017 | CUI-017 · Mapo Tofu with Beef | CUI-017 · مابو توفو باللحم البقري | 7e2a4c5a8458085b | d8c880b26ec3c25a
-international-cuisines.html#cui-018 | CUI-018 · Som Tam | CUI-018 · سوم تام (سلطة البابايا الخضراء) | 245bfdd9b95563af | bcc5210c652f982b
+international-cuisines.html#cui-018 | CUI-018 · Som Tam | CUI-018 · سوم تام (سلطة البابايا الخضراء) | 5917d51951d72aad | b544ee7056723e0f
 international-cuisines.html#cui-019 | CUI-019 · Salsa Verde Cocida | CUI-019 · الصلصة المكسيكية الخضراء المطبوخة | 81b476193fe2755a | f7748fa00fbe59d1
 international-cuisines.html#cui-020 | CUI-020 · Skillet Cornbread | CUI-020 · خبز الذرة في المقلاة | 0a0c43cc6bb031f8 | 73f55f9bc37d7047
 kitchen-management-leadership.html#brigade | Brigade and hierarchy | البريجاد والتسلسل الوظيفي | e797b69a00e4573d | 5ab973ab43bdfc92
