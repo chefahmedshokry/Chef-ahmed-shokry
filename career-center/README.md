@@ -1,6 +1,6 @@
 # Chef Career Center — free CV builder for chefs (Phase 3)
 
-Isolated module. Nothing outside `career-center/` changes, and the main site does not link to it yet.
+Self-contained module in `career-center/`. The site links to it from the homepage and page headers (approved by the owner, 14 December 2026).
 
 ## Implementation plan
 
@@ -42,4 +42,3 @@ Isolated module. Nothing outside `career-center/` changes, and the main site doe
 - Saving on the device uses browser storage, which the browser may clear. The backup file is the lasting copy.
 - No photo, no cover letter, no Word export, no reordering of entries or sections (jobs sort by date).
 - Nothing is translated or spell-checked. Arabic interface text has had no independent editorial review.
-- The page is marked `noindex` and the main site does not link to it, pending approval.

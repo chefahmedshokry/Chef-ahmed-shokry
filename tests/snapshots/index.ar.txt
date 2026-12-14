@@ -6,7 +6,7 @@ lang=ar dir=rtl
 انتقل إلى المحتوى
 منصة معرفية احترافية لفنون الطهيEST. 2026 · EGYPT / UAE
 CHEF AHMED SHOKRYمكتبة المعرفة في فنون الطهي
-عن الشيفالملف المهنيالأقسامأساسيات الطهيالمكتبةالفهرسالحاسباتالبحثتواصل
+عن الشيفالملف المهنيالسيرة الذاتيةالأقسامأساسيات الطهيالمكتبةالفهرسالحاسباتالبحثتواصل
 English
 المعرفة · الحرفة · الابتكار
 فن وعلم
@@ -106,6 +106,7 @@ aria-label: Back to top
 #main
 #about
 profile.html
+career-center/index.html
 #categories
 #fundamentals
 #library
@@ -136,6 +137,7 @@ page
 brandSub
 navAbout
 navProfile
+navCv
 navCategories
 navFundamentals
 navLibrary
