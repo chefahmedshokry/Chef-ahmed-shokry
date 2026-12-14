@@ -436,6 +436,80 @@
     return (n ? n + '-' : '') + 'CV-' + state.cvLang;
   }
 
+  $('importProfile').addEventListener('click', function () {
+    var raw;
+    try { raw = JSON.parse(localStorage.getItem('chefCareerCenter.professionalProfile.v1') || 'null'); }
+    catch (e) { raw = null; }
+    if (!raw || raw.app !== 'chef-career-profile' || raw.version !== 1 || !raw.profile) {
+      alert(ui === 'ar'
+        ? 'لم نعثر على ملف مهني محفوظ. افتح الملف المهني، فعّل «الحفظ على هذا الجهاز»، ثم أعد المحاولة.'
+        : 'No saved professional profile was found. Open Professional Profile, enable “Save on this device”, then try again.');
+      return;
+    }
+    var p = raw.profile, v = version();
+    if (!confirm(ui === 'ar'
+      ? 'سيتم نقل البيانات المتاحة إلى السيرة الحالية. لن تُستبدل الحقول الموجودة، وستُضاف الخبرات والشهادات الجديدة دون تكرار. هل تريد المتابعة؟'
+      : 'Available details will be added to this CV. Existing fields will not be overwritten; new experience and credentials will be appended without duplicates. Continue?')) return;
+    var changedAny = false;
+    var personalMap = { name:'name', headline:'headline', email:'email', phone:'phone', location:'location', link:'link', nationality:'nationality', availability:'availability' };
+    Object.keys(personalMap).forEach(function (source) {
+      var target = personalMap[source], value = String(p[source] || '').trim();
+      if (value && !String(v.personal[target] || '').trim()) { v.personal[target] = value; changedAny = true; }
+    });
+    if (p.headline && !v.personal.title) { v.personal.title = p.headline; changedAny = true; }
+    if (p.summary && !v.summary.trim()) { v.summary = p.summary; changedAny = true; }
+    var skillMap = { cuisines:'cuisines', kitchen:'kitchen', leadership:'management', safety:'safety' };
+    Object.keys(skillMap).forEach(function (source) {
+      var target = skillMap[source], value = String(p[source] || '').trim();
+      if (value && !String(v.skills[target] || '').trim()) { v.skills[target] = value; changedAny = true; }
+    });
+    function lines(value) { return String(value || '').split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean); }
+    function parts(line) { return line.split('|').map(function (x) { return x.trim(); }); }
+    function addUnique(list, item) {
+      var sig = JSON.stringify(item).toLowerCase();
+      if (!v[list].some(function (old) { return JSON.stringify(old).toLowerCase() === sig; })) {
+        v[list].push(item); changedAny = true;
+      }
+    }
+    lines(p.experience).forEach(function (line) {
+      var a = parts(line), item = M.emptyItem('experience'), dates;
+      item.title = a[0] || ''; item.employer = a[1] || ''; item.place = a[2] || '';
+      dates = (a[3] || '').match(/(?:19|20)\d{2}/g) || [];
+      if (dates[0]) item.startYear = dates[0];
+      if (dates[1]) item.endYear = dates[1];
+      item.current = /present|current|now|حتى الآن|حالي/i.test(a[3] || '');
+      if (a.length > 4) item.achievements = a.slice(4).join(' | ');
+      addUnique('experience', item);
+    });
+    [['certifications','certifications',['name','issuer','year']],['education','education',['qualification','school','year']],['awards','awards',['name','event','year']]].forEach(function (spec) {
+      lines(p[spec[0]]).forEach(function (line) {
+        var a = parts(line), item = M.emptyItem(spec[0]);
+        spec[2].forEach(function (k, i) { item[k] = a[i] || ''; });
+        addUnique(spec[0], item);
+      });
+    });
+    lines(p.languages).forEach(function (line) {
+      var a = line.indexOf('|') >= 0 ? parts(line) : line.split(/\s+[—–-]\s+/).map(function (x) { return x.trim(); });
+      var item = M.emptyItem('languages'), level = String(a[1] || '').toLowerCase();
+      item.name = a[0] || '';
+      if (/native|أم|الأم/.test(level)) item.level = 'native';
+      else if (/fluent|طليق|متقدم/.test(level)) item.level = 'fluent';
+      else if (/good|جيد/.test(level)) item.level = 'good';
+      else if (/basic|أساسي|مبتدئ/.test(level)) item.level = 'basic';
+      addUnique('languages', item);
+    });
+    state.versions[state.cvLang] = M.cleanVersion(v);
+    if (!changedAny) {
+      alert(ui === 'ar' ? 'لا توجد بيانات جديدة لإضافتها. قد تكون الحقول ممتلئة بالفعل.' : 'There is no new profile data to add. The CV may already contain these details.');
+      return;
+    }
+    renderAll();
+    changed();
+    $('status').textContent = ui === 'ar'
+      ? 'تم استيراد بيانات الملف المهني. راجع السيرة واحفظها إذا رغبت.'
+      : 'Professional profile data imported. Review the CV and save it if you wish.';
+  });
+
   $('uiLang').addEventListener('click', function () { ui = ui === 'ar' ? 'en' : 'ar'; renderAll(); });
   $('cvLang').addEventListener('change', function () { state.cvLang = this.value; renderForm(); renderPreview(); persist(); });
   $('template').addEventListener('change', function () { state.template = this.value; renderPreview(); persist(); });
