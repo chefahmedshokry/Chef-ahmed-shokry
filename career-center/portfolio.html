@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Chef Portfolio Builder | Chef Ahmed Shokry</title>
+<link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CHEF AHMED SHOKRY<small>Chef Career Center</small></a><nav>
+<a href="index.html">CV Builder / السيرة الذاتية</a><a href="professional-profile.html">Professional Profile / الملف المهني</a><a href="cover-letter.html">Cover Letter / خطاب التقديم</a><a href="job-tracker.html">Job Tracker / متابعة الوظائف</a><a href="job-opportunities.html">Job Opportunities / فرص العمل</a><button id="language" type="button">العربية</button>
+</nav></div></header>
+<main class="wrap">
+<section class="intro"><p class="eyebrow">FREE CAREER TOOL · أداة مهنية مجانية</p><h1 data-i="title">Chef Portfolio Builder</h1><p data-i="intro">Build a professional showcase of your dishes, menus, events and culinary projects. Your work stays on this device.</p></section>
+<section class="panel privacy"><h2 data-i="privacyTitle">Private by design</h2><p data-i="privacy">Photos and details stay in this browser. Nothing is uploaded and no account is required. Use only images you own or have permission to share.</p><label class="check"><input id="save" type="checkbox"><span data-i="save">Save portfolio on this device</span></label><div class="actions"><button id="export" type="button" data-i="export">Export portfolio backup</button><button id="import" type="button" data-i="import">Import backup</button><input id="file" type="file" accept=".json,application/json" hidden><button id="print" type="button" data-i="print">Print / Save as PDF</button><button id="clear" type="button" data-i="clear">Clear portfolio</button></div><p id="status" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2 data-i="addTitle">Add a portfolio item</h2><form id="itemForm">
+<div class="grid">
+<label><span data-i="itemTitle">Project / dish title *</span><input id="itemTitle" maxlength="120" required></label>
+<label><span data-i="category">Category</span><select id="category"><option value="Signature dish">Signature dish</option><option value="Menu">Menu</option><option value="Event">Event</option><option value="Competition">Competition</option><option value="Pastry & bakery">Pastry & bakery</option><option value="Team / leadership">Team / leadership</option><option value="Other">Other</option></select></label>
+<label><span data-i="date">Date (optional)</span><input id="date" type="month"></label>
+<label><span data-i="place">Hotel / venue / location (optional)</span><input id="place" maxlength="120"></label>
+</div>
+<label class="block"><span data-i="description">Description and your contribution</span><textarea id="description" rows="3" maxlength="1200"></textarea></label>
+<label class="block"><span data-i="photo">Photo (JPG, PNG or WebP; max 5 MB)</span><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<p class="hint" data-i="photoHint">Avoid guest faces, private information, and images you do not have permission to use.</p>
+<div class="actions"><button class="primary" type="submit" data-i="add">Add to portfolio</button></div>
+</form></section>
+<section class="portfolio-section"><div class="section-head"><h2 data-i="gallery">My portfolio</h2><span id="count" class="count">0</span></div><p id="emptyHint" class="hint" data-i="emptyHint">Add your first project to start building your portfolio.</p><div id="gallery" class="gallery" aria-live="polite"></div></section>
+<p class="footnote" data-i="truth">This tool does not verify ownership, credentials or claims. Review every item before sharing it with an employer.</p>
+</main><script src="portfolio.js"></script></body></html>
