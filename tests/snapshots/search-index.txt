@@ -227,7 +227,7 @@ international-cuisines.html#mexican | Mexican cuisine | المطبخ المكس�
 international-cuisines.html#american | American cuisine (United States) | المطبخ الأمريكي (الولايات المتحدة) | 37060dd4b49ced38 | df361a2a13e0cc00
 international-cuisines.html#cui-001 | CUI-001 · Koshari | CUI-001 · الكشري | 611f9e53233dbd42 | adc91a24bd7d2a92
 international-cuisines.html#cui-002 | CUI-002 · Hummus bi Tahina | CUI-002 · حمص بالطحينة | f0d18c8e6b77bd9c | 21d26ba05f4bd7d7
-international-cuisines.html#cui-003 | CUI-003 · Tabbouleh | CUI-003 · تبولة | 1728c419bd858232 | cfab16eb2d2a9ebb
+international-cuisines.html#cui-003 | CUI-003 · Tabbouleh | CUI-003 · تبولة | 2535c315a975144c | 215099c34653001a
 international-cuisines.html#cui-004 | CUI-004 · Muhammara | CUI-004 · محمرة | 891cd96582a8d3f2 | 8f41288f0f83a473
 international-cuisines.html#cui-005 | CUI-005 · Musakhan | CUI-005 · مسخن | 495ce35ecbf39b18 | c2769456b910b8d9
 international-cuisines.html#cui-006 | CUI-006 · Mansaf | CUI-006 · منسف | 46e507ee44e8ad1b | 0ad6fee18fac5571
