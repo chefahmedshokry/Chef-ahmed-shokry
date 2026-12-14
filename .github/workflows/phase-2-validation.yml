@@ -51,7 +51,9 @@ jobs:
           node tests/links.e2e.js
           node tests/stage2.e2e.js
 
-      - name: Compare content snapshots (expected to flag approved Stage 3 text changes)
+      # Non-blocking only while the five documented Stage 3 baselines await review.
+      # Remove continue-on-error after updating the approved snapshots.
+      - name: Compare content snapshots (known Stage 3 differences; review required)
         continue-on-error: true
         run: node tests/snapshot.js
 
