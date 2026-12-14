@@ -43,7 +43,7 @@ food-safety-haccp.html#hygiene | Personal hygiene, handwashing and illness repor
 food-safety-haccp.html#receiving-storage | Receiving and storage controls | ضوابط الاستلام والتخزين | b92990984629ad09 | 7e06a1dc6d93c555
 food-safety-haccp.html#cross-cleaning | Cross-contamination, cleaning and sanitizing | التلوث المتبادل والتنظيف والتطهير | 492f95d89ee5d496 | 6a1c73d96aeafa4a
 food-safety-haccp.html#pests | Pest control | مكافحة الآفات | 23d0f7f16c10fa9b | bdb7025159d301ed
-food-safety-haccp.html#temperatures | Temperature control: cooking, cooling, reheating and holding | ضبط الحرارة: الطهي والتبريد وإعادة التسخين والحفظ | 80f1f6b5216f7a22 | 6fd89b6be5977f16
+food-safety-haccp.html#temperatures | Temperature control: cooking, cooling, reheating and holding | ضبط الحرارة: الطهي والتبريد وإعادة التسخين والحفظ | 0b00b909007d7e62 | 1a6eceb9bf8d948e
 food-safety-haccp.html#haccp | HACCP: principles and a worked plan | الهاسب: المبادئ وخطة تطبيقية | 97c3d8e7d9ce3a92 | 8cee898159e0a84c
 food-safety-haccp.html#records-recall | Documentation, traceability, recalls and inspection | التوثيق والتتبع وسحب المنتجات والتفتيش | f93e31d6eb18797d | 8efba8ecf2f285e7
 food-safety-haccp.html#troubleshooting | Common failures and corrective actions | الأخطاء الشائعة والإجراءات التصحيحية | f67951785952bea8 | e4d92a90eb80c73f
