@@ -5,7 +5,7 @@ lang=en dir=ltr
 === page
 Skip to content
 CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
-HomeAll SectionsCalculatorsSearch
+HomeAll SectionsChef ProfileCalculatorsSearch
 العربية
 Home / Library Index / Vegetables
 SECTION 07
@@ -139,7 +139,7 @@ Short cooking; avoid aluminium
 Water-soluble vitamins leach and degrade: cut close to service, use little water or steam, cook no longer than needed, and do not add bicarbonate.
 06 · Plant-based proteins, legumes and mushrooms
 Legumes: pick, rinse, soak where needed, cook from fresh water until creamy. Salt during soaking or cooking is acceptable; strong acid early slows softening.
-Kidney beans contain a lectin (phytohaemagglutinin): soak and boil vigorously for at least 10 minutes before simmering. Never slow-cook them from raw.
+Kidney beans contain a lectin (phytohaemagglutinin): soak for at least 5 hours, discard the water, then boil vigorously in fresh water for at least 30 minutes before simmering. Never slow-cook them from raw.
 Tofu (soy) and tempeh (fermented soy); seitan is wheat gluten. Declare soy and gluten.
 Mushrooms: buy cultivated or certified supply only; brush or rinse quickly; cook in a hot wide pan until water evaporates, then brown.
 Fava beans can trigger haemolysis in people with G6PD deficiency: name them clearly on the menu.
@@ -603,6 +603,7 @@ aria-label: Back to top
 index.html
 index.html
 library.html
+profile.html
 tools.html
 search.html
 index.html

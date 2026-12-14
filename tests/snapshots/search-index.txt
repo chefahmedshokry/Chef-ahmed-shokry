@@ -144,7 +144,7 @@ vegetables-plant-based.html#season-storage | Seasonality, storage and cleaning |
 vegetables-plant-based.html#cuts | Preparation and knife cuts | التحضير وأشكال التقطيع | da0d35e86eab9a54 | cc0ad5b38bae5c9f
 vegetables-plant-based.html#cooking | Cooking methods | طرق الطهي | 4fe3a286b8906a52 | a532bdf43a3dc3f1
 vegetables-plant-based.html#colour-nutrients | Colour preservation and nutrient retention | حفظ اللون والقيمة الغذائية | 8263f4ed39ffe478 | e58ab96fe77a1378
-vegetables-plant-based.html#proteins-mushrooms | Plant-based proteins, legumes and mushrooms | البروتينات النباتية والبقول والفطر | 49c4609752366478 | 09764af1711c7562
+vegetables-plant-based.html#proteins-mushrooms | Plant-based proteins, legumes and mushrooms | البروتينات النباتية والبقول والفطر | 170d63fbf9aff5a6 | ce2962b28c78bb7c
 vegetables-plant-based.html#menus | Vegan and vegetarian menu development | تطوير قوائم النباتيين | 6730d7ab6a3a050c | 4e2f71e8a0dae1ee
 vegetables-plant-based.html#veg-001 | VEG-001 · Glazed Carrots | VEG-001 · جزر ملمّع | 100c3e6ee7cafa75 | 4d49b826dcf1516f
 vegetables-plant-based.html#veg-002 | VEG-002 · Roasted Eggplant with Tahini | VEG-002 · باذنجان مشوي بالطحينة | a42a5e733f0b6ea8 | 2eb35ba14302b7cc
@@ -237,7 +237,7 @@ international-cuisines.html#cui-009 | CUI-009 · Lablabi | CUI-009 · لبلاب
 international-cuisines.html#cui-010 | CUI-010 · Tonnarelli Cacio e Pepe | CUI-010 · مكرونة كاتشو إي بيبي | 780166997ca5c247 | 7ec4c5b5317401ea
 international-cuisines.html#cui-011 | CUI-011 · Gratin Dauphinois | CUI-011 · جراتان دوفينوا | 6ec48b652963fc70 | e998e5c320679f22
 international-cuisines.html#cui-012 | CUI-012 · Andalusian Gazpacho | CUI-012 · جزباتشو أندلسي | 5a499b03e6d8245e | 196fbab24dbd3a65
-international-cuisines.html#cui-013 | CUI-013 · Fasolada | CUI-013 · فاسولادا (شوربة الفاصوليا) | 8489bf044f413902 | b404a896e53ab061
+international-cuisines.html#cui-013 | CUI-013 · Fasolada | CUI-013 · فاسولادا (شوربة الفاصوليا) | 1091665eb6f8c989 | 4150f7f389ff63b0
 international-cuisines.html#cui-014 | CUI-014 · İmam Bayıldı | CUI-014 · إمام بايلدي (باذنجان محشي بالزيت) | 64550f3e3917a951 | a332b553bbf75d3d
 international-cuisines.html#cui-015 | CUI-015 · Tarka Dal | CUI-015 · دال تاركا | 1485af9bc9e3b03f | 16999ef30c88392a
 international-cuisines.html#cui-016 | CUI-016 · Oyakodon (alcohol-free) | CUI-016 · أوياكودون دون كحول | 6bfb95c5e4ccdbef | ea6190b5a98ea97f

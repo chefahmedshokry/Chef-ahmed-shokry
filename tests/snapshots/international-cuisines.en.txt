@@ -5,7 +5,7 @@ lang=en dir=ltr
 === page
 Skip to content
 CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
-HomeAll SectionsCalculatorsSearch
+HomeAll SectionsChef ProfileCalculatorsSearch
 العربية
 Home / Library Index / Cuisines
 SECTION 13
@@ -1800,7 +1800,7 @@ Parsley
 —
 Ingredients priced: 0 / 9 · Total cost: — · Cost per kg: —
 Method
-Soak beans overnight; drain and rinse. Add fresh water, bring to a full boil, then simmer until the white beans are completely tender. Cooking time varies by variety, age, size and equipment.
+Soak beans for at least 5 hours (overnight is fine); discard the water and rinse. Add fresh water and boil vigorously for at least 30 minutes, then simmer until the white beans are completely tender. Cooking time varies by variety, age, size and equipment.
 Sweat vegetables in part of the oil.
 Add beans, water and tomato; simmer until creamy.
 Salt; finish with remaining oil and parsley.
@@ -1809,9 +1809,9 @@ Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited
 Mise en place
 Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
 Temperatures
-Cook white beans completely until tender; do not treat a 10-minute pre-boil as a universal validated limit. Hold ≥57°C or cool rapidly under the approved two-stage process.
+Soak at least 5 h, discard the water, boil vigorously in fresh water at least 30 min, then cook until completely tender. Hold ≥57°C or cool rapidly under the approved two-stage process.
 Critical control points
-For this dried-white-bean recipe, soak, drain and rinse the beans; add fresh water, bring to a full boil, then simmer until completely tender. Cooking time varies by bean variety, age, size, soaking conditions and equipment. The 10-minute pre-boil advice is not a universal validated safety limit for all dried beans. Hold at 57°C or above, or cool rapidly using the applicable two-stage limits.
+For this dried-white-bean recipe, soak the beans for at least 5 hours, discard the water and rinse; boil vigorously in fresh water for at least 30 minutes, then simmer until completely tender. Never cook them from raw in a slow cooker. Cooking time varies by bean variety, age, size, soaking conditions and equipment. The 30-minute boil follows FDA advice for kidney beans and is applied here to white beans as a precaution. Hold at 57°C or above, or cool rapidly using the applicable two-stage limits.
 Texture
 Tender beans in a lightly thick broth.
 Appearance
@@ -2914,6 +2914,7 @@ aria-label: Back to top
 index.html
 index.html
 library.html
+profile.html
 tools.html
 search.html
 index.html

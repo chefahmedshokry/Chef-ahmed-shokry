@@ -6,7 +6,7 @@ lang=en dir=ltr
 Skip to content
 A PROFESSIONAL CULINARY KNOWLEDGE PLATFORMEST. 2026 · EGYPT / UAE
 CHEF AHMED SHOKRYCULINARY KNOWLEDGE LIBRARY
-AboutCategoriesFundamentalsLibraryIndexCalculatorsSearchContact
+AboutChef ProfileCategoriesFundamentalsLibraryIndexCalculatorsSearchContact
 العربية
 KNOWLEDGE · CRAFT · INNOVATION
 The Art & Science
@@ -93,7 +93,7 @@ Cooking Fundamentals
 Private titles are displayed as previews only. Protected files require a secure members area.
 CHEF AHMED SHOKRY
 Culinary Knowledge · Professional Practice · Creative Excellence
-Contact details will be added later
+Contact the Chef
 © 2026 Chef Ahmed Shokry
 ↑
 --- attributes
@@ -105,6 +105,7 @@ aria-label: Back to top
 --- links
 #main
 #about
+profile.html
 #categories
 #fundamentals
 #library
@@ -113,7 +114,7 @@ tools.html
 search.html
 #contact
 #fundamentals
-#about
+profile.html
 #fundamentals
 sauces-emulsions.html
 meat-poultry-game.html
@@ -127,13 +128,14 @@ sauces-emulsions.html
 stocks-broths-consommes.html
 food-safety-haccp.html
 menu-engineering-costing.html
-#about
+profile.html#contact
 #page
 --- anchors
 topline
 page
 brandSub
 navAbout
+navProfile
 navCategories
 navFundamentals
 navLibrary

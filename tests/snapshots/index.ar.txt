@@ -6,7 +6,7 @@ lang=ar dir=rtl
 انتقل إلى المحتوى
 منصة معرفية احترافية لفنون الطهيEST. 2026 · EGYPT / UAE
 CHEF AHMED SHOKRYمكتبة المعرفة في فنون الطهي
-عن الشيفالأقسامأساسيات الطهيالمكتبةالفهرسالحاسباتالبحثتواصل
+عن الشيفالملف المهنيالأقسامأساسيات الطهيالمكتبةالفهرسالحاسباتالبحثتواصل
 English
 المعرفة · الحرفة · الابتكار
 فن وعلم
@@ -93,7 +93,7 @@ AS
 تظهر الكتب الخاصة كمعاينات فقط. تتطلب الملفات المحمية نظام دخول آمنًا.
 CHEF AHMED SHOKRY
 المعرفة في الطهي · الممارسة المهنية · الإبداع والتميز
-بيانات التواصل ستضاف لاحقًا
+تواصل مع الشيف
 © 2026 Chef Ahmed Shokry
 ↑
 --- attributes
@@ -105,6 +105,7 @@ aria-label: Back to top
 --- links
 #main
 #about
+profile.html
 #categories
 #fundamentals
 #library
@@ -113,7 +114,7 @@ tools.html
 search.html
 #contact
 #fundamentals
-#about
+profile.html
 #fundamentals
 sauces-emulsions.html
 meat-poultry-game.html
@@ -127,13 +128,14 @@ sauces-emulsions.html
 stocks-broths-consommes.html
 food-safety-haccp.html
 menu-engineering-costing.html
-#about
+profile.html#contact
 #page
 --- anchors
 topline
 page
 brandSub
 navAbout
+navProfile
 navCategories
 navFundamentals
 navLibrary

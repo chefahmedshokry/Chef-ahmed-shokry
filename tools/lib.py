@@ -31,7 +31,7 @@ def social(filename, title_en, desc):
             '<meta name="twitter:card" content="summary_large_image">\n')
 
 def page(filename, title_en, title_ar, desc, body, crumbs=(), extra_js=()):
-    nav = [('index.html', 'Home', 'الرئيسية'), ('library.html', 'All Sections', 'كل الأقسام'),
+    nav = [('index.html', 'Home', 'الرئيسية'), ('library.html', 'All Sections', 'كل الأقسام'), ('profile.html', 'Chef Profile', 'الملف المهني'),
            ('tools.html', 'Calculators', 'الحاسبات'), ('search.html', 'Search', 'البحث')]
     links = ''.join(f'<a href="{u}"{" aria-current=\"page\"" if u == filename else ""}>{t(e, a)}</a>' for u, e, a in nav)
     bc = ''

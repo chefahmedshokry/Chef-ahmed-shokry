@@ -5,7 +5,7 @@ lang=ar dir=rtl
 === page
 انتقل إلى المحتوى
 CHEF AHMED SHOKRYموسوعة المعرفة الدولية في فنون الطهي
-الرئيسيةكل الأقسامالحاسباتالبحث
+الرئيسيةكل الأقسامالملف المهنيالحاسباتالبحث
 English
 الرئيسية / فهرس الموسوعة / المرق
 القسم 03
@@ -1254,6 +1254,7 @@ aria-label: Back to top
 index.html
 index.html
 library.html
+profile.html
 tools.html
 search.html
 index.html

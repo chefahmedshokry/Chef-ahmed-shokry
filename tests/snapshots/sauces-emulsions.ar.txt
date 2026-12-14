@@ -6,7 +6,7 @@ lang=ar dir=rtl
 انتقل إلى المحتوى
 مرجع مهني لفنون الطهيCHEF AHMED SHOKRY · 2026
 CHEF AHMED SHOKRY CULINARY KNOWLEDGE LIBRARY
-المكتبة الرئيسية Index · الفهرس Search · البحث
+المكتبة الرئيسية Index · الفهرس Search · البحث Chef Profile · الملف المهني
 English
 Home · الرئيسية / Index · الفهرس / Sauces · الصلصات
 Professional extension and recipes · التوسعة المهنية والوصفات
@@ -75,6 +75,7 @@ aria-label: Back to top
 ./index.html
 library.html
 search.html
+profile.html
 index.html
 library.html
 sauces-advanced.html
