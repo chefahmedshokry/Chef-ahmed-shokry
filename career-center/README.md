@@ -66,3 +66,14 @@ A bilingual, browser-only interview practice tool is available at `interview-pre
 - User-written answers and self-assessed readiness are optional and saved locally only when the user opts in.
 - Export answers as JSON; print a preparation sheet; clear locally stored answers.
 - No account, network requests, paid API, or AI-generated claims. Users are instructed to use only verifiable personal experience.
+
+## Phase 5C – Job Application Tracker
+
+A bilingual, browser-only job application tracker is available at `job-tracker.html`.
+
+- Record employer, target position, location, application date, status, follow-up/interview date, contact, source and notes.
+- Filter by status and search by employer or position; see totals, active applications, interviews, offers, acceptances and follow-ups due.
+- Edit and delete individual records; export/import a JSON backup and download a CSV for spreadsheets.
+- Optional local saving uses browser `localStorage`; no account, network request, server upload or paid API is required.
+- Records are kept on the current browser/device only. Export a backup before clearing browser data or moving to another device.
+- Do not store passwords, passport details or other sensitive identity documents in this tool.
