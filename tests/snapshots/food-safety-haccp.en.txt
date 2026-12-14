@@ -184,6 +184,8 @@ Reheating for hot holding
 74°C for 15 s, within 2 h
 Hot / cold holding
 57°C or above / 5°C or below
+Cooling: the standard two-stage limits remain 57°C to 21°C within 2 hours, then to 5°C or below within 6 hours total. The 2026 Food Code adds specific cooling-method provisions, including a maximum 2-inch (about 5 cm) food depth for the specified method. Alternative methods must meet the code conditions and regulatory approval where required. Validate cooling on the actual batch, pan, equipment and refrigerator.
+Chemical sanitizers for food-contact equipment: follow the product label and applicable code. The 2026 FDA Food Code clarifies temperature and test-kit provisions for certain chemical sanitizing solutions. These equipment-sanitizer rules are not produce-wash instructions.
 Parasite destruction by freezing (fish served raw or partly cooked)
 −20°C or below for at least 7 days (168 h); or
 −35°C or below until solid, then at −35°C for at least 15 h; or
