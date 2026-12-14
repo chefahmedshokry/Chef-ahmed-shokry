@@ -88,7 +88,7 @@ ch('pests', 'Pest control', 'مكافحة الآفات',
  UL(('Seal gaps; use door closers and screens.','سد الفتحات واستخدم غالقات الأبواب والشبك.'),('Check deliveries and discard infested stock.','افحص التوريدات وأتلف المخزون المصاب.'),('Keep waste covered and removed; clean under equipment.','غطِّ النفايات وأزلها ونظف تحت المعدات.'),('Keep a sighting log, device map and contractor reports. Never spray pesticide around open food.','احتفظ بسجل المشاهدات وخريطة المصائد وتقارير الشركة. لا ترش المبيدات حول غذاء مكشوف.')))
 
 ch('temperatures', 'Temperature control: cooking, cooling, reheating and holding', 'ضبط الحرارة: الطهي والتبريد وإعادة التسخين والحفظ',
- P('The figures below are from the <b>US FDA Food Code 2022</b>. They are a published reference, not a universal law. Use the limits of your jurisdiction and approved HACCP plan.','الأرقام التالية من <b>قانون الغذاء الأمريكي FDA 2022</b>. وهي مرجع منشور وليست قانونًا عالميًا. استخدم حدود بلدك وخطة الهاسب المعتمدة.'),
+ P('The figures below are from the <b>US FDA Food Code 2026</b>. This is a model code, not automatically the law in every country or locality. Confirm the adopted local code and approved HACCP plan before applying a limit.','الأرقام التالية من <b>قانون الغذاء الأمريكي FDA 2026</b>. وهو نموذج مرجعي وليس قانونًا نافذًا تلقائيًا في كل دولة أو منطقة. تحقق من القانون المحلي المعتمد وخطة الهاسب قبل تطبيق أي حد.'),
  TABLE([('Food or step','الغذاء أو الخطوة'),('FDA reference','مرجع FDA')], [
   [('Poultry, stuffing, stuffed foods','الدواجن والحشوات والأغذية المحشوة'),('74°C, instantaneous','74°م لحظيًا')],
   [('Minced meat, minced fish','اللحم والسمك المفروم'),('68°C for 17 s','68°م لمدة 17 ثانية')],
