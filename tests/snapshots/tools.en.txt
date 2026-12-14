@@ -5,7 +5,7 @@ lang=en dir=ltr
 === page
 Skip to content
 CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
-HomeAll SectionsChef ProfileCalculatorsSearch
+HomeAll SectionsChef ProfileCV BuilderCalculatorsSearch
 العربية
 Home / Calculators
 Kitchen Calculators
@@ -62,6 +62,7 @@ index.html
 index.html
 library.html
 profile.html
+career-center/index.html
 tools.html
 search.html
 index.html

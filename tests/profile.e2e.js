@@ -54,6 +54,16 @@ const url = (f, q) => 'file://' + path.join(ROOT, f) + (q || '');
     ok(true, 'discover button');
     await p.close();
   }
+  // CV builder entry point, in the chosen language.
+  for (const width of [320, 390, 1280]) for (const from of ['index.html', 'profile.html', 'sauces-emulsions.html']) {
+    const p = await b.newPage({ viewport: { width, height: 844 } });
+    await p.goto(url(from, '?lang=ar'));
+    ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width} ${from} no overflow with the new link`);
+    await p.click('a[href="career-center/index.html"]');
+    await p.waitForURL(/career-center/);
+    ok(await p.locator('#form [data-name="personal.name"]').count() === 1, `${width} ${from} opens the CV builder`);
+    await p.close();
+  }
   await b.close();
   console.log('passes', passes, 'failures', failures);
   process.exit(failures ? 1 : 0);

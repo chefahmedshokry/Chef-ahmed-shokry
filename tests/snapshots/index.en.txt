@@ -6,7 +6,7 @@ lang=en dir=ltr
 Skip to content
 A PROFESSIONAL CULINARY KNOWLEDGE PLATFORMEST. 2026 · EGYPT / UAE
 CHEF AHMED SHOKRYCULINARY KNOWLEDGE LIBRARY
-AboutChef ProfileCategoriesFundamentalsLibraryIndexCalculatorsSearchContact
+AboutChef ProfileCV BuilderCategoriesFundamentalsLibraryIndexCalculatorsSearchContact
 العربية
 KNOWLEDGE · CRAFT · INNOVATION
 The Art & Science
@@ -106,6 +106,7 @@ aria-label: Back to top
 #main
 #about
 profile.html
+career-center/index.html
 #categories
 #fundamentals
 #library
@@ -136,6 +137,7 @@ page
 brandSub
 navAbout
 navProfile
+navCv
 navCategories
 navFundamentals
 navLibrary
