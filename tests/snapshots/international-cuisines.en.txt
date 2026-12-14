@@ -1240,7 +1240,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Lamb simmered until tender (well above 63°C).
 Critical control points
-Lamb: simmer until tender (above 63°C for 15 s is exceeded). Keep jameed sauce at a simmer for service or hold at 57°C or above; cool meat and sauce separately in shallow pans.
+Cook lamb until tender. For intact, non-injected and non-mechanically-tenderized lamb, verify at least 63°C for 15 seconds where the adopted local code permits this limit. Probe the thickest part without touching bone. If the meat is non-intact or local rules require a higher limit, apply the appropriate higher time-temperature standard. Tenderness does not replace temperature verification. Keep jameed sauce simmering for service or hot-hold at 57°C or above; cool meat and sauce separately in shallow pans and verify both cooling curves.
 Texture
 Tender meat, separate rice, pouring sauce.
 Appearance
