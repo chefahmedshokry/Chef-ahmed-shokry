@@ -166,7 +166,9 @@ FORMS = [
 ]
 
 REFS = [
- ('U.S. Food and Drug Administration. <i>Food Code 2022</i>.','https://www.fda.gov/media/164194/download'),
+ ('U.S. Food and Drug Administration. <i>Food Code 2026</i>.','https://www.fda.gov/media/194741/download'),
+ ('U.S. Food and Drug Administration. <i>Summary of Changes in the 2026 FDA Food Code</i>.','https://www.fda.gov/food/fda-food-code/summary-changes-2026-fda-food-code'),
+ ('U.S. Food and Drug Administration. <i>Food Code 2022</i> (previous edition for comparison).','https://www.fda.gov/media/164194/download'),
  ('U.S. Food and Drug Administration. <i>The FASTER Act: Sesame Is the Ninth Major Food Allergen</i>.','https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen'),
  ('Regulation (EU) No 1169/2011, Annex II (UK retained version).','https://www.legislation.gov.uk/eur/2011/1169/annex/II'),
  ('FAO/WHO Codex Alimentarius. <i>General Principles of Food Hygiene</i>, CXC 1-1969.','https://openknowledge.fao.org/handle/20.500.14283/cc6125en'),
