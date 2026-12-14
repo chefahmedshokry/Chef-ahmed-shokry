@@ -3,7 +3,8 @@
   "git": {
     "deploymentEnabled": {
       "phase-1-fixes": false,
-      "phase-2": false
+      "phase-2": false,
+      "feature/chef-profile": false
     }
   },
   "headers": [
