@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Chef CV Builder — منشئ السيرة الذاتية للطهاة | Chef Ahmed Shokry</title>
 <link rel="icon" href="../assets/favicon.svg">
@@ -41,10 +41,17 @@
     <label><span data-t="cvLang"></span>
       <select id="cvLang"><option value="en">English</option><option value="ar">العربية</option></select></label>
     <label><span data-t="template"></span>
-      <select id="template"><option value="classic" data-t="tpl_classic"></option><option value="accent" data-t="tpl_accent"></option><option value="compact" data-t="tpl_compact"></option></select></label>
+      <select id="template"><option value="executive" data-t="tpl_executive"></option><option value="modern" data-t="tpl_modern"></option><option value="classic" data-t="tpl_classic"></option><option value="minimal" data-t="tpl_minimal"></option><option value="twocolumn" data-t="tpl_twocolumn"></option></select></label>
     <button type="button" id="copyOther" data-t="copyOther"></button>
     <p class="hint" data-t="cvLangHint"></p>
+    <p class="hint" id="tplNote"></p>
   </div>
+
+  <nav class="progress" aria-label="CV steps">
+    <p id="stepOf" aria-live="polite"></p>
+    <progress id="meter" max="8" value="1" aria-labelledby="stepOf"></progress>
+    <ol id="progress"></ol>
+  </nav>
 
   <div class="views">
     <button type="button" id="showEdit" aria-pressed="true" data-t="edit"></button>
@@ -60,12 +67,13 @@
       </div>
       <p class="hint" data-t="printHint"></p>
       <article id="cv" class="cv" aria-label="CV"></article>
-      <section class="tips"><h2 data-t="f_tips"></h2><ul id="tips"></ul></section>
     </div>
   </div>
 </main>
 <script src="js/i18n.js"></script>
+<script src="js/positions.js"></script>
 <script src="js/model.js"></script>
+<script src="js/writer.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

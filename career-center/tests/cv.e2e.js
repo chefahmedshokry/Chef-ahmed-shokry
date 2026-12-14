@@ -42,7 +42,16 @@ const server = http.createServer((req, res) => {
   }
   const stored = page => page.evaluate(() => JSON.stringify(localStorage));
   const overflow = page => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  const fill = (page, name, value) => page.locator('[data-name="' + name + '"]').last().fill(value);
+  // Opens the step that holds an element, the way a user would, then returns it.
+  async function reveal(page, selector) {
+    const target = page.locator(selector).last();
+    const step = await target.evaluate(n => n.closest('.step') && n.closest('.step').dataset.step);
+    if (step) await page.click('[data-go="' + step + '"]');
+    await target.evaluate(n => { for (let d = n.closest('details'); d; d = d.parentElement.closest('details')) d.open = true; });
+    return target;
+  }
+  const fill = async (page, name, value) => (await reveal(page, '[data-name="' + name + '"]')).fill(value);
+  const press = async (page, selector) => (await reveal(page, selector)).click();
 
   for (const lang of ['en', 'ar']) for (const width of [320, 390, 1280]) {
     const tag = `[${lang} ${width}]`;
@@ -61,20 +70,19 @@ const server = http.createServer((req, res) => {
     await fill(page, 'personal.email', 'test.chef@example.com');
     await fill(page, 'personal.phone', '+20 100 000 0000');
     await fill(page, 'summary', lang === 'ar' ? 'نبذة تجريبية للاختبار.' : 'Example summary for testing.');
-    await page.click('#add-experience');
+    await press(page, '#add-experience');
     await fill(page, 'experience.title', 'Chef de Partie');
     await fill(page, 'experience.employer', 'Example Hotel');
-    await page.selectOption('[data-name="experience.type"]', 'hotel');
+    await (await reveal(page, '[data-name="experience.type"]')).selectOption('hotel');
     await page.selectOption('[data-name="experience.startMonth"]', '5');
     await fill(page, 'experience.startYear', '2022');
-    await page.check('[data-name="experience.current"]');
+    await (await reveal(page, '[data-name="experience.current"]')).check();
     ok(await page.locator('[data-name="experience.endYear"]').isDisabled(), tag + ' end date disabled for current job');
     await fill(page, 'experience.achievements', 'Ran the sauce section\n' + 'VeryLongUnbrokenWord'.repeat(8));
-    await page.locator('#s-skills .chip').first().click();
-    await page.locator('#s-skills .chip').first().click();
+    const chip = await reveal(page, '#s-skills .chip >> nth=0');
+    await chip.click(); await chip.click();
     ok((await page.inputValue('[data-name="skills.cuisines"]')).split(/[,،]/).length === 1, tag + ' suggestion added only once');
-    await page.click('#s-languages summary');
-    await page.click('#add-languages');
+    await press(page, '#add-languages');
     await fill(page, 'languages.name', lang === 'ar' ? 'العربية' : 'English');
     await page.selectOption('[data-name="languages.level"]', 'fluent');
 
@@ -89,28 +97,28 @@ const server = http.createServer((req, res) => {
       ok(await page.isVisible('#cv') && !(await page.isVisible('#form')), tag + ' phone: preview tab');
       ok(await overflow(page) <= 0, tag + ' no overflow in preview');
     } else ok(await page.isVisible('#cv') && await page.isVisible('#form'), tag + ' form and preview side by side');
-    for (const tpl of ['classic', 'accent', 'compact']) {
+    for (const tpl of ['executive', 'modern', 'classic', 'minimal', 'twocolumn']) {
       await page.selectOption('#template', tpl);
       ok((await page.getAttribute('#cv', 'class')).includes('tpl-' + tpl), tag + ' template ' + tpl);
       ok(await overflow(page) <= 0, tag + ' no overflow ' + tpl);
     }
     ok(await page.$$eval('#cv table, #cv img, #cv svg', n => n.length) === 0, tag + ' ATS: no tables or images');
     if (shots && width !== 320) {
-      await page.selectOption('#template', 'accent');
+      await page.selectOption('#template', 'modern');
       await page.screenshot({ path: path.join(shots, `${lang}-${width}.png`), fullPage: true });
     }
 
     await page.emulateMedia({ media: 'print' });
-    for (const hidden of ['.top', '.privacy', '.controls', '#form', '.tips', '#print'])
+    for (const hidden of ['.top', '.privacy', '.controls', '#form', '.progress', '#print'])
       ok(!(await page.isVisible(hidden)), tag + ' print hides ' + hidden);
     ok(await page.isVisible('#cv'), tag + ' print shows the CV even from the editing tab');
     await page.emulateMedia({ media: null });
     if (width === 1280) {
-      for (const tpl of ['classic', 'accent', 'compact']) {
+      for (const tpl of ['executive', 'modern', 'classic', 'minimal', 'twocolumn']) {
         await page.selectOption('#template', tpl);
         const pdf = await page.pdf({ preferCSSPageSize: true });
         ok((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length === 1, tag + ' one-page PDF ' + tpl);
-        if (shots) fs.writeFileSync(path.join(shots, `${lang}-${tpl}.pdf`), pdf);
+        if (shots) fs.writeFileSync(path.join(shots, `quick-${lang}-${tpl}.pdf`), pdf);
       }
     }
     ok(await stored(page) === '{}', tag + ' still nothing stored after typing');
@@ -203,6 +211,8 @@ const server = http.createServer((req, res) => {
     ok((await page.textContent('#cv h1')) === 'No Storage' && page.errors.length === 0, 'works without storage');
     await ctx.close();
   }
+
+  await require('./templates.js').run({ browser, base, ok, shots, fill, press, reveal });
 
   await browser.close();
   server.close();
