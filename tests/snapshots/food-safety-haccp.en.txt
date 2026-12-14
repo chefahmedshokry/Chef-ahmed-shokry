@@ -163,7 +163,7 @@ Check deliveries and discard infested stock.
 Keep waste covered and removed; clean under equipment.
 Keep a sighting log, device map and contractor reports. Never spray pesticide around open food.
 09 · Temperature control: cooking, cooling, reheating and holding
-The figures below are from the US FDA Food Code 2022. They are a published reference, not a universal law. Use the limits of your jurisdiction and approved HACCP plan.
+The figures below are from the US FDA Food Code 2026. This is a model code, not automatically the law in every country or locality. Confirm the adopted local code and approved HACCP plan before applying a limit.
 Food or step
 FDA reference
 Poultry, stuffing, stuffed foods
