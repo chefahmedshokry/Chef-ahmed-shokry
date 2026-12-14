@@ -1,17 +1,16 @@
 name: Phase 2 validation
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - phase-2
-  workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build-and-validate:
-    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -41,9 +40,6 @@ jobs:
       - name: Rebuild generated pages and search index
         run: python tools/build.py
 
-      - name: Refresh approved content snapshots
-        run: node tests/snapshot.js --update
-
       - name: Run unit and content tests
         run: node --test tests/numbers.test.js tests/content.test.js tests/search.test.js
 
@@ -54,16 +50,19 @@ jobs:
           node tests/technical.e2e.js
           node tests/links.e2e.js
           node tests/stage2.e2e.js
-          node tests/snapshot.js
 
-      - name: Commit generated pages and approved snapshots
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add '*.html' assets/js/search-index.js sitemap.xml tests/snapshots
-          if ! git diff --cached --quiet; then
-            git commit -m "Build Stage 3 food safety updates and refresh snapshots"
-            git push origin HEAD:phase-2
-          else
-            echo "Generated files and snapshots are already current."
-          fi
+      - name: Compare content snapshots (expected to flag approved Stage 3 text changes)
+        continue-on-error: true
+        run: node tests/snapshot.js
+
+      - name: Upload generated build for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-2-built-site
+          path: |
+            *.html
+            sitemap.xml
+            assets/js/search-index.js
+          if-no-files-found: error
+          retention-days: 7
