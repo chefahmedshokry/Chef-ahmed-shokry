@@ -39,7 +39,7 @@ food-safety-haccp.html#hazards | Food safety foundations and hazard types | أس
 food-safety-haccp.html#microbiology | Food microbiology and foodborne illness | ميكروبيولوجيا الغذاء والأمراض المنقولة بالغذاء | 5a2da488e77451d5 | 92ca2ffc536f60da
 food-safety-haccp.html#chemical-physical | Chemical and physical hazards | المخاطر الكيميائية والفيزيائية | 4ad120d50c1415cb | 813d61d3948d1b3c
 food-safety-haccp.html#allergens | Allergen management | إدارة مسببات الحساسية | 5d2893e5c6411126 | 50e0d86f58bebf91
-food-safety-haccp.html#hygiene | Personal hygiene, handwashing and illness reporting | النظافة الشخصية وغسل اليدين والإبلاغ عن المرض | 69f2d4a71d9b40de | 1604a4f090ac64af
+food-safety-haccp.html#hygiene | Personal hygiene, handwashing and illness reporting | النظافة الشخصية وغسل اليدين والإبلاغ عن المرض | f5a60827618f5adc | 049b761045107298
 food-safety-haccp.html#receiving-storage | Receiving and storage controls | ضوابط الاستلام والتخزين | b92990984629ad09 | 7e06a1dc6d93c555
 food-safety-haccp.html#cross-cleaning | Cross-contamination, cleaning and sanitizing | التلوث المتبادل والتنظيف والتطهير | 492f95d89ee5d496 | 6a1c73d96aeafa4a
 food-safety-haccp.html#pests | Pest control | مكافحة الآفات | 23d0f7f16c10fa9b | bdb7025159d301ed
