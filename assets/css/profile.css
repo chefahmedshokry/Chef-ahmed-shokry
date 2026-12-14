@@ -24,7 +24,8 @@ html[dir=rtl] .stats strong{text-align:right}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .shots img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
 .slot{aspect-ratio:4/3;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--muted);font-size:13px}
-.contacts{list-style:none;padding:0}
+.contacts{list-style:none;padding:0;overflow-wrap:anywhere}
+.contacts li{padding:6px 0;border-bottom:1px solid var(--line)}.contacts b{display:inline-block;min-width:150px;font-weight:normal;color:var(--muted)}.contacts a{display:inline-block;min-height:32px}
 .chapter[id]{scroll-margin-top:12px}
 @media(min-width:760px){.hero-profile{grid-template-columns:340px 1fr;align-items:center;gap:44px}.portrait{margin:0 8px}}
 @media print{.portrait{outline:0}.sections,#portfolio{display:none}}

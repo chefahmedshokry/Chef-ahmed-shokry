@@ -1,6 +1,6 @@
 /* Browser checks for profile.html. Usage: node tests/profile.e2e.js [--shots DIR] */
 'use strict';
-const path = require('path'), fs = require('fs');
+const path = require('path'), fs = require('fs'), assert = require('assert');
 const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
@@ -9,11 +9,6 @@ const ok = (c, n) => { if (c) passes++; else { failures++; console.log('FAIL', n
 const url = (f, q) => 'file://' + path.join(ROOT, f) + (q || '');
 
 (async () => {
-  // Contact details wait for the owner's approval. Nothing that looks like one may be in these files.
-  for (const f of ['profile.html', 'tools/build_profile.py']) {
-    const s = fs.readFileSync(path.join(ROOT, f), 'utf8');
-    ok(!/[\w.+-]+@[\w-]+\.(com|net|org)\b|\+\s?(971|20)[\s\d]{8,}|wa\.me\/\d|linkedin\.com\/in\/|facebook\.com\/\w/i.test(s), f + ' holds no contact details');
-  }
   const b = await chromium.launch();
   for (const lang of ['en', 'ar']) for (const width of [320, 390, 768, 1280]) {
     const tag = `[${lang} ${width}]`;
@@ -29,6 +24,10 @@ const url = (f, q) => 'file://' + path.join(ROOT, f) + (q || '');
     ok(await p.locator('[lang=' + (lang === 'ar' ? 'en' : 'ar') + ']:visible').count() === 0, tag + ' other language hidden');
     const broken = await p.$$eval('a[href^="#"]', a => a.map(x => x.getAttribute('href').slice(1)).filter(id => !document.getElementById(id)));
     ok(!broken.length, tag + ' section links ' + broken);
+    const hrefs = await p.$$eval('#contact .contacts a', a => a.map(x => x.getAttribute('href')));
+    assert.deepStrictEqual(hrefs, ['mailto:ahmed-shokry1@outlook.com', 'tel:+971553963532', 'tel:+201037665375', 'https://wa.me/971553963532', 'https://wa.me/201037665375',
+      'https://linkedin.com/in/ahmed-shokry-3b03a8170', 'https://www.facebook.com/kr.yakw']);
+    ok(true, tag + ' contact links');
     await p.click('#langBtn');
     ok(await p.getAttribute('html', 'dir') === (lang === 'ar' ? 'ltr' : 'rtl'), tag + ' language switch');
     await p.click('#langBtn');

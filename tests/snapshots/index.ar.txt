@@ -93,7 +93,7 @@ AS
 تظهر الكتب الخاصة كمعاينات فقط. تتطلب الملفات المحمية نظام دخول آمنًا.
 CHEF AHMED SHOKRY
 المعرفة في الطهي · الممارسة المهنية · الإبداع والتميز
-بيانات التواصل ستضاف لاحقًا
+تواصل مع الشيف
 © 2026 Chef Ahmed Shokry
 ↑
 --- attributes
@@ -128,7 +128,7 @@ sauces-emulsions.html
 stocks-broths-consommes.html
 food-safety-haccp.html
 menu-engineering-costing.html
-#about
+profile.html#contact
 #page
 --- anchors
 topline

@@ -5,7 +5,7 @@ lang=ar dir=rtl
 === page
 انتقل إلى المحتوى
 CHEF AHMED SHOKRYموسوعة المعرفة الدولية في فنون الطهي
-الرئيسيةكل الأقسامالحاسباتالبحث
+الرئيسيةكل الأقسامالملف المهنيالحاسباتالبحث
 English
 الرئيسية / الملف المهني
 متاح للفرص المهنية الدولية
@@ -127,7 +127,7 @@ Art & Science Goes Digital: Future — منظمة Worldchefs (2023)
 مشرف تنظيم (Marshal) — صالون الإمارات الدولي للطهي 2025، شهادة تقدير
 التعليم
 شهادة الثانوية — القسم الأدبي
-الشريعة والقانون، القاهرة، مصر · أغسطس 2014 · التقدير: جيد جدًا
+مدرسة الشريعة والقانون الثانوية، القاهرة، مصر · أغسطس 2014 · التقدير: جيد جدًا
 تميّز في إدارة المطاعم وخدمات الأغذية
 معرض أعمال الطهي
 الأطباق الرئيسية واللحوم
@@ -142,7 +142,13 @@ Art & Science Goes Digital: Future — منظمة Worldchefs (2023)
 مكان محجوز: تُضاف صور أطباق الشيف الأصلية
 التواصل والفرص المهنية
 الشيف أحمد شكري متاح للفرص المهنية الدولية.
-تُنشر بيانات التواصل هنا بعد الموافقة النهائية.
+البريد الإلكتروني ahmed-shokry1@outlook.com
+هاتف الإمارات +971 55 396 3532
+هاتف مصر +20 103 766 5375
+واتساب الإمارات +971 55 396 3532
+واتساب مصر +20 103 766 5375
+LinkedIn linkedin.com/in/ahmed-shokry-3b03a8170
+Facebook facebook.com/kr.yakw
 CHEF AHMED SHOKRY
 المعرفة. الحرفة. الابتكار.
 ↑
@@ -157,6 +163,7 @@ aria-label: Back to top
 index.html
 index.html
 library.html
+profile.html
 tools.html
 search.html
 index.html
@@ -171,6 +178,13 @@ assets/profile/portrait.jpg
 #education
 #portfolio
 #contact
+mailto:ahmed-shokry1@outlook.com
+tel:+971553963532
+tel:+201037665375
+https://wa.me/971553963532
+https://wa.me/201037665375
+https://linkedin.com/in/ahmed-shokry-3b03a8170
+https://www.facebook.com/kr.yakw
 #main
 --- anchors
 langBtn

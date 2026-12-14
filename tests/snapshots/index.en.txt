@@ -93,7 +93,7 @@ Cooking Fundamentals
 Private titles are displayed as previews only. Protected files require a secure members area.
 CHEF AHMED SHOKRY
 Culinary Knowledge · Professional Practice · Creative Excellence
-Contact details will be added later
+Contact the Chef
 © 2026 Chef Ahmed Shokry
 ↑
 --- attributes
@@ -128,7 +128,7 @@ sauces-emulsions.html
 stocks-broths-consommes.html
 food-safety-haccp.html
 menu-engineering-costing.html
-#about
+profile.html#contact
 #page
 --- anchors
 topline

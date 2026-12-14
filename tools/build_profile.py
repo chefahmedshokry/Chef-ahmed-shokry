@@ -1,15 +1,22 @@
 """Writes profile.html, the professional profile. It writes no other file, so it can be run on its own.
 
 Photographs are picked up automatically (see assets/portfolio/README.md).
-Contact details are deliberately empty: this repository is public, so add them to CONTACT only after
-the website owner has approved publishing them.
+The contact details in CONTACT were approved for publication by the website owner (14 December 2026).
 """
 import json, pathlib
 from lib import t, page, BASE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PORTRAIT = 'assets/profile/portrait.jpg'
-CONTACT = {}   # keys: email, phone_uae, phone_eg, whatsapp_uae, whatsapp_eg, linkedin, facebook
+CONTACT = {
+    'email': 'ahmed-shokry1@outlook.com',
+    'phone_uae': '+971 55 396 3532',
+    'phone_eg': '+20 103 766 5375',
+    'whatsapp_uae': '+971 55 396 3532',
+    'whatsapp_eg': '+20 103 766 5375',
+    'linkedin': 'https://linkedin.com/in/ahmed-shokry-3b03a8170',
+    'facebook': 'https://www.facebook.com/kr.yakw',
+}
 
 def L(pairs): return '<ul>' + ''.join(f'<li>{t(*p)}</li>' for p in pairs) + '</ul>'
 
@@ -129,8 +136,9 @@ def contact():
     for key, value in CONTACT.items():
         en, ar, scheme = labels[key]
         href = scheme + (''.join(c for c in value if c.isdigit()) if scheme.startswith('https') else value.replace(' ', ''))
-        rows += f'<li><b>{t(en, ar)}</b> <a href="{href}" rel="noopener"><bdi dir="ltr">{value}</bdi></a></li>'
-    return f'<ul class="contacts">{rows}</ul>'
+        rows += f'<li><b>{t(en, ar)}</b> <a href="{href}" rel="noopener"><bdi dir="ltr">{value.removeprefix("https://").removeprefix("www.")}</bdi></a></li>'
+    intro = t("Chef Ahmed Shokry is open to international opportunities.", "الشيف أحمد شكري متاح للفرص المهنية الدولية.")
+    return f'<p>{intro}</p><ul class="contacts">{rows}</ul>'
 
 def build():
     jobs = ''.join(
@@ -140,7 +148,7 @@ def build():
     toc = [('about', 'About', 'نبذة'), ('experience', 'Experience', 'الخبرة'), ('achievements', 'Achievements', 'الإنجازات'), ('specialties', 'Specialties', 'التخصصات'),
            ('certifications', 'Certifications', 'الشهادات'), ('education', 'Education', 'التعليم'), ('portfolio', 'Portfolio', 'معرض الأعمال'), ('contact', 'Contact', 'التواصل')]
     person = {'@context': 'https://schema.org', '@type': 'Person', 'name': 'Ahmed Shokry', 'alternateName': ['Chef Ahmed Shokry', 'الشيف أحمد شكري'],
-              'jobTitle': 'Sous Chef', 'nationality': 'Egyptian', 'url': BASE + 'profile.html',
+              'jobTitle': 'Sous Chef', 'nationality': 'Egyptian', 'url': BASE + 'profile.html', 'sameAs': [CONTACT['linkedin'], CONTACT['facebook']],
               'memberOf': [{'@type': 'Organization', 'name': 'Emirates Culinary Guild'}, {'@type': 'Organization', 'name': 'Egyptian Chefs Association'}],
               'knowsAbout': ['Kitchen management', 'Menu engineering', 'Food cost control', 'HACCP', 'Arabic and Middle Eastern cuisine', 'Mediterranean cuisine']}
     body = f'''<div class="hero-profile">{portrait()}
@@ -157,7 +165,7 @@ def build():
 {section("achievements", "Selected achievements", "أبرز الإنجازات", f'<h3>{t("At One&Only Royal Mirage", "في One&Only Royal Mirage")}</h3><p class="lead">{t("Results achieved as part of the kitchen and hotel team.", "نتائج تحققت ضمن فريق المطبخ والفندق.")}</p>{cards(RESULTS)}<h3>{t("Across his career", "خلال مسيرته المهنية")}</h3>{cards(MORE)}')}
 {section("specialties", "Culinary specialties", "التخصصات في فنون الطهي", blocks(SPECIALTIES))}
 {section("certifications", "Certifications and professional development", "الشهادات والتطوير المهني", blocks(CERTS))}
-{section("education", "Education", "التعليم", f'<h3>{t("Secondary School Certificate, Literary Specialization", "شهادة الثانوية — القسم الأدبي")}</h3><p>{t("Sharia and Law School, Cairo, Egypt · August 2014 · Result: Very Good", "الشريعة والقانون، القاهرة، مصر · أغسطس 2014 · التقدير: جيد جدًا")}</p><p>{t("Distinction in Restaurant and Food Services Management", "تميّز في إدارة المطاعم وخدمات الأغذية")}</p>')}
+{section("education", "Education", "التعليم", f'<h3>{t("Secondary School Certificate, Literary Specialization", "شهادة الثانوية — القسم الأدبي")}</h3><p>{t("Sharia and Law Secondary School, Cairo, Egypt · August 2014 · Result: Very Good", "مدرسة الشريعة والقانون الثانوية، القاهرة، مصر · أغسطس 2014 · التقدير: جيد جدًا")}</p><p>{t("Distinction in Restaurant and Food Services Management", "تميّز في إدارة المطاعم وخدمات الأغذية")}</p>')}
 {section("portfolio", "Culinary portfolio", "معرض أعمال الطهي", gallery())}
 {section("contact", "Contact and opportunities", "التواصل والفرص المهنية", contact())}
 <script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>'''

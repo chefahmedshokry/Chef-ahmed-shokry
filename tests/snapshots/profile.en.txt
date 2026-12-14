@@ -5,7 +5,7 @@ lang=en dir=ltr
 === page
 Skip to content
 CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
-HomeAll SectionsCalculatorsSearch
+HomeAll SectionsChef ProfileCalculatorsSearch
 العربية
 Home / Professional Profile
 Open to international opportunities
@@ -127,7 +127,7 @@ Member — Egyptian Chefs Association
 Marshal — International Emirates Salon Culinaire 2025, Certificate of Appreciation
 Education
 Secondary School Certificate, Literary Specialization
-Sharia and Law School, Cairo, Egypt · August 2014 · Result: Very Good
+Sharia and Law Secondary School, Cairo, Egypt · August 2014 · Result: Very Good
 Distinction in Restaurant and Food Services Management
 Culinary portfolio
 Main courses & meat
@@ -142,7 +142,13 @@ Cold kitchen & canapés
 Placeholder: the chef’s own photographs will be added
 Contact and opportunities
 Chef Ahmed Shokry is open to international opportunities.
-Contact details will be published here after final approval.
+Email ahmed-shokry1@outlook.com
+Phone (UAE) +971 55 396 3532
+Phone (Egypt) +20 103 766 5375
+WhatsApp (UAE) +971 55 396 3532
+WhatsApp (Egypt) +20 103 766 5375
+LinkedIn linkedin.com/in/ahmed-shokry-3b03a8170
+Facebook facebook.com/kr.yakw
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
 ↑
@@ -157,6 +163,7 @@ aria-label: Back to top
 index.html
 index.html
 library.html
+profile.html
 tools.html
 search.html
 index.html
@@ -171,6 +178,13 @@ assets/profile/portrait.jpg
 #education
 #portfolio
 #contact
+mailto:ahmed-shokry1@outlook.com
+tel:+971553963532
+tel:+201037665375
+https://wa.me/971553963532
+https://wa.me/201037665375
+https://linkedin.com/in/ahmed-shokry-3b03a8170
+https://www.facebook.com/kr.yakw
 #main
 --- anchors
 langBtn
