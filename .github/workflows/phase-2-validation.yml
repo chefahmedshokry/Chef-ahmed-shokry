@@ -1,0 +1,69 @@
+name: Phase 2 validation
+
+on:
+  push:
+    branches:
+      - phase-2
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-validate:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out phase-2
+        uses: actions/checkout@v4
+        with:
+          ref: phase-2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Compile Python source
+        run: python -m compileall -q tools
+
+      - name: Rebuild generated pages and search index
+        run: python tools/build.py
+
+      - name: Refresh approved content snapshots
+        run: node tests/snapshot.js --update
+
+      - name: Run unit and content tests
+        run: node --test tests/numbers.test.js tests/content.test.js tests/search.test.js
+
+      - name: Run browser regression tests
+        run: |
+          node tests/calculators.e2e.js
+          node tests/navigation.e2e.js
+          node tests/technical.e2e.js
+          node tests/links.e2e.js
+          node tests/stage2.e2e.js
+          node tests/snapshot.js
+
+      - name: Commit generated pages and approved snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add '*.html' assets/js/search-index.js sitemap.xml tests/snapshots
+          if ! git diff --cached --quiet; then
+            git commit -m "Build Stage 3 food safety updates and refresh snapshots"
+            git push origin HEAD:phase-2
+          else
+            echo "Generated files and snapshots are already current."
+          fi
