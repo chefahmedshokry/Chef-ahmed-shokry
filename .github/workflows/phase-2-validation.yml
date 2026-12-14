@@ -51,10 +51,8 @@ jobs:
           node tests/links.e2e.js
           node tests/stage2.e2e.js
 
-      # Non-blocking only while the five documented Stage 3 baselines await review.
-      # Remove continue-on-error after updating the approved snapshots.
-      - name: Compare content snapshots (known Stage 3 differences; review required)
-        continue-on-error: true
+      # Snapshot baselines have been reviewed and refreshed; this check is blocking.
+      - name: Compare content snapshots
         run: node tests/snapshot.js
 
       - name: Upload generated build for review
