@@ -1,0 +1,454 @@
+=== head
+Bakery & Bread Science | Chef Ahmed Shokry
+Flour, gluten, fermentation, baking and troubleshooting. Bilingual, with standardized recipes.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Bakery
+SECTION 10
+Bakery & Bread Science
+Flour, gluten, fermentation, baking and troubleshooting.
+01 · Flour types, wheat structure and gluten
+02 · Baker’s percentage, hydration and dough temperature
+03 · Yeast, preferments, sourdough and fermentation
+04 · Mixing, kneading, folding, shaping and scoring
+05 · Baking: temperature, steam, crust and crumb
+06 · Enriched doughs, flatbreads and artisan breads
+07 · Quality standards and troubleshooting
+08 · Standardized recipes
+09 · Knowledge assessment
+10 · References
+01 · Flour types, wheat structure and gluten
+A wheat kernel has bran, germ and endosperm. White flour is mainly endosperm; wholemeal keeps all three. When hydrated and worked, the proteins glutenin and gliadin form gluten, which gives elasticity and extensibility and holds gas.
+Flour
+Protein, approx.
+Use
+Cake
+7–9%
+Sponge, tender cakes
+Pastry
+8–10%
+Shortcrust
+All-purpose
+10–12%
+General
+Bread / strong
+12–14%
+Bread, croissants
+Wholemeal
+11–15%
+Hearty breads; absorbs more
+Labels and grading systems differ (Egyptian extraction grades, Italian 00, French T55). Read the specification.
+02 · Baker’s percentage, hydration and dough temperature
+In baker’s percentage, flour is 100% and every other ingredient is its weight ÷ flour weight × 100. Hydration is water ÷ flour: 1000 g flour with 700 g water is 70%. Flour in a preferment counts in the total.
+Water temperature controls dough temperature. A common working rule for straight dough: water = (target dough × 3) − room − flour − friction. Example: (25 × 3) − 24 − 23 − 10 = 18°C. Measure your mixer’s friction factor.
+03 · Yeast, preferments, sourdough and fermentation
+Leaven
+Description
+Fresh / instant yeast
+About 3 g fresh replaces 1 g instant
+Poolish
+Equal flour and water with a little yeast; loose
+Biga
+Stiff preferment, about 50–60% water
+Levain / sourdough
+Culture of wild yeast and lactic acid bacteria, fed regularly
+Fermentation produces carbon dioxide, alcohol and acids, building volume and flavour. Judge by volume, texture and the finger test, not the clock: under-proofed dough springs back fast; well proofed returns slowly and keeps a slight dent; over-proofed collapses.
+Fermented doughs contain traces of alcohol that largely evaporate in baking. Refer religious questions to your halal authority.
+04 · Mixing, kneading, folding, shaping and scoring
+Weigh all ingredients.
+Mix flour and water; an optional autolyse rest of 20–60 minutes improves extensibility.
+Knead or fold until a thin membrane can be stretched.
+Bulk ferment, folding if the dough is wet.
+Divide by weight, pre-shape, rest.
+Shape with surface tension; proof.
+Score with a sharp blade just before baking to direct expansion.
+05 · Baking: temperature, steam, crust and crumb
+In the oven, gas expands (oven spring), yeast dies, starch gelatinises and proteins set. Steam at the start keeps the surface flexible and gives a glossy crisp crust; release it for colour. Lean breads bake at about 220–250°C; enriched at 170–200°C. Lean loaves are usually done at a core of 93–99°C. Cool on a rack so the crumb sets.
+06 · Enriched doughs, flatbreads and artisan breads
+Enriched (brioche, challah-style, sweet rolls): fat, sugar, egg or milk soften crumb and slow fermentation.
+Flatbreads: Egyptian baladi and pita puff from very high heat; naan, lavash, focaccia vary in fat and hydration.
+Artisan: long fermentation, little yeast, hearth baking.
+Safety and storage
+Declare gluten, milk, egg, sesame, nuts and soy. Control flour dust (respiratory sensitiser). Raw flour and dough are not ready to eat. Store bread covered at room temperature for the day; freeze for longer. Cream or meat fillings need refrigeration.
+07 · Quality standards and troubleshooting
+Fault
+Likely cause
+Correction
+Dense crumb
+Under-proofed, weak gluten, dead yeast
+Extend proof; check yeast; develop more
+Collapsed
+Over-proofed
+Shorten; cooler proof
+Pale crust
+Low heat, over-fermented
+Raise heat; shorten ferment
+Burnt outside, raw inside
+Too hot for size
+Lower heat, longer
+Side bursts
+Poor scoring, little steam
+Score deeper; add steam
+Standardized recipes
+Yields and times are estimates until tested in your kitchen. Price fields are not saved.
+BKY-001
+Lean Crusty Bread (poolish)
+Recipe codeBKY-001
+CategoryLean bread
+Portions3
+Portion size500 g
+Preparation1 h 00 min
+Cooking35 min
+Total, excluding cooling1 h 35 min
+Expected yield: 1500 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Flour for poolish
+300 g
+—
+—
+Water for poolish
+300 ml
+—
+—
+Instant yeast for poolish
+1 g
+—
+—
+Flour, final dough
+700 g
+—
+—
+Water, final dough
+400 ml
+—
+—
+Salt
+20 g
+—
+—
+Instant yeast, final
+4 g
+—
+—
+Ingredients priced: 0 / 7 · Total cost: — · Cost per kg: —
+Method
+Mix poolish; ferment 10–14 h at cool room temperature.
+Add remaining ingredients; mix and develop to 24–26°C.
+Bulk 90 minutes with two folds.
+Divide into 3, shape, proof 45–60 minutes.
+Score; bake with steam at 240°C 10 minutes, then 220°C about 20–25 minutes.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+240 then 220°C
+Critical control points
+Bake through; cool on racks protected from contamination.
+Texture
+Crisp crust, open crumb
+Appearance
+Deep golden
+Flavour profile
+Wheaty, mild tang
+Plating
+3 loaves of about 500 g.
+Storage
+Day of baking at room temperature; freeze for longer.
+Allergens
+Gluten
+Common mistakes
+Cutting hot; no steam.
+Chef's notes
+About 70% hydration. Yield is after bake loss, approximate.
+Print this recipe
+BKY-002
+Egyptian Baladi Bread
+Recipe codeBKY-002
+CategoryFlatbread
+Portions12
+Portion size80 g
+Preparation30 min
+Cooking8 min
+Total, excluding cooling38 min
+Expected yield: 960 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Wholemeal or baladi flour
+800 g
+—
+—
+Bran for dusting
+60 g
+—
+—
+Water
+600 ml
+—
+—
+Instant yeast
+8 g
+—
+—
+Salt
+14 g
+—
+—
+Ingredients priced: 0 / 5 · Total cost: — · Cost per kg: —
+Method
+Mix a soft sticky dough.
+Ferment about 45 minutes.
+Divide into 12; place on bran and rest 20 minutes.
+Flatten to 15 cm discs.
+Bake on a preheated stone at the highest oven setting until puffed, 2–4 minutes.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+270°C or higher
+Critical control points
+Bake through; cool on racks protected from contamination.
+Texture
+Soft with pocket
+Appearance
+Spotted brown
+Flavour profile
+Wholewheat
+Plating
+One round per person.
+Storage
+Day of baking at room temperature; freeze for longer.
+Allergens
+Gluten
+Common mistakes
+Cool oven: no puff.
+Chef's notes
+Traditional ovens are far hotter.
+Print this recipe
+BKY-003
+Brioche
+Recipe codeBKY-003
+CategoryEnriched
+Portions20
+Portion size50 g
+Preparation45 min
+Cooking18 min
+Total, excluding cooling1 h 03 min
+Expected yield: 1000 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Strong flour
+500 g
+—
+—
+Eggs
+275 g
+—
+—
+Sugar
+60 g
+—
+—
+Salt
+10 g
+—
+—
+Instant yeast
+8 g
+—
+—
+Butter, soft
+250 g
+—
+—
+Milk
+30 ml
+—
+—
+Ingredients priced: 0 / 7 · Total cost: — · Cost per kg: —
+Method
+Mix all but butter until well developed.
+Add butter gradually until smooth and elastic.
+Ferment 1 h, then chill overnight.
+Shape 20 pieces cold; proof at about 26°C until doubled.
+Egg wash; bake 180°C 15–18 minutes.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+180°C
+Critical control points
+Bake through; cool on racks protected from contamination.
+Texture
+Tender, feathery
+Appearance
+Glossy mahogany
+Flavour profile
+Buttery, sweet
+Plating
+One 50 g bun.
+Storage
+Day of baking at room temperature; freeze for longer.
+Allergens
+Gluten, egg, milk
+Common mistakes
+Warm dough melting butter.
+Chef's notes
+Proof below butter melting point.
+Print this recipe
+Knowledge assessment
+1. 1000 g flour, 650 g water. Hydration?
+35%
+65%
+154%
+Answer: 65%. Water ÷ flour.
+2. A poolish is:
+A stiff dough
+A loose equal flour-water preferment
+A glaze
+Answer: A loose equal flour-water preferment. Biga is the stiff one.
+3. Steam at the start of baking:
+Lets the loaf expand and gloss
+Stops all browning permanently
+Kills gluten
+Answer: Lets the loaf expand and gloss. Release it later for colour.
+4. Over-proofed dough tends to:
+Spring higher
+Collapse
+Stay unchanged
+Answer: Collapse. Gas structure is exhausted.
+Check answers
+Reset
+Practical assessment checklist
+Calculates baker’s percentages
+Judges gluten development and proof
+Shapes and scores consistently
+Records dough temperature and bake
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+Hamelman, J. Bread: A Baker’s Book of Techniques and Recipes. Wiley.
+Gisslen, W. Professional Baking. Wiley.
+McGee, H. (2004). On Food and Cooking. Scribner.
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: text = 1
+aria-label: Price per kg or L: Flour for poolish
+value: text = 
+aria-label: Price per kg or L: Water for poolish
+value: text = 
+aria-label: Price per kg or L: Instant yeast for poolish
+value: text = 
+aria-label: Price per kg or L: Flour, final dough
+value: text = 
+aria-label: Price per kg or L: Water, final dough
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Instant yeast, final
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Wholemeal or baladi flour
+value: text = 
+aria-label: Price per kg or L: Bran for dusting
+value: text = 
+aria-label: Price per kg or L: Water
+value: text = 
+aria-label: Price per kg or L: Instant yeast
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Strong flour
+value: text = 
+aria-label: Price per kg or L: Eggs
+value: text = 
+aria-label: Price per kg or L: Sugar
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Instant yeast
+value: text = 
+aria-label: Price per kg or L: Butter, soft
+value: text = 
+aria-label: Price per kg or L: Milk
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#flour
+#percentages
+#fermentation
+#process
+#baking
+#enriched-flat
+#troubleshooting
+#recipes
+#assessment
+#references
+#main
+--- anchors
+langBtn
+main
+flour
+percentages
+fermentation
+process
+baking
+enriched-flat
+troubleshooting
+recipes
+bky-001
+bky-002
+bky-003
+assessment
+quiz
+score
+references

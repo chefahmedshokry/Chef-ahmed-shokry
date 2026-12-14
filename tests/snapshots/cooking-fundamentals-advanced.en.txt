@@ -1,0 +1,526 @@
+=== head
+Cooking Fundamentals: Professional Extension | Chef Ahmed Shokry
+Organization, mise en place, cuts, methods, temperature, flavour and recipe standardization. Bilingual, with standardized recipes.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Fundamentals extension
+SECTION 01
+Cooking Fundamentals: Professional Extension
+Organization, mise en place, cuts, methods, temperature, flavour and recipe standardization.
+01 · Culinary terminology and kitchen organization
+02 · Mise en place, time management and workflow
+03 · Knife skills and classical cutting dimensions
+04 · Heat transfer and dry, moist and combination methods
+05 · Temperature control
+06 · Seasoning, flavour and texture development
+07 · Recipe standardization
+08 · Standardized recipes
+09 · Knowledge assessment
+10 · References
+01 · Culinary terminology and kitchen organization
+This page extends the eight original lessons. A shared vocabulary prevents errors: the same word must mean the same action for every cook.
+Area
+Work done
+Flow rule
+Receiving and storage
+Check, label, store
+Raw animal food below ready-to-eat
+Preparation
+Wash, trim, cut, portion
+Separate raw and ready-to-eat
+Hot kitchen
+Cook and hold
+Clear path to the pass
+Cold and pastry
+Ready-to-eat and sweets
+Cool room, clean tools
+Wash area
+Ware washing and waste
+Dirty never crosses clean
+02 · Mise en place, time management and workflow
+Read the whole recipe and the event sheet.
+List components, quantities and finish times.
+Count back from service: longest and unattended tasks first.
+Group similar work, but clean and sanitise between raw and ready-to-eat.
+Check at fixed times and hand over what is unfinished.
+Time
+Sample station plan (service 13:00)
+09:00
+Stock on; vegetables washed
+10:00
+Knife cuts; sauces started
+11:00
+Braise check; blanching
+12:00
+Taste, set station, temperature log
+12:45
+Briefing and first ticket ready
+03 · Knife skills and classical cutting dimensions
+Even cuts cook evenly. Dimensions below are common classical references; kitchens and textbooks differ slightly, so adopt one chart.
+Cut
+Approximate size
+Use
+Brunoise
+3 × 3 × 3 mm
+Garnish, sauces
+Small dice
+6 mm
+Sauté, stuffing
+Medium dice
+12 mm
+Soups, stews
+Large dice
+2 cm
+Roasting, mirepoix for long stock
+Julienne
+3 × 3 mm × 5 cm
+Salads, garnish
+Bâtonnet
+6 × 6 mm × 6 cm
+Vegetable sticks, fries
+Chiffonade
+Fine ribbons
+Leaves and herbs
+Stable board on a damp cloth; guiding hand in a claw; sharp knife.
+Never catch a falling knife; carry point down and announce it.
+04 · Heat transfer and dry, moist and combination methods
+Conduction moves heat by contact, convection by moving air or liquid, radiation by waves. Induction makes the pan itself the heat source. Most methods combine them.
+Method
+Family
+Typical range
+Suits
+Poach
+Moist
+70–85°C
+Eggs, fish, poultry
+Simmer
+Moist
+85–96°C
+Stocks, legumes
+Boil
+Moist
+≈100°C
+Pasta, blanching
+Steam
+Moist
+≈100°C
+Vegetables, fish
+Sauté / pan-fry
+Dry with fat
+Pan 160–230°C
+Tender small pieces
+Deep-fry
+Dry with fat
+160–190°C
+Coated items, potatoes
+Roast / bake
+Dry
+120–250°C
+Joints, vegetables, dough
+Grill / broil
+Dry radiant
+High, direct
+Tender portions
+Braise / stew
+Combination
+Sear, then 90–96°C liquid
+Collagen-rich cuts
+Water boils below 100°C at altitude. Safety is judged by the food’s core temperature, not the method’s temperature.
+05 · Temperature control
+Control point
+Reference (FDA Food Code)
+Cold holding
+≤ 5°C
+Hot holding
+≥ 57°C
+Poultry, stuffed foods
+74°C
+Minced meat
+68°C for 17 s
+Fish and whole cuts of meat
+63°C for 15 s
+Cooling
+57→21°C in 2 h; to 5°C within 6 h total
+Reheating for hot holding
+74°C for 15 s within 2 h
+Your national law or hotel standard prevails where it is stricter or different.
+06 · Seasoning, flavour and texture development
+Problem tasted
+Try first
+Flat
+A little salt, then acid
+Too sharp
+Fat or a little sweetness
+Too sweet
+Acid or bitterness
+Too salty
+Increase unsalted volume; do not rely on a potato
+Heavy
+Acid, herbs, a lighter component
+Season in stages and taste at serving temperature; reductions concentrate salt.
+Build texture by contrast: creamy, crisp, tender, juicy.
+Ingredient preparation: wash, dry, trim to purpose, bring to the right stage (soaked, marinated, tempered safely).
+07 · Recipe standardization
+Write name, code, yield, portion and equipment.
+Weigh every ingredient; state its specification and preparation.
+Cook it at least three times; record actual yield and time.
+Add temperatures, control points, allergens, plating photo.
+Approve, date, version and train.
+Scaling
+Factor = required portions × portion size ÷ original yield. Example: 40 × 250 ml = 10,000 ml; original 4,000 ml; factor 2.5. Re-check salt, spice, leavening, pan size, evaporation and cooling time.
+A blank printable template is in Section 18.
+Standardized recipes
+Yields and times are estimates until tested in your kitchen. Price fields are not saved.
+FND-001
+Roasted Seasonal Vegetables (dry heat)
+Recipe codeFND-001
+CategoryDry heat
+Portions8
+Portion size125 g
+Preparation20 min
+Cooking35 min
+Total, excluding cooling55 min
+Expected yield: 1000 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Mixed firm vegetables, 2 cm
+1400 g
+—
+—
+Olive oil
+50 ml
+—
+—
+Salt
+12 g
+—
+—
+Black pepper
+3 g
+—
+—
+Thyme
+5 g
+—
+—
+Ingredients priced: 0 / 5 · Total cost: — · Cost per kg: —
+Method
+Heat oven to 210°C.
+Dry vegetables; toss with oil and seasoning.
+Spread in one layer; roast, turning once.
+Taste and adjust.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Oven 210°C; hold ≥57°C.
+Critical control points
+Cool within FDA two-stage limits; reheat to 74°C.
+Texture
+Tender with browned edges.
+Appearance
+Golden, not wet.
+Flavour profile
+Sweet, savoury.
+Plating
+Warm dish, herbs on top.
+Storage
+≤5°C, up to 2 days (kitchen recommendation).
+Allergens
+None by ingredient.
+Common mistakes
+Crowded trays steam instead of roast.
+Chef's notes
+Group by cooking time.
+Print this recipe
+FND-002
+Poached Chicken Breast (moist heat)
+Recipe codeFND-002
+CategoryMoist heat
+Portions4
+Portion size150 g
+Preparation10 min
+Cooking25 min
+Total, excluding cooling35 min
+Expected yield: 600 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Chicken breast
+800 g
+—
+—
+Water or light stock
+2000 ml
+—
+—
+Salt
+16 g
+—
+—
+Onion
+100 g
+—
+—
+Bay and peppercorns
+3 g
+—
+—
+Ingredients priced: 0 / 5 · Total cost: — · Cost per kg: —
+Method
+Bring liquid with aromatics to a simmer, then lower to about 80°C.
+Add chicken; keep below a simmer.
+Cook until the thickest point reads 74°C.
+Rest in a little liquid; serve or cool rapidly.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Core ≥74°C.
+Critical control points
+Cool within FDA two-stage limits; reheat to 74°C.
+Texture
+Juicy, tender.
+Appearance
+Pale, intact.
+Flavour profile
+Clean, gently aromatic.
+Plating
+Sliced across the grain.
+Storage
+≤5°C, up to 2 days (kitchen recommendation).
+Allergens
+Check stock label (celery).
+Common mistakes
+Boiling makes it stringy.
+Chef's notes
+Probe every batch.
+Print this recipe
+FND-003
+Braised Beef (combination method)
+Recipe codeFND-003
+CategoryCombination
+Portions8
+Portion size150 g
+Preparation30 min
+Cooking3 h 00 min
+Total, excluding cooling3 h 30 min
+Expected yield: 1200 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Beef chuck or shin, pieces
+2000 g
+—
+—
+Onion
+300 g
+—
+—
+Carrot
+200 g
+—
+—
+Tomato paste
+60 g
+—
+—
+Brown stock
+1500 ml
+—
+—
+Oil
+60 ml
+—
+—
+Salt and spices
+25 g
+—
+—
+Ingredients priced: 0 / 7 · Total cost: — · Cost per kg: —
+Method
+Dry and season the meat; sear in batches.
+Colour vegetables and paste; deglaze with stock.
+Return meat; liquid to about two thirds.
+Cover; cook at about 150°C until fork-tender.
+Strain, degrease and reduce sauce.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Simmering liquid; tender beyond 63°C.
+Critical control points
+Cool within FDA two-stage limits; reheat to 74°C.
+Texture
+Fork-tender, coating sauce.
+Appearance
+Deep brown.
+Flavour profile
+Rich, savoury.
+Plating
+Sauce over, vegetable garnish.
+Storage
+≤5°C, up to 2 days (kitchen recommendation).
+Allergens
+Celery only if in the stock.
+Common mistakes
+Crowded searing; boiling hard.
+Chef's notes
+Better after correct chilling.
+Print this recipe
+Knowledge assessment
+1. A brunoise is about:
+3 mm cubes
+2 cm cubes
+Long ribbons
+Answer: 3 mm cubes. The finest classical dice.
+2. Braising is:
+Dry
+Moist only
+Combination
+Answer: Combination. Sear, then cook in liquid.
+3. 4,000 ml recipe, need 10,000 ml. Factor:
+0.4
+2.5
+6
+Answer: 2.5. 10,000 ÷ 4,000.
+4. A flat soup: first try
+Sugar
+A little salt, then acid
+Flour
+Answer: A little salt, then acid. Then taste again.
+Check answers
+Reset
+Practical assessment checklist
+Writes and follows a station time plan
+Produces the standard cuts evenly
+Chooses and controls a dry, moist or combination method
+Probes and logs temperatures
+Standardizes and scales a recipe
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+McGee, H. (2004). On Food and Cooking. Scribner.
+U.S. FDA. Food Code 2022. https://www.fda.gov/media/164194/download
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: text = 1
+aria-label: Price per kg or L: Mixed firm vegetables, 2 cm
+value: text = 
+aria-label: Price per kg or L: Olive oil
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Black pepper
+value: text = 
+aria-label: Price per kg or L: Thyme
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Chicken breast
+value: text = 
+aria-label: Price per kg or L: Water or light stock
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Bay and peppercorns
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Beef chuck or shin, pieces
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Carrot
+value: text = 
+aria-label: Price per kg or L: Tomato paste
+value: text = 
+aria-label: Price per kg or L: Brown stock
+value: text = 
+aria-label: Price per kg or L: Oil
+value: text = 
+aria-label: Price per kg or L: Salt and spices
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#terminology
+#mise-time
+#cuts
+#methods
+#temperature
+#flavour
+#standardization
+#recipes
+#assessment
+#references
+index.html#fundamentals
+glossary-documentation-assessment.html#forms
+https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+https://www.fda.gov/media/164194/download
+#main
+--- anchors
+langBtn
+main
+terminology
+mise-time
+cuts
+methods
+temperature
+flavour
+standardization
+recipes
+fnd-001
+fnd-002
+fnd-003
+assessment
+quiz
+score
+references

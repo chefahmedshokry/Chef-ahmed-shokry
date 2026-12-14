@@ -214,6 +214,10 @@ def existing(file, expr):
     script = src[src.index('<script>') + 8 : src.index("let lang=")]
     return json.loads(subprocess.check_output(['node', '-e', script + f';console.log(JSON.stringify({expr}))']))
 
+def section_files():
+    extra = {1: 'cooking-fundamentals-advanced.html', 2: 'sauces-advanced.html'}
+    return [[n, en, ar, [url.split('#')[0]] + ([extra[n]] if n in extra else [])] for n, (en, ar, url, st) in enumerate(SECTIONS, 1) if url]
+
 def search():
     idx = []
     mods = existing('index.html', 'content')
@@ -236,9 +240,9 @@ def search():
             markup = recipe_html(r)
             idx.append(dict(url=f'{file}#{r["code"].lower()}', en=dict(title=r['code']+' · '+r['en'], section=title[0], text=lang_only(markup,'en')), ar=dict(title=r['code']+' · '+r['ar'], section=title[1], text=lang_only(markup,'ar'))))
     write('assets/js/search-index.js', 'window.SEARCH_INDEX=' + json.dumps(idx, ensure_ascii=False) + ';\n')
-    body = f'<h1>{t("Search the Library","ابحث في الموسوعة")}</h1><div role="search"><label for="q">{t("Words in English or Arabic","كلمات بالعربية أو الإنجليزية")}</label><input id="q" type="search" style="width:100%" autocomplete="off" aria-controls="results"></div><p id="count" aria-live="polite"></p><ul id="results" class="results"></ul><noscript>Search needs JavaScript. Use the Library Index.</noscript>'
+    body = f'<h1>{t("Search the Library","ابحث في الموسوعة")}</h1><div role="search" data-sections="{html.escape(json.dumps(section_files(), ensure_ascii=False))}"><label for="q">{t("Words in English or Arabic","كلمات بالعربية أو الإنجليزية")}</label><input id="q" type="search" style="width:100%" autocomplete="off" aria-controls="results"></div><p id="count" aria-live="polite"></p><ul id="results" class="results"></ul><noscript>Search needs JavaScript. Use the Library Index.</noscript>'
     write('search.html', page('search.html','Search','البحث','Search all published sections of the library in Arabic and English.', body,
-          crumbs=[('index.html','Home','الرئيسية'), (None,'Search','البحث')], extra_js=['search-index.js','search.js']))
+          crumbs=[('index.html','Home','الرئيسية'), (None,'Search','البحث')], extra_js=['search-index.js','search-core.js','search.js']))
     return len(idx)
 
 stocks(); cooking(); safety(); costing(); glossary(); library(); tools(); n = search()

@@ -1,0 +1,68 @@
+name: Phase 2 validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - phase-2
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out phase-2
+        uses: actions/checkout@v4
+        with:
+          ref: phase-2
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Compile Python source
+        run: python -m compileall -q tools
+
+      - name: Rebuild generated pages and search index
+        run: python tools/build.py
+
+      - name: Run unit and content tests
+        run: node --test tests/numbers.test.js tests/content.test.js tests/search.test.js
+
+      - name: Run browser regression tests
+        run: |
+          node tests/calculators.e2e.js
+          node tests/navigation.e2e.js
+          node tests/technical.e2e.js
+          node tests/links.e2e.js
+          node tests/stage2.e2e.js
+
+      # Snapshot baselines have been reviewed and refreshed; this check is blocking.
+      - name: Compare content snapshots
+        run: node tests/snapshot.js
+
+      - name: Upload generated build for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-2-built-site
+          path: |
+            *.html
+            sitemap.xml
+            assets/js/search-index.js
+          if-no-files-found: error
+          retention-days: 7

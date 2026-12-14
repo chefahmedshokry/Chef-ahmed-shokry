@@ -1,0 +1,763 @@
+=== head
+Fish & Seafood | Chef Ahmed Shokry
+Selection, fabrication, cooking and seafood safety. Bilingual, with standardized recipes.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Fish
+SECTION 06
+Fish & Seafood
+Selection, fabrication, cooking and seafood safety.
+01 · Classification of fish and seafood
+02 · Identification and freshness assessment
+03 · Receiving and storage
+04 · Filleting, skinning, pin bones and portioning
+05 · Cooking methods
+06 · Seafood safety and raw preparations
+07 · Allergens and cross-contamination
+08 · Yield, cost control and quality troubleshooting
+09 · Standardized recipes
+10 · Knowledge assessment
+11 · References
+01 · Classification of fish and seafood
+Group
+Features
+Examples
+Round white fish
+Two fillets; lean
+Sea bass, sea bream, grouper, cod
+Flat white fish
+Four fillets; both eyes on one side
+Sole, turbot, plaice
+Oily fish
+Fat through the flesh; rich; spoils faster
+Salmon, mackerel, sardine, tuna
+Freshwater
+Flavour depends on water quality
+Nile tilapia, catfish, trout
+Crustaceans
+Jointed shell
+Shrimp, lobster, crab
+Bivalve molluscs
+Filter feeders; higher risk raw
+Mussels, clams, oysters
+Cephalopods
+Muscular; no outer shell
+Squid, cuttlefish, octopus
+Local names vary; record the scientific name on the specification for traceability. Religious rulings on some seafood differ between schools; follow your operation’s halal policy.
+02 · Identification and freshness assessment
+Check
+Accept
+Reject
+Smell
+Clean, sea or cucumber-like
+Sour, ammonia, strong “fishy”
+Eyes
+Bright, full
+Cloudy, sunken
+Gills
+Red to pink, moist
+Brown, grey, slimy
+Flesh
+Firm, springs back
+Soft, gaping
+Skin and scales
+Shiny, scales tight
+Dull, loose
+Live bivalves
+Closed or closing when tapped
+Broken or stays open
+Shrimp
+Firm, shells intact
+Black spotting with softness, ammonia
+Appearance cannot detect histamine, many toxins or parasites reliably. Approved suppliers and temperature history matter as much as the look.
+03 · Receiving and storage
+Fresh fish arrives in ice, 5°C or below; aim near 0°C.
+Store on drained ice in a perforated pan; renew ice; keep flesh out of meltwater.
+Use whole fish and fillets ideally the same day, normally within 1–2 days.
+Keep live bivalves cold, damp and breathing, not sealed or in fresh water; retain supplier tags (FDA: 90 days).
+Frozen: −18°C or below; thaw in the refrigerator. Open vacuum-packed frozen fish before thawing.
+04 · Filleting, skinning, pin bones and portioning
+Round fish
+Scale in a bag or under controlled spray; gut; rinse cold; dry.
+Cut behind the head and pectoral fin to the backbone.
+Slice along the back from head to tail, riding the bones with a flexible knife.
+Release over the ribs; repeat on the other side.
+Trim ribs; pull pin bones towards the head end with tweezers.
+To skin, grip the tail, angle the blade slightly down and pull the skin while sawing.
+Flat fish: cut down the lateral line and lift two fillets from each side. Portion for even thickness: fold thin tails under. Return fish to ice between steps.
+05 · Cooking methods
+Method
+Execution
+Suits
+Poaching
+Court-bouillon at 70–85°C
+Salmon, white fish
+Steaming
+Even thickness, covered, short
+Sole, sea bass
+Grilling
+Very clean oiled hot grill; turn once
+Whole fish, firm and oily fish
+Pan-frying
+Dry skin, hot pan, press briefly, finish gently
+Fillets
+Deep-frying
+170–180°C; small batches; drain
+Squid, white fish, shrimp
+Baking
+180–200°C, often with sauce or parcel
+Whole fish, sayadeya
+Sous vide
+Validated time–temperature only; fish at low temperatures needs parasite control and HACCP
+Salmon, octopus
+Doneness: flesh turns opaque and flakes. FDA cooking reference 63°C for 15 s. As a time guide, about 8–10 minutes per 2.5 cm of thickness in moderate-high dry heat; always confirm.
+06 · Seafood safety and raw preparations
+Hazard
+Where
+Control
+Histamine (scombrotoxin)
+Tuna, mackerel, sardine and related species
+Ice from catch onward; cooking and freezing do not destroy it
+Parasites
+Wild fish served raw or lightly cured
+FDA freezing: −20°C for 7 days, or listed −35°C options
+Vibrio, norovirus
+Raw bivalves
+Approved harvest source; cook; advise high-risk guests
+Marine biotoxins, ciguatera
+Shellfish, some reef fish
+Source control; cooking does not remove them
+Lemon juice or a ceviche marinade changes texture but does not make raw fish safe. Egyptian fesikh and similar salted fish carry a serious botulism risk when poorly processed: use only licensed, approved producers.
+07 · Allergens and cross-contamination
+Fish, crustaceans and molluscs are separate allergen groups in some laws; declare each.
+Do not fry chips or other food in oil used for seafood if serving allergic guests.
+Watch hidden sources: fumet, fish sauce, shrimp paste, dressings.
+Use separate boards and knives; clean and sanitize between species and before ready-to-eat work.
+08 · Yield, cost control and quality troubleshooting
+Product
+Typical edible yield from whole
+Round fish, skinless fillet
+35–50%
+Flat fish fillet
+35–45%
+Salmon fillet
+55–65%
+Shrimp, head-on to peeled
+45–60%
+Squid, cleaned
+60–75%
+Ranges vary with species, size and skill: test yours. EP cost = price per kg ÷ yield. Example: 240 ÷ 0.42 = 571.43 per kg of fillet, before crediting bones used for fumet.
+Problem
+Cause
+Prevention
+Sticks and breaks
+Cool pan, moved too soon
+Heat, dry, wait for release
+Dry
+Overcooked
+Remove at temperature; serve at once
+White protein on salmon
+Heat too high
+Lower heat
+Rubbery squid
+Between quick and slow cooking
+Seconds to 2 minutes, or braise long
+Curled fillet
+Skin contracts
+Score lightly; press at start
+Standardized recipes
+Yields and times are estimates until tested in your kitchen. Price fields are not saved.
+FSH-001
+Crisp-skin Sea Bass with Lemon Butter
+Recipe codeFSH-001
+CategoryPan-fry
+Portions8
+Portion size160 g
+Preparation20 min
+Cooking12 min
+Total, excluding cooling32 min
+Expected yield: 1280 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Sea bass fillets, skin on (8)
+1280 g
+—
+—
+Oil
+40 ml
+—
+—
+Butter, cold
+120 g
+—
+—
+Lemon juice
+60 ml
+—
+—
+Water
+30 ml
+—
+—
+Parsley
+15 g
+—
+—
+Salt
+12 g
+—
+—
+Ingredients priced: 0 / 7 · Total cost: — · Cost per kg: —
+Method
+Dry skin well, score lightly, salt just before cooking.
+Lay skin down in hot oil; press 20 seconds; cook mostly on the skin.
+Turn and finish briefly to 63°C.
+Reduce water and lemon slightly; whisk in cold butter off the heat; add parsley.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Medium-high pan; core 63°C
+Critical control points
+CCP: core 63°C for 15 s or your legal limit; record. Chill raw fish on ice.
+Texture
+Moist flakes, crisp skin
+Appearance
+Golden skin, glossy sauce
+Flavour profile
+Clean, lemony
+Plating
+Skin side up with 25 ml sauce.
+Storage
+Best served at once; if cooled, rapidly, and use within 1 day at ≤5°C.
+Allergens
+Fish, milk
+Common mistakes
+Wet skin; overheating the butter sauce.
+Chef's notes
+Weights are raw.
+Print this recipe
+FSH-002
+Gently Poached Salmon
+Recipe codeFSH-002
+CategoryPoach
+Portions8
+Portion size160 g
+Preparation20 min
+Cooking15 min
+Total, excluding cooling35 min
+Expected yield: 1280 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Salmon portions (8)
+1280 g
+—
+—
+Water
+2000 ml
+—
+—
+Onion
+150 g
+—
+—
+Carrot
+100 g
+—
+—
+Celery
+100 g
+—
+—
+Lemon juice
+80 ml
+—
+—
+Salt
+24 g
+—
+—
+Dill and parsley stems
+30 g
+—
+—
+Peppercorns
+4 g
+—
+—
+Ingredients priced: 0 / 9 · Total cost: — · Cost per kg: —
+Method
+Simmer liquid with vegetables 20 minutes; add lemon and herbs.
+Cool to about 80°C.
+Submerge salmon; hold 70–85°C until 63°C core, about 8–12 minutes.
+Lift, drain, remove skin.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Liquid 70–85°C; core 63°C
+Critical control points
+CCP: core 63°C for 15 s or your legal limit; record. Chill raw fish on ice.
+Texture
+Silky, moist
+Appearance
+Even coral
+Flavour profile
+Delicate, herbal
+Plating
+With dill yoghurt (milk) or herb oil.
+Storage
+Best served at once; if cooled, rapidly, and use within 1 day at ≤5°C.
+Allergens
+Fish, celery
+Common mistakes
+Boiling the liquid.
+Chef's notes
+For cold service chill rapidly and keep at ≤5°C.
+Print this recipe
+FSH-003
+Egyptian Sayadeya
+Recipe codeFSH-003
+CategoryBake
+Portions8
+Portion size400 g
+Preparation40 min
+Cooking1 h 00 min
+Total, excluding cooling1 h 40 min
+Expected yield: 3200 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Firm white fish pieces
+1600 g
+—
+—
+Rice
+800 g
+Rinsed
+—
+Onion
+600 g
+Sliced
+—
+Fish fumet or water
+1200 ml
+—
+—
+Tomato paste
+40 g
+—
+—
+Oil
+120 ml
+—
+—
+Cumin
+10 g
+—
+—
+Ground coriander
+6 g
+—
+—
+Salt
+24 g
+—
+—
+Lemon juice
+60 ml
+—
+—
+Ingredients priced: 0 / 10 · Total cost: — · Cost per kg: —
+Method
+Marinate fish with lemon, cumin and half the salt 20 minutes chilled.
+Brown onions deeply in oil; reserve some for garnish.
+Add paste, coriander, fumet and remaining salt; bring to the boil.
+Add rice; cover and cook gently 15 minutes.
+Sear fish; set on the rice; bake covered at 180°C until fish reaches 63°C and rice is tender.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Oven 180°C; core 63°C
+Critical control points
+CCP: core 63°C for 15 s or your legal limit; record. Chill raw fish on ice.
+Texture
+Separate tender grains
+Appearance
+Deep golden brown rice
+Flavour profile
+Sweet onion, cumin, sea
+Plating
+Rice, fish, fried onion, tahini served separately (sesame).
+Storage
+Best served at once; if cooled, rapidly, and use within 1 day at ≤5°C.
+Allergens
+Fish; celery if fumet
+Common mistakes
+Burnt onion; overbaked fish.
+Chef's notes
+Rice absorption varies; adjust liquid by test. Cooked rice must not sit warm.
+Print this recipe
+FSH-004
+Fried Calamari
+Recipe codeFSH-004
+CategoryDeep-fry
+Portions8
+Portion size100 g
+Preparation25 min
+Cooking10 min
+Total, excluding cooling35 min
+Expected yield: 800 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Cleaned squid rings
+800 g
+—
+—
+Flour
+150 g
+—
+—
+Cornstarch
+75 g
+—
+—
+Paprika
+6 g
+—
+—
+Salt
+10 g
+—
+—
+Lemon
+200 g
+—
+—
+Ingredients priced: 0 / 6 · Total cost: — · Cost per kg: —
+Method
+Dry squid thoroughly.
+Toss in seasoned flour-starch just before frying; shake off.
+Fry small batches at 180°C for 60–90 seconds.
+Drain, salt, serve at once.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Oil 180°C
+Critical control points
+Cook until opaque throughout; monitor oil temperature.
+Texture
+Tender, crisp
+Appearance
+Light gold
+Flavour profile
+Sea sweetness, lemon
+Plating
+100 g raw portion with lemon.
+Storage
+Best served at once; if cooled, rapidly, and use within 1 day at ≤5°C.
+Allergens
+Molluscs, gluten
+Common mistakes
+Overfilling the fryer; holding under cover.
+Chef's notes
+Fryer spitting: dry well, use a basket, keep water away.
+Print this recipe
+FSH-005
+Steamed Mussels with Herbs (alcohol-free)
+Recipe codeFSH-005
+CategorySteam
+Portions4
+Portion size500 g
+Preparation25 min
+Cooking10 min
+Total, excluding cooling35 min
+Expected yield: 2000 g
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Live mussels in shell
+2000 g
+—
+—
+Onion or shallot
+120 g
+—
+—
+Garlic
+15 g
+—
+—
+Butter
+50 g
+—
+—
+Fish fumet
+200 ml
+—
+—
+Lemon juice
+40 ml
+—
+—
+Parsley
+30 g
+—
+—
+Ingredients priced: 0 / 7 · Total cost: — · Cost per kg: —
+Method
+Discard broken or open mussels that do not close; scrub and debeard just before cooking.
+Sweat onion and garlic in butter.
+Add fumet and lemon; bring to a strong boil.
+Add mussels, cover, steam 3–5 minutes until open and fully cooked.
+Discard any that stay closed; add parsley.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Full boil with steam
+Critical control points
+Approved live source with tag; cook immediately.
+Texture
+Plump, tender
+Appearance
+Open shells, bright herbs
+Flavour profile
+Briny, fresh
+Plating
+500 g in shell per main portion.
+Storage
+Do not hold; serve immediately.
+Allergens
+Molluscs, fish, milk
+Common mistakes
+Overloading the pot; overcooking.
+Chef's notes
+Mussels are salty: taste before adding salt.
+Print this recipe
+Knowledge assessment
+1. A flat fish yields how many fillets?
+2
+4
+6
+Answer: 4. Two per side.
+2. Can cooking destroy histamine?
+Yes
+No
+Only frying
+Answer: No. Control temperature from catch.
+3. A live mussel that stays open when tapped should be:
+Cooked first
+Discarded
+Frozen
+Answer: Discarded. It is likely dead.
+4. Lemon juice on raw fish:
+Kills all parasites
+Does not make it safe
+Replaces freezing
+Answer: Does not make it safe. Only texture changes.
+5. Fresh gills should be:
+Brown and slimy
+Red to pink and moist
+Grey
+Answer: Red to pink and moist. One sign among several.
+Check answers
+Reset
+Practical assessment checklist
+Assesses freshness and rejects correctly
+Fillets, skins and pin-bones with good yield
+Ices and labels seafood
+Cooks fish to target without breaking it
+Prevents allergen cross-contact
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+U.S. FDA. Fish and Fishery Products Hazards and Controls Guidance. https://www.fda.gov/food/seafood-guidance-documents-regulatory-information/fish-and-fishery-products-hazards-and-controls
+U.S. FDA. Food Code 2022, §§3-401.11, 3-402.11. https://www.fda.gov/media/164194/download
+McGee, H. (2004). On Food and Cooking. Scribner.
+The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: text = 1
+aria-label: Price per kg or L: Sea bass fillets, skin on (8)
+value: text = 
+aria-label: Price per kg or L: Oil
+value: text = 
+aria-label: Price per kg or L: Butter, cold
+value: text = 
+aria-label: Price per kg or L: Lemon juice
+value: text = 
+aria-label: Price per kg or L: Water
+value: text = 
+aria-label: Price per kg or L: Parsley
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Salmon portions (8)
+value: text = 
+aria-label: Price per kg or L: Water
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Carrot
+value: text = 
+aria-label: Price per kg or L: Celery
+value: text = 
+aria-label: Price per kg or L: Lemon juice
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Dill and parsley stems
+value: text = 
+aria-label: Price per kg or L: Peppercorns
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Firm white fish pieces
+value: text = 
+aria-label: Price per kg or L: Rice
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Fish fumet or water
+value: text = 
+aria-label: Price per kg or L: Tomato paste
+value: text = 
+aria-label: Price per kg or L: Oil
+value: text = 
+aria-label: Price per kg or L: Cumin
+value: text = 
+aria-label: Price per kg or L: Ground coriander
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Lemon juice
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Cleaned squid rings
+value: text = 
+aria-label: Price per kg or L: Flour
+value: text = 
+aria-label: Price per kg or L: Cornstarch
+value: text = 
+aria-label: Price per kg or L: Paprika
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Lemon
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Live mussels in shell
+value: text = 
+aria-label: Price per kg or L: Onion or shallot
+value: text = 
+aria-label: Price per kg or L: Garlic
+value: text = 
+aria-label: Price per kg or L: Butter
+value: text = 
+aria-label: Price per kg or L: Fish fumet
+value: text = 
+aria-label: Price per kg or L: Lemon juice
+value: text = 
+aria-label: Price per kg or L: Parsley
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#classification
+#freshness
+#storage
+#filleting
+#methods
+#safety
+#allergens
+#yield
+#recipes
+#assessment
+#references
+https://www.fda.gov/food/seafood-guidance-documents-regulatory-information/fish-and-fishery-products-hazards-and-controls
+https://www.fda.gov/media/164194/download
+https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+#main
+--- anchors
+langBtn
+main
+classification
+freshness
+storage
+filleting
+methods
+safety
+allergens
+yield
+recipes
+fsh-001
+fsh-002
+fsh-003
+fsh-004
+fsh-005
+assessment
+quiz
+score
+references

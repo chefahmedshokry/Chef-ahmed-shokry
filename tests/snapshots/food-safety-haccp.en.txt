@@ -1,0 +1,791 @@
+=== head
+Food Safety, HACCP & Hygiene | Chef Ahmed Shokry
+Bilingual professional food safety and HACCP guide with temperature references, allergen management and editable logs.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Food Safety
+SECTION 14
+Food Safety, HACCP & Hygiene
+Hazards, hygiene, temperature control and HACCP for professional kitchens. Legal limits differ by country.
+01 · Food safety foundations and hazard types
+02 · Food microbiology and foodborne illness
+03 · Chemical and physical hazards
+04 · Allergen management
+05 · Personal hygiene, handwashing and illness reporting
+06 · Receiving and storage controls
+07 · Cross-contamination, cleaning and sanitizing
+08 · Pest control
+09 · Temperature control: cooking, cooling, reheating and holding
+10 · HACCP: principles and a worked plan
+11 · Documentation, traceability, recalls and inspection
+12 · Common failures and corrective actions
+13 · Editable forms
+14 · Knowledge assessment
+15 · References
+01 · Food safety foundations and hazard types
+Food safety is the assurance that food will not harm the consumer when it is prepared and eaten as intended. Food hygiene is the set of conditions and practices that achieve it. A hazard is an agent in food that can cause harm; risk is how likely and how serious that harm is.
+Hazard
+Examples
+Main controls
+Biological
+Bacteria, viruses, parasites, toxins made by microbes
+Time and temperature, hygiene, safe sources
+Chemical
+Cleaning chemicals, pesticide residue, natural toxins, excess additives
+Approved suppliers, labelled separate storage, measured dosing
+Physical
+Glass, metal, plastic, bone fragments, stones, hair
+Maintenance, sieving, glass and blade policy, inspection
+Allergen
+Undeclared milk, egg, nuts, sesame and others
+Matrix, segregation, accurate communication
+WHO Five Keys to Safer Food: keep clean; separate raw and cooked; cook thoroughly; keep food at safe temperatures; use safe water and raw materials. Use them for briefings; a commercial kitchen still needs a documented system.
+02 · Food microbiology and foodborne illness
+Bacteria can multiply in food; viruses and parasites do not multiply in food but are carried by it. Bacterial growth depends on food, acidity, time, temperature, oxygen and moisture. The kitchen controls time and temperature most directly. Food that looks and smells normal can still cause illness.
+Organism
+Typical kitchen sources
+Key control
+<i>Salmonella</i>
+Poultry, eggs, meat, produce, ill handlers
+Cook, prevent cross-contamination
+<i>Campylobacter</i>
+Raw poultry, unpasteurised milk
+Do not wash raw poultry; cook fully
+STEC <i>(E. coli)</i>
+Minced beef, raw produce
+Cook minced meat through; wash produce
+<i>Listeria monocytogenes</i>
+Chilled ready-to-eat foods, soft cheese, smoked fish
+It grows in the refrigerator: limit shelf life, clean drains and slicers
+<i>Clostridium perfringens</i>
+Large batches of stew, sauce, meat
+Rapid cooling, thorough reheating
+<i>Bacillus cereus</i>
+Cooked rice, pasta, starches
+Hold hot or cool rapidly; toxin may survive reheating
+<i>Staphylococcus aureus</i>
+Hands, nose, skin lesions
+Handwashing, cover wounds, limit handling
+<i>Clostridium botulinum</i>
+Faulty canning, garlic in oil, unvalidated vacuum packing
+Validated process only; chill
+Norovirus, hepatitis A
+Ill food handlers, shellfish, contaminated water
+Exclude ill staff, handwashing, approved shellfish
+Parasites (e.g. Anisakis)
+Raw or lightly cooked fish
+Validated freezing or cooking
+Professional response to a complaint
+Record who, what was eaten, when, symptoms and onset time.
+Hold and label any remaining food; do not discard evidence.
+Inform management and the food safety lead; follow legal notification duties.
+Review logs, staff illness reports and suppliers. Do not speculate to the guest or admit a cause before investigation.
+03 · Chemical and physical hazards
+Store chemicals below and away from food, in labelled original or clearly identified containers. Never reuse a food container for a chemical or the reverse.
+Keep safety data sheets available and dilute only as the label states.
+Natural toxins: green or sprouting potatoes, raw or undercooked kidney beans, certain fish (scombroid histamine, ciguatera) and wild mushrooms need specific controls. Cooking does not destroy histamine.
+Use an approved-supplier list for mushrooms and seafood.
+Physical controls: covered lights, no loose glass in preparation areas, counted blades, intact utensils, sieved flour, a metal-scourer ban and a recorded breakage procedure.
+Glass breakage: stop, isolate the area, discard all exposed food, clean, inspect, and record before restarting.
+04 · Allergen management
+A food allergy can cause a severe, rapid reaction from a very small amount. Cooking does not reliably remove allergens, and removing a visible ingredient from a finished plate does not make it safe.
+EU / UK: 14 declarable
+US: 9 major
+Cereals containing gluten, crustaceans, eggs, fish, peanuts, soybeans, milk, tree nuts, celery, mustard, sesame, sulphur dioxide and sulphites (above 10 mg/kg or mg/L), lupin, molluscs
+Milk, egg, fish, crustacean shellfish, tree nuts, wheat, peanuts, soybeans, sesame
+Lists differ by country. Apply the list required where you operate and record any extra allergen a guest reports.
+Service procedure
+Order taker records the allergy and table, and tells the chef in charge directly.
+Chef checks current recipe and labels, including stocks, pastes, oils and fryer use.
+Wash hands; use cleaned or dedicated equipment; prepare separately and cover.
+One named person delivers the plate and confirms it to the guest.
+If it cannot be made safely, say so honestly. In a reaction, call emergency services at once.
+05 · Personal hygiene, handwashing and illness reporting
+Handwashing (FDA Food Code: at least 20 seconds)
+Rinse under warm running water.
+Apply soap and rub hands, between fingers, thumbs, under nails and exposed arms for 10–15 seconds.
+Rinse thoroughly.
+Dry with a single-use towel or approved dryer; avoid recontaminating on taps and doors.
+When: before starting; after the toilet, breaks, smoking, coughing, waste, cleaning or touching face; between raw and ready-to-eat work; before new gloves. Gloves never replace handwashing.
+Written employee illness policy (FDA Food Code 2026)
+Maintain a written employee health and illness policy and make it available as required by the adopted code. It should define how employees report symptoms and diagnoses, who receives the report, when duties must be restricted or the employee excluded, return-to-work criteria, and the manager’s documentation and notification responsibilities. Apply the jurisdiction-specific rules; do not treat a generic 24- or 48-hour interval as universal.
+Report before and during a shift
+Vomiting, diarrhoea, jaundice, sore throat with fever, or an infected open wound; and a diagnosis of norovirus, hepatitis A, Shigella, STEC, typhoid fever or nontyphoidal Salmonella. The manager restricts or excludes according to local law. A common rule for vomiting or diarrhoea is to stay away until at least 24–48 hours symptom-free; confirm yours.
+Clean uniform, hair restraint, short clean nails, no hand jewellery beyond what the local code allows.
+Cover cuts with a visible waterproof dressing and a glove.
+Taste with a clean spoon each time.
+06 · Receiving and storage controls
+At the dock
+Receive at a planned time with a probe, scale and specification.
+Check vehicle cleanliness, supplier approval, packaging, dates and labels.
+Chilled high-risk food: 5°C or below (FDA), unless law permits otherwise for that item. Frozen food must be solid with no sign of thawing.
+Reject, record the reason and tell purchasing.
+Put away chilled and frozen items first.
+Cold room order, top to bottom
+Ready-to-eat and cooked food
+Washed fruit and vegetables
+Raw fish and seafood
+Raw whole beef, veal and lamb
+Raw minced meat
+Raw poultry
+Keep unwashed produce separate and protected. Store food covered, labelled and off the floor. Apply FEFO (first expired, first out) and FIFO.
+07 · Cross-contamination, cleaning and sanitizing
+Cleaning removes visible soil and food residue. Sanitizing (disinfection) reduces microorganisms to a safe level. A dirty surface cannot be sanitized effectively.
+Remove food and scrape.
+Wash with detergent.
+Rinse.
+Sanitize at the labelled concentration, temperature and contact time; verify with test strips.
+Air-dry and protect.
+Item
+Frequency
+Verification
+Boards, knives, probes
+Between tasks; after raw food
+Visual, test strips
+Slicer, mincer
+Dismantle after raw use and at set intervals; follow local code (commonly every 4 h in continuous use)
+Supervisor check, swab plan
+Floors, drains
+Daily and as needed
+Closing checklist
+Hoods, cold rooms, ice machine
+Scheduled by risk and manufacturer
+Signed record
+Prevent cross-contamination by separating in space or time, using colour coding where it helps, keeping cloths controlled and never placing cooked food on a tray that held raw food.
+08 · Pest control
+Integrated pest management prevents entry, removes food, water and shelter, monitors, and treats only with a licensed contractor.
+Seal gaps; use door closers and screens.
+Check deliveries and discard infested stock.
+Keep waste covered and removed; clean under equipment.
+Keep a sighting log, device map and contractor reports. Never spray pesticide around open food.
+09 · Temperature control: cooking, cooling, reheating and holding
+The figures below are from the US FDA Food Code 2026. This is a model code, not automatically the law in every country or locality. Confirm the adopted local code and approved HACCP plan before applying a limit.
+Food or step
+FDA reference
+Poultry, stuffing, stuffed foods
+74°C, instantaneous
+Minced meat, minced fish
+68°C for 17 s
+Fish and intact meat; raw eggs cooked to order
+63°C for 15 s
+Whole meat roasts
+Time–temperature table, e.g. 62.8°C for 4 min
+Plant food for hot holding
+57°C
+Microwave-cooked raw animal food
+74°C in all parts, then stand covered 2 min
+Cooling
+57°C to 21°C in 2 h; to 5°C within 6 h total
+Reheating for hot holding
+74°C for 15 s, within 2 h
+Hot / cold holding
+57°C or above / 5°C or below
+Cooling: the standard two-stage limits remain 57°C to 21°C within 2 hours, then to 5°C or below within 6 hours total. The 2026 Food Code adds specific cooling-method provisions, including a maximum 2-inch (about 5 cm) food depth for the specified method. Alternative methods must meet the code conditions and regulatory approval where required. Validate cooling on the actual batch, pan, equipment and refrigerator.
+Chemical sanitizers for food-contact equipment: follow the product label and applicable code. The 2026 FDA Food Code clarifies temperature and test-kit provisions for certain chemical sanitizing solutions. These equipment-sanitizer rules are not produce-wash instructions.
+Parasite destruction by freezing (fish served raw or partly cooked)
+−20°C or below for at least 7 days (168 h); or
+−35°C or below until solid, then at −35°C for at least 15 h; or
+−35°C or below until solid, then at −20°C or below for at least 24 h.
+The code has species exemptions and record requirements. Freezing does not kill all bacteria.
+Probe calibration (ice-point check)
+Fill a container with crushed ice, add clean water, stir.
+Immerse the sensing part without touching the sides; wait to stabilise.
+It should read 0°C within the tolerance in your procedure (often ±1°C). Adjust or remove from use and record.
+10 · HACCP: principles and a worked plan
+HACCP (Hazard Analysis and Critical Control Point) identifies significant hazards and controls them at defined steps. It rests on prerequisite programmes: supplier approval, hygiene, cleaning, pest control, maintenance, allergen control and training.
+Five preliminary steps
+Assemble the HACCP team.
+Describe the product.
+Identify intended use and consumers.
+Draw the flow diagram.
+Confirm it on site.
+Seven principles
+Conduct a hazard analysis and identify control measures.
+Determine critical control points (CCPs).
+Establish validated critical limits.
+Establish a monitoring system.
+Establish corrective actions.
+Validate the plan and establish verification.
+Establish documentation and records.
+Worked example: cooked and chilled chicken for banquets
+Illustrative only, using FDA limits. A real plan needs your product, equipment and local law.
+CCP
+Hazard
+Critical limit
+Monitoring
+Corrective action
+Verification
+Cooking
+Survival of pathogens
+74°C
+Probe thickest piece, each batch
+Continue cooking; recheck
+Daily log review, calibration
+Cooling
+Spore germination and growth
+21°C in 2 h; 5°C in 6 h total
+Time and temperature log
+Before 2 h: reheat to 74°C and restart once if the plan allows; otherwise discard
+Supervisor sign-off
+Reheating
+Growth during holding
+74°C within 2 h
+Probe each batch
+Continue if within time; else discard
+Log review
+A CCP is a step where control is essential. Not every important task is a CCP; many are controlled by prerequisite programmes.
+11 · Documentation, traceability, recalls and inspection
+Records show what actually happened. Write them at the time of the check, sign them, never backfill, and keep them for the period required by law.
+Traceability: one step back, one step forward
+Keep supplier, product, lot, delivery date and, for produced food, batch code, production date and where it was served or sent.
+Recall procedure
+Verify the notice and identify lots.
+Isolate stock and dishes made from it; label “DO NOT USE”.
+Inform management and, where required, the authority.
+Return or destroy as instructed; reconcile quantities and record.
+Run a mock recall periodically and time it.
+Kitchen inspection round
+Temperatures of cold rooms and hot holding match logs.
+Every container labelled and in date.
+Hand sinks stocked and unobstructed.
+Raw and ready-to-eat separated; chemicals apart.
+Findings have an owner, date and close-out.
+In Egypt the competent authority is the National Food Safety Authority (established by Law No. 1 of 2017); in Dubai, Dubai Municipality. Check their current requirements.
+12 · Common failures and corrective actions
+Situation
+Immediate action
+Root-cause fix
+Cold room reads 9°C
+Check food temperature and duration; move; discard by plan
+Door, seal, loading, service call; add alarm
+Soup still 35°C after 3 h
+Discard: first cooling limit missed
+Shallow pans, ice bath, schedule
+Unlabelled container
+Discard unless identity and time are certain from records
+Labels at every station
+Same utensil on raw and cooked
+Hold and assess or discard the cooked food
+Extra utensils, retraining
+Staff member vomits at work
+Send home; discard exposed food; clean with a virucidal procedure
+Illness reporting culture; spill kit
+Editable forms
+Entries stay in this browser tab only and are not saved. Print or download before leaving.
+Temperature log
+Date and time
+Unit or food
+Reading °C
+Limit
+Action
+Signature
+Add row
+Print
+Download CSV
+Cooling log
+Food and batch
+Start time / °C
+At 2 h: °C
+Final time / °C
+Corrective action
+Signature
+Add row
+Print
+Download CSV
+Receiving log
+Date
+Supplier
+Product and lot
+Temperature °C
+Accept / reject and reason
+Signature
+Add row
+Print
+Download CSV
+Cleaning schedule
+Area or item
+Frequency
+Chemical and dilution
+Contact time
+Done by
+Checked by
+Add row
+Print
+Download CSV
+HACCP worksheet
+Step
+Hazard
+Control measure
+Critical limit
+Monitoring
+Corrective action
+Add row
+Print
+Download CSV
+Knowledge assessment
+1. Which organism grows at refrigeration temperatures?
+Listeria monocytogenes
+Norovirus
+Anisakis
+Answer: Listeria monocytogenes. Limit chilled shelf life and clean drains and slicers.
+2. FDA cooking reference for poultry?
+63°C
+68°C
+74°C
+Answer: 74°C. Verify your local limit.
+3. Where does raw poultry go in the cold room?
+Top shelf
+Bottom shelf
+Beside salads
+Answer: Bottom shelf. Drips must not reach other food.
+4. Correct order?
+Sanitize, then wash
+Scrape, wash, rinse, sanitize, air-dry
+Wipe with a dry cloth only
+Answer: Scrape, wash, rinse, sanitize, air-dry. Soil blocks sanitizer.
+5. A guest has a sesame allergy and the dish has sesame oil dressing. You should:
+Wipe the dressing off
+Prepare a new safe plate separately, or decline honestly
+Use less dressing
+Answer: Prepare a new safe plate separately, or decline honestly. Traces can trigger a reaction.
+6. Which is a HACCP principle?
+Establish critical limits
+Choose menu prices
+Schedule staff
+Answer: Establish critical limits. It is principle 3.
+7. Hands should be washed for at least (FDA):
+5 seconds
+20 seconds
+2 minutes
+Answer: 20 seconds. With 10–15 seconds of vigorous rubbing.
+8. Chilled chicken arrives at 11°C. You should:
+Accept and chill quickly
+Reject and record
+Cook it immediately without record
+Answer: Reject and record. It exceeds the receiving limit.
+Check answers
+Reset
+Practical assessment checklist
+Washes hands correctly at the required moments
+Calibrates and sanitizes a probe
+Receives and rejects a delivery correctly
+Arranges a cold room by risk
+Completes a two-stage cooling log
+Handles an allergen order end to end
+States the CCPs, limits and corrective actions of the station
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+U.S. Food and Drug Administration. Food Code 2026. https://www.fda.gov/food/fda-food-code/food-code-2026
+U.S. Food and Drug Administration. Summary of Changes in the 2026 FDA Food Code. https://www.fda.gov/food/fda-food-code/summary-changes-2026-fda-food-code
+U.S. Food and Drug Administration. Summary of Changes in the 2026 FDA Food Code. https://www.fda.gov/food/fda-food-code/summary-changes-2026-fda-food-code
+U.S. Food and Drug Administration. Food Code 2022 (previous edition for comparison). https://www.fda.gov/media/164194/download
+U.S. Food and Drug Administration. The FASTER Act: Sesame Is the Ninth Major Food Allergen. https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen
+Regulation (EU) No 1169/2011, Annex II (UK retained version). https://www.legislation.gov.uk/eur/2011/1169/annex/II
+FAO/WHO Codex Alimentarius. General Principles of Food Hygiene, CXC 1-1969. https://openknowledge.fao.org/handle/20.500.14283/cc6125en
+World Health Organization. Five Keys to Safer Food Manual. https://www.who.int/publications/i/item/9789241594639
+Egypt. Law No. 1 of 2017 establishing the National Food Safety Authority (UNEP LEAP record). https://leap.unep.org/en/countries/eg/national-legislation/law-no1-2017-establishing-national-food-safety-authority-nfsa
+Dubai Municipality. Food Code (2013 edition). https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+aria-label: Date and time
+value: text = 
+aria-label: Unit or food
+value: text = 
+aria-label: Reading °C
+value: text = 
+aria-label: Limit
+value: text = 
+aria-label: Action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date and time
+value: text = 
+aria-label: Unit or food
+value: text = 
+aria-label: Reading °C
+value: text = 
+aria-label: Limit
+value: text = 
+aria-label: Action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date and time
+value: text = 
+aria-label: Unit or food
+value: text = 
+aria-label: Reading °C
+value: text = 
+aria-label: Limit
+value: text = 
+aria-label: Action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date and time
+value: text = 
+aria-label: Unit or food
+value: text = 
+aria-label: Reading °C
+value: text = 
+aria-label: Limit
+value: text = 
+aria-label: Action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date and time
+value: text = 
+aria-label: Unit or food
+value: text = 
+aria-label: Reading °C
+value: text = 
+aria-label: Limit
+value: text = 
+aria-label: Action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Food and batch
+value: text = 
+aria-label: Start time / °C
+value: text = 
+aria-label: At 2 h: °C
+value: text = 
+aria-label: Final time / °C
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Food and batch
+value: text = 
+aria-label: Start time / °C
+value: text = 
+aria-label: At 2 h: °C
+value: text = 
+aria-label: Final time / °C
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Food and batch
+value: text = 
+aria-label: Start time / °C
+value: text = 
+aria-label: At 2 h: °C
+value: text = 
+aria-label: Final time / °C
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Food and batch
+value: text = 
+aria-label: Start time / °C
+value: text = 
+aria-label: At 2 h: °C
+value: text = 
+aria-label: Final time / °C
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Food and batch
+value: text = 
+aria-label: Start time / °C
+value: text = 
+aria-label: At 2 h: °C
+value: text = 
+aria-label: Final time / °C
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Product and lot
+value: text = 
+aria-label: Temperature °C
+value: text = 
+aria-label: Accept / reject and reason
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Product and lot
+value: text = 
+aria-label: Temperature °C
+value: text = 
+aria-label: Accept / reject and reason
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Product and lot
+value: text = 
+aria-label: Temperature °C
+value: text = 
+aria-label: Accept / reject and reason
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Product and lot
+value: text = 
+aria-label: Temperature °C
+value: text = 
+aria-label: Accept / reject and reason
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Product and lot
+value: text = 
+aria-label: Temperature °C
+value: text = 
+aria-label: Accept / reject and reason
+value: text = 
+aria-label: Signature
+value: text = 
+aria-label: Area or item
+value: text = 
+aria-label: Frequency
+value: text = 
+aria-label: Chemical and dilution
+value: text = 
+aria-label: Contact time
+value: text = 
+aria-label: Done by
+value: text = 
+aria-label: Checked by
+value: text = 
+aria-label: Area or item
+value: text = 
+aria-label: Frequency
+value: text = 
+aria-label: Chemical and dilution
+value: text = 
+aria-label: Contact time
+value: text = 
+aria-label: Done by
+value: text = 
+aria-label: Checked by
+value: text = 
+aria-label: Area or item
+value: text = 
+aria-label: Frequency
+value: text = 
+aria-label: Chemical and dilution
+value: text = 
+aria-label: Contact time
+value: text = 
+aria-label: Done by
+value: text = 
+aria-label: Checked by
+value: text = 
+aria-label: Area or item
+value: text = 
+aria-label: Frequency
+value: text = 
+aria-label: Chemical and dilution
+value: text = 
+aria-label: Contact time
+value: text = 
+aria-label: Done by
+value: text = 
+aria-label: Checked by
+value: text = 
+aria-label: Area or item
+value: text = 
+aria-label: Frequency
+value: text = 
+aria-label: Chemical and dilution
+value: text = 
+aria-label: Contact time
+value: text = 
+aria-label: Done by
+value: text = 
+aria-label: Checked by
+value: text = 
+aria-label: Step
+value: text = 
+aria-label: Hazard
+value: text = 
+aria-label: Control measure
+value: text = 
+aria-label: Critical limit
+value: text = 
+aria-label: Monitoring
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Step
+value: text = 
+aria-label: Hazard
+value: text = 
+aria-label: Control measure
+value: text = 
+aria-label: Critical limit
+value: text = 
+aria-label: Monitoring
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Step
+value: text = 
+aria-label: Hazard
+value: text = 
+aria-label: Control measure
+value: text = 
+aria-label: Critical limit
+value: text = 
+aria-label: Monitoring
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Step
+value: text = 
+aria-label: Hazard
+value: text = 
+aria-label: Control measure
+value: text = 
+aria-label: Critical limit
+value: text = 
+aria-label: Monitoring
+value: text = 
+aria-label: Corrective action
+value: text = 
+aria-label: Step
+value: text = 
+aria-label: Hazard
+value: text = 
+aria-label: Control measure
+value: text = 
+aria-label: Critical limit
+value: text = 
+aria-label: Monitoring
+value: text = 
+aria-label: Corrective action
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#hazards
+#microbiology
+#chemical-physical
+#allergens
+#hygiene
+#receiving-storage
+#cross-cleaning
+#pests
+#temperatures
+#haccp
+#records-recall
+#troubleshooting
+#forms
+#assessment
+#references
+https://www.fda.gov/food/fda-food-code/food-code-2026
+https://www.fda.gov/food/fda-food-code/summary-changes-2026-fda-food-code
+https://www.fda.gov/food/fda-food-code/summary-changes-2026-fda-food-code
+https://www.fda.gov/media/164194/download
+https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen
+https://www.legislation.gov.uk/eur/2011/1169/annex/II
+https://openknowledge.fao.org/handle/20.500.14283/cc6125en
+https://www.who.int/publications/i/item/9789241594639
+https://leap.unep.org/en/countries/eg/national-legislation/law-no1-2017-establishing-national-food-safety-authority-nfsa
+https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+#main
+--- anchors
+langBtn
+main
+hazards
+microbiology
+chemical-physical
+allergens
+hygiene
+receiving-storage
+cross-cleaning
+pests
+temperatures
+haccp
+records-recall
+troubleshooting
+forms
+temperature-log
+cooling-log
+receiving-log
+cleaning-schedule
+haccp-worksheet
+assessment
+quiz
+score
+references

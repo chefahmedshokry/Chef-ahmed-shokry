@@ -1,0 +1,756 @@
+=== head
+Menu Engineering, Costing & Purchasing | Chef Ahmed Shokry
+Bilingual guide to recipe costing, yield, menu engineering, purchasing, inventory and food cost variance with working templates.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Costing
+SECTION 15
+Menu Engineering, Costing & Purchasing
+From butcher test to profit report: worked examples and working templates. All prices are illustrative and currency-neutral.
+01 · Standardized recipes and recipe yield
+02 · Yield percentage, as-purchased and edible portion cost
+03 · Food cost percentage, selling price and contribution margin
+04 · Menu engineering, menu mix and profitability
+05 · Portion control
+06 · Purchasing specifications and supplier evaluation
+07 · Receiving, inventory, par stock, FIFO and FEFO
+08 · Waste control
+09 · Production forecasting and budgeting
+10 · Food cost analysis, variance and profitability reporting
+11 · Common mistakes and troubleshooting
+12 · Calculation templates
+13 · Editable forms
+14 · Knowledge assessment
+15 · References
+01 · Standardized recipes and recipe yield
+A standardized recipe is a tested instruction that gives the same quality, quantity and cost each time in a specific kitchen. It is the base of purchasing, production, allergen information and costing.
+How to standardize
+Write ingredients by weight or volume with specification.
+Cook it at least three times; record actual yield, time and equipment.
+Taste with a panel and correct.
+Fix portion size, plating photo and allergens.
+Version and date it; recost when prices or suppliers change.
+Scaling factor = required yield ÷ original yield. 25 portions from a 10-portion recipe is ×2.5. Check seasoning, leavening, evaporation and vessel size; they do not always scale linearly.
+02 · Yield percentage, as-purchased and edible portion cost
+AP (as purchased) is what you buy. EP (edible portion) is what you can serve. Yield % = EP weight ÷ AP weight × 100. EP cost per kg = AP price per kg ÷ yield (as a decimal), after crediting any trim you really use.
+Worked butcher test (illustrative prices)
+Line
+Weight
+Value
+Whole tenderloin bought at 400/kg
+5000 g
+2000.00
+Portionable meat
+3500 g
+to be found
+Usable trim credited at 180/kg
+600 g
+−108.00
+Waste and loss
+900 g
+0.00
+Yield = 3500 ÷ 5000 = 70%. Net cost = 2000 − 108 = 1892. EP cost per kg = 1892 ÷ 3.5 = 540.57. A 200 g portion = 108.11. Cost factor = 540.57 ÷ 400 = 1.3514: when the price changes, multiply the new price per kg by this factor, as long as yield and trim value hold.
+Purchase quantity = EP needed ÷ yield. For 50 portions × 200 g = 10 kg EP: 10 ÷ 0.70 = 14.29 kg to buy.
+03 · Food cost percentage, selling price and contribution margin
+Food cost % = food cost ÷ net food sales × 100. Contribution margin (CM) = selling price − food cost. Price from target % = plate cost ÷ target (decimal). Use prices net of tax and service charge.
+Plate component
+Cost
+Tenderloin 200 g
+108.11
+Garnish
+29.00
+Sauce
+12.89
+Total plate cost
+150.00
+At a 32% target the calculated price is 150 ÷ 0.32 = 468.75. Listed at 480: food cost 31.25%, CM 330. The calculation is a floor check; the final price also depends on guest value, competitors, menu position and labour intensity. A lower percentage is not always more profit: 30% on a 100 dish leaves 70; 40% on a 300 dish leaves 180.
+04 · Menu engineering, menu mix and profitability
+Menu engineering (Kasavana and Smith) classifies items within one category by popularity and contribution margin. Menu mix % = item sales ÷ total units sold. An item is popular if its mix is at least 70% of an equal share: (1 ÷ number of items) × 0.70. Margin is high if it is at least the weighted average CM.
+Item
+Price
+Cost
+Sold
+CM
+Mix
+Class
+A
+480
+150
+120
+330
+24%
+Star
+B
+320
+80
+260
+240
+52%
+Plowhorse
+C
+520
+210
+60
+310
+12%
+Puzzle
+D
+260
+100
+60
+160
+12%
+Dog
+Popularity threshold = 0.70 ÷ 4 = 17.5%. Weighted average CM = 130,200 ÷ 500 = 260.40. Total sales 187,600; food cost 57,400 = 30.6%.
+Class
+Meaning
+Actions to test
+Star
+Popular, high margin
+Protect quality and position; review price carefully
+Plowhorse
+Popular, low margin
+Reduce cost without reducing value; small price step; pair with profitable sides
+Puzzle
+High margin, low sales
+Rename, reposition, train service staff, review price
+Dog
+Low on both
+Redesign or remove, unless it has a necessary role
+Analyse a representative period, one category at a time, and consider labour, station load and allergen needs before deciding.
+05 · Portion control
+Define weight or volume in the recipe and issue the right tool: scale, scoop, ladle.
+Pre-portion expensive items; spot-check during service.
+Use plating photos.
+Cost of over-portioning: 15 g extra on the tenderloin above = 0.015 × 540.57 = 8.11 per plate. At 40 plates a day for 30 days that is 9,730.
+06 · Purchasing specifications and supplier evaluation
+A purchase specification states exactly what is acceptable: name, grade or origin, size or cut, fat trim, pack, delivery temperature, shelf life on arrival, certification (for example halal) and substitution rules.
+Sample specification
+Requirement
+Product
+Chilled chicken breast, boneless, skinless, halal
+Size
+180–220 g each
+Delivery
+5°C or below; intact vacuum or modified-atmosphere pack
+Shelf life on arrival
+At least two thirds remaining
+Reject if
+Off odour, slime, leaking pack, no traceability
+Weighted supplier score
+Criterion
+Weight
+Score /5
+Weighted
+Food safety and documentation
+35%
+4
+1.40
+Quality to specification
+30%
+4
+1.20
+Delivery reliability
+20%
+3
+0.60
+Price and terms
+15%
+5
+0.75
+Total
+100%
+3.95 / 5
+Set a minimum food safety score that cannot be offset by a low price. Separate who orders, receives and pays where staffing allows.
+07 · Receiving, inventory, par stock, FIFO and FEFO
+At receiving, compare the delivery with the purchase order, specification and invoice: count, weigh, check temperature and dates, and record shortages with a credit note.
+FIFO: first in, first out. FEFO: first expired, first out, and it takes priority when dates differ from arrival order.
+Par level = average daily use × delivery cycle or lead time (days) + safety stock. Example: 12 kg × 2 + 8 = 32 kg. With 10 kg on hand and nothing on order, order 22 kg, subject to shelf life.
+Count at the same time, with two people for high-value stock.
+Value at a consistent method and record transfers between outlets.
+Review slow-moving and near-date stock weekly.
+08 · Waste control
+Waste type
+Cause
+Control
+Spoilage
+Over-ordering, poor rotation
+Par review, FEFO
+Preparation
+Poor cutting, unused trim
+Butcher tests, approved trim uses
+Overproduction
+Weak forecast
+Batch cooking, forecast review
+Plate waste
+Portion too large or disliked item
+Portion and recipe review
+Weigh and record waste by type and reason for two weeks, fix the largest cost first, then measure again. Never save unsafe food to reduce waste.
+09 · Production forecasting and budgeting
+Forecast portions = expected covers × item menu mix. 200 covers × 24% = 48 portions of item A; add an agreed buffer based on past accuracy and on whether surplus can be safely reused.
+Forecast covers and average spend by period, using bookings, history, season, events and religious calendar such as Ramadan.
+Food sales × target food cost % = food budget. 360,000 × 31% = 111,600.
+Plan purchasing and labour against it and review weekly.
+10 · Food cost analysis, variance and profitability reporting
+Actual food used = opening inventory + purchases − closing inventory. Then adjust for transfers, staff meals and other non-sale uses according to your accounting policy.
+Line
+Value
+Opening inventory
+42,000
++ Purchases
+118,000
+− Closing inventory
+38,000
+− Staff meals and transfers out
+5,000
+Actual cost of food sold
+117,000
+Food sales
+360,000
+Actual food cost %
+32.5%
+Theoretical (recipes × units sold)
+110,160 = 30.6%
+Variance
+6,840 = 1.9 points
+Investigate in order: counting and cut-off errors, unrecorded transfers, price changes, yield, portioning, waste, voids and unrecorded meals, then loss. Report sales, actual and theoretical cost, variance, top causes, actions, owner and date.
+11 · Common mistakes and troubleshooting
+Mistake
+Effect
+Correction
+Costing from AP price without yield
+Cost understated
+Yield test
+Using prices including tax
+Food cost % looks low
+Use net sales
+Forgetting oil, seasoning, garnish
+Hidden variance
+Cost them or apply a documented allowance
+Removing a Dog without checking role
+Guest need unmet
+Check dietary and group demand
+One stock count error
+False variance
+Recount high-value items
+Calculation templates
+Recipe costing sheet
+Number of portions
+Ingredient
+Quantity (g or ml)
+Price per kg or L
+Yield %
+Line cost
+16.67
+230.77
+—
+Total: 247.44 · Per portion: 24.74
+Add row
+Print
+Download CSV
+Menu engineering analyser
+Analyse one category at a time. The example values can be replaced.
+Item
+Price
+Food cost
+Units sold
+CM
+Mix
+Class
+330.00
+24.0%
+Star
+240.00
+52.0%
+Plowhorse
+310.00
+12.0%
+Puzzle
+160.00
+12.0%
+Dog
+Add item
+Weighted average contribution margin: 260.40 · Popularity threshold: 17.5% · Food cost: 30.6%
+Editable forms
+Entries stay in this browser tab only and are not saved. Print or download before leaving.
+Inventory sheet
+Item
+Unit
+Par
+On hand
+Unit price
+Nearest expiry
+Add row
+Print
+Download CSV
+Purchase specification
+Product
+Grade / cut / size
+Pack
+Delivery °C
+Shelf life on arrival
+Reject if
+Add row
+Print
+Download CSV
+Supplier evaluation
+Supplier
+Safety /5
+Quality /5
+Delivery /5
+Price /5
+Decision
+Add row
+Print
+Download CSV
+Waste log
+Date
+Item
+Weight g
+Type
+Reason
+Cost
+Add row
+Print
+Download CSV
+Knowledge assessment
+1. 5 kg bought, 3.5 kg usable. Yield?
+30%
+70%
+143%
+Answer: 70%. EP ÷ AP.
+2. Price 400, cost 120. Food cost %?
+30%
+33%
+70%
+Answer: 30%. 120 ÷ 400.
+3. Popular item with low contribution margin is a:
+Star
+Plowhorse
+Puzzle
+Answer: Plowhorse. High mix, low CM.
+4. Need 7 kg EP at 70% yield. Buy:
+4.9 kg
+9.1 kg
+10 kg
+Answer: 10 kg. 7 ÷ 0.70.
+5. FEFO means:
+First expired, first out
+First entered, first out
+Free extra for orders
+Answer: First expired, first out. Dates take priority.
+6. Opening 10,000, purchases 30,000, closing 12,000. Used:
+28,000
+32,000
+52,000
+Answer: 28,000. 10 + 30 − 12 thousand.
+7. With 5 items, the popularity threshold is:
+20%
+14%
+70%
+Answer: 14%. 0.70 ÷ 5.
+Check answers
+Reset
+Practical assessment checklist
+Standardizes and costs one recipe
+Performs a yield or butcher test
+Writes a purchase specification
+Receives a delivery against order and specification
+Sets a par level and order quantity
+Runs a menu engineering analysis and proposes actions
+Explains a food cost variance
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+Kasavana, M. L., & Smith, D. I. (1982). Menu Engineering: A Practical Guide to Menu Analysis. Hospitality Publications.
+Dopson, L. R., & Hayes, D. K. Food and Beverage Cost Control. Wiley.
+The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: text = 10
+aria-label: Ingredient
+value: text = Onion
+aria-label: Quantity g or ml
+value: text = 500
+aria-label: Price per kg or L
+value: text = 30
+aria-label: Yield %
+value: text = 90
+aria-label: Ingredient
+value: text = Chicken
+aria-label: Quantity g or ml
+value: text = 1000
+aria-label: Price per kg or L
+value: text = 150
+aria-label: Yield %
+value: text = 65
+aria-label: Ingredient
+value: text = 
+aria-label: Quantity g or ml
+value: text = 
+aria-label: Price per kg or L
+value: text = 
+aria-label: Yield %
+value: text = 
+aria-label: Item
+value: text = A
+aria-label: Price
+value: text = 480
+aria-label: Cost
+value: text = 150
+aria-label: Units sold
+value: text = 120
+aria-label: Item
+value: text = B
+aria-label: Price
+value: text = 320
+aria-label: Cost
+value: text = 80
+aria-label: Units sold
+value: text = 260
+aria-label: Item
+value: text = C
+aria-label: Price
+value: text = 520
+aria-label: Cost
+value: text = 210
+aria-label: Units sold
+value: text = 60
+aria-label: Item
+value: text = D
+aria-label: Price
+value: text = 260
+aria-label: Cost
+value: text = 100
+aria-label: Units sold
+value: text = 60
+aria-label: Item
+value: text = 
+aria-label: Unit
+value: text = 
+aria-label: Par
+value: text = 
+aria-label: On hand
+value: text = 
+aria-label: Unit price
+value: text = 
+aria-label: Nearest expiry
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Unit
+value: text = 
+aria-label: Par
+value: text = 
+aria-label: On hand
+value: text = 
+aria-label: Unit price
+value: text = 
+aria-label: Nearest expiry
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Unit
+value: text = 
+aria-label: Par
+value: text = 
+aria-label: On hand
+value: text = 
+aria-label: Unit price
+value: text = 
+aria-label: Nearest expiry
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Unit
+value: text = 
+aria-label: Par
+value: text = 
+aria-label: On hand
+value: text = 
+aria-label: Unit price
+value: text = 
+aria-label: Nearest expiry
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Unit
+value: text = 
+aria-label: Par
+value: text = 
+aria-label: On hand
+value: text = 
+aria-label: Unit price
+value: text = 
+aria-label: Nearest expiry
+value: text = 
+aria-label: Product
+value: text = 
+aria-label: Grade / cut / size
+value: text = 
+aria-label: Pack
+value: text = 
+aria-label: Delivery °C
+value: text = 
+aria-label: Shelf life on arrival
+value: text = 
+aria-label: Reject if
+value: text = 
+aria-label: Product
+value: text = 
+aria-label: Grade / cut / size
+value: text = 
+aria-label: Pack
+value: text = 
+aria-label: Delivery °C
+value: text = 
+aria-label: Shelf life on arrival
+value: text = 
+aria-label: Reject if
+value: text = 
+aria-label: Product
+value: text = 
+aria-label: Grade / cut / size
+value: text = 
+aria-label: Pack
+value: text = 
+aria-label: Delivery °C
+value: text = 
+aria-label: Shelf life on arrival
+value: text = 
+aria-label: Reject if
+value: text = 
+aria-label: Product
+value: text = 
+aria-label: Grade / cut / size
+value: text = 
+aria-label: Pack
+value: text = 
+aria-label: Delivery °C
+value: text = 
+aria-label: Shelf life on arrival
+value: text = 
+aria-label: Reject if
+value: text = 
+aria-label: Product
+value: text = 
+aria-label: Grade / cut / size
+value: text = 
+aria-label: Pack
+value: text = 
+aria-label: Delivery °C
+value: text = 
+aria-label: Shelf life on arrival
+value: text = 
+aria-label: Reject if
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Safety /5
+value: text = 
+aria-label: Quality /5
+value: text = 
+aria-label: Delivery /5
+value: text = 
+aria-label: Price /5
+value: text = 
+aria-label: Decision
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Safety /5
+value: text = 
+aria-label: Quality /5
+value: text = 
+aria-label: Delivery /5
+value: text = 
+aria-label: Price /5
+value: text = 
+aria-label: Decision
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Safety /5
+value: text = 
+aria-label: Quality /5
+value: text = 
+aria-label: Delivery /5
+value: text = 
+aria-label: Price /5
+value: text = 
+aria-label: Decision
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Safety /5
+value: text = 
+aria-label: Quality /5
+value: text = 
+aria-label: Delivery /5
+value: text = 
+aria-label: Price /5
+value: text = 
+aria-label: Decision
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Safety /5
+value: text = 
+aria-label: Quality /5
+value: text = 
+aria-label: Delivery /5
+value: text = 
+aria-label: Price /5
+value: text = 
+aria-label: Decision
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Weight g
+value: text = 
+aria-label: Type
+value: text = 
+aria-label: Reason
+value: text = 
+aria-label: Cost
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Weight g
+value: text = 
+aria-label: Type
+value: text = 
+aria-label: Reason
+value: text = 
+aria-label: Cost
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Weight g
+value: text = 
+aria-label: Type
+value: text = 
+aria-label: Reason
+value: text = 
+aria-label: Cost
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Weight g
+value: text = 
+aria-label: Type
+value: text = 
+aria-label: Reason
+value: text = 
+aria-label: Cost
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Weight g
+value: text = 
+aria-label: Type
+value: text = 
+aria-label: Reason
+value: text = 
+aria-label: Cost
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#standard-recipes
+#yield
+#pricing
+#menu-engineering
+#portion
+#purchasing
+#inventory
+#waste
+#forecasting
+#variance
+#mistakes
+#templates
+#forms
+#assessment
+#references
+https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+#main
+--- anchors
+langBtn
+main
+standard-recipes
+yield
+pricing
+menu-engineering
+portion
+purchasing
+inventory
+waste
+forecasting
+variance
+mistakes
+templates
+recipe-costing
+menu-analysis
+forms
+inventory-sheet
+purchase-spec
+supplier-score
+waste-log
+assessment
+quiz
+score
+references

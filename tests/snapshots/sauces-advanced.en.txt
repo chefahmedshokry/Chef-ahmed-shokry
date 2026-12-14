@@ -1,0 +1,1097 @@
+=== head
+Sauces & Emulsions: Professional Extension | Chef Ahmed Shokry
+Derivative tables, thickener doses and standardized sauce recipes to use with the twelve chapters. Bilingual, with standardized recipes.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Sauces extension
+SECTION 02
+Sauces & Emulsions: Professional Extension
+Derivative tables, thickener doses and standardized sauce recipes to use with the twelve chapters.
+01 · Mother sauces and their derivatives
+02 · Roux, slurry, liaison and other thickeners
+03 · Emulsified sauces: hollandaise, béarnaise, mayonnaise and beurre blanc
+04 · Gastrique, jus and gravies
+05 · Modern sauces, foams and gels
+06 · Troubleshooting, production and holding
+07 · Standardized recipes
+08 · Knowledge assessment
+09 · References
+01 · Mother sauces and their derivatives
+This page adds working tables and recipes to the original twelve chapters.
+Mother
+Base and thickener
+Common derivatives
+Béchamel
+Milk + white roux
+Mornay, soubise, crème
+Velouté
+White stock + blond roux
+Suprême, allemande, vin blanc
+Espagnole
+Brown stock + brown roux, mirepoix, tomato
+Demi-glace, chasseur, bordelaise, Robert
+Tomato
+Tomato reduced; roux optional
+Provençale, creole, arrabbiata-style
+Hollandaise
+Egg yolk + butter emulsion
+Béarnaise, mousseline, maltaise, choron
+Several classical derivatives use wine or pork. State a halal substitution (stock, grape juice with vinegar, halal beef) where needed.
+02 · Roux, slurry, liaison and other thickeners
+Thickener
+Starting dose per 1 L
+Method
+Note
+White or blond roux
+100–120 g total (equal flour and fat) for medium
+Add liquid gradually; simmer at least 20 min
+Darker roux thickens less
+Cornstarch slurry
+20–30 g
+Mix cold; add to boiling liquid; boil briefly
+Can thin if held or over-stirred
+Arrowroot
+20–25 g
+As slurry, near the end
+Glossy; do not prolong boiling
+Liaison (yolk and cream)
+3 yolks + 200 ml cream (house ratio)
+Temper, return, do not boil
+Reach a safe temperature; pasteurised yolk
+Beurre manié
+30–60 g
+Whisk in small pieces, then simmer
+Quick correction
+Xanthan
+1–3 g
+High-shear blend
+Easy to overdose
+Reduction
+Reduction concentrates flavour, gelatin, acid and salt. Season after reducing. Reducing 2 L to 0.5 L multiplies the concentration of non-volatile solids about four times.
+03 · Emulsified sauces: hollandaise, béarnaise, mayonnaise and beurre blanc
+Sauce
+Emulsifier
+Temperature behaviour
+Rescue
+Hollandaise / béarnaise
+Egg yolk
+Warm; splits if too hot or cold
+Whisk slowly into a spoon of warm water or a fresh yolk
+Mayonnaise
+Egg yolk, mustard
+Cool, stable
+Start a new yolk; add the broken sauce gradually
+Beurre blanc
+Butter milk solids
+Keep about 50–60°C, do not boil
+Whisk into a little warm cream or reduction
+Warm egg-butter sauces sit near the danger zone. Use pasteurised yolk, make small batches, hold no longer than your HACCP plan allows (2 hours is a common kitchen limit) and discard leftovers.
+04 · Gastrique, jus and gravies
+Gastrique: sugar (dry or caramel) with vinegar, reduced to a syrup; balances rich meat and fruit sauces. Add vinegar to hot caramel carefully: it spits.
+Jus: a light, clear liquid from roasting juices and stock; jus lié is lightly thickened.
+Gravy: pan drippings, roux or starch and stock; strain and degrease.
+05 · Modern sauces, foams and gels
+Purée sauces: cooked vegetable or fruit, blended and passed.
+Infused oils: cool quickly and hold chilled; fresh garlic or herbs in oil carry a botulism risk.
+Foams and fluid gels: doses and safety are in Section 12.
+06 · Troubleshooting, production and holding
+Problem
+Cause
+Correction
+Lumps
+Fast addition
+Whisk, pass through chinois
+Floury taste
+Under-cooked roux
+Simmer longer
+Thin
+Low reduction or starch
+Reduce or add slurry
+Greasy film
+Excess fat
+Skim
+Skin on top
+Exposed cooling
+Butter film or contact wrap
+Production: label batch and time, cool starch sauces in shallow pans, reheat to 74°C once, hold hot at 57°C or above. Do not cool-and-reheat egg-emulsion sauces.
+Standardized recipes
+Yields and times are estimates until tested in your kitchen. Price fields are not saved.
+SAU-001
+Béchamel
+Recipe codeSAU-001
+CategoryMother sauce
+Portions16
+Portion size60 ml
+Preparation10 min
+Cooking30 min
+Total, excluding cooling40 min
+Expected yield: 1000 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Milk
+1100 ml
+—
+—
+Butter
+60 g
+—
+—
+Flour
+60 g
+—
+—
+Onion with clove and bay
+100 g
+—
+—
+Salt
+8 g
+—
+—
+Nutmeg
+1 g
+—
+—
+Ingredients priced: 0 / 6 · Total cost: — · Cost per litre: —
+Method
+Infuse milk with onion.
+Cook butter and flour without colour.
+Add milk gradually, whisking.
+Simmer 20 minutes; season and pass.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Simmer; hold ≥57°C.
+Critical control points
+Hold ≥57°C; cool 57→21°C in 2 h and to 5°C within 6 h.
+Texture
+Smooth, coats a spoon.
+Appearance
+Ivory.
+Flavour profile
+Milky, mild spice.
+Plating
+Base for gratins.
+Storage
+≤5°C, up to 2 days (kitchen recommendation).
+Allergens
+Milk, wheat.
+Common mistakes
+Scorching; raw flour taste.
+Chef's notes
+Cover the surface.
+Print this recipe
+SAU-002
+Chicken Velouté
+Recipe codeSAU-002
+CategoryMother sauce
+Portions16
+Portion size60 ml
+Preparation10 min
+Cooking40 min
+Total, excluding cooling50 min
+Expected yield: 1000 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+White chicken stock
+1200 ml
+—
+—
+Butter
+60 g
+—
+—
+Flour
+60 g
+—
+—
+Salt
+6 g
+—
+—
+Ingredients priced: 0 / 4 · Total cost: — · Cost per litre: —
+Method
+Cook a blond roux.
+Whisk in hot stock gradually.
+Simmer and skim 30 minutes.
+Pass and season.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Simmer; hold ≥57°C.
+Critical control points
+Hold ≥57°C; cool 57→21°C in 2 h and to 5°C within 6 h.
+Texture
+Velvety.
+Appearance
+Pale gold, glossy.
+Flavour profile
+Clean chicken.
+Plating
+Under poultry.
+Storage
+≤5°C, up to 2 days (kitchen recommendation).
+Allergens
+Wheat, milk; celery in stock.
+Common mistakes
+Salty stock; no skimming.
+Chef's notes
+Stock quality decides.
+Print this recipe
+SAU-003
+Espagnole
+Recipe codeSAU-003
+CategoryMother sauce
+Portions16
+Portion size60 ml
+Preparation20 min
+Cooking2 h 00 min
+Total, excluding cooling2 h 20 min
+Expected yield: 1000 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Brown stock
+1600 ml
+—
+—
+Brown roux (equal fat and flour)
+130 g
+—
+—
+Mirepoix
+200 g
+—
+—
+Tomato paste
+40 g
+—
+—
+Sachet of herbs
+5 g
+—
+—
+Salt
+5 g
+—
+—
+Ingredients priced: 0 / 6 · Total cost: — · Cost per litre: —
+Method
+Caramelise mirepoix and paste.
+Add roux and stock gradually.
+Simmer 90 minutes, skimming.
+Strain and season lightly.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Gentle simmer; hold ≥57°C.
+Critical control points
+Hold ≥57°C; cool 57→21°C in 2 h and to 5°C within 6 h.
+Texture
+Nappé.
+Appearance
+Deep brown.
+Flavour profile
+Roasted, savoury.
+Plating
+With roast meats.
+Storage
+≤5°C, up to 2 days (kitchen recommendation).
+Allergens
+Wheat, celery.
+Common mistakes
+Burnt roux; boiling hard.
+Chef's notes
+Basis for demi-glace.
+Print this recipe
+SAU-004
+Classic Tomato Sauce
+Recipe codeSAU-004
+CategoryMother sauce
+Portions12
+Portion size100 ml
+Preparation15 min
+Cooking45 min
+Total, excluding cooling1 h 00 min
+Expected yield: 1200 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Peeled tomatoes
+1600 g
+—
+—
+Onion
+150 g
+—
+—
+Garlic
+10 g
+—
+—
+Olive oil
+60 ml
+—
+—
+Basil
+10 g
+—
+—
+Salt
+10 g
+—
+—
+Sugar
+5 g
+—
+—
+Ingredients priced: 0 / 7 · Total cost: — · Cost per litre: —
+Method
+Sweat onion and garlic.
+Add tomatoes; simmer to body.
+Blend or pass.
+Finish with basil; season.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Simmer; hold ≥57°C.
+Critical control points
+Hold ≥57°C; cool 57→21°C in 2 h and to 5°C within 6 h.
+Texture
+Thick, pourable.
+Appearance
+Bright red.
+Flavour profile
+Sweet-acid.
+Plating
+Pasta, vegetables.
+Storage
+≤5°C, up to 2 days (kitchen recommendation).
+Allergens
+None by ingredient.
+Common mistakes
+Burnt garlic; over-reduction.
+Chef's notes
+Taste the tomatoes first.
+Print this recipe
+SAU-005
+Hollandaise
+Recipe codeSAU-005
+CategoryEmulsion
+Portions10
+Portion size50 ml
+Preparation15 min
+Cooking10 min
+Total, excluding cooling25 min
+Expected yield: 500 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Clarified butter, warm
+350 ml
+—
+—
+Pasteurised egg yolk
+100 ml
+—
+—
+Water
+40 ml
+—
+—
+Lemon juice
+20 ml
+—
+—
+Salt
+5 g
+—
+—
+Ingredients priced: 0 / 5 · Total cost: — · Cost per litre: —
+Method
+Whisk yolk and water over a bain-marie to a ribbon.
+Remove; add butter in a thin stream.
+Season with lemon and salt.
+Hold warm in a clean covered vessel; log the time.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Keep warm; follow time control.
+Critical control points
+Pasteurised yolk; time limit per HACCP plan; discard leftovers.
+Texture
+Light, thick, stable.
+Appearance
+Pale yellow.
+Flavour profile
+Buttery, lemony.
+Plating
+Eggs, asparagus, fish.
+Storage
+Do not store; discard at the end of the holding time.
+Allergens
+Egg, milk.
+Common mistakes
+Overheating; butter too fast.
+Chef's notes
+Never top up an old batch.
+Print this recipe
+SAU-006
+Béarnaise
+Recipe codeSAU-006
+CategoryEmulsion
+Portions10
+Portion size50 ml
+Preparation20 min
+Cooking15 min
+Total, excluding cooling35 min
+Expected yield: 500 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Vinegar
+80 ml
+—
+—
+Shallot
+40 g
+—
+—
+Tarragon
+12 g
+—
+—
+Crushed pepper
+3 g
+—
+—
+Pasteurised egg yolk
+100 ml
+—
+—
+Clarified butter
+350 ml
+—
+—
+Salt
+5 g
+—
+—
+Ingredients priced: 0 / 7 · Total cost: — · Cost per litre: —
+Method
+Reduce vinegar with shallot, pepper and tarragon stalks.
+Strain; whisk with yolk over gentle heat.
+Add butter slowly.
+Add chopped tarragon; season.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Keep warm; follow time control.
+Critical control points
+Pasteurised yolk; time limit per HACCP plan; discard leftovers.
+Texture
+Thick, spoonable.
+Appearance
+Yellow with green flecks.
+Flavour profile
+Sharp, herbal.
+Plating
+Sauce boat beside the steak.
+Storage
+Do not store; discard at the end of the holding time.
+Allergens
+Egg, milk.
+Common mistakes
+Watery reduction; splitting.
+Chef's notes
+Classic with grilled beef.
+Print this recipe
+SAU-007
+Mayonnaise
+Recipe codeSAU-007
+CategoryCold emulsion
+Portions20
+Portion size30 ml
+Preparation15 min
+Cooking0 min
+Total, excluding cooling15 min
+Expected yield: 600 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Pasteurised egg yolk
+60 ml
+—
+—
+Mustard
+10 g
+—
+—
+Neutral oil
+500 ml
+—
+—
+Lemon juice
+30 ml
+—
+—
+Salt
+6 g
+—
+—
+Ingredients priced: 0 / 5 · Total cost: — · Cost per litre: —
+Method
+Whisk yolk, mustard, salt and part of the lemon.
+Add oil drop by drop, then in a stream.
+Adjust with lemon.
+Chill at once.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+≤5°C.
+Critical control points
+Pasteurised yolk; keep ≤5°C; date label.
+Texture
+Thick, glossy.
+Appearance
+Ivory.
+Flavour profile
+Mild, lemony.
+Plating
+Base for cold sauces.
+Storage
+≤5°C, 2 days (kitchen recommendation).
+Allergens
+Egg, mustard.
+Common mistakes
+Oil added too fast.
+Chef's notes
+Never use raw shell eggs for service.
+Print this recipe
+SAU-008
+Beurre Blanc (alcohol-free)
+Recipe codeSAU-008
+CategoryEmulsion
+Portions10
+Portion size40 ml
+Preparation10 min
+Cooking15 min
+Total, excluding cooling25 min
+Expected yield: 400 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Shallot
+60 g
+—
+—
+Vinegar
+80 ml
+—
+—
+Water or light stock
+80 ml
+—
+—
+Cold butter, cubes
+350 g
+—
+—
+Salt
+4 g
+—
+—
+Ingredients priced: 0 / 5 · Total cost: — · Cost per litre: —
+Method
+Reduce shallot, vinegar and liquid to about 2 spoons.
+Whisk in butter gradually over low heat.
+Season; pass if wanted.
+Hold warm; never boil.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+About 50–60°C; strict time limit.
+Critical control points
+Short holding time; discard leftovers.
+Texture
+Creamy, light.
+Appearance
+Pale.
+Flavour profile
+Tart, buttery.
+Plating
+Under fish.
+Storage
+Do not store; discard at the end of the holding time.
+Allergens
+Milk.
+Common mistakes
+Boiling splits it.
+Chef's notes
+A spoon of cream adds stability.
+Print this recipe
+SAU-009
+Gastrique
+Recipe codeSAU-009
+CategorySweet-sour reduction
+Portions16
+Portion size15 ml
+Preparation5 min
+Cooking20 min
+Total, excluding cooling25 min
+Expected yield: 250 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Sugar
+200 g
+—
+—
+Water
+50 ml
+—
+—
+Vinegar
+200 ml
+—
+—
+Ingredients priced: 0 / 3 · Total cost: — · Cost per litre: —
+Method
+Cook sugar and water to amber.
+Off heat, add vinegar carefully.
+Simmer until syrupy.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Caramel above 160°C: burn hazard.
+Critical control points
+Hot sugar: protect hands and face.
+Texture
+Light syrup.
+Appearance
+Amber.
+Flavour profile
+Sweet and sharp.
+Plating
+With duck or fruit sauces.
+Storage
+Sealed, chilled, up to 2 weeks (kitchen recommendation).
+Allergens
+Check vinegar label (sulphites).
+Common mistakes
+Burnt caramel.
+Chef's notes
+Add in drops to sauces.
+Print this recipe
+SAU-010
+Jus Lié
+Recipe codeSAU-010
+CategoryJus
+Portions10
+Portion size60 ml
+Preparation20 min
+Cooking2 h 00 min
+Total, excluding cooling2 h 20 min
+Expected yield: 600 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Roasted veal or beef bones and trim
+1500 g
+—
+—
+Brown stock
+2000 ml
+—
+—
+Mirepoix
+250 g
+—
+—
+Arrowroot
+12 g
+—
+—
+Cold water
+30 ml
+—
+—
+Ingredients priced: 0 / 5 · Total cost: — · Cost per litre: —
+Method
+Colour trim and mirepoix.
+Deglaze; add stock.
+Reduce gently, skimming.
+Strain; thicken with slurry.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Gentle simmer; hold ≥57°C.
+Critical control points
+Hold ≥57°C; cool 57→21°C in 2 h and to 5°C within 6 h.
+Texture
+Light body, clean.
+Appearance
+Glossy dark brown.
+Flavour profile
+Intense meat.
+Plating
+Around, not over, crisp items.
+Storage
+≤5°C, up to 2 days (kitchen recommendation).
+Allergens
+Celery.
+Common mistakes
+Over-reducing to glue; salt early.
+Chef's notes
+Season at the end.
+Print this recipe
+SAU-011
+Pan Gravy
+Recipe codeSAU-011
+CategoryGravy
+Portions12
+Portion size75 ml
+Preparation10 min
+Cooking25 min
+Total, excluding cooling35 min
+Expected yield: 900 ml
+Scale factor
+Ingredient
+Quantity
+Preparation
+Price per kg or L
+Cost
+Roasting drippings and fat
+60 g
+—
+—
+Flour
+50 g
+—
+—
+Stock
+1100 ml
+—
+—
+Salt and pepper
+7 g
+—
+—
+Ingredients priced: 0 / 4 · Total cost: — · Cost per litre: —
+Method
+Keep measured fat; cook flour in it.
+Whisk in stock, scraping.
+Simmer 15 minutes.
+Strain and season.
+Equipment
+Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
+Mise en place
+Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
+Temperatures
+Boil; hold ≥57°C.
+Critical control points
+Hold ≥57°C; cool 57→21°C in 2 h and to 5°C within 6 h.
+Texture
+Pourable, smooth.
+Appearance
+Brown.
+Flavour profile
+Roasted.
+Plating
+With roast and mash.
+Storage
+≤5°C, up to 2 days (kitchen recommendation).
+Allergens
+Wheat; check stock.
+Common mistakes
+Burnt drippings.
+Chef's notes
+Drippings only from safely cooked meat.
+Print this recipe
+Knowledge assessment
+1. Béarnaise derives from:
+Hollandaise family
+Espagnole
+Béchamel
+Answer: Hollandaise family. A yolk-butter emulsion with a tarragon reduction.
+2. A liaison must not:
+Be tempered
+Boil
+Contain cream
+Answer: Boil. The yolks curdle.
+3. A gastrique is:
+Caramel or sugar with vinegar
+A butter sauce
+A roux
+Answer: Caramel or sugar with vinegar. Sweet-sour balance.
+4. Leftover hollandaise at the end of service:
+Refrigerate for tomorrow
+Add to a new batch
+Discard
+Answer: Discard. Time-controlled egg sauce.
+Check answers
+Reset
+Practical assessment checklist
+Produces the five mother sauces to standard
+Chooses a thickener and dose
+Makes and rescues an emulsion
+Applies time and temperature control to sauces
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+Peterson, J. (2017). Sauces: Classical and Contemporary Sauce Making, 4th ed. Houghton Mifflin Harcourt.
+Escoffier, A. (1903). Le Guide Culinaire.
+McGee, H. (2004). On Food and Cooking. Scribner.
+U.S. FDA. Food Code 2022. https://www.fda.gov/media/164194/download
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: text = 1
+aria-label: Price per kg or L: Milk
+value: text = 
+aria-label: Price per kg or L: Butter
+value: text = 
+aria-label: Price per kg or L: Flour
+value: text = 
+aria-label: Price per kg or L: Onion with clove and bay
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Nutmeg
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: White chicken stock
+value: text = 
+aria-label: Price per kg or L: Butter
+value: text = 
+aria-label: Price per kg or L: Flour
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Brown stock
+value: text = 
+aria-label: Price per kg or L: Brown roux (equal fat and flour)
+value: text = 
+aria-label: Price per kg or L: Mirepoix
+value: text = 
+aria-label: Price per kg or L: Tomato paste
+value: text = 
+aria-label: Price per kg or L: Sachet of herbs
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Peeled tomatoes
+value: text = 
+aria-label: Price per kg or L: Onion
+value: text = 
+aria-label: Price per kg or L: Garlic
+value: text = 
+aria-label: Price per kg or L: Olive oil
+value: text = 
+aria-label: Price per kg or L: Basil
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+aria-label: Price per kg or L: Sugar
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Clarified butter, warm
+value: text = 
+aria-label: Price per kg or L: Pasteurised egg yolk
+value: text = 
+aria-label: Price per kg or L: Water
+value: text = 
+aria-label: Price per kg or L: Lemon juice
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Vinegar
+value: text = 
+aria-label: Price per kg or L: Shallot
+value: text = 
+aria-label: Price per kg or L: Tarragon
+value: text = 
+aria-label: Price per kg or L: Crushed pepper
+value: text = 
+aria-label: Price per kg or L: Pasteurised egg yolk
+value: text = 
+aria-label: Price per kg or L: Clarified butter
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Pasteurised egg yolk
+value: text = 
+aria-label: Price per kg or L: Mustard
+value: text = 
+aria-label: Price per kg or L: Neutral oil
+value: text = 
+aria-label: Price per kg or L: Lemon juice
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Shallot
+value: text = 
+aria-label: Price per kg or L: Vinegar
+value: text = 
+aria-label: Price per kg or L: Water or light stock
+value: text = 
+aria-label: Price per kg or L: Cold butter, cubes
+value: text = 
+aria-label: Price per kg or L: Salt
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Sugar
+value: text = 
+aria-label: Price per kg or L: Water
+value: text = 
+aria-label: Price per kg or L: Vinegar
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Roasted veal or beef bones and trim
+value: text = 
+aria-label: Price per kg or L: Brown stock
+value: text = 
+aria-label: Price per kg or L: Mirepoix
+value: text = 
+aria-label: Price per kg or L: Arrowroot
+value: text = 
+aria-label: Price per kg or L: Cold water
+value: text = 
+value: text = 1
+aria-label: Price per kg or L: Roasting drippings and fat
+value: text = 
+aria-label: Price per kg or L: Flour
+value: text = 
+aria-label: Price per kg or L: Stock
+value: text = 
+aria-label: Price per kg or L: Salt and pepper
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#mothers
+#thickeners
+#emulsions
+#gastrique-jus-gravy
+#modern
+#production
+#recipes
+#assessment
+#references
+sauces-emulsions.html#chapter-2
+modernist-cuisine.html
+https://www.fda.gov/media/164194/download
+#main
+--- anchors
+langBtn
+main
+mothers
+thickeners
+emulsions
+gastrique-jus-gravy
+modern
+production
+recipes
+sau-001
+sau-002
+sau-003
+sau-004
+sau-005
+sau-006
+sau-007
+sau-008
+sau-009
+sau-010
+sau-011
+assessment
+quiz
+score
+references

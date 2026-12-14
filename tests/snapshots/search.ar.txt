@@ -1,0 +1,37 @@
+=== head
+البحث | الشيف أحمد شكري
+Search all published sections of the library in Arabic and English.
+lang=ar dir=rtl
+=== page
+انتقل إلى المحتوى
+CHEF AHMED SHOKRYموسوعة المعرفة الدولية في فنون الطهي
+الرئيسيةكل الأقسامالحاسباتالبحث
+English
+الرئيسية / البحث
+ابحث في الموسوعة
+كلمات بالعربية أو الإنجليزية
+Search needs JavaScript. Use the Library Index.
+CHEF AHMED SHOKRY
+المعرفة. الحرفة. الابتكار.
+مرجع تعليمي. ليس اعتمادًا رسميًا ولا تشريعًا؛ اتبع القانون المحلي وخطة الهاسب المعتمدة.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: q = 
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+#main
+--- anchors
+langBtn
+main
+q
+count
+results

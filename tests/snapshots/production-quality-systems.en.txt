@@ -1,0 +1,299 @@
+=== head
+Production, Quality & Kitchen Systems | Chef Ahmed Shokry
+Production planning, service systems, equipment, quality control, waste, audits and KPIs. Bilingual professional guide.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsCalculatorsSearch
+العربية
+Home / Library Index / Production
+SECTION 17
+Production, Quality & Kitchen Systems
+Production planning, service systems, equipment, quality control, waste, audits and KPIs.
+01 · Daily production planning, production sheets and prep lists
+02 · Par stock, batch cooking and central production
+03 · Banquet, à la carte, buffet, room service and events
+04 · Service coordination, opening and closing
+05 · Equipment management and preventive maintenance
+06 · Quality control, sensory evaluation and plating standards
+07 · Recipe compliance and waste monitoring
+08 · Audits, KPIs and continuous improvement
+09 · Knowledge assessment
+10 · References
+01 · Daily production planning, production sheets and prep lists
+Take the forecast: covers, events, reservations, sales mix.
+Convert to portions per dish.
+Subtract safe, labelled stock on hand.
+Scale standard recipes; allow for measured yield.
+Sequence by longest lead time and food safety; assign owner and time.
+Worked example
+Forecast 200 covers; the soup has sold to 30% of covers: 60 portions of 200 ml = 12 L. Add a 5% agreed buffer: 12.6 L. Usable chilled stock in date: 3 L. Produce 9.6 L.
+Item
+Par
+On hand
+Make
+Owner
+Due
+Tomato soup
+12.6 L
+3 L
+9.6 L
+CDP soup
+11:00
+Demi-glace
+4 L
+1.5 L
+2.5 L
+CDP sauce
+15:00
+Diced onion
+5 kg
+1 kg
+4 kg
+Commis
+09:30
+02 · Par stock, batch cooking and central production
+Par is the amount needed to cover demand until the next production or delivery, plus a safety margin, limited by shelf life and storage space.
+Batch cooking: cook in waves matched to demand, using validated load sizes for each oven or kettle.
+Cook–chill: cook, portion into shallow containers, cool within limits, label, hold at 5°C or below, reheat to 74°C.
+Central production: one specification, batch codes, temperature-logged transport, receiving check at the outlet, and a recall route.
+Label: product, batch, production date and time, use-by, allergens, maker.
+03 · Banquet, à la carte, buffet, room service and events
+Style
+Planning point
+Main risk
+Control
+Banquet
+Function sheet, plating line, timed firing
+Long holding
+Hot cabinets ≥57°C, plate in small waves
+À la carte
+Station mise en place to par; call system
+Missed allergy
+Separate marked ticket, one person delivers
+Buffet
+Small dishes, frequent replacement
+Temperature and contamination
+≥57°C or ≤5°C, separate utensils, labels, log
+Room service
+Menu that travels well; delivery time target
+Cooling in transit
+Covers, hot boxes, checklist at dispatch
+Outside catering
+Site survey: power, water, access
+Transport time and temperature
+Validated boxes, departure and arrival logs
+Banquet timing example
+300 covers, two plating lines, 4 plates per minute per line: 8 per minute, about 38 minutes for one course. If the service window is 20 minutes, add lines or people, or change the dish.
+04 · Service coordination, opening and closing
+Opening
+Closing
+Staff fit and in clean uniform
+Cool, label and date all food
+Fridge and freezer temperatures logged
+Final temperatures and cooling log complete
+Gas, ventilation and safety devices checked
+Gas and equipment off as procedure states
+Sanitiser made and concentration tested
+Clean, sanitise, floors dry, waste out
+Tasting and mise en place check
+Orders sent; handover written
+One person runs the pass: reads tickets, calls, times courses together and refuses plates that miss the standard. Kitchen and service agree on modifications, delays and unavailable dishes before guests are told.
+05 · Equipment management and preventive maintenance
+Keep a register: asset number, maker, model, supplier, manual, warranty, service history. Follow the maker’s intervals and local legal inspections; the table is a planning example only.
+Equipment
+Daily user check
+Planned service (example)
+Cold rooms and fridges
+Temperature, door seals, drainage
+Quarterly condenser and seal service
+Combi oven
+Door seal, cleaning cycle, probe
+Water filter and descaling per maker
+Exhaust hood and ducts
+Filters clean, airflow
+Specialist duct cleaning by grease load and local fire code
+Probe thermometers
+Sanitise; damage check
+Ice-point check weekly; calibrate to maker’s method
+Slicers and mixers
+Guards and stop switch
+Electrical and mechanical check
+Faulty equipment: isolate, tag “do not use”, report, record. Never defeat a guard or interlock.
+06 · Quality control, sensory evaluation and plating standards
+Quality is conformity to an agreed specification, checked at receiving, preparation, cooking, holding and the pass.
+Sensory point
+1 – reject
+3 – correct
+5 – standard
+Appearance
+Wrong or messy
+Small faults
+Matches photo
+Aroma
+Off or burnt
+Weak
+Clear and typical
+Texture
+Unsafe or ruined
+Slightly over or under
+As specified
+Flavour
+Unbalanced or tainted
+Needs adjustment
+Balanced
+Temperature
+Outside safe limit
+Cooler than ideal
+On target
+Plating specification
+Photo, plate code, component weights, placement, sauce volume, garnish, temperature, allergens, time limit on the pass.
+Taste with a clean spoon each time; never return it.
+07 · Recipe compliance and waste monitoring
+Check random portions against the recipe: weight, yield, method and photo. Change the recipe formally when the better way is proven; do not let each shift invent its own.
+Waste type
+Example
+Action
+Spoilage
+Expired dairy
+Par and rotation (FEFO)
+Preparation
+Excess trim
+Yield test and knife training
+Overproduction
+Buffet leftover
+Forecast and smaller batches
+Plate
+Returned garnish or large portion
+Review portion and design
+Weigh waste by type for two weeks to set a baseline. Example: 42 kg in week one, 33 kg in week four is a 21% reduction, if covers are comparable; better still, compare grams per cover.
+08 · Audits, KPIs and continuous improvement
+KPI
+Definition
+Review
+Food cost %
+Cost of food used ÷ food sales
+Monthly
+Waste per cover
+Waste weight ÷ covers
+Weekly
+Ticket time
+Order to pass, by course
+Daily
+Returned dishes
+Returns ÷ dishes served × 100
+Weekly
+Temperature log completion
+Entries done ÷ entries due
+Daily
+Corrective actions closed on time
+Closed on time ÷ due
+Monthly
+Audit cycle
+Set scope and checklist.
+Observe, sample records, interview.
+Grade findings: critical (fix now), major, minor.
+Find the root cause; assign owner and date.
+Verify the fix and update the standard.
+Plan–Do–Check–Act: test a change on a small scale, measure, then adopt or drop it. Never tune a KPI by weakening a safety control or falsifying a log.
+Knowledge assessment
+1. Need 80 portions of 150 g, on hand 3 kg safe stock. Make:
+12 kg
+9 kg
+15 kg
+Answer: 9 kg. 12 kg − 3 kg.
+2. Hot buffet food is held at:
+45°C
+57°C or above
+Room temperature
+Answer: 57°C or above. Following the FDA Food Code hot-holding limit; check local law.
+3. 240 covers at 6 plates per minute take:
+40 min
+24 min
+60 min
+Answer: 40 min. 240 ÷ 6.
+4. A broken slicer guard means:
+Use carefully
+Isolate, tag and report
+Remove the guard
+Answer: Isolate, tag and report. Never defeat safety devices.
+Check answers
+Reset
+Practical assessment checklist
+Builds a production sheet from a forecast
+Calculates par and net production
+Completes opening and closing checks
+Scores a dish with the sensory scale and corrects it
+Records waste by type
+Writes a finding with cause, owner and date
+Candidate: ____________ Assessor: ____________ Date: ________
+References
+U.S. FDA. Food Code 2022. https://www.fda.gov/media/164194/download
+FAO/WHO Codex. General Principles of Food Hygiene (CXC 1-1969). https://openknowledge.fao.org/handle/20.500.14283/cc6125en
+The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#planning
+#par-batch
+#service-styles
+#coordination
+#equipment
+#quality
+#compliance
+#audits
+#assessment
+#references
+https://www.fda.gov/media/164194/download
+https://openknowledge.fao.org/handle/20.500.14283/cc6125en
+https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+#main
+--- anchors
+langBtn
+main
+planning
+par-batch
+service-styles
+coordination
+equipment
+quality
+compliance
+audits
+assessment
+quiz
+score
+references

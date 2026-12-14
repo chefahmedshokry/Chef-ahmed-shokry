@@ -27,3 +27,16 @@ Still open against the original brief:
 - Not every topic carries all 25 content items; many are covered at overview level (the glossary is a core list, not an exhaustive dictionary).
 - No photographs or diagrams of dishes or techniques.
 - Recipes are not kitchen-tested; no independent Arabic/English or cultural review.
+
+## Stage 3 — Food safety and HACCP content corrections (14 December 2026)
+
+- Updated Section 14 source content to cite the FDA Food Code 2026 model code and its official summary; clarified that local adoption and the approved HACCP plan govern.
+- Added 2026 guidance on written employee illness policies, cooling-method provisions and chemical sanitizer verification.
+- Corrected recipe-specific controls for produce washing, intact lamb temperature verification and dried white beans.
+- Updated the Fasolada method so a 10-minute pre-boil is not presented as a universal validated limit for all dried beans.
+- Changes are on `phase-2` only. No merge or deployment has occurred.
+- GitHub Actions validation Run #3 (commit `eba8f7b`) rebuilt the generated pages and search index successfully.
+- Unit/content tests and browser regression tests completed with zero reported failures. The browser checks reported 1,332 passes; the Stage 2 browser suite reported 252 passes.
+- The content snapshot comparison checked 50 files and reported five differences: Arabic and English Food Safety illness-policy text, Arabic and English International Cuisines produce-washing text, and the derived search-index hashes. These correspond to the intentional Stage 3 content edits and their search-index consequence; the snapshot baselines have not yet been refreshed.
+- Important: the snapshot step is configured as non-blocking (`continue-on-error: true`). Therefore the workflow's overall `success` status does not mean the snapshot comparison passed. Review and deliberately refresh the five affected baselines before treating Phase 2 as fully validated.
+- The generated build was uploaded as artifact `phase-2-built-site` (Run #3) for manual review. The generated HTML and search index were not committed by the workflow.

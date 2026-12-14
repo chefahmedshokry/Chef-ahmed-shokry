@@ -1,0 +1,756 @@
+=== head
+هندسة القوائم والتكلفة والمشتريات | الشيف أحمد شكري
+Bilingual guide to recipe costing, yield, menu engineering, purchasing, inventory and food cost variance with working templates.
+lang=ar dir=rtl
+=== page
+انتقل إلى المحتوى
+CHEF AHMED SHOKRYموسوعة المعرفة الدولية في فنون الطهي
+الرئيسيةكل الأقسامالحاسباتالبحث
+English
+الرئيسية / فهرس الموسوعة / التكلفة
+القسم 15
+هندسة القوائم والتكلفة والمشتريات
+من اختبار الجزارة إلى تقرير الربحية: أمثلة محسوبة وقوالب عملية. جميع الأسعار افتراضية ودون عملة محددة.
+01 · الوصفات القياسية وعائد الوصفة
+02 · نسبة العائد وتكلفة المشترى والجزء الصالح
+03 · نسبة تكلفة الطعام وسعر البيع وهامش المساهمة
+04 · هندسة القوائم ومزيج المبيعات والربحية
+05 · ضبط الحصص
+06 · مواصفات الشراء وتقييم الموردين
+07 · الاستلام والمخزون وحد الأمان وFIFO وFEFO
+08 · التحكم في الهدر
+09 · توقع الإنتاج وإعداد الموازنة
+10 · تحليل التكلفة والانحرافات وتقارير الربحية
+11 · الأخطاء الشائعة ومعالجتها
+12 · قوالب الحساب
+13 · نماذج قابلة للتعديل
+14 · تقييم المعرفة
+15 · المراجع
+01 · الوصفات القياسية وعائد الوصفة
+الوصفة القياسية تعليمات مجرَّبة تعطي الجودة والكمية والتكلفة نفسها كل مرة في مطبخ محدد. وهي أساس الشراء والإنتاج ومعلومات الحساسية والتكلفة.
+كيف توحّد الوصفة؟
+اكتب المكونات بالوزن أو الحجم مع المواصفة.
+اطهها ثلاث مرات على الأقل وسجل العائد والوقت والمعدات الفعلية.
+تذوقها لجنة ثم صحّح.
+ثبّت حجم الحصة وصورة التقديم ومسببات الحساسية.
+ضع رقم إصدار وتاريخًا وأعد التكلفة عند تغير الأسعار أو الموردين.
+معامل التوسيع = العائد المطلوب ÷ العائد الأصلي. 25 حصة من وصفة 10 حصص تعني ×2.5. راجع التتبيل ومواد الرفع والتبخر وحجم الوعاء فهي لا تتوسع خطيًا دائمًا.
+02 · نسبة العائد وتكلفة المشترى والجزء الصالح
+AP هو ما تشتريه، وEP هو الجزء الصالح للتقديم. نسبة العائد % = وزن الصالح ÷ وزن المشترى × 100. وتكلفة كجم الصالح = سعر كجم الشراء ÷ العائد (كسرًا عشريًا)، بعد خصم قيمة القصاصات المستخدمة فعلًا.
+اختبار جزارة محسوب (أسعار افتراضية)
+البند
+الوزن
+القيمة
+فيليه كامل بسعر 400 للكجم
+5000 جم
+2000.00
+لحم قابل للتقطيع
+3500 جم
+المطلوب حسابه
+قصاصات صالحة بقيمة 180 للكجم
+600 جم
+−108.00
+هالك وفاقد
+900 جم
+0.00
+العائد = 3500 ÷ 5000 = 70%. صافي التكلفة = 2000 − 108 = 1892. تكلفة كجم الصالح = 1892 ÷ 3.5 = 540.57. حصة 200 جم = 108.11. معامل التكلفة = 540.57 ÷ 400 = 1.3514: عند تغير السعر اضرب سعر الكجم الجديد في المعامل ما دام العائد وقيمة القصاصات ثابتين.
+كمية الشراء = الصالح المطلوب ÷ العائد. 50 حصة × 200 جم = 10 كجم صالح، فتشتري 10 ÷ 0.70 = 14.29 كجم.
+03 · نسبة تكلفة الطعام وسعر البيع وهامش المساهمة
+نسبة تكلفة الطعام % = تكلفة الطعام ÷ صافي المبيعات × 100. هامش المساهمة = سعر البيع − تكلفة الطعام. السعر من النسبة المستهدفة = تكلفة الطبق ÷ النسبة (كسرًا). استخدم أسعارًا صافية دون الضريبة ورسم الخدمة.
+مكوّن الطبق
+التكلفة
+فيليه 200 جم
+108.11
+المقبلات المصاحبة
+29.00
+الصلصة
+12.89
+إجمالي تكلفة الطبق
+150.00
+عند نسبة مستهدفة 32% يكون السعر المحسوب 150 ÷ 0.32 = 468.75. وعند عرضه بـ480: تكلفة الطعام 31.25% والهامش 330. الحساب فحص للحد الأدنى، والسعر النهائي يتأثر بقيمة الضيف والمنافسين وموقع الصنف وكثافة العمالة. والنسبة الأقل لا تعني ربحًا أكبر دائمًا: 30% على طبق بـ100 تترك 70، و40% على طبق بـ300 تترك 180.
+04 · هندسة القوائم ومزيج المبيعات والربحية
+تصنف هندسة القوائم (Kasavana وSmith) أصناف الفئة الواحدة حسب الشعبية وهامش المساهمة. نسبة المزيج = مبيعات الصنف ÷ إجمالي الوحدات. ويعد الصنف شائعًا إذا بلغ مزيجه 70% على الأقل من الحصة المتساوية: (1 ÷ عدد الأصناف) × 0.70. والهامش مرتفع إذا ساوى أو تجاوز المتوسط المرجح.
+الصنف
+السعر
+التكلفة
+المباع
+CM
+المزيج
+التصنيف
+A
+480
+150
+120
+330
+24%
+نجم
+B
+320
+80
+260
+240
+52%
+حصان العمل
+C
+520
+210
+60
+310
+12%
+لغز
+D
+260
+100
+60
+160
+12%
+ضعيف
+حد الشعبية = 0.70 ÷ 4 = 17.5%. متوسط الهامش المرجح = 130,200 ÷ 500 = 260.40. إجمالي المبيعات 187,600 وتكلفة الطعام 57,400 أي 30.6%.
+التصنيف
+المعنى
+إجراءات للتجربة
+نجم
+شائع وهامش مرتفع
+حافظ على الجودة والموقع وراجع السعر بحذر
+حصان العمل
+شائع وهامش منخفض
+قلل التكلفة دون إنقاص القيمة؛ زيادة سعر طفيفة؛ إقران بإضافات مربحة
+لغز
+هامش مرتفع ومبيعات ضعيفة
+تغيير الاسم والموقع وتدريب الخدمة ومراجعة السعر
+ضعيف
+منخفض في الاثنين
+إعادة تصميم أو حذف ما لم يكن له دور ضروري
+حلل فترة ممثلة، وفئة واحدة في كل مرة، وراعِ العمالة وضغط المحطات ومتطلبات الحساسية قبل القرار.
+05 · ضبط الحصص
+حدد الوزن أو الحجم في الوصفة ووفر الأداة المناسبة: ميزان أو مغرفة أو مكيال.
+قسّم الأصناف الغالية مسبقًا وافحص عشوائيًا أثناء الخدمة.
+استخدم صور التقديم.
+تكلفة زيادة الحصة: 15 جم زائدة على الفيليه السابق = 0.015 × 540.57 = 8.11 للطبق، ومع 40 طبقًا يوميًا لمدة 30 يومًا تصبح 9,730.
+06 · مواصفات الشراء وتقييم الموردين
+تحدد مواصفة الشراء المقبول بدقة: الاسم والدرجة أو المنشأ والحجم أو القطعية ونسبة الدهن والعبوة وحرارة التسليم والصلاحية المتبقية عند الاستلام والشهادات (مثل الحلال) وقواعد الاستبدال.
+مثال مواصفة
+المطلوب
+المنتج
+صدور دجاج مبردة دون عظم أو جلد، حلال
+الحجم
+180–220 جم للقطعة
+التسليم
+5°م أو أقل؛ عبوة مفرغة أو معدلة الهواء سليمة
+الصلاحية عند الوصول
+ثلثا المدة على الأقل
+يرفض إذا
+رائحة غير طبيعية أو لزوجة أو تسريب أو غياب التتبع
+تقييم المورد الموزون
+المعيار
+الوزن
+الدرجة /5
+الموزون
+سلامة الغذاء والمستندات
+35%
+4
+1.40
+مطابقة المواصفة
+30%
+4
+1.20
+انتظام التوريد
+20%
+3
+0.60
+السعر والشروط
+15%
+5
+0.75
+الإجمالي
+100%
+3.95 / 5
+ضع حدًا أدنى لدرجة سلامة الغذاء لا يعوضه السعر المنخفض. وافصل بين من يطلب ومن يستلم ومن يدفع ما أمكن.
+07 · الاستلام والمخزون وحد الأمان وFIFO وFEFO
+عند الاستلام قارن التوريد بأمر الشراء والمواصفة والفاتورة: عدّ وزن وافحص الحرارة والتواريخ وسجل العجز بإشعار دائن.
+FIFO: الداخل أولًا يخرج أولًا. FEFO: الأقرب انتهاءً يخرج أولًا، وله الأولوية إذا اختلفت التواريخ عن ترتيب الوصول.
+حد المخزون Par = متوسط الاستهلاك اليومي × دورة أو مدة التوريد بالأيام + مخزون الأمان. مثال: 12 كجم × 2 + 8 = 32 كجم. فإذا كان المتاح 10 ولا يوجد طلب قادم تطلب 22 كجم مع مراعاة الصلاحية.
+اجرد في التوقيت نفسه، وبشخصين للأصناف الغالية.
+قيّم بطريقة ثابتة وسجل التحويلات بين المنافذ.
+راجع الراكد وقريب الانتهاء أسبوعيًا.
+08 · التحكم في الهدر
+نوع الهدر
+السبب
+الضابط
+تلف
+شراء زائد وتدوير ضعيف
+مراجعة الحد وFEFO
+تحضير
+تقطيع ضعيف وقصاصات غير مستغلة
+اختبارات الجزارة واستخدامات معتمدة
+إنتاج زائد
+توقع ضعيف
+طهي على دفعات ومراجعة التوقع
+بقايا الأطباق
+حصة كبيرة أو صنف غير مرغوب
+مراجعة الحصة والوصفة
+زن وسجل الهدر بنوعه وسببه أسبوعين، وعالج الأعلى تكلفة أولًا ثم أعد القياس. لا تحتفظ بغذاء غير آمن لتقليل الهدر.
+09 · توقع الإنتاج وإعداد الموازنة
+الحصص المتوقعة = عدد الضيوف المتوقع × نسبة مزيج الصنف. 200 ضيف × 24% = 48 حصة من الصنف A، مع هامش متفق عليه حسب دقة التوقع السابقة وإمكانية إعادة الاستخدام بأمان.
+توقع الضيوف ومتوسط الإنفاق لكل فترة من الحجوزات والسجل والموسم والفعاليات والمناسبات مثل رمضان.
+مبيعات الطعام × النسبة المستهدفة = موازنة الطعام. 360,000 × 31% = 111,600.
+خطط الشراء والعمالة عليها وراجع أسبوعيًا.
+10 · تحليل التكلفة والانحرافات وتقارير الربحية
+الاستهلاك الفعلي = مخزون أول المدة + المشتريات − مخزون آخر المدة. ثم يعدَّل بالتحويلات ووجبات العاملين وغيرها من الاستخدامات غير البيعية حسب السياسة المحاسبية.
+البند
+القيمة
+مخزون أول المدة
+42,000
++ المشتريات
+118,000
+− مخزون آخر المدة
+38,000
+− وجبات العاملين والتحويلات
+5,000
+التكلفة الفعلية للمبيعات
+117,000
+مبيعات الطعام
+360,000
+النسبة الفعلية
+32.5%
+النظرية (الوصفات × المباع)
+110,160 = 30.6%
+الانحراف
+6,840 = 1.9 نقطة
+افحص بالترتيب: أخطاء الجرد وتوقيت القطع، والتحويلات غير المسجلة، وتغير الأسعار، والعائد، والحصص، والهدر، والإلغاءات والوجبات غير المسجلة، ثم الفقد. ويتضمن التقرير المبيعات والتكلفة الفعلية والنظرية والانحراف وأهم الأسباب والإجراءات والمسؤول والموعد.
+11 · الأخطاء الشائعة ومعالجتها
+الخطأ
+الأثر
+التصحيح
+التسعير من سعر الشراء دون العائد
+تكلفة أقل من الحقيقة
+اختبار عائد
+استخدام أسعار شاملة الضريبة
+تبدو النسبة منخفضة
+استخدم صافي المبيعات
+إهمال الزيت والتتبيل والزينة
+انحراف خفي
+احسبها أو طبق نسبة موثقة
+حذف صنف ضعيف دون مراجعة دوره
+احتياج ضيف غير ملبى
+راجع الاحتياجات الغذائية وطلب المجموعات
+خطأ في الجرد
+انحراف زائف
+أعد جرد الأصناف الغالية
+قوالب الحساب
+ورقة تكلفة الوصفة
+عدد الحصص
+المكوّن
+الكمية (جم أو مل)
+سعر الكجم أو اللتر
+العائد %
+تكلفة البند
+16.67
+230.77
+—
+الإجمالي: 247.44 · للحصة: 24.74
+أضف سطرًا
+طباعة
+تنزيل CSV
+محلل هندسة القوائم
+حلل فئة واحدة في كل مرة. يمكنك استبدال القيم التوضيحية.
+الصنف
+السعر
+التكلفة
+المباع
+الهامش
+المزيج
+التصنيف
+330.00
+24.0%
+نجم
+240.00
+52.0%
+حصان العمل
+310.00
+12.0%
+لغز
+160.00
+12.0%
+ضعيف
+أضف صنفًا
+متوسط هامش المساهمة المرجح: 260.40 · حد الشعبية: 17.5% · نسبة تكلفة الطعام: 30.6%
+نماذج قابلة للتعديل
+تبقى البيانات في هذه الصفحة فقط ولا تُحفظ. اطبع أو نزّل قبل المغادرة.
+ورقة الجرد
+الصنف
+الوحدة
+الحد
+المتاح
+سعر الوحدة
+أقرب انتهاء
+أضف سطرًا
+طباعة
+تنزيل CSV
+مواصفة الشراء
+المنتج
+الدرجة / القطعية / الحجم
+العبوة
+حرارة التسليم
+الصلاحية عند الوصول
+يرفض إذا
+أضف سطرًا
+طباعة
+تنزيل CSV
+تقييم المورد
+المورد
+السلامة /5
+الجودة /5
+التوريد /5
+السعر /5
+القرار
+أضف سطرًا
+طباعة
+تنزيل CSV
+سجل الهدر
+التاريخ
+الصنف
+الوزن جم
+النوع
+السبب
+التكلفة
+أضف سطرًا
+طباعة
+تنزيل CSV
+تقييم المعرفة
+1. اشتريت 5 كجم والصالح 3.5 كجم. ما العائد؟
+30%
+70%
+143%
+الإجابة: 70%. الصالح ÷ المشترى.
+2. السعر 400 والتكلفة 120. ما النسبة؟
+30%
+33%
+70%
+الإجابة: 30%. 120 ÷ 400.
+3. صنف شائع بهامش منخفض هو:
+نجم
+حصان العمل
+لغز
+الإجابة: حصان العمل. مزيج مرتفع وهامش منخفض.
+4. تحتاج 7 كجم صالحًا بعائد 70%. تشتري:
+4.9 كجم
+9.1 كجم
+10 كجم
+الإجابة: 10 كجم. 7 ÷ 0.70.
+5. تعني FEFO:
+الأقرب انتهاءً يخرج أولًا
+الداخل أولًا يخرج أولًا
+إضافة مجانية للطلبات
+الإجابة: الأقرب انتهاءً يخرج أولًا. الأولوية للتاريخ.
+6. أول المدة 10,000 والمشتريات 30,000 وآخر المدة 12,000. الاستهلاك:
+28,000
+32,000
+52,000
+الإجابة: 28,000. 10 + 30 − 12 ألفًا.
+7. مع 5 أصناف يكون حد الشعبية:
+20%
+14%
+70%
+الإجابة: 14%. 0.70 ÷ 5.
+تحقق من الإجابات
+إعادة
+قائمة التقييم العملي
+يوحد وصفة ويحسب تكلفتها
+ينفذ اختبار عائد أو جزارة
+يكتب مواصفة شراء
+يستلم توريدًا مقابل الأمر والمواصفة
+يحدد حد المخزون وكمية الطلب
+يحلل القائمة ويقترح إجراءات
+يفسر انحراف تكلفة الطعام
+المتدرب: ____________ المقيّم: ____________ التاريخ: ________
+المراجع
+Kasavana, M. L., & Smith, D. I. (1982). Menu Engineering: A Practical Guide to Menu Analysis. Hospitality Publications.
+Dopson, L. R., & Hayes, D. K. Food and Beverage Cost Control. Wiley.
+The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية ديسمبر 2026.
+CHEF AHMED SHOKRY
+المعرفة. الحرفة. الابتكار.
+مرجع تعليمي. ليس اعتمادًا رسميًا ولا تشريعًا؛ اتبع القانون المحلي وخطة الهاسب المعتمدة.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: text = 10
+aria-label: Ingredient
+value: text = Onion
+aria-label: Quantity g or ml
+value: text = 500
+aria-label: Price per kg or L
+value: text = 30
+aria-label: Yield %
+value: text = 90
+aria-label: Ingredient
+value: text = Chicken
+aria-label: Quantity g or ml
+value: text = 1000
+aria-label: Price per kg or L
+value: text = 150
+aria-label: Yield %
+value: text = 65
+aria-label: Ingredient
+value: text = 
+aria-label: Quantity g or ml
+value: text = 
+aria-label: Price per kg or L
+value: text = 
+aria-label: Yield %
+value: text = 
+aria-label: Item
+value: text = A
+aria-label: Price
+value: text = 480
+aria-label: Cost
+value: text = 150
+aria-label: Units sold
+value: text = 120
+aria-label: Item
+value: text = B
+aria-label: Price
+value: text = 320
+aria-label: Cost
+value: text = 80
+aria-label: Units sold
+value: text = 260
+aria-label: Item
+value: text = C
+aria-label: Price
+value: text = 520
+aria-label: Cost
+value: text = 210
+aria-label: Units sold
+value: text = 60
+aria-label: Item
+value: text = D
+aria-label: Price
+value: text = 260
+aria-label: Cost
+value: text = 100
+aria-label: Units sold
+value: text = 60
+aria-label: Item
+value: text = 
+aria-label: Unit
+value: text = 
+aria-label: Par
+value: text = 
+aria-label: On hand
+value: text = 
+aria-label: Unit price
+value: text = 
+aria-label: Nearest expiry
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Unit
+value: text = 
+aria-label: Par
+value: text = 
+aria-label: On hand
+value: text = 
+aria-label: Unit price
+value: text = 
+aria-label: Nearest expiry
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Unit
+value: text = 
+aria-label: Par
+value: text = 
+aria-label: On hand
+value: text = 
+aria-label: Unit price
+value: text = 
+aria-label: Nearest expiry
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Unit
+value: text = 
+aria-label: Par
+value: text = 
+aria-label: On hand
+value: text = 
+aria-label: Unit price
+value: text = 
+aria-label: Nearest expiry
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Unit
+value: text = 
+aria-label: Par
+value: text = 
+aria-label: On hand
+value: text = 
+aria-label: Unit price
+value: text = 
+aria-label: Nearest expiry
+value: text = 
+aria-label: Product
+value: text = 
+aria-label: Grade / cut / size
+value: text = 
+aria-label: Pack
+value: text = 
+aria-label: Delivery °C
+value: text = 
+aria-label: Shelf life on arrival
+value: text = 
+aria-label: Reject if
+value: text = 
+aria-label: Product
+value: text = 
+aria-label: Grade / cut / size
+value: text = 
+aria-label: Pack
+value: text = 
+aria-label: Delivery °C
+value: text = 
+aria-label: Shelf life on arrival
+value: text = 
+aria-label: Reject if
+value: text = 
+aria-label: Product
+value: text = 
+aria-label: Grade / cut / size
+value: text = 
+aria-label: Pack
+value: text = 
+aria-label: Delivery °C
+value: text = 
+aria-label: Shelf life on arrival
+value: text = 
+aria-label: Reject if
+value: text = 
+aria-label: Product
+value: text = 
+aria-label: Grade / cut / size
+value: text = 
+aria-label: Pack
+value: text = 
+aria-label: Delivery °C
+value: text = 
+aria-label: Shelf life on arrival
+value: text = 
+aria-label: Reject if
+value: text = 
+aria-label: Product
+value: text = 
+aria-label: Grade / cut / size
+value: text = 
+aria-label: Pack
+value: text = 
+aria-label: Delivery °C
+value: text = 
+aria-label: Shelf life on arrival
+value: text = 
+aria-label: Reject if
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Safety /5
+value: text = 
+aria-label: Quality /5
+value: text = 
+aria-label: Delivery /5
+value: text = 
+aria-label: Price /5
+value: text = 
+aria-label: Decision
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Safety /5
+value: text = 
+aria-label: Quality /5
+value: text = 
+aria-label: Delivery /5
+value: text = 
+aria-label: Price /5
+value: text = 
+aria-label: Decision
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Safety /5
+value: text = 
+aria-label: Quality /5
+value: text = 
+aria-label: Delivery /5
+value: text = 
+aria-label: Price /5
+value: text = 
+aria-label: Decision
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Safety /5
+value: text = 
+aria-label: Quality /5
+value: text = 
+aria-label: Delivery /5
+value: text = 
+aria-label: Price /5
+value: text = 
+aria-label: Decision
+value: text = 
+aria-label: Supplier
+value: text = 
+aria-label: Safety /5
+value: text = 
+aria-label: Quality /5
+value: text = 
+aria-label: Delivery /5
+value: text = 
+aria-label: Price /5
+value: text = 
+aria-label: Decision
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Weight g
+value: text = 
+aria-label: Type
+value: text = 
+aria-label: Reason
+value: text = 
+aria-label: Cost
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Weight g
+value: text = 
+aria-label: Type
+value: text = 
+aria-label: Reason
+value: text = 
+aria-label: Cost
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Weight g
+value: text = 
+aria-label: Type
+value: text = 
+aria-label: Reason
+value: text = 
+aria-label: Cost
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Weight g
+value: text = 
+aria-label: Type
+value: text = 
+aria-label: Reason
+value: text = 
+aria-label: Cost
+value: text = 
+aria-label: Date
+value: text = 
+aria-label: Item
+value: text = 
+aria-label: Weight g
+value: text = 
+aria-label: Type
+value: text = 
+aria-label: Reason
+value: text = 
+aria-label: Cost
+value: text = 
+value: q1 = 0
+value: q1 = 1
+value: q1 = 2
+value: q2 = 0
+value: q2 = 1
+value: q2 = 2
+value: q3 = 0
+value: q3 = 1
+value: q3 = 2
+value: q4 = 0
+value: q4 = 1
+value: q4 = 2
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+value: checkbox = on
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+tools.html
+search.html
+index.html
+library.html
+#standard-recipes
+#yield
+#pricing
+#menu-engineering
+#portion
+#purchasing
+#inventory
+#waste
+#forecasting
+#variance
+#mistakes
+#templates
+#forms
+#assessment
+#references
+https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+#main
+--- anchors
+langBtn
+main
+standard-recipes
+yield
+pricing
+menu-engineering
+portion
+purchasing
+inventory
+waste
+forecasting
+variance
+mistakes
+templates
+recipe-costing
+menu-analysis
+forms
+inventory-sheet
+purchase-spec
+supplier-score
+waste-log
+assessment
+quiz
+score
+references
