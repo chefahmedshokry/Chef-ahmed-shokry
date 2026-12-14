@@ -22,7 +22,7 @@ $('save').addEventListener('change',function(){saving=this.checked;if(saving)per
 
 function makeShareHtml(author){
  var cards=items.map(function(it){
-  var photo=typeof it.photo==='string'&&/^data:image\\/(jpeg|png|webp);base64,/.test(it.photo)?'<img src="'+it.photo+'" alt="'+esc(it.title)+'">':'';
+  var photo=typeof it.photo==='string'&&it.photo.indexOf('data:image/')===0?'<img src="'+it.photo+'" alt="'+esc(it.title)+'">':'';
   var meta=[categoryName(it.category),it.date,it.place].filter(Boolean).map(esc).join(' · ');
   return '<article class="card">'+photo+'<div class="body"><h2>'+esc(it.title)+'</h2><p class="meta">'+meta+'</p>'+(it.description?'<p class="desc">'+esc(it.description)+'</p>':'')+'</div></article>';
  }).join('');
