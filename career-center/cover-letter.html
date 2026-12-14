@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Chef Cover Letter Builder | Chef Ahmed Shokry</title>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="cover-letter.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html">CHEF AHMED SHOKRY<small>Chef Career Center</small></a><nav><a href="index.html" data-i="back">CV Builder</a><button id="language" type="button">العربية</button></nav></div></header>
+<main class="wrap">
+<section class="intro"><p class="eyebrow">FREE PROFESSIONAL TOOL</p><h1 data-i="title">Cover Letter Builder</h1><p data-i="intro">Create a tailored hospitality job application letter using your own facts. Nothing is sent to a server.</p></section>
+<section class="privacy panel"><h2 data-i="privacyTitle">Your privacy</h2><p data-i="privacy">Your entries stay in this browser. Saving is optional and only happens on this device. Do not save on a shared device.</p><label class="check"><input id="save" type="checkbox"><span data-i="save">Save on this device</span></label><div class="actions"><button id="clear" type="button" data-i="clear">Clear form</button></div><p id="status" role="status" aria-live="polite"></p></section>
+<div class="layout">
+<section class="panel"><h2 data-i="details">Your details</h2>
+<label><span data-i="name">Full name</span><input id="name" maxlength="100" autocomplete="name"></label>
+<label><span data-i="role">Target position</span><input id="role" maxlength="100" placeholder="Sous Chef"></label>
+<label><span data-i="employer">Hotel / restaurant</span><input id="employer" maxlength="120"></label>
+<label><span data-i="location">City / country</span><input id="location" maxlength="100"></label>
+<label><span data-i="manager">Hiring manager (optional)</span><input id="manager" maxlength="100"></label>
+<label><span data-i="experience">Relevant experience (your own words)</span><textarea id="experience" rows="4" maxlength="1200"></textarea></label>
+<label><span data-i="strengths">Relevant strengths (your own words)</span><textarea id="strengths" rows="3" maxlength="800"></textarea></label>
+<label><span data-i="proof">One relevant achievement (use only verifiable facts)</span><textarea id="proof" rows="3" maxlength="800"></textarea></label>
+<label><span data-i="tone">Tone</span><select id="tone"><option value="formal" data-i="formal">Formal</option><option value="warm" data-i="warm">Confident and warm</option></select></label>
+<button class="primary" id="generate" type="button" data-i="generate">Generate draft</button>
+<p class="hint" data-i="truth">The builder does not invent qualifications, employers, dates, or results. Review every sentence before sending.</p>
+</section>
+<section class="panel output"><div class="outputHead"><h2 data-i="draft">Your letter</h2><div class="actions"><button id="copy" type="button" data-i="copy">Copy</button><button id="download" type="button" data-i="download">Download TXT</button><button id="print" type="button" data-i="print">Print / Save PDF</button></div></div><textarea id="letter" rows="22" data-i-placeholder="letterPlaceholder" placeholder="Your generated letter will appear here. You can edit it before copying or printing."></textarea></section>
+</div>
+</main>
+<script src="cover-letter.js"></script>
+</body></html>

@@ -41,3 +41,17 @@ Full grammar correction and free rewriting would need a language model. A paid A
 - Spelling help covers a short list of common slips; it is not a grammar checker.
 - No photo, cover letter or Word export; jobs sort by date; sections cannot be dragged into another order.
 - Arabic interface wording has had no independent editorial review.
+
+
+## Phase 5 – Cover Letter Builder (in development)
+
+A bilingual, browser-only cover-letter drafting tool is being introduced at `cover-letter.html`.
+
+- English and Arabic interface and letter templates.
+- Uses only facts entered by the chef; it does not invent employers, qualifications, dates, or results.
+- Drafts remain editable before copying, downloading as UTF-8 text, or printing to PDF.
+- Optional local saving uses browser `localStorage`; nothing is uploaded and no account is required.
+- This first increment does **not** implement cloud accounts or synchronization. Those require a separately reviewed backend and explicit consent.
+- Do not use the optional local save on a shared/public device. Browser storage can be cleared by the user or browser.
+
+The builder is an initial Phase 5 increment and must pass manual and automated checks before merge or production deployment.
