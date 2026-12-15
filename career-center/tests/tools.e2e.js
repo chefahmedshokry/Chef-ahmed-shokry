@@ -9,7 +9,9 @@ const { chromium } = require('playwright');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff': 'font/woff', '.png': 'image/png', '.jpg': 'image/jpeg' };
-const HEADERS = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'))).headers[0].headers.map(h => [h.key, h.value]));
+const RULES = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'))).headers;
+// Same rule matching as Vercel: each rule applies to the paths its source pattern matches.
+const headersFor = p => Object.fromEntries(RULES.filter(r => new RegExp('^' + r.source + '$').test(p)).flatMap(r => r.headers).map(h => [h.key, h.value]));
 const PAGES = ['index', 'professional-profile', 'portfolio', 'cover-letter', 'interview-prep', 'job-tracker', 'job-opportunities'];
 const NAV = ['index.html', 'professional-profile.html', 'portfolio.html', 'cover-letter.html', 'interview-prep.html', 'job-tracker.html', 'job-opportunities.html', '../index.html'];
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64');
@@ -20,9 +22,10 @@ function ok(cond, name) { if (cond) passes++; else { failures++; console.log('FA
 const server = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]);
   if (p.endsWith('/')) p += 'index.html';
-  const file = path.join(ROOT, p);
-  if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file)) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, Object.assign({ 'Content-Type': MIME[path.extname(file)] || 'text/plain' }, HEADERS));
+  let file = path.join(ROOT, p);
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file)) { res.writeHead(404, headersFor(p)); return res.end(); }
+  res.writeHead(200, Object.assign({ 'Content-Type': MIME[path.extname(file)] || 'text/plain' }, headersFor(p)));
   fs.createReadStream(file).pipe(res);
 });
 
@@ -344,12 +347,27 @@ async function opportunities() {
   await page.context().close();
 }
 
+async function headers() {
+  group = '[security headers]';
+  const get = async p => (await fetch(origin + p)).headers;
+  const strict = (await get('/career-center/index.html')).get('content-security-policy');
+  ok(!/unsafe-inline|unsafe-eval/.test(strict) && /script-src 'self'(;|$)/.test(strict) && /connect-src 'none'/.test(strict) && /form-action 'none'/.test(strict), 'Career Center policy blocks inline code and all connections');
+  for (const name of [...PAGES.map(p => '/career-center/' + p + '.html'), '/career-center/', '/career-center', '/career-center/js/app.js', '/career-center/nav.css']) {
+    const h = await get(name);
+    ok(h.get('content-security-policy') === strict, 'strict policy on ' + name);
+    ok(h.get('x-content-type-options') === 'nosniff' && h.get('x-frame-options') === 'SAMEORIGIN' && h.get('referrer-policy') && h.get('permissions-policy'), 'other protections kept on ' + name);
+  }
+  const general = (await get('/index.html')).get('content-security-policy');
+  ok(/script-src 'self' 'unsafe-inline'/.test(general), 'main site policy unchanged');
+  for (const name of ['/', '/index.html', '/search.html', '/sauces-emulsions.html', '/404.html', '/career-centre.html', '/careers/x']) ok((await get(name)).get('content-security-policy') === general, 'main site policy on ' + name);
+}
+
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   origin = 'http://127.0.0.1:' + server.address().port;
   base = origin + '/career-center/';
   browser = await chromium.launch();
-  for (const part of [common, profile, coverLetter, portfolio, tracker, interview, opportunities]) {
+  for (const part of [headers, common, profile, coverLetter, portfolio, tracker, interview, opportunities]) {
     try { await part(); }
     catch (e) { ok(false, part.name + ' stopped: ' + e.message.split('\n')[0]); }
   }

@@ -10,7 +10,9 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
 // The same security headers the site is served with.
-const HEADERS = Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'))).headers[0].headers.map(h => [h.key, h.value]));
+const RULES = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'))).headers;
+// Same rule matching as Vercel: each rule applies to the paths its source pattern matches.
+const headersFor = p => Object.fromEntries(RULES.filter(r => new RegExp('^' + r.source + '$').test(p)).flatMap(r => r.headers).map(h => [h.key, h.value]));
 
 let passes = 0, failures = 0;
 function ok(cond, name) { if (cond) passes++; else { failures++; console.log('FAIL', name); } }
@@ -20,7 +22,7 @@ const server = http.createServer((req, res) => {
   if (p.endsWith('/')) p += 'index.html';
   const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT) || !fs.existsSync(file)) { res.writeHead(404); return res.end(); }
-  res.writeHead(200, Object.assign({ 'Content-Type': MIME[path.extname(file)] || 'text/plain' }, HEADERS));
+  res.writeHead(200, Object.assign({ 'Content-Type': MIME[path.extname(file)] || 'text/plain' }, headersFor(p)));
   fs.createReadStream(file).pipe(res);
 });
 

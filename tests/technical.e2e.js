@@ -3,7 +3,8 @@
 const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), http = require('http');
 const root = path.resolve(__dirname, '..');
 const vercel = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json')));
-const HEADERS = Object.fromEntries(vercel.headers[0].headers.map(h => [h.key, h.value]));
+const headersFor = p => Object.fromEntries(vercel.headers.filter(r => new RegExp('^' + r.source + '$').test(p)).flatMap(r => r.headers).map(h => [h.key, h.value]));
+const HEADERS = headersFor('/');
 const IGNORED = fs.readFileSync(path.join(root, '.vercelignore'), 'utf8').split('\n').filter(Boolean);
 const hidden = f => IGNORED.some(i => i.endsWith('/') ? f.startsWith(i) : f === i);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain' };
@@ -11,7 +12,7 @@ const server = http.createServer((q, r) => {
   const f = decodeURIComponent(new URL(q.url, 'http://x').pathname).slice(1) || 'index.html';
   const file = path.join(root, f), found = file.startsWith(root) && !hidden(f) && fs.existsSync(file) && fs.statSync(file).isFile();
   const send = found ? file : path.join(root, '404.html');
-  r.writeHead(found ? 200 : 404, { ...HEADERS, 'Content-Type': TYPES[path.extname(send)] || 'application/octet-stream' });
+  r.writeHead(found ? 200 : 404, { ...headersFor(new URL(q.url, 'http://x').pathname), 'Content-Type': TYPES[path.extname(send)] || 'application/octet-stream' });
   r.end(fs.readFileSync(send));
 });
 let failures = 0, passes = 0;
