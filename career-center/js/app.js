@@ -7,8 +7,7 @@
   var KEY = 'chefCareerCenter.cv.v1';
   var $ = function (id) { return document.getElementById(id); };
 
-  var params = new URLSearchParams(location.search);
-  var ui = params.get('lang') === 'ar' || (!params.get('lang') && /^ar/i.test(navigator.language || '')) ? 'ar' : 'en';
+  var ui = CareerLang.initial(/^ar/i.test(navigator.language || '') ? 'ar' : 'en');
   var state = M.emptyState();
   var saving = false, dirty = false;
 
@@ -510,7 +509,7 @@
       : 'Professional profile data imported. Review the CV and save it if you wish.';
   });
 
-  $('uiLang').addEventListener('click', function () { ui = ui === 'ar' ? 'en' : 'ar'; renderAll(); });
+  $('uiLang').addEventListener('click', function () { ui = ui === 'ar' ? 'en' : 'ar'; CareerLang.choose(ui); renderAll(); });
   $('cvLang').addEventListener('change', function () { state.cvLang = this.value; renderForm(); renderPreview(); persist(); });
   $('template').addEventListener('change', function () { state.template = this.value; renderPreview(); persist(); });
   $('copyOther').addEventListener('click', function () {
@@ -576,5 +575,6 @@
   });
 
   renderAll();
+  CareerLang.links(ui);
   if (saving) status('saved');
 })();
