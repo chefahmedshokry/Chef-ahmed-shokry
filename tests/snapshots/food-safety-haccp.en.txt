@@ -27,6 +27,11 @@ Hazards, hygiene, temperature control and HACCP for professional kitchens. Legal
 14 · Knowledge assessment
 15 · References
 01 · Food safety foundations and hazard types
+Learning objectives
+Define food safety, food hygiene, hazard and risk, and explain how they differ.
+Classify a hazard as biological, chemical, physical or allergenic and name one control for each.
+Distinguish prerequisite programmes from critical control points.
+Use the WHO Five Keys in a shift briefing.
 Food safety is the assurance that food will not harm the consumer when it is prepared and eaten as intended. Food hygiene is the set of conditions and practices that achieve it. A hazard is an agent in food that can cause harm; risk is how likely and how serious that harm is.
 Hazard
 Examples
@@ -44,7 +49,60 @@ Allergen
 Undeclared milk, egg, nuts, sesame and others
 Matrix, segregation, accurate communication
 WHO Five Keys to Safer Food: keep clean; separate raw and cooked; cook thoroughly; keep food at safe temperatures; use safe water and raw materials. Use them for briefings; a commercial kitchen still needs a documented system.
+Professional terminology
+Term
+Arabic
+Meaning in the kitchen
+TCS food (time/temperature control for safety food)
+أغذية تحتاج إلى ضبط الزمن والحرارة لسلامتها (TCS)
+Food that can support rapid growth of pathogens or toxin formation, so it needs time and temperature limits.
+Prerequisite programme (PRP)
+برنامج تمهيدي
+Basic conditions: hygiene, cleaning, pest control, supplier approval, training.
+Critical control point (CCP)
+نقطة التحكم الحرجة
+A step where control is essential to prevent or remove a significant hazard.
+Critical limit
+الحد الحرج
+The minimum or maximum value that separates safe from unsafe at a CCP.
+Verification
+التحقق
+Checks that the system is working as planned: record review, probe calibration, audits.
+Validation
+التحقق من الصلاحية
+Evidence that a control measure, properly applied, can achieve the intended result.
+Corrective action
+الإجراء التصحيحي
+What is done when a limit is missed: deal with the food, then fix the cause.
+Practical application: hazard walk-through of a chicken Caesar salad
+Component
+Main hazards
+Control
+Raw chicken
+Salmonella, Campylobacter; cross-contamination
+Separate storage and boards; cook to 74°C
+Lettuce
+Pathogens on raw produce
+Approved source; wash and store separately from raw meat
+Dressing
+Raw egg; fish (anchovy) allergen
+Pasteurised egg; allergen matrix
+Croutons and cheese
+Gluten, milk, egg allergens
+Declare on the menu and in the matrix
+Judge priority by likelihood and severity. A likely hazard with a severe outcome (for example Listeria in chilled ready-to-eat food for pregnant guests) needs stronger control than an unlikely, mild one.
+Common mistakes
+Confusing cleaning with sanitizing (see the cleaning chapter).
+Treating gloves or a certificate as a substitute for daily controls.
+Judging safety by smell, taste or appearance.
+Naming everything a CCP, so real CCPs lose attention.
+Professional recommendation: make probes, sanitizer test strips, labels and logs part of mise en place, checked before the first order, not after an inspection.
 02 · Food microbiology and foodborne illness
+Learning objectives
+Explain how food, acidity, time, temperature, oxygen and moisture affect bacterial growth.
+Distinguish infection, preformed toxin and toxin-mediated illness.
+Match the main foodborne organisms to their usual kitchen sources and controls.
+Identify higher-risk consumers and respond professionally to an illness complaint.
 Bacteria can multiply in food; viruses and parasites do not multiply in food but are carried by it. Bacterial growth depends on food, acidity, time, temperature, oxygen and moisture. The kitchen controls time and temperature most directly. Food that looks and smells normal can still cause illness.
 Organism
 Typical kitchen sources
@@ -84,14 +142,60 @@ Record who, what was eaten, when, symptoms and onset time.
 Hold and label any remaining food; do not discard evidence.
 Inform management and the food safety lead; follow legal notification duties.
 Review logs, staff illness reports and suppliers. Do not speculate to the guest or admit a cause before investigation.
+Infection, preformed toxin and toxin-mediated illness
+Infection: live organisms in the food cause illness (Salmonella, norovirus). Cooking and hygiene control them.
+Preformed toxin: bacteria make a toxin in the food (Staphylococcus aureus, emetic Bacillus cereus). The toxin can survive reheating, so reheating does not make mishandled food safe.
+Toxin-mediated infection: Clostridium perfringens survives cooking as spores, multiplies in slowly cooled food and produces toxin in the gut.
+Time and temperature in practice
+The FDA Food Code holds TCS food at 5°C or below (cold) or 57°C or above (hot). Between these limits most pathogenic bacteria can grow, so every minute outside them counts. Record when food leaves temperature control, and treat a spore-former as the reason cooling must be fast.
+Higher-risk consumers
+Young children, older adults, pregnant women and people with weakened immune systems can become seriously ill from smaller doses. The FDA Food Code calls them highly susceptible populations and restricts raw or undercooked animal foods for them. In a hospital, nursery or care kitchen, apply the stricter rules.
+Practical application: cooling a 20 L batch of lamb stew
+Divide into shallow pans so the food depth is no more than 5 cm (2 in); a 2-inch depth is one cooling method listed in the FDA Food Code.
+Start the clock when the stew is at 57°C. It must reach 21°C within 2 hours and 5°C within 6 hours in total.
+Stir over an ice-water bath, probe the centre, and log time and temperature at the start, at 2 hours and at the end.
+If the 2-hour limit is missed, act under the corrective action in your HACCP plan; do not simply refrigerate and hope.
+Common mistakes
+Cooling a full stockpot in the cold room; the centre stays warm for hours.
+Leaving cooked rice at room temperature for service later.
+Washing raw poultry in the sink, which splashes bacteria around the kitchen.
+Believing that reheating always repairs poor handling.
+Professional recommendation: write the cooling plan for each large-batch recipe (pan size, ice bath, time checks) on the recipe card so any cook can follow it.
 03 · Chemical and physical hazards
+Learning objectives
+Store, label and use kitchen chemicals so they cannot contaminate food.
+Recognise natural toxins that need specific controls.
+Apply physical hazard controls and the glass-breakage procedure.
 Store chemicals below and away from food, in labelled original or clearly identified containers. Never reuse a food container for a chemical or the reverse.
 Keep safety data sheets available and dilute only as the label states.
 Natural toxins: green or sprouting potatoes, raw or undercooked kidney beans, certain fish (scombroid histamine, ciguatera) and wild mushrooms need specific controls. Cooking does not destroy histamine.
 Use an approved-supplier list for mushrooms and seafood.
 Physical controls: covered lights, no loose glass in preparation areas, counted blades, intact utensils, sieved flour, a metal-scourer ban and a recorded breakage procedure.
 Glass breakage: stop, isolate the area, discard all exposed food, clean, inspect, and record before restarting.
+Chemical handling rules
+Never mix chlorine bleach with acids or with other cleaners; toxic gases can form. Use one product at a time, as labelled.
+Sanitizer that is too strong is itself a hazard: dilute exactly as labelled and check with test strips.
+Label any decanted chemical with its name and hazard; keep safety data sheets where staff can reach them.
+Train staff on spills and first aid before they use a chemical, and record the training.
+Physical hazard controls by area
+Area
+Control
+Dry store and receiving
+Open cartons away from the food area; check for staples, tape and wood splinters.
+Preparation
+Sieve flour and sugar; check bones in fish and poultry; inspect blades before and after service.
+Service
+Use brightly coloured dressings; no glass for ice scooping; report any breakage.
+Common mistakes
+Storing chemicals above food or in drink bottles.
+Using a metal scourer that sheds fibres into a pan.
+Continuing service after glass breaks near open food.
+Professional recommendation: keep one reviewed chemical list (product, use, dilution, contact time, hazard) and remove any product not on it.
 04 · Allergen management
+Learning objectives
+Explain why cooking and removing an ingredient do not make a dish allergen-safe.
+Identify hidden allergen sources and cross-contact routes.
+Maintain an allergen matrix and carry out the service procedure.
 A food allergy can cause a severe, rapid reaction from a very small amount. Cooking does not reliably remove allergens, and removing a visible ingredient from a finished plate does not make it safe.
 EU / UK: 14 declarable
 US: 9 major
@@ -104,7 +208,32 @@ Chef checks current recipe and labels, including stocks, pastes, oils and fryer 
 Wash hands; use cleaned or dedicated equipment; prepare separately and cover.
 One named person delivers the plate and confirms it to the guest.
 If it cannot be made safely, say so honestly. In a reaction, call emergency services at once.
+Cross-contact
+Cross-contact is the unintended transfer of an allergen from one food to another through hands, utensils, surfaces or shared oil. FDA guidance uses this term for allergens and keeps cross-contamination for microbes and chemicals. A shared fryer, a floured board or a tasting spoon is enough.
+Hidden sources to check
+Stocks, bouillon and sauces: celery, gluten, milk, soy, fish.
+Caesar dressing and Worcestershire-type sauces: fish and egg.
+Pesto, praline and nut oils: tree nuts and peanuts.
+Tahini, hummus, dukkah and za’atar mixes: sesame, and often nuts; always check the actual product.
+Soy sauce, batters and breadcrumbs: wheat and soy.
+Shared frying oil and dusting flour.
+Gluten-free claims
+The Codex standard for gluten-free foods (CXS 118-1979) sets a limit of 20 mg/kg gluten in the food as sold or distributed; EU rules use the same figure. A kitchen using shared surfaces and fryers should not claim “gluten-free” without a validated procedure. Check the rule where you operate.
+Allergen matrix
+List every dish in rows and every allergen in columns, marking “contains” and “may be present by cross-contact”. Review it with every recipe, menu or supplier change, and re-read labels at each delivery, because formulations change.
+Recognise a severe reaction
+Swelling of the lips or face, hives, wheeze or difficulty breathing, vomiting, dizziness or collapse: call emergency services at once, follow your first-aid plan, and keep the packaging and recipe for the medical team.
+Common mistakes
+Scraping the nuts off a dessert and serving it.
+Telling a guest “I think it is fine”.
+Using the same tongs or fryer oil for allergen-free orders.
+Not updating the matrix after a supplier change.
+Professional recommendation: give one senior person the authority to say “we cannot make this safely” without commercial pressure, and record each allergy order end to end.
 05 · Personal hygiene, handwashing and illness reporting
+Learning objectives
+Perform handwashing to the FDA standard and name the moments it is required.
+Use gloves and utensils correctly around ready-to-eat food.
+Apply a written illness policy and report symptoms before and during a shift.
 Handwashing (FDA Food Code: at least 20 seconds)
 Rinse under warm running water.
 Apply soap and rub hands, between fingers, thumbs, under nails and exposed arms for 10–15 seconds.
@@ -118,7 +247,34 @@ Vomiting, diarrhoea, jaundice, sore throat with fever, or an infected open wound
 Clean uniform, hair restraint, short clean nails, no hand jewellery beyond what the local code allows.
 Cover cuts with a visible waterproof dressing and a glove.
 Taste with a clean spoon each time.
+Gloves and bare-hand contact
+The FDA Food Code (§3-301.11) does not allow bare-hand contact with exposed ready-to-eat food; use utensils, tissue or single-use gloves, with limited exceptions that need regulatory approval. Gloves do not replace handwashing: wash, then put on new gloves, and change them between tasks, when torn, and after touching face, phone or waste.
+Handwashing facilities
+A dedicated sink with warm water, soap, single-use towels and a bin; never used for dishes or food.
+Reachable from every station without crossing raw food areas.
+A hand sanitizer does not replace washing; use one only if your local code permits, after washing.
+Practical application: ten-point observation
+Clean uniform and hair covered.
+No hand jewellery beyond the local allowance.
+Nails short and clean.
+Handwashing at start and after breaks.
+Cuts covered and gloved.
+Gloves changed between tasks.
+No eating or drinking in preparation areas.
+Clean spoon for every taste.
+Illness reported to the manager.
+Training record up to date.
+Common mistakes
+Wearing one pair of gloves for the whole shift.
+Wiping hands on an apron or towel instead of washing.
+Washing hands in the preparation sink.
+Working while unwell for fear of letting the team down.
+Professional recommendation: build a no-blame reporting culture: staff who report early protect guests, and the cost is a covered shift, not a recall.
 06 · Receiving and storage controls
+Learning objectives
+Receive, accept or reject deliveries against temperature and condition criteria.
+Thaw, store and date-mark food by the FDA Food Code methods.
+Arrange storage to prevent cross-contamination and allergen contact.
 At the dock
 Receive at a planned time with a probe, scale and specification.
 Check vehicle cleanliness, supplier approval, packaging, dates and labels.
@@ -133,7 +289,39 @@ Raw whole beef, veal and lamb
 Raw minced meat
 Raw poultry
 Keep unwashed produce separate and protected. Store food covered, labelled and off the floor. Apply FEFO (first expired, first out) and FIFO.
+Receiving criteria (FDA Food Code §3-202.11)
+Item
+Limit at receipt
+Refrigerated TCS food
+5°C or below
+Raw shell eggs
+Delivered in equipment keeping the air at 7°C or below
+Hot TCS food received hot
+57°C or above
+Frozen food
+Solid; no ice crystals or liquid at the bottom of the case suggesting thaw and refreeze
+Thawing (FDA Food Code §3-501.13)
+Under refrigeration at 5°C or below.
+Completely submerged under running water at 21°C or below, with enough flow to float off loose particles. Raw animal food needing cooking must not spend more than 4 hours above 5°C in total, counting thawing and preparation.
+As part of cooking, or by microwave followed at once by conventional cooking.
+Never on the counter overnight or in warm water.
+Storage and date marking
+Store food at least 15 cm (6 in) above the floor, covered and away from splash (§3-305.11).
+Ready-to-eat TCS food prepared on site and held more than 24 hours at 5°C or below may be kept for a maximum of 7 days, with the preparation day counted as Day 1 (§3-501.17). Example: prepared Monday, last day Sunday.
+Discard food with no date, or past its date (§3-501.18). Commercial products are marked from the day the container is opened.
+Keep raw animal food apart from ready-to-eat food and unwashed produce (§3-302.11). The top-to-bottom order above follows the common practice of placing foods with higher cooking temperatures lower.
+Allergens: keep allergen ingredients in sealed, labelled containers, below other food, and in a defined place.
+Common mistakes
+Accepting a delivery to be polite when the probe reads 9°C.
+Refreezing thawed raw food with no plan.
+Labelling with “tomorrow” instead of a date.
+Overloading the cold room so air cannot circulate.
+Professional recommendation: weigh and probe every chilled delivery at the dock and refuse politely and in writing; supplier performance improves when rejections are recorded.
 07 · Cross-contamination, cleaning and sanitizing
+Learning objectives
+Identify the routes of cross-contamination in a kitchen.
+Carry out the five-step clean-and-sanitize sequence and verify it.
+Plan cleaning frequencies and a closing clean-down.
 Cleaning removes visible soil and food residue. Sanitizing (disinfection) reduces microorganisms to a safe level. A dirty surface cannot be sanitized effectively.
 Remove food and scrape.
 Wash with detergent.
@@ -156,13 +344,58 @@ Hoods, cold rooms, ice machine
 Scheduled by risk and manufacturer
 Signed record
 Prevent cross-contamination by separating in space or time, using colour coding where it helps, keeping cloths controlled and never placing cooked food on a tray that held raw food.
+Routes of cross-contamination
+Hands and gloves; cloths and sponges; boards, knives and probes.
+Drips and splashes in storage; unwashed produce next to ready-to-eat food.
+Air and aerosols (spray, vomit); pests; shared fryers (allergens).
+Colour coding
+A common scheme is red for raw meat, blue for raw fish, yellow for cooked food, green for salad and fruit, brown for root vegetables, white for dairy and bakery. There is no single global standard: choose one scheme, display it and train everyone in it.
+Verification
+Visual check first: a surface that is not visibly clean is not ready to sanitize.
+Test strips for the sanitizer concentration; swabs or ATP readings are verification tools, not substitutes for cleaning.
+Keep wiping cloths in sanitizer at the labelled strength and replace them on schedule.
+Practical application: closing clean-down
+Discard or label and store all food; remove waste.
+Dismantle slicer and mincer parts.
+Scrape, wash, rinse, sanitize, air-dry (see the sequence above).
+Clean extraction filters and hob tops as scheduled.
+Clean floors and drains; leave no standing water.
+Replace cloths; empty and sanitize bins.
+Supervisor signs the closing checklist.
+Common mistakes
+Using one cloth for several surfaces.
+Spraying sanitizer on a dirty surface.
+Wiping dry with a cloth and recontaminating.
+Skipping contact time because service is starting.
+Professional recommendation: write the cleaning schedule as who, what, how, how often and how it is checked; a task without a named person is rarely done.
 08 · Pest control
+Learning objectives
+Recognise signs of rodents, insects and birds.
+Apply prevention measures and keep pest-control records.
 Integrated pest management prevents entry, removes food, water and shelter, monitors, and treats only with a licensed contractor.
 Seal gaps; use door closers and screens.
 Check deliveries and discard infested stock.
 Keep waste covered and removed; clean under equipment.
 Keep a sighting log, device map and contractor reports. Never spray pesticide around open food.
+Signs of activity
+Droppings, gnaw marks, grease smears, nests, damaged packaging.
+Live or dead insects, egg cases, a musty smell.
+Practical application: end-of-shift pest check
+Waste covered and removed; bins clean.
+Floors and drains clear of food and water.
+Doors closed and sealed; no gaps at the bottom.
+Dry goods in closed containers off the floor.
+Any sighting recorded and reported to the contractor.
+Common mistakes
+Propping the back door open for ventilation.
+Storing cardboard and clutter that give shelter.
+Using over-the-counter sprays near food.
+Professional recommendation: treat a single sighting as an early warning: record it, isolate the area and call the contractor the same day.
 09 · Temperature control: cooking, cooling, reheating and holding
+Learning objectives
+State the FDA Food Code limits for cooking, cooling, reheating, thawing and holding.
+Use, calibrate and clean a probe correctly.
+Calculate cooling and holding times from the temperature log.
 The figures below are from the US FDA Food Code 2026. This is a model code, not automatically the law in every country or locality. Confirm the adopted local code and approved HACCP plan before applying a limit.
 Food or step
 FDA reference
@@ -195,7 +428,37 @@ Probe calibration (ice-point check)
 Fill a container with crushed ice, add clean water, stir.
 Immerse the sensing part without touching the sides; wait to stabilise.
 It should read 0°C within the tolerance in your procedure (often ±1°C). Adjust or remove from use and record.
+Additional FDA Food Code provisions (2026)
+Provision
+Detail
+Cooling, food made from ambient-temperature ingredients (§3-501.14(B))
+Cool to 5°C within 4 hours
+Reheating (§3-403.11)
+74°C for 15 s; time from 5°C to the reheating temperature not over 2 hours; commercially processed, ready-to-eat food needs 57°C
+Hot holding of roasts (§3-501.16(A)(1))
+54°C or above only for roasts cooked to the code time and temperature table
+Time as a public health control (§3-501.19)
+Written procedure; start at 5°C or below, or 57°C or above; maximum 4 hours; mark the time; discard at the end
+Undercooked items on request (§3-401.11(C)–(D))
+Allowed only under the code’s conditions, including a consumer advisory
+Using the probe
+Clean and sanitize the probe between foods.
+Insert into the thickest part, away from bone, pan or grill, and wait for a stable reading.
+For thin foods use a thin probe inserted sideways.
+Record the reading and the time.
+Practical application: reading a cooling log
+A soup reaches 57°C at 14:00. It must be 21°C or less by 16:00 and 5°C or less by 20:00 (6 hours in total). A reading of 35°C at 16:00 means the first limit was missed: act under the corrective action in the HACCP plan.
+Common mistakes
+Probing the pan rather than the food.
+Using one uncalibrated probe for raw and cooked.
+Cooking to “looks done” in colour.
+Counting cooling time from the moment food leaves the stove instead of from 57°C.
+Professional recommendation: set internal targets with a safety margin, but do not present a margin as the legal limit; show both on the recipe card.
 10 · HACCP: principles and a worked plan
+Learning objectives
+Describe the five preliminary steps and seven principles of HACCP.
+Distinguish prerequisite programmes, CCPs, validation and verification.
+Complete a hazard analysis for a menu item and justify the CCPs.
 HACCP (Hazard Analysis and Critical Control Point) identifies significant hazards and controls them at defined steps. It rests on prerequisite programmes: supplier approval, hygiene, cleaning, pest control, maintenance, allergen control and training.
 Five preliminary steps
 Assemble the HACCP team.
@@ -238,7 +501,42 @@ Probe each batch
 Continue if within time; else discard
 Log review
 A CCP is a step where control is essential. Not every important task is a CCP; many are controlled by prerequisite programmes.
+Worked hazard analysis: receiving raw chicken
+Step
+Hazard
+Significant?
+Control
+Type
+Receiving
+Growth from temperature abuse
+Yes
+Probe at receipt; supplier approval
+PRP
+Storage
+Cross-contamination from drips
+Yes
+Bottom shelf, covered
+PRP
+Cooking
+Survival of Salmonella, Campylobacter
+Yes
+74°C, probed each batch
+CCP
+Validation and verification compared
+Validation: before use, evidence that the control works, for example scientific references or tests that show a cooking time achieves the intended result.
+Verification: during use, checks that the plan is being followed: probe calibration, record review, audits, mock recall.
+ISO 22000:2018 (food safety management systems) also uses the term operational prerequisite programme (OPRP) for control measures that are essential but not set as CCPs. A restaurant need not certify to ISO 22000 to apply HACCP, but the terms appear in supplier audits.
+Common mistakes
+Copying a generic plan without a flow diagram of your own kitchen.
+Setting a critical limit with no source or validation.
+Filling in the logs at the end of the day.
+Not reviewing the plan after a menu, supplier or equipment change.
+Professional recommendation: keep the plan short enough to use: a one-page flow diagram per product family, a CCP table and the logs at the station.
 11 · Documentation, traceability, recalls and inspection
+Learning objectives
+Keep accurate, signed, same-time records.
+Trace a product one step back and one step forward.
+Run a recall and a mock recall.
 Records show what actually happened. Write them at the time of the check, sign them, never backfill, and keep them for the period required by law.
 Traceability: one step back, one step forward
 Keep supplier, product, lot, delivery date and, for produced food, batch code, production date and where it was served or sent.
@@ -255,7 +553,29 @@ Hand sinks stocked and unobstructed.
 Raw and ready-to-eat separated; chemicals apart.
 Findings have an owner, date and close-out.
 In Egypt the competent authority is the National Food Safety Authority (established by Law No. 1 of 2017); in Dubai, Dubai Municipality. Check their current requirements.
+Core records
+Record
+Purpose
+Receiving and temperature logs
+Prove control at each step
+Cooling and reheating logs
+Show CCP monitoring
+Cleaning and pest records
+Prove prerequisite programmes
+Training and illness records
+Show people controls
+Complaints and corrective actions
+Show learning and close-out
+Practical application: a mock recall
+Choose one supplier lot. Within a time you set in advance, list every dish and portion made from it, where it went, and how much remains. Record the time taken and fix the gaps. A traceability system that was never tested cannot be relied on.
+Common mistakes
+Pre-signing or backfilling logs.
+Discarding lot numbers and delivery notes.
+Closing a finding without checking the fix.
+Professional recommendation: review a sample of logs weekly yourself; a log nobody reads becomes decoration.
 12 · Common failures and corrective actions
+Learning objectives
+Decide on immediate action and root-cause fix for common failures.
 Situation
 Immediate action
 Root-cause fix
@@ -274,6 +594,28 @@ Extra utensils, retraining
 Staff member vomits at work
 Send home; discard exposed food; clean with a virucidal procedure
 Illness reporting culture; spill kit
+More scenarios
+Situation
+Immediate action
+Root-cause fix
+Chilled delivery reads 8°C
+Above the 5°C receiving limit: reject and record
+Review supplier transport; specify limits in the order
+Hot-held sauce reads 50°C
+Check the time record. If within the limit in your plan (for example the 2-hour window of §3-403.11), reheat to 74°C once; otherwise discard
+Servicing the bain-marie; load smaller batches
+Probe reads 3°C in an ice-point test
+Remove it from use; recheck food measured since the last good check
+Replace or recalibrate; schedule checks
+Allergen-free order cooked in shared fryer oil
+Do not serve; remake with clean oil and equipment
+Dedicated fryer or procedure; matrix update
+Sanitizer strip reads too low
+Remake the solution and retest before use; re-sanitize
+Check dilution method and dosing
+Droppings found in dry store
+Isolate the area and stock; call the pest contractor; discard exposed food
+Seal entry points; review storage and waste
 Editable forms
 Entries stay in this browser tab only and are not saved. Print or download before leaving.
 Temperature log
@@ -328,45 +670,101 @@ Print
 Download CSV
 Knowledge assessment
 1. Which organism grows at refrigeration temperatures?
-Listeria monocytogenes
 Norovirus
 Anisakis
+Listeria monocytogenes
+Salmonella
 Answer: Listeria monocytogenes. Limit chilled shelf life and clean drains and slicers.
 2. FDA cooking reference for poultry?
+74°C
 63°C
 68°C
-74°C
+72°C
 Answer: 74°C. Verify your local limit.
 3. Where does raw poultry go in the cold room?
 Top shelf
-Bottom shelf
 Beside salads
+On the middle shelf
+Bottom shelf
 Answer: Bottom shelf. Drips must not reach other food.
 4. Correct order?
 Sanitize, then wash
 Scrape, wash, rinse, sanitize, air-dry
 Wipe with a dry cloth only
+Rinse only, then sanitize
 Answer: Scrape, wash, rinse, sanitize, air-dry. Soil blocks sanitizer.
 5. A guest has a sesame allergy and the dish has sesame oil dressing. You should:
 Wipe the dressing off
 Prepare a new safe plate separately, or decline honestly
 Use less dressing
+Remove the sesame seeds only
 Answer: Prepare a new safe plate separately, or decline honestly. Traces can trigger a reaction.
 6. Which is a HACCP principle?
-Establish critical limits
 Choose menu prices
 Schedule staff
+Choose menu items
+Establish critical limits
 Answer: Establish critical limits. It is principle 3.
 7. Hands should be washed for at least (FDA):
-5 seconds
 20 seconds
+5 seconds
 2 minutes
+10 seconds
 Answer: 20 seconds. With 10–15 seconds of vigorous rubbing.
 8. Chilled chicken arrives at 11°C. You should:
 Accept and chill quickly
-Reject and record
 Cook it immediately without record
+Reject and record
+Accept it if it smells fresh
 Answer: Reject and record. It exceeds the receiving limit.
+9. Which food may be hot-held at 54°C under the FDA Food Code?
+Cooked rice
+Chicken soup
+Hollandaise
+Roasts cooked to the code’s time and temperature table
+Answer: Roasts cooked to the code’s time and temperature table. §3-501.16(A)(1) allows 54°C only for such roasts.
+10. A stew reaches 57°C at 10:00. By what time must it be at 21°C or below?
+11:00
+12:00
+14:00
+16:00
+Answer: 12:00. Two hours from 57°C; 5°C within 6 hours in total.
+11. Ready-to-eat food is prepared on Monday (Day 1) and held at 5°C. The last permitted day is:
+Wednesday
+Friday
+Sunday
+The following Monday
+Answer: Sunday. Seven days with the preparation day counted as Day 1.
+12. Which thawing method is acceptable?
+In a refrigerator at 5°C or below
+On the counter overnight
+In warm water
+Beside the stove
+Answer: In a refrigerator at 5°C or below. Other methods have strict water-temperature and time rules.
+13. Why can reheating not fix tuna that caused scombroid poisoning?
+Histamine is not destroyed by cooking
+Cooking makes it worse
+It is a virus
+It only forms in cooked fish
+Answer: Histamine is not destroyed by cooking. Control the cold chain, since histamine forms before cooking.
+14. Which practice is correct with gloves?
+Wear one pair all shift
+Wash gloved hands instead of changing
+Wash hands, then put on new gloves; change them between tasks
+Gloves replace handwashing
+Answer: Wash hands, then put on new gloves; change them between tasks. Gloves are an addition to, not a replacement for, handwashing.
+15. A monthly probe calibration check is an example of:
+A critical limit
+Verification
+A corrective action
+A hazard
+Answer: Verification. Verification confirms the system works as planned.
+16. Which is a cross-contact allergen risk?
+Washing hands for 20 seconds
+Using a probe at receipt
+Date-marking a container
+Cooking a sesame-free order in oil used for sesame falafel
+Answer: Cooking a sesame-free order in oil used for sesame falafel. Shared oil carries allergen protein between foods.
 Check answers
 Reset
 Practical assessment checklist
@@ -388,6 +786,9 @@ FAO/WHO Codex Alimentarius. General Principles of Food Hygiene, CXC 1-1969. http
 World Health Organization. Five Keys to Safer Food Manual. https://www.who.int/publications/i/item/9789241594639
 Egypt. Law No. 1 of 2017 establishing the National Food Safety Authority (UNEP LEAP record). https://leap.unep.org/en/countries/eg/national-legislation/law-no1-2017-establishing-national-food-safety-authority-nfsa
 Dubai Municipality. Food Code (2013 edition). https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+U.S. Food and Drug Administration. Food Code 2026 (full text, published 30 September 2026): §§2-301.12, 3-202.11, 3-301.11, 3-302.11, 3-305.11, 3-401.11, 3-401.12, 3-403.11, 3-501.13 to 3-501.19. https://www.fda.gov/media/194741/download?attachment
+International Organization for Standardization. ISO 22000:2018 Food safety management systems: Requirements for any organization in the food chain. https://www.iso.org/standard/65464.html
+FAO/WHO Codex Alimentarius. Standard for Foods for Special Dietary Use for Persons Intolerant to Gluten, CXS 118-1979 (gluten-free limit 20 mg/kg).
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -699,27 +1100,67 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
 value: q5 = 0
 value: q5 = 1
 value: q5 = 2
+value: q5 = 3
 value: q6 = 0
 value: q6 = 1
 value: q6 = 2
+value: q6 = 3
 value: q7 = 0
 value: q7 = 1
 value: q7 = 2
+value: q7 = 3
 value: q8 = 0
 value: q8 = 1
 value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
+value: q13 = 0
+value: q13 = 1
+value: q13 = 2
+value: q13 = 3
+value: q14 = 0
+value: q14 = 1
+value: q14 = 2
+value: q14 = 3
+value: q15 = 0
+value: q15 = 1
+value: q15 = 2
+value: q15 = 3
+value: q16 = 0
+value: q16 = 1
+value: q16 = 2
+value: q16 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -763,6 +1204,8 @@ https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 https://www.who.int/publications/i/item/9789241594639
 https://leap.unep.org/en/countries/eg/national-legislation/law-no1-2017-establishing-national-food-safety-authority-nfsa
 https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+https://www.fda.gov/media/194741/download?attachment
+https://www.iso.org/standard/65464.html
 #main
 --- anchors
 langBtn
