@@ -144,7 +144,10 @@ ch('troubleshooting', 'Common failures and corrective actions', 'الأخطاء 
   [('Staff member vomits at work','عامل يتقيأ أثناء العمل'),('Send home; discard exposed food; clean with a virucidal procedure','أعده للمنزل وأتلف المكشوف ونظف بإجراء مضاد للفيروسات'),('Illness reporting culture; spill kit','ثقافة الإبلاغ وحقيبة الانسكاب')],
  ]))
 
-QUIZ = [
+import content_safety_ext as X
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+
+_OLD_QUIZ = [
  (('Which organism grows at refrigeration temperatures?','أي كائن ينمو في حرارة الثلاجة؟'), [('Listeria monocytogenes','Listeria monocytogenes'),('Norovirus','نوروفيروس'),('Anisakis','Anisakis')], 0, ('Limit chilled shelf life and clean drains and slicers.','قلّل صلاحية المبردات ونظف المصارف وآلات التقطيع.')),
  (('FDA cooking reference for poultry?','مرجع FDA لطهي الدواجن؟'), [('63°C','63°م'),('68°C','68°م'),('74°C','74°م')], 2, ('Verify your local limit.','تحقق من حدك المحلي.')),
  (('Where does raw poultry go in the cold room?','أين توضع الدواجن النيئة في غرفة التبريد؟'), [('Top shelf','الرف العلوي'),('Bottom shelf','الرف السفلي'),('Beside salads','بجوار السلطات')], 1, ('Drips must not reach other food.','حتى لا تتساقط السوائل على غيرها.')),
@@ -154,6 +157,31 @@ QUIZ = [
  (('Hands should be washed for at least (FDA):','مدة غسل اليدين على الأقل (FDA):'), [('5 seconds','5 ثوانٍ'),('20 seconds','20 ثانية'),('2 minutes','دقيقتان')], 1, ('With 10–15 seconds of vigorous rubbing.','منها 10–15 ثانية فرك قوي.')),
  (('Chilled chicken arrives at 11°C. You should:','وصل دجاج مبرد بحرارة 11°م. ماذا تفعل؟'), [('Accept and chill quickly','تستلمه وتبرده سريعًا'),('Reject and record','ترفضه وتسجل'),('Cook it immediately without record','تطهوه فورًا دون تسجيل')], 1, ('It exceeds the receiving limit.','تجاوز حد الاستلام.')),
 ]
+
+# Assessment: 16 questions, 4 options, correct-answer position set by a fixed balanced pattern
+# (positions 0-3 each used four times) so the answer cannot be guessed from its place.
+_DISTRACTOR = [
+ ('Salmonella', 'Salmonella'), ('72°C','72°م'), ('On the middle shelf','الرف الأوسط'), ('Rinse only, then sanitize','شطف فقط ثم تطهير'),
+ ('Remove the sesame seeds only','إزالة بذور السمسم فقط'), ('Choose menu items','اختيار أصناف القائمة'), ('10 seconds','10 ثوانٍ'), ('Accept it if it smells fresh','تقبله إن كانت رائحته طازجة')]
+_PATTERN = [2, 0, 3, 1, 1, 3, 0, 2, 3, 1, 2, 0, 0, 2, 1, 3]
+
+def _build_quiz():
+    base = []
+    for (q, opts, ans, why), d in zip(_OLD_QUIZ, _DISTRACTOR):
+        correct = opts[ans]
+        others = [o for i, o in enumerate(opts) if i != ans] + [d]
+        base.append((q, correct, others, why))
+    for q, correct, others, why in X.EXTRA_QUIZ:
+        base.append((q, correct, others, why))
+    out = []
+    for n, (q, correct, others, why) in enumerate(base):
+        pos = _PATTERN[n]
+        opts = others[:pos] + [correct] + others[pos:]
+        out.append((q, opts, pos, why))
+    return out
+
+QUIZ = _build_quiz()
+assert len(QUIZ) == 16 and all(len(o) == 4 for _, o, _, _ in QUIZ)
 
 CHECKLIST = [('Washes hands correctly at the required moments','يغسل اليدين بشكل صحيح في المواقف المطلوبة'),('Calibrates and sanitizes a probe','يعاير المسبار ويطهره'),('Receives and rejects a delivery correctly','يستلم ويرفض التوريد بشكل صحيح'),('Arranges a cold room by risk','يرتب غرفة التبريد حسب المخاطر'),('Completes a two-stage cooling log','يستكمل سجل التبريد على مرحلتين'),('Handles an allergen order end to end','ينفذ طلب حساسية من البداية للنهاية'),('States the CCPs, limits and corrective actions of the station','يذكر نقاط التحكم والحدود والإجراءات التصحيحية لمحطته')]
 
@@ -176,3 +204,4 @@ REFS = [
  ('Egypt. Law No. 1 of 2017 establishing the National Food Safety Authority (UNEP LEAP record).','https://leap.unep.org/en/countries/eg/national-legislation/law-no1-2017-establishing-national-food-safety-authority-nfsa'),
  ('Dubai Municipality. <i>Food Code</i> (2013 edition).','https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf'),
 ]
+REFS += X.EXTRA_REFS

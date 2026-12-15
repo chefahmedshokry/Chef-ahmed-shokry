@@ -35,18 +35,18 @@ stocks-broths-consommes.html#stk-005 | STK-005 · Vegetable Stock | STK-005 · �
 stocks-broths-consommes.html#stk-006 | STK-006 · Shellfish Stock | STK-006 · مرق القشريات | d4308f794f8b85c4 | 8101b6f9f8fcd295
 stocks-broths-consommes.html#stk-007 | STK-007 · Chicken Broth (to serve) | STK-007 · مرقة دجاج للتقديم | 90c9f470bed7b49a | 899c38259fd8729a
 stocks-broths-consommes.html#stk-008 | STK-008 · Classic Beef Consommé | STK-008 · كونسوميه بقري كلاسيكي | 50e1f50ca8411302 | d5c39f4290e0585b
-food-safety-haccp.html#hazards | Food safety foundations and hazard types | أسس سلامة الغذاء وأنواع المخاطر | f1b6624d654226d3 | 06331c393ac87c2d
-food-safety-haccp.html#microbiology | Food microbiology and foodborne illness | ميكروبيولوجيا الغذاء والأمراض المنقولة بالغذاء | 5a2da488e77451d5 | 92ca2ffc536f60da
-food-safety-haccp.html#chemical-physical | Chemical and physical hazards | المخاطر الكيميائية والفيزيائية | 4ad120d50c1415cb | 813d61d3948d1b3c
-food-safety-haccp.html#allergens | Allergen management | إدارة مسببات الحساسية | 5d2893e5c6411126 | 50e0d86f58bebf91
-food-safety-haccp.html#hygiene | Personal hygiene, handwashing and illness reporting | النظافة الشخصية وغسل اليدين والإبلاغ عن المرض | f5a60827618f5adc | 049b761045107298
-food-safety-haccp.html#receiving-storage | Receiving and storage controls | ضوابط الاستلام والتخزين | b92990984629ad09 | 7e06a1dc6d93c555
-food-safety-haccp.html#cross-cleaning | Cross-contamination, cleaning and sanitizing | التلوث المتبادل والتنظيف والتطهير | 492f95d89ee5d496 | 6a1c73d96aeafa4a
-food-safety-haccp.html#pests | Pest control | مكافحة الآفات | 23d0f7f16c10fa9b | bdb7025159d301ed
-food-safety-haccp.html#temperatures | Temperature control: cooking, cooling, reheating and holding | ضبط الحرارة: الطهي والتبريد وإعادة التسخين والحفظ | 0b00b909007d7e62 | 1a6eceb9bf8d948e
-food-safety-haccp.html#haccp | HACCP: principles and a worked plan | الهاسب: المبادئ وخطة تطبيقية | 97c3d8e7d9ce3a92 | 8cee898159e0a84c
-food-safety-haccp.html#records-recall | Documentation, traceability, recalls and inspection | التوثيق والتتبع وسحب المنتجات والتفتيش | f93e31d6eb18797d | 8efba8ecf2f285e7
-food-safety-haccp.html#troubleshooting | Common failures and corrective actions | الأخطاء الشائعة والإجراءات التصحيحية | f67951785952bea8 | e4d92a90eb80c73f
+food-safety-haccp.html#hazards | Food safety foundations and hazard types | أسس سلامة الغذاء وأنواع المخاطر | 2f12b26cc1b91b64 | 0094979a4c80c891
+food-safety-haccp.html#microbiology | Food microbiology and foodborne illness | ميكروبيولوجيا الغذاء والأمراض المنقولة بالغذاء | 98c41fd479f3d7a4 | 423c849715adf182
+food-safety-haccp.html#chemical-physical | Chemical and physical hazards | المخاطر الكيميائية والفيزيائية | 68e2592f41794646 | 639661ee6b786dd1
+food-safety-haccp.html#allergens | Allergen management | إدارة مسببات الحساسية | bdaf58f4df7ea0bb | 9a267f891dfdcf2a
+food-safety-haccp.html#hygiene | Personal hygiene, handwashing and illness reporting | النظافة الشخصية وغسل اليدين والإبلاغ عن المرض | 8bd22d5abb65ca3a | 122cce27219d223b
+food-safety-haccp.html#receiving-storage | Receiving and storage controls | ضوابط الاستلام والتخزين | 64d54d3149811e6a | 09a80c2d35d32638
+food-safety-haccp.html#cross-cleaning | Cross-contamination, cleaning and sanitizing | التلوث المتبادل والتنظيف والتطهير | 3fc9c5e27ddc9da6 | f327a177d8a6b975
+food-safety-haccp.html#pests | Pest control | مكافحة الآفات | f430faf2969e80aa | c1ed9f9ad1308dfe
+food-safety-haccp.html#temperatures | Temperature control: cooking, cooling, reheating and holding | ضبط الحرارة: الطهي والتبريد وإعادة التسخين والحفظ | 21124dffe02d88f4 | 8285682fc5213389
+food-safety-haccp.html#haccp | HACCP: principles and a worked plan | الهاسب: المبادئ وخطة تطبيقية | 6b22b978d693e8e8 | 8e0b7c8ba24c4871
+food-safety-haccp.html#records-recall | Documentation, traceability, recalls and inspection | التوثيق والتتبع وسحب المنتجات والتفتيش | 598bf878053244a1 | 20c53a2fc949db3c
+food-safety-haccp.html#troubleshooting | Common failures and corrective actions | الأخطاء الشائعة والإجراءات التصحيحية | 5029c018c768f290 | aac7e3dd44c8fcd2
 menu-engineering-costing.html#standard-recipes | Standardized recipes and recipe yield | الوصفات القياسية وعائد الوصفة | b6133de4b000e398 | 6235b40b9b963b91
 menu-engineering-costing.html#yield | Yield percentage, as-purchased and edible portion cost | نسبة العائد وتكلفة المشترى والجزء الصالح | 05bc2f07e2c2d7bf | 58c6e85e722e8594
 menu-engineering-costing.html#pricing | Food cost percentage, selling price and contribution margin | نسبة تكلفة الطعام وسعر البيع وهامش المساهمة | b69b0a14abbafce2 | 007fc15df3c11743

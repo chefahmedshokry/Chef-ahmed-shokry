@@ -18,3 +18,22 @@ test('The Professional Chef is cited as one edition', () => {
     for (const m of h.matchAll(/<i>The Professional Chef<\/i>([^<]*)/g)) assert.ok(m[1].includes('10th ed.'), f + ': ' + m[1]);
   }
 });
+
+test('Food Safety: objectives in every chapter, balanced 4-option quiz, verified FDA edition', () => {
+  const h = read('food-safety-haccp.html');
+  const chapters = [...h.matchAll(/<section class="chapter" id="([^"]+)">([\s\S]*?)<\/section>/g)].filter(m => !['assessment', 'references'].includes(m[1]));
+  assert.ok(chapters.length >= 12);
+  for (const [, id, body] of chapters) {
+    assert.ok(body.includes('Learning objectives') && body.includes('أهداف التعلم'), id + ' lacks bilingual learning objectives');
+  }
+  const sets = [...h.matchAll(/<fieldset data-answer="(\d)">([\s\S]*?)<\/fieldset>/g)];
+  assert.ok(sets.length >= 16);
+  const count = [0, 0, 0, 0];
+  for (const s of sets) {
+    assert.strictEqual((s[2].match(/type="radio"/g) || []).length, 4);
+    count[+s[1]]++;
+  }
+  assert.ok(Math.max(...count) - Math.min(...count) <= 2, 'answer positions unbalanced: ' + count);
+  assert.ok(h.includes('Food Code 2026'));
+  assert.ok(!/50–60°C/.test(read('sauces-emulsions.html')));
+});
