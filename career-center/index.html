@@ -7,14 +7,24 @@
 <meta name="referrer" content="no-referrer">
 <title>Chef CV Builder — منشئ السيرة الذاتية للطهاة | Chef Ahmed Shokry</title>
 <link rel="icon" href="../assets/favicon.svg">
-<link rel="stylesheet" href="cv.css">
+<link rel="stylesheet" href="cv.css"><link rel="stylesheet" href="nav.css">
 </head>
 <body>
 <a class="skip" href="#form" data-t="skip">Skip to the form</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="../index.html">CHEF AHMED SHOKRY<small data-t="appName">Chef Career Center</small></a>
-    <nav><a href="professional-profile.html">Professional Profile / الملف المهني</a><a href="portfolio.html">Portfolio Builder / معرض الأعمال</a><a href="job-opportunities.html">Job Opportunities / فرص العمل</a><a href="job-tracker.html">Job Tracker / متابعة طلبات التوظيف</a><a href="interview-prep.html">Interview Preparation / الاستعداد للمقابلات</a><a href="cover-letter.html">Cover Letter Builder / منشئ خطاب التقديم</a><a href="../index.html" data-t="back">Back to the library</a><button type="button" id="uiLang" data-t="uiLang">العربية</button></nav>
+    <nav aria-label="Career Center">
+<a href="index.html" aria-current="page"><span lang="en">CV Builder</span><span lang="ar">منشئ السيرة</span></a>
+<a href="professional-profile.html"><span lang="en">Professional Profile</span><span lang="ar">الملف المهني</span></a>
+<a href="portfolio.html"><span lang="en">Portfolio</span><span lang="ar">معرض الأعمال</span></a>
+<a href="cover-letter.html"><span lang="en">Cover Letter</span><span lang="ar">خطاب التقديم</span></a>
+<a href="interview-prep.html"><span lang="en">Interview Preparation</span><span lang="ar">الاستعداد للمقابلات</span></a>
+<a href="job-tracker.html"><span lang="en">Job Tracker</span><span lang="ar">متابعة الطلبات</span></a>
+<a href="job-opportunities.html"><span lang="en">Job Opportunities</span><span lang="ar">فرص العمل</span></a>
+<a href="../index.html"><span lang="en">Main Library</span><span lang="ar">المكتبة الرئيسية</span></a>
+<button type="button" id="uiLang" data-t="uiLang">العربية</button>
+</nav>
   </div>
 </header>
 <main class="wrap">
@@ -33,7 +43,7 @@
       <button type="button" id="import" data-t="import"></button>
       <input type="file" id="file" accept=".json,application/json" hidden>
       <button type="button" id="erase" data-t="erase"></button>
-      <button type="button" id="importProfile">Import from Professional Profile / استيراد من الملف المهني</button>
+      <button type="button" id="importProfile" data-t="importProfile">Import from Professional Profile</button>
     </div>
     <p id="status" role="status" aria-live="polite"></p>
   </section>
@@ -71,6 +81,7 @@
     </div>
   </div>
 </main>
+<script src="js/lang.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/positions.js"></script>
 <script src="js/model.js"></script>
