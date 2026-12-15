@@ -11,7 +11,7 @@ sauces-emulsions.html#chapter-2 | 02 · The five French mother sauces | 02 · ا
 sauces-emulsions.html#chapter-3 | 03 · Stocks, jus, fond and reduction | 03 · المرق والـJus والاختزال | 1f4cdd7f864d51f0 | 284581f924f1df5e
 sauces-emulsions.html#chapter-4 | 04 · Thickening systems & texture engineering | 04 · أنظمة التكثيف وهندسة القوام | c56f857494f84fdc | a425b99afe46a8e5
 sauces-emulsions.html#chapter-5 | 05 · Emulsion science & stability | 05 · علم الاستحلاب والثبات | e7f2abb922d00a99 | a57169d3edf52e18
-sauces-emulsions.html#chapter-6 | 06 · Classic emulsified sauces | 06 · الصلصات المستحلبة الكلاسيكية | 504a884d958c6cb6 | 5ee086f258ae9696
+sauces-emulsions.html#chapter-6 | 06 · Classic emulsified sauces | 06 · الصلصات المستحلبة الكلاسيكية | eb9d3a703bc5f8ad | c45cec17a650dd16
 sauces-emulsions.html#chapter-7 | 07 · Modern sauces, gels, foams & plant-based systems | 07 · الصلصات الحديثة والجل والفقاعات والأنظمة النباتية | efea4c61c8664764 | d844f2f8c6a0605e
 sauces-emulsions.html#chapter-8 | 08 · Global sauce traditions & flavour systems | 08 · مدارس الصلصات العالمية | 5f0a040c0bb0bbf0 | e22b1d53056cead3
 sauces-emulsions.html#chapter-9 | 09 · Recipe formulation, scaling & yield control | 09 · بناء الوصفة والتوسيع والعائد والتكلفة | 528aef8542250879 | e4ad8b0f04885142
@@ -82,7 +82,7 @@ cooking-fundamentals-advanced.html#fnd-002 | FND-002 · Poached Chicken Breast (
 cooking-fundamentals-advanced.html#fnd-003 | FND-003 · Braised Beef (combination method) | FND-003 · لحم بقري مسبك (طريقة مركبة) | be5a005571a4cd3a | 821ae79da39ca9b4
 sauces-advanced.html#mothers | Mother sauces and their derivatives | الصلصات الأم ومشتقاتها | 200ca72d33e17cd2 | 8351d8f0f342199d
 sauces-advanced.html#thickeners | Roux, slurry, liaison and other thickeners | الرو والمحلول النشوي واللييزون والمكثفات | ce0ba80297619738 | 6f898017d87a16c0
-sauces-advanced.html#emulsions | Emulsified sauces: hollandaise, béarnaise, mayonnaise and beurre blanc | الصلصات المستحلبة: الهولنديز والبيارنيز والمايونيز وبير بلان | c94df399ae294baf | 0175f7565e398f4b
+sauces-advanced.html#emulsions | Emulsified sauces: hollandaise, béarnaise, mayonnaise and beurre blanc | الصلصات المستحلبة: الهولنديز والبيارنيز والمايونيز وبير بلان | 66a333219de042ec | 396748870c76b41c
 sauces-advanced.html#gastrique-jus-gravy | Gastrique, jus and gravies | الجاستريك والجوس والجريفي | 11f3ce75eab898d9 | 980da04b0456d154
 sauces-advanced.html#modern | Modern sauces, foams and gels | الصلصات الحديثة والرغاوي والهلام | 015263dc23a6ccca | e6d89a1d691d219a
 sauces-advanced.html#production | Troubleshooting, production and holding | المشكلات والإنتاج والحفظ | 4a58b1f0c3a297b6 | 5a10566c58d758d9
@@ -90,10 +90,10 @@ sauces-advanced.html#sau-001 | SAU-001 · Béchamel | SAU-001 · بشاميل | 
 sauces-advanced.html#sau-002 | SAU-002 · Chicken Velouté | SAU-002 · فيلوتيه الدجاج | 88ef32f316abef7d | f9274a32391769d1
 sauces-advanced.html#sau-003 | SAU-003 · Espagnole | SAU-003 · إسبانيول | c234b27598c7d856 | 7bd5f2f7c066f0a6
 sauces-advanced.html#sau-004 | SAU-004 · Classic Tomato Sauce | SAU-004 · صلصة الطماطم الأساسية | c1d3085767f3cd41 | b4ecd1db6d460471
-sauces-advanced.html#sau-005 | SAU-005 · Hollandaise | SAU-005 · هولنديز | 3279538909ecc25f | 88da365965a1246e
+sauces-advanced.html#sau-005 | SAU-005 · Hollandaise | SAU-005 · هولنديز | b9446a0ece168105 | e8fa74e73d3d1b4c
 sauces-advanced.html#sau-006 | SAU-006 · Béarnaise | SAU-006 · بيارنيز | 831380fdf0764e42 | edf6f65d91bb0534
 sauces-advanced.html#sau-007 | SAU-007 · Mayonnaise | SAU-007 · مايونيز | 667b12ee327b09e1 | 65f0dc137d71dc45
-sauces-advanced.html#sau-008 | SAU-008 · Beurre Blanc (alcohol-free) | SAU-008 · بير بلان دون كحول | 9706536927adbbde | ece6519f780c7869
+sauces-advanced.html#sau-008 | SAU-008 · Beurre Blanc (alcohol-free) | SAU-008 · بير بلان دون كحول | 962401983679b744 | 646bbd20dbf3f56c
 sauces-advanced.html#sau-009 | SAU-009 · Gastrique | SAU-009 · جاستريك | b72bb25c774fd032 | fd197ba2136c8f82
 sauces-advanced.html#sau-010 | SAU-010 · Jus Lié | SAU-010 · جوس ليه | 3060d6a36858b76d | c3b8f59018dbf872
 sauces-advanced.html#sau-011 | SAU-011 · Pan Gravy | SAU-011 · جريفي | 5aa56e9dc45850f9 | c29286050e579083

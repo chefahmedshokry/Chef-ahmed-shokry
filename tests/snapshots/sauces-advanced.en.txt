@@ -87,9 +87,9 @@ Cool, stable
 Start a new yolk; add the broken sauce gradually
 Beurre blanc
 Butter milk solids
-Keep about 50–60°C, do not boil
+Serve at gentle warmth, never boil. To hold: 57°C or above, or follow a written time control
 Whisk into a little warm cream or reduction
-Warm egg-butter sauces sit near the danger zone. Use pasteurised yolk, make small batches, hold no longer than your HACCP plan allows (2 hours is a common kitchen limit) and discard leftovers.
+Warm egg-butter sauces sit near the danger zone. Use pasteurised yolk, make small batches, hold at 57°C or above (FDA Food Code 2026 §3-501.16(A)(1)) or under a written time control of no more than 4 hours (§3-501.19), as your HACCP plan and local rules allow, and discard leftovers.
 04 · Gastrique, jus and gravies
 Gastrique: sugar (dry or caramel) with vinegar, reduced to a syrup; balances rich meat and fruit sauces. Add vinegar to hot caramel carefully: it spits.
 Jus: a light, clear liquid from roasting juices and stock; jus lié is lightly thickened.
@@ -447,7 +447,7 @@ Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited
 Mise en place
 Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
 Temperatures
-Keep warm; follow time control.
+Hold at 57°C or above, or follow a written time control (max 4 h); log the time.
 Critical control points
 Pasteurised yolk; time limit per HACCP plan; discard leftovers.
 Texture
@@ -650,13 +650,13 @@ Method
 Reduce shallot, vinegar and liquid to about 2 spoons.
 Whisk in butter gradually over low heat.
 Season; pass if wanted.
-Hold warm; never boil.
+Serve at once, or hold at 57°C or above (or under a written time control); never boil.
 Equipment
 Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
 Mise en place
 Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.
 Temperatures
-About 50–60°C; strict time limit.
+Hold at 57°C or above, or follow a written 4-hour time control. Do not hold at lower warm temperatures.
 Critical control points
 Short holding time; discard leftovers.
 Texture
