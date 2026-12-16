@@ -66,7 +66,7 @@ ch('doneness', 'Doneness, carryover and resting', 'درجات النضج وال�
  P('<b>Carryover:</b> the core keeps rising after removal, about 2–3°C for a steak and 5°C or more for a large roast, depending on size and oven heat. <b>Rest</b> small cuts about 5 minutes and roasts 15–30 minutes, then carve.', '<b>الحرارة المتبقية:</b> ترتفع حرارة القلب بعد الإخراج بنحو 2–3°م للشريحة و5°م أو أكثر للقطع الكبيرة حسب الحجم وحرارة الفرن. <b>أرِح</b> القطع الصغيرة نحو 5 دقائق والكبيرة 15–30 دقيقة ثم شرّح.'))
 
 ch('safety-yield', 'Safety, storage, yield and costing', 'السلامة والتخزين والعائد والتكلفة',
- UL(('Receive chilled meat at 5°C or below; reject slime, off odour or damaged packs.','استلم المبرد عند 5°م أو أقل وارفض اللزج أو كريه الرائحة أو تالف العبوة.'),('Store raw meat below ready-to-eat food; poultry lowest.','خزن النيئ أسفل الجاهز والدواجن في الأسفل.'),('Thaw in the refrigerator, never on the bench.','ذوّب في الثلاجة لا على الطاولة.'),('Chef guidance for fresh raw meat: minced and poultry 1–2 days, whole red-meat cuts 3 days at ≤5°C, unless a validated date says otherwise.','إرشاد مهني للنيئ الطازج: المفروم والدواجن يوم إلى يومين، وقطع اللحم الأحمر 3 أيام عند 5°م أو أقل ما لم تحدد صلاحية متحقق منها غير ذلك.'),('Cool cooked meat: cut large joints, FDA 57→21°C in 2 h, 5°C within 6 h.','برّد المطهو بتقسيم القطع الكبيرة: FDA من 57 إلى 21°م خلال ساعتين و5°م خلال 6 ساعات.')),
+ UL(('Receive chilled meat at 5°C or below; reject slime, off odour or damaged packs.','استلم المبرد عند 5°م أو أقل وارفض اللزج أو كريه الرائحة أو تالف العبوة.'),('Store raw meat below ready-to-eat food; poultry lowest.','خزن النيئ أسفل الجاهز والدواجن في الأسفل.'),('Thaw in the refrigerator, never on the bench.','ذوّب في الثلاجة لا على الطاولة.'),('Fresh raw meat in the refrigerator (USDA consumer guidance): minced and poultry 1–2 days, steaks and roasts 3–5 days. In a professional kitchen follow your date-marking plan and never exceed a validated date (see the table below).','النيئ الطازج في الثلاجة (إرشاد USDA للمستهلك): المفروم والدواجن يوم إلى يومين والشرائح والقطع 3–5 أيام. وفي المطبخ المهني اتبع خطة تعليم التواريخ ولا تتجاوز تاريخًا متحققًا منه (انظر الجدول أدناه).'),('Cool cooked meat: cut large joints, FDA 57→21°C in 2 h, 5°C within 6 h.','برّد المطهو بتقسيم القطع الكبيرة: FDA من 57 إلى 21°م خلال ساعتين و5°م خلال 6 ساعات.')),
  P('<b>Cooking yield % = cooked weight ÷ raw trimmed weight × 100.</b> Braises often lose 30–45% and roasts 15–30%; test your own. Portion cost = raw trimmed cost per kg ÷ cooking yield × cooked portion (kg). Example: 400 per kg ÷ 0.65 × 0.180 = 110.77.', '<b>عائد الطهي % = الوزن المطهو ÷ الوزن النيئ المشذب × 100.</b> يفقد الطهي البطيء غالبًا 30–45% والتحمير 15–30%، فاختبر معداتك. تكلفة الحصة = تكلفة كجم النيئ المشذب ÷ عائد الطهي × وزن الحصة المطهوة (كجم). مثال: 400 ÷ 0.65 × 0.180 = 110.77.'))
 
 ch('troubleshooting', 'Quality standards and troubleshooting', 'معايير الجودة ومعالجة العيوب',
@@ -79,7 +79,7 @@ ch('troubleshooting', 'Quality standards and troubleshooting', 'معايير ا�
   [('Burnt marinade','تتبيلة محترقة'),('Sugar on high heat','سكر على حرارة عالية'),('Wipe off; glaze late','امسحها وادهن متأخرًا')]]))
 
 CCP_P = ('CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.','نقطة حرجة: قس أسمك جزء وسجل، وبرّد وأعد التسخين (74°م) ضمن حدود الهاسب.')
-MSTORE = ('Cool rapidly; up to 3 days at ≤5°C (kitchen recommendation).','برّد سريعًا؛ حتى 3 أيام عند 5°م أو أقل (توصية مطبخية).')
+MSTORE = ('Cool rapidly and date-mark: USDA consumer guidance 3–4 days; FDA Food Code allows up to 7 days at ≤5°C for ready-to-eat TCS food (Day 1 = preparation); follow your HACCP plan.','برّد سريعًا وعلّم التاريخ: إرشاد USDA للمستهلك 3–4 أيام؛ ويسمح قانون FDA حتى 7 أيام عند 5°م أو أقل للغذاء الجاهز TCS (اليوم الأول = التحضير)؛ واتبع خطة الهاسب.')
 RECIPES = [
  R('MPG-001','Brined Roast Chicken','دجاج محمر منقوع ملحيًا',('Roast','تحمير'),2400,300,30,75,
   [I('Whole chickens (2 × 1.4 kg)','دجاج كامل (2 × 1.4 كجم)',2800),I('Water for brine','ماء للمحلول',3000,'ml'),I('Salt for brine','ملح للمحلول',150),I('Butter, softened','زبدة طرية',100),I('Garlic','ثوم',20),I('Fresh thyme','زعتر',8),I('Lemon','ليمون',150)],
@@ -102,12 +102,33 @@ RECIPES = [
   [('Score skin without cutting meat; salt.','شرّط الجلد دون قطع اللحم وملّح.'),('Start skin-side down in a cold pan; render over medium-low until crisp, 12–15 minutes.','ابدأ والجلد لأسفل في مقلاة باردة وذوّب الدهن على نار هادئة 12–15 دقيقة.'),('Turn, finish in the oven to the required core; rest 8 minutes.','اقلب وأكمل بالفرن حتى حرارة القلب المطلوبة وأرِح 8 دقائق.'),('Reduce juice, stock, honey and vinegar to a light syrup; mount with butter.','اختزل العصير والمرق والعسل والخل وأضف الزبدة.')],
   ('Oven 180°C; core 74°C (poultry reference)','فرن 180°م؛ القلب 74°م (مرجع الدواجن)'),('Crisp skin, tender','جلد مقرمش ولحم طري'),('Mahogany, glossy sauce','بني محمر وصلصة لامعة'),('Rich, citrus','غني حمضي'),('Milk, celery','الحليب والكرفس'),('High heat at start; rubbery skin.','حرارة عالية في البداية وجلد مطاطي.'),('Pink duck is served in many kitchens; do so only where law and a validated process allow.','يقدم البط ورديًا في مطابخ كثيرة، ولا يجوز إلا حيث يسمح القانون وعملية متحقق منها.'),('Sliced across, 30 ml sauce.','شرائح عرضية مع 30 مل صلصة.'),unit='g',ccp=CCP_P,store=MSTORE),
 ]
-QUIZ = [
+import content_meat_ext as X
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+
+_OLD_QUIZ = [
  (('Which cut suits braising best?','أي قطعية أنسب للطهي البطيء؟'),[('Tenderloin','الفيليه'),('Shin','الموزة'),('Ribeye','الريب آي')],1,('Rich in collagen.','غنية بالكولاجين.')),
  (('Searing mainly:','التشويح أساسًا:'),[('Seals juices','يحبس العصارة'),('Builds colour and flavour','يبني اللون والنكهة'),('Makes meat safe inside','يجعل الداخل آمنًا')],1,('Maillard reaction.','تفاعل ميلارد.')),
  (('FDA reference for minced meat?','مرجع FDA للحم المفروم؟'),[('55°C','55°م'),('63°C / 15 s','63°م / 15ث'),('68°C / 17 s','68°م / 17ث')],2,('USDA consumer advice is 71°C.','ونصيحة USDA للمستهلك 71°م.')),
  (('Carryover cooking is:','الحرارة المتبقية هي:'),[('Core rising after removal','ارتفاع حرارة القلب بعد الإخراج'),('Reheating leftovers','إعادة تسخين البواقي'),('Searing twice','التشويح مرتين')],0,('Remove slightly early.','أخرج قبل الهدف بقليل.')),
  (('Used raw marinade should be:','التتبيلة النيئة المستعملة:'),[('Served as sauce','تقدم صلصة'),('Discarded or boiled','تتلف أو تغلى'),('Reused tomorrow','تستخدم غدًا')],1,('It carries raw-meat bacteria.','تحمل بكتيريا اللحم النيئ.')),
 ]
+_DISTRACTOR = [('Striploin','السترلوين'),('Tenderises the centre','يطري المركز'),('74°C / 1 s','74°م / ثانية'),('Resting in the fridge','الراحة في الثلاجة'),('Brushed on cooked meat unboiled','تدهن على المطهو دون غلي')]
+_PATTERN = [1, 3, 0, 2, 2, 0, 3, 1, 3, 1, 2, 0, 0, 2]
+
+def _build_quiz():
+    base = []
+    for (q, opts, ans, why), d in zip(_OLD_QUIZ, _DISTRACTOR):
+        base.append((q, opts[ans], [o for i, o in enumerate(opts) if i != ans] + [d], why))
+    base += list(X.EXTRA_QUIZ)
+    out = []
+    for n, (q, correct, others, why) in enumerate(base):
+        pos = _PATTERN[n]
+        out.append((q, others[:pos] + [correct] + others[pos:], pos, why))
+    return out
+
+QUIZ = _build_quiz()
+assert len(QUIZ) == 14 and all(len(o) == 4 for _, o, _, _ in QUIZ)
+
 CHECKLIST = [('Identifies cuts and matches them to methods','يميز القطعيات ويختار طريقتها'),('Performs a butcher test and records yield','ينفذ اختبار جزارة ويسجل العائد'),('Probes and records correctly','يقيس بالمسبار ويسجل'),('Produces an even sear and rests the meat','ينتج تشويحًا متساويًا ويريح اللحم'),('Segregates non-halal items and labels them','يفصل غير الحلال ويعلمه')]
-REFS = [('U.S. FDA. <i>Food Code 2022</i>, §§3-401.11, 3-501.14, 3-502.12.','https://www.fda.gov/media/164194/download'),('USDA FSIS. <i>Safe Minimum Internal Temperature Chart</i>.','https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart'),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1')]
+REFS = [('U.S. FDA. <i>Food Code 2026</i>, §§3-401.11, 3-501.14, 3-502.12.','https://www.fda.gov/media/194741/download?attachment'),('USDA FSIS. <i>Safe Minimum Internal Temperature Chart</i>.','https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/safe-temperature-chart'),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1')]
+REFS += X.EXTRA_REFS

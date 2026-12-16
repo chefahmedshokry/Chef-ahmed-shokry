@@ -111,21 +111,21 @@ soups-veloutes.html#sou-004 | SOU-004 · Shrimp Bisque | SOU-004 · بيسك ا�
 soups-veloutes.html#sou-005 | SOU-005 · Seafood Chowder | SOU-005 · تشاودر المأكولات البحرية | 9df48838db57a8f5 | b34d059509ce5e0b
 soups-veloutes.html#sou-006 | SOU-006 · Onion Soup Gratinée (alcohol-free) | SOU-006 · شوربة البصل بالجبن دون كحول | 0a8eaa0935978d89 | 2711c6b20a7f6486
 soups-veloutes.html#sou-007 | SOU-007 · Egyptian Molokhia | SOU-007 · الملوخية المصرية | 063375fddf46608d | 74e8e465b7d4e25b
-meat-poultry-game.html#anatomy | Meat structure and anatomy | تركيب اللحم وتشريحه | 5820fefd03007093 | ddc0ae61950f8242
-meat-poultry-game.html#cuts | Primary and secondary cuts | القطعيات الرئيسية والفرعية | 6d794cb487575ffd | e971db706467fa92
-meat-poultry-game.html#poultry-game | Poultry and game | الدواجن والطرائد | c10fdc4c3b751785 | 50f00aa424e7716d
-meat-poultry-game.html#butchery | Butchery and portioning | الجزارة وتقطيع الحصص | 1ada5603bdac5f00 | a8236b4e31bb96a9
-meat-poultry-game.html#preparation | Aging, marinating, brining and tenderising | التعتيق والتتبيل والنقع الملحي والتطرية | 1a6baa8fabb0a6de | c39382c7ce90a74d
-meat-poultry-game.html#science | Denaturation, collagen and Maillard reaction | تغير البروتين والكولاجين وتفاعل ميلارد | 5583d5244c367ddd | cce505cae34de7aa
-meat-poultry-game.html#methods | Cooking methods | طرق الطهي | ee21bf0995b52752 | ce624479c7a2cd25
-meat-poultry-game.html#doneness | Doneness, carryover and resting | درجات النضج والحرارة المتبقية والراحة | 177f4f2792137c8a | bf8bf8eed6540053
-meat-poultry-game.html#safety-yield | Safety, storage, yield and costing | السلامة والتخزين والعائد والتكلفة | 703fef1d9cf7d60c | 36d02631bd16b5f7
-meat-poultry-game.html#troubleshooting | Quality standards and troubleshooting | معايير الجودة ومعالجة العيوب | 4e53bdaac02cedc2 | 3e964428f08c112a
-meat-poultry-game.html#mpg-001 | MPG-001 · Brined Roast Chicken | MPG-001 · دجاج محمر منقوع ملحيًا | d42ef7c948ba205e | 55eb8d516f6661e1
-meat-poultry-game.html#mpg-002 | MPG-002 · Seared Beef Tenderloin with Pan Jus | MPG-002 · فيليه بقري مشوح مع صلصة الجو | d8e5ed1e833396bb | 7e38b22cd2f34607
-meat-poultry-game.html#mpg-003 | MPG-003 · Braised Beef Short Ribs | MPG-003 · ريش بقري مطهوة ببطء | 2ebc2348214dcc9f | c70a26c92474da01
-meat-poultry-game.html#mpg-004 | MPG-004 · Egyptian-style Grilled Kofta | MPG-004 · كفتة مشوية على الطريقة المصرية | e2683086337eb8d5 | 77099efaca5ed7b0
-meat-poultry-game.html#mpg-005 | MPG-005 · Crisp-skin Duck Breast with Orange | MPG-005 · صدر بط مقرمش بالبرتقال | 1cd1c62f73b2193c | 0fd7e29a35e35671
+meat-poultry-game.html#anatomy | Meat structure and anatomy | تركيب اللحم وتشريحه | 600ea9d5b0fd68af | 13e9813d155867bc
+meat-poultry-game.html#cuts | Primary and secondary cuts | القطعيات الرئيسية والفرعية | bbc81fe40976ff54 | 04f15e9d98dcf99b
+meat-poultry-game.html#poultry-game | Poultry and game | الدواجن والطرائد | 43f6cc3534c17115 | 58ac2f58e8e3ece8
+meat-poultry-game.html#butchery | Butchery and portioning | الجزارة وتقطيع الحصص | 27ede9e2d0c73b80 | df7a9c16b6ee30ce
+meat-poultry-game.html#preparation | Aging, marinating, brining and tenderising | التعتيق والتتبيل والنقع الملحي والتطرية | 6e61bda33e13d7a8 | 1d6fd5303a9dfa71
+meat-poultry-game.html#science | Denaturation, collagen and Maillard reaction | تغير البروتين والكولاجين وتفاعل ميلارد | 711970112fa88bcc | a46689c4454139b7
+meat-poultry-game.html#methods | Cooking methods | طرق الطهي | c909138628806826 | 5a6444b9af2399df
+meat-poultry-game.html#doneness | Doneness, carryover and resting | درجات النضج والحرارة المتبقية والراحة | 52d94e239ce647a2 | 684b1ce4a861b21f
+meat-poultry-game.html#safety-yield | Safety, storage, yield and costing | السلامة والتخزين والعائد والتكلفة | 77abecf547249bc9 | 3d4753eae9fe28ae
+meat-poultry-game.html#troubleshooting | Quality standards and troubleshooting | معايير الجودة ومعالجة العيوب | 3c82895288e31f94 | e7eb29db886a9e1c
+meat-poultry-game.html#mpg-001 | MPG-001 · Brined Roast Chicken | MPG-001 · دجاج محمر منقوع ملحيًا | 66a613717543cc6a | b41cd028480cf311
+meat-poultry-game.html#mpg-002 | MPG-002 · Seared Beef Tenderloin with Pan Jus | MPG-002 · فيليه بقري مشوح مع صلصة الجو | cfdbcf9dd860e4e1 | 1ac97663277e3877
+meat-poultry-game.html#mpg-003 | MPG-003 · Braised Beef Short Ribs | MPG-003 · ريش بقري مطهوة ببطء | 248e3c505be460b1 | db8630f13746fa2f
+meat-poultry-game.html#mpg-004 | MPG-004 · Egyptian-style Grilled Kofta | MPG-004 · كفتة مشوية على الطريقة المصرية | 2b9b2044ba535863 | 03fa480d6ddd4248
+meat-poultry-game.html#mpg-005 | MPG-005 · Crisp-skin Duck Breast with Orange | MPG-005 · صدر بط مقرمش بالبرتقال | feea3e5df0912907 | 1efbc88a758c01c7
 fish-seafood.html#classification | Classification of fish and seafood | تصنيف الأسماك والمأكولات البحرية | 47337530b7d83b8a | 1d2d5ebf66ac6bc1
 fish-seafood.html#freshness | Identification and freshness assessment | التعرف وتقييم الطزاجة | b9cf3e624bc23b51 | dd72cbbd8a1da8f0
 fish-seafood.html#storage | Receiving and storage | الاستلام والتخزين | d71640da89f07bff | a7554391fb996b53
