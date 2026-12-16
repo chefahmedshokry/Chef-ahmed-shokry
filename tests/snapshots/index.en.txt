@@ -185,6 +185,10 @@ contactLink
 The Professional Kitchen & Mise en Place
 Station readiness, workflow, preparation lists and service discipline
 Learning outcome: Organise a station so that every task, ingredient, utensil and backup is ready before service begins.
+Learning objectives
+Set up a station with a written prep list and par levels.
+Label, date and rotate stock using first in, first out (FIFO).
+Run a clean-as-you-go workflow.
 1. The professional mise en place
 Mise en place means “everything in its place”. It is not simply pre-cut ingredients; it is a controlled system that includes recipe review, production planning, equipment checks, ingredient preparation, labelling, storage and replenishment.
 Read the recipe and forecast covers before production.
@@ -208,6 +212,18 @@ Correct specification, portion size and yield.
 FIFO/FEFO rotation and clear date/time labels.
 Separate raw, cooked and allergen-sensitive items.
 Clean-as-you-go and no clutter on the pass.
+Practical application: opening checklist
+Wash hands; uniform and hair covered.
+Sanitise the work surface; set boards by colour.
+Read the prep list; check par levels and what is short.
+Fetch ingredients from the cold room in one trip; keep them chilled until needed.
+Label every container with name, date and use-by; prepared ready-to-eat items held over 24 hours at 5°C or below are dated with the preparation day as Day 1 and kept no more than 7 days (FDA Food Code §3-501.17).
+Place a sanitiser cloth and a waste container within reach.
+Common mistakes
+Starting service without a written prep list.
+Unlabelled containers.
+Storing new stock in front of old stock.
+Professional recommendation: Write the prep list the night before from the forecast, and tick items off as they are finished; a list not used is a decoration.
 --- attributes
 --- links
 --- anchors
@@ -216,6 +232,10 @@ Clean-as-you-go and no clutter on the pass.
 Heat Transfer & Cooking Methods
 Conduction, convection, radiation, moist and dry heat
 Learning outcome: Select and control a cooking method according to the ingredient, cut, desired texture and service requirement.
+Learning objectives
+Explain conduction, convection and radiation.
+Classify cooking methods as dry, moist or combination and choose one for a given ingredient.
+Work safely with hot oil, steam and open flame.
 1. How heat moves
 Conduction: Direct transfer through contact, such as a steak touching a hot pan or food in a baking tray.
 Convection: Heat transfer through moving liquid or air, such as simmering stock, boiling water or a fan-assisted oven.
@@ -244,6 +264,26 @@ Oven stability, airflow, probe
 Chef’s judgement: Choose the method that delivers the intended result—not simply the fastest method. A tender fillet and a collagen-rich shoulder do not respond to heat in the same way.
 Practical exercise
 Cook the same vegetable by steaming, roasting and sautéing. Compare colour, moisture loss, texture, flavour concentration and holding quality.
+Method
+Typical liquid temperature (culinary practice)
+Use
+Poaching
+About 70–80°C
+Eggs, delicate fish
+Simmering
+About 85–95°C
+Stocks, stews, soups
+Boiling
+100°C at sea level; lower at altitude
+Pasta, vegetables
+Deep-frying
+Commonly 160–190°C; never above the oil’s smoke point
+Crisp coatings, potatoes
+Common mistakes
+Boiling when a simmer is needed, toughening proteins.
+Putting wet food into hot oil: it spits and splashes.
+Throwing water on an oil fire.
+Professional recommendation: Choose the method from the ingredient: tender cuts for fast dry heat, tough cuts for slow moist heat; the ranges above are typical practice and need adjusting for your equipment.
 --- attributes
 --- links
 --- anchors
@@ -252,6 +292,10 @@ Cook the same vegetable by steaming, roasting and sautéing. Compare colour, moi
 Knife Skills & Precision Cuts
 Grip, sharpening, cutting styles and yield control
 Learning outcome: Produce safe, consistent cuts that cook evenly, present professionally and minimise waste.
+Learning objectives
+Hone and sharpen a knife and know the difference.
+Score a cut test for consistency, yield and time.
+Prevent cuts and cross-contamination at the board.
 1. Safe knife handling
 Use a stable, non-slip board; place a damp cloth underneath if permitted by site procedure.
 Use a claw grip with fingertips tucked and knuckles guiding the blade.
@@ -285,6 +329,15 @@ Dimensions are kitchen conventions, not universal legal specifications. Follow t
 Trim with a purpose. Record usable yield, trim and waste; use approved trim in stocks or staff food only where food-safety policy permits. Consistent size supports even cooking and predictable portioning.
 Practical exercise
 Prepare 200 g each of julienne, brunoise and medium dice from the same vegetable. Weigh usable product and trim, then assess cut consistency and time taken.
+Honing, sharpening and first aid
+Honing realigns a slightly bent edge; sharpening removes metal to form a new edge. Hone often, sharpen when honing no longer restores the edge. If a cut happens: stop, wash, apply pressure and a waterproof dressing, wear a blue or brightly coloured glove, and report it; seek medical help for a deep cut.
+Cut test scoring
+Score uniform size (1–5), yield (usable weight ÷ purchase weight × 100) and time. Example: 1.0 kg carrots give 0.75 kg usable, a yield of 75%.
+Common mistakes
+A dull knife slipping off the surface.
+Catching a falling knife.
+Using one board for raw and ready-to-eat food.
+Professional recommendation: Time every cut test and record it; speed with accuracy is what separates a commis from a chef de partie.
 --- attributes
 --- links
 --- anchors
@@ -293,6 +346,10 @@ Prepare 200 g each of julienne, brunoise and medium dice from the same vegetable
 Ingredients, Seasoning & Flavour Building
 Salt, acidity, sweetness, bitterness, umami and aromatic layering
 Learning outcome: Build balanced flavour deliberately, taste systematically and adjust without masking the main ingredient.
+Learning objectives
+Taste systematically and adjust one variable at a time.
+Correct an over-salted, flat, sharp or sweet dish.
+Declare allergens in seasonings and blends.
 1. The main taste dimensions
 Salt: Enhances perception of flavour; add in stages and account for salty stocks, cheese, cured products and reductions.
 Acidity: Lemon, vinegar, wine and fermented ingredients can lift rich dishes and sharpen definition.
@@ -312,6 +369,25 @@ Professional tasting sequence: Taste for salt first, then acidity, richness, swe
 Whole spices often benefit from gentle toasting to release volatile aromas; ground spices burn more easily. Bloom spices in fat only when appropriate to the recipe, control heat and label house blends with ingredients and allergens.
 Practical exercise
 Prepare one neutral vegetable purée and divide it into four samples. Adjust each with a different balance strategy—salt, acidity, fat or aromatic herbs—and record how each changes perception.
+Problem
+First correction
+Flat
+A little salt, then taste; then a few drops of acid
+Too salty
+Dilute with unsalted base; add fat or sweetness only to soften
+Too acidic
+Add fat or a pinch of sugar; balance, do not mask
+Too sweet
+Add acid or salt in small steps
+Bitter
+Salt, fat or a little sweetness; check for burnt elements
+Allergens in seasoning
+Spice blends, stock cubes, soy sauce, mustard, curry pastes and tahini-based mixes can contain wheat, soy, celery, mustard, sesame, nuts, milk or fish. Read every label at each delivery; formulations change.
+Common mistakes
+Salting only at the end, or only at the beginning.
+Tasting from the same spoon twice.
+Adjusting several things at once.
+Professional recommendation: Use a clean tasting spoon each time, and write the final correction on the recipe so the next cook starts from it.
 --- attributes
 --- links
 --- anchors
@@ -320,6 +396,10 @@ Prepare one neutral vegetable purée and divide it into four samples. Adjust eac
 Browning, Maillard Reaction & Caramelisation
 Surface preparation, temperature, moisture and colour control
 Learning outcome: Develop controlled browning and understand why colour, aroma and flavour change during cooking.
+Learning objectives
+Distinguish Maillard browning from caramelisation.
+Control surface moisture, pan heat and crowding to brown well.
+Limit acrylamide in browned starchy foods.
 1. Maillard reaction
 The Maillard reaction is a complex set of reactions between reducing sugars and amino compounds. It contributes to the savoury browned aromas of seared meat, toasted bread and roasted coffee. It is not the same as caramelisation.
 2. Caramelisation
@@ -334,6 +414,19 @@ Control colour—dark brown is not automatically better; burnt flavours are hars
 Important: Browning is not a substitute for safe cooking. Verify the required internal temperature and holding controls independently.
 Practical exercise
 Sear two equal portions of a suitable protein: one thoroughly dried and one surface-wet. Keep pan and portion conditions consistent. Compare browning, sticking, cooking time and final texture.
+Practical application: a good sear
+Pat the surface dry; wet surfaces steam instead of brown.
+Heat the pan until a drop of oil shimmers.
+Place the food away from you; do not crowd.
+Leave it until it releases naturally.
+Deglaze the fond with liquid for sauces.
+Acrylamide
+Acrylamide can form when starchy foods such as potatoes and bread are fried, roasted or baked at high temperature. Aim for a golden rather than dark brown colour, and avoid over-browning chips, toast and roast potatoes.
+Common mistakes
+Crowding the pan.
+Starting with a cold pan.
+Moving the food too soon, tearing the crust.
+Professional recommendation: Brown in batches; time lost browning is cheaper than a pale dish.
 --- attributes
 --- links
 --- anchors
@@ -342,6 +435,10 @@ Sear two equal portions of a suitable protein: one thoroughly dried and one surf
 Stocks, Broths & Foundational Liquids
 Extraction, clarity, reduction, straining and cooling
 Learning outcome: Produce clean, purposeful stocks that support soups, sauces and braises with controlled flavour and body.
+Learning objectives
+Make a clear stock by simmering, skimming and straining.
+Cool and store stock within FDA limits.
+Declare allergens present in stocks.
 1. Core principles
 Use fresh, correctly stored bones, vegetables and aromatics.
 Start with cold water when gradual extraction is intended.
@@ -360,6 +457,15 @@ Balanced extraction without excessive bitterness.
 Body appropriate to the stock type and reduction plan.
 Practical exercise
 Prepare a small vegetable stock and a brown stock. Record ingredient weights, water ratio, cooking time, final yield, cooling method and sensory evaluation.
+Cooling a stock safely (FDA Food Code §3-501.14)
+Cool from 57°C to 21°C within 2 hours, then to 5°C within 4 more hours (6 hours in total). Use shallow pans, an ice bath or a cooling paddle, and stir. Log time and temperature at the start, at 2 hours and at the end. Label with name, date and time.
+Allergens
+Stocks may carry celery, fish, shellfish, wheat, milk or soy. Declare them and keep fish and shellfish stocks apart.
+Common mistakes
+Boiling a stock hard so it turns cloudy.
+Cooling a full pot in the cold room.
+Salting a stock that will be reduced.
+Professional recommendation: Start bones in cold water, bring to a bare simmer, skim early; leave stock unsalted so it can be seasoned later.
 --- attributes
 --- links
 --- anchors
@@ -368,6 +474,9 @@ Prepare a small vegetable stock and a brown stock. Record ingredient weights, wa
 Eggs, Dairy, Starches & Basic Binding
 Coagulation, thickening, gelatinisation and emulsion fundamentals
 Learning outcome: Understand how common kitchen ingredients change under heat and how to prevent avoidable texture defects.
+Learning objectives
+Explain protein coagulation, starch gelatinisation and dairy curdling.
+Handle eggs safely, including pasteurised egg for raw-egg dishes.
 1. Eggs
 Egg proteins coagulate as they heat, changing from fluid to set. Gentle heat and controlled movement help create tender scrambled eggs, custards and sauces. Excessive heat can cause curdling, weeping or a rubbery texture. Use pasteurised egg products where required by the menu risk assessment and local rules.
 2. Dairy
@@ -378,6 +487,15 @@ Starch granules absorb water and swell during gelatinisation. Thickening depends
 Gelatin forms a network as it cools and melts when warmed. Bloom strength, hydration, concentration and acidity affect the final set. Always calculate by weight and test a small sample when changing brands or formulations.
 Practical exercise
 Prepare a small béchamel using a measured roux. Record roux ratio, liquid quantity, final yield, texture after cooling and reheating behaviour.
+Egg safety (FDA Food Code §3-401.11, §3-302.13)
+Eggs cooked to order for immediate service may be served as requested under the code; otherwise cook them to 63°C for 15 seconds. Use pasteurised eggs or egg products in raw-egg preparations such as mayonnaise, hollandaise, Caesar dressing and meringue. Keep eggs refrigerated; wash hands after handling.
+Allergens
+Egg, milk and wheat are among the main allergens: bind, glaze and thicken with care and declare them.
+Common mistakes
+Boiling a liaison or custard so the yolk scrambles.
+Adding acid to hot milk too fast so it curdles.
+Adding starch directly to hot liquid.
+Professional recommendation: Temper egg mixtures by adding hot liquid slowly to them; and stir the custard continuously over gentle heat.
 --- attributes
 --- links
 --- anchors
@@ -386,6 +504,10 @@ Prepare a small béchamel using a measured roux. Record roux ratio, liquid quant
 Temperature, Doneness & Service Control
 Probe use, carry-over cooking, resting and safe holding
 Learning outcome: Verify doneness and food safety with calibrated tools, while maintaining quality through service and holding.
+Learning objectives
+State the FDA minimum internal temperatures by food type.
+Calibrate and use a probe correctly.
+Keep hot food hot and cold food cold during service.
 1. Use a probe correctly
 Check probe calibration according to manufacturer and property procedure.
 Clean and sanitise the probe before and after use.
@@ -409,6 +531,25 @@ Maintain and monitor approved holding limits; minimise time in the danger zone.
 Non-negotiable: Sensory judgement determines culinary quality; a calibrated thermometer and approved food-safety procedure verify safety. One cannot replace the other.
 Practical exercise
 Calibrate and sanitise a probe, measure a test product correctly, record the result and complete a sample temperature log. Compare the result with your property's current HACCP standard.
+Food
+Minimum internal temperature (FDA Food Code §3-401.11)
+Poultry, stuffed foods, reheated leftovers (§3-403.11)
+74°C
+Minced or non-intact meat and fish
+68°C for 17 s
+Intact meat, fish, eggs for service
+63°C for 15 s
+Hot holding (§3-501.16)
+57°C or above
+Cold holding
+5°C or below
+Probe calibration
+Ice-point check: fill a container with crushed ice and a little water, stir, immerse the probe tip for about 30 seconds without touching the sides; it should read 0°C. Adjust or replace if it does not. Check at the start of each shift and after a drop.
+Common mistakes
+Probing the pan, not the food.
+Not cleaning the probe between foods.
+Trusting colour alone for doneness.
+Professional recommendation: Keep culinary doneness (what the guest wants) and the legal minimum (what the code allows) separate on the recipe card.
 --- attributes
 --- links
 --- anchors

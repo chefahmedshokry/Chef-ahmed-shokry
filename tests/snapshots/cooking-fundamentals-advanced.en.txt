@@ -22,6 +22,9 @@ Organization, mise en place, cuts, methods, temperature, flavour and recipe stan
 09 · Knowledge assessment
 10 · References
 01 · Culinary terminology and kitchen organization
+Learning objectives
+Use professional kitchen terms correctly in both languages.
+Describe brigade roles from commis to executive chef.
 This page extends the eight original lessons. A shared vocabulary prevents errors: the same word must mean the same action for every cook.
 Area
 Work done
@@ -41,7 +44,14 @@ Cool room, clean tools
 Wash area
 Ware washing and waste
 Dirty never crosses clean
+Common mistakes
+Using slang that colleagues from other kitchens do not understand.
+Calling out orders without repeating them back.
+Professional recommendation: require every cook to repeat an order back; it removes most call errors at no cost.
 02 · Mise en place, time management and workflow
+Learning objectives
+Plan a shift backwards from service time.
+Sequence tasks by longest lead time.
 Read the whole recipe and the event sheet.
 List components, quantities and finish times.
 Count back from service: longest and unattended tasks first.
@@ -59,7 +69,14 @@ Braise check; blanching
 Taste, set station, temperature log
 12:45
 Briefing and first ticket ready
+Common mistakes
+Starting quick jobs first and leaving long ones late.
+No time buffer before service.
+Professional recommendation: list each task with its duration and work back from the first order time.
 03 · Knife skills and classical cutting dimensions
+Learning objectives
+Produce classical cuts to size.
+Keep records of yield and trim.
 Even cuts cook evenly. Dimensions below are common classical references; kitchens and textbooks differ slightly, so adopt one chart.
 Cut
 Approximate size
@@ -87,7 +104,14 @@ Fine ribbons
 Leaves and herbs
 Stable board on a damp cloth; guiding hand in a claw; sharp knife.
 Never catch a falling knife; carry point down and announce it.
+Common mistakes
+Inconsistent sizes that cook unevenly.
+Wasting trim that could go into stock where policy allows.
+Professional recommendation: measure a sample cut against a ruler at the start of every shift.
 04 · Heat transfer and dry, moist and combination methods
+Learning objectives
+Explain conduction, convection and radiation.
+Match method to ingredient.
 Conduction moves heat by contact, convection by moving air or liquid, radiation by waves. Induction makes the pan itself the heat source. Most methods combine them.
 Method
 Family
@@ -130,7 +154,15 @@ Combination
 Sear, then 90–96°C liquid
 Collagen-rich cuts
 Water boils below 100°C at altitude. Safety is judged by the food’s core temperature, not the method’s temperature.
+Typical culinary ranges (not regulatory limits): poaching about 70–80°C, simmering about 85–95°C, boiling 100°C at sea level, deep-frying commonly 160–190°C below the oil’s smoke point.
+Common mistakes
+Putting wet food in hot oil.
+Choosing fast heat for tough cuts.
+Professional recommendation: fit a thermometer to every fryer and record the oil temperature at the start of service.
 05 · Temperature control
+Learning objectives
+Apply FDA limits for cooking, cooling, reheating and holding.
+Calibrate a probe by the ice-point method.
 Control point
 Reference (FDA Food Code)
 Cold holding
@@ -148,7 +180,15 @@ Cooling
 Reheating for hot holding
 74°C for 15 s within 2 h
 Your national law or hotel standard prevails where it is stricter or different.
+FDA Food Code 2026: hold hot at 57°C or above and cold at 5°C or below; cook poultry to 74°C, minced meat to 68°C for 17 s, intact meat and fish to 63°C for 15 s; cool from 57°C to 21°C in 2 h and to 5°C within 6 h in total; reheat to 74°C for 15 s within 2 h.
+Common mistakes
+Measuring the container rather than the food.
+Using an uncalibrated probe.
+Professional recommendation: post the limits at the pass and tie each to a named log.
 06 · Seasoning, flavour and texture development
+Learning objectives
+Build flavour in layers and taste systematically.
+Correct common seasoning faults.
 Problem tasted
 Try first
 Flat
@@ -164,7 +204,14 @@ Acid, herbs, a lighter component
 Season in stages and taste at serving temperature; reductions concentrate salt.
 Build texture by contrast: creamy, crisp, tender, juicy.
 Ingredient preparation: wash, dry, trim to purpose, bring to the right stage (soaked, marinated, tempered safely).
+Common mistakes
+Salting only at the end.
+Adjusting several variables at once.
+Professional recommendation: taste with a clean spoon, adjust one variable, and write the correction on the recipe.
 07 · Recipe standardization
+Learning objectives
+Convert and scale recipes by a factor.
+Calculate yield percentage.
 Write name, code, yield, portion and equipment.
 Weigh every ingredient; state its specification and preparation.
 Cook it at least three times; record actual yield and time.
@@ -173,6 +220,11 @@ Approve, date, version and train.
 Scaling
 Factor = required portions × portion size ÷ original yield. Example: 40 × 250 ml = 10,000 ml; original 4,000 ml; factor 2.5. Re-check salt, spice, leavening, pan size, evaporation and cooling time.
 A blank printable template is in Section 18.
+Yield % = edible portion weight ÷ as-purchased weight × 100. Example: 4.0 kg as purchased gives 3.0 kg edible, a yield of 75%. Scaling factor = required yield ÷ recipe yield (for example 10,000 ÷ 4,000 = 2.5). Taste and adjust seasoning, because spices and salt do not always scale linearly.
+Common mistakes
+Scaling spice and salt linearly without tasting.
+Mixing units, for example grams with millilitres.
+Professional recommendation: write every standard recipe in weights and keep a version number and date.
 Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 FND-001
@@ -387,25 +439,77 @@ Better after correct chilling.
 Print this recipe
 Knowledge assessment
 1. A brunoise is about:
-3 mm cubes
 2 cm cubes
+3 mm cubes
 Long ribbons
+Thin ribbons
 Answer: 3 mm cubes. The finest classical dice.
 2. Braising is:
+Combination
 Dry
 Moist only
-Combination
+Radiant only
 Answer: Combination. Sear, then cook in liquid.
 3. 4,000 ml recipe, need 10,000 ml. Factor:
 0.4
-2.5
 6
+0.25
+2.5
 Answer: 2.5. 10,000 ÷ 4,000.
 4. A flat soup: first try
 Sugar
-A little salt, then acid
 Flour
+A little salt, then acid
+Boil it hard
 Answer: A little salt, then acid. Then taste again.
+5. What minimum internal temperature does the FDA Food Code set for poultry?
+63°C
+74°C
+57°C
+50°C
+Answer: 74°C. Minced meat is 68°C for 17 s.
+6. An ice-point probe check should read:
+0°C
+5°C
+10°C
+−5°C
+Answer: 0°C. Adjust or replace if it does not.
+7. Good browning needs:
+A wet surface
+A crowded pan
+A cold pan
+A dry surface and a hot pan
+Answer: A dry surface and a hot pan. Wet food steams instead of browning.
+8. A stock leaves 57°C. By when must it reach 21°C?
+Within 30 minutes
+Within 4 hours
+Within 2 hours
+Overnight
+Answer: Within 2 hours. Then 5°C within 6 hours in total.
+9. A small dice is about:
+3 mm
+6 mm
+12 mm
+20 mm
+Answer: 6 mm. A brunoise is about 3 mm.
+10. A soup is too salty. The first step is to:
+Dilute with unsalted base
+Add more salt
+Add flour
+Boil hard
+Answer: Dilute with unsalted base. Sweetness or fat only soften it.
+11. FIFO means:
+Fresh ingredients first
+Fry in fat only
+Final inspection form
+First in, first out: use older stock first
+Answer: First in, first out: use older stock first. It reduces waste and expiry.
+12. 4.0 kg as purchased gives 3.0 kg usable. The yield is:
+25%
+133%
+75%
+43%
+Answer: 75%. Usable ÷ purchased × 100.
 Check answers
 Reset
 Practical assessment checklist
@@ -418,7 +522,7 @@ Candidate: ____________ Assessor: ____________ Date: ________
 References
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 McGee, H. (2004). On Food and Cooking. Scribner.
-U.S. FDA. Food Code 2022. https://www.fda.gov/media/164194/download
+U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -467,15 +571,51 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q5 = 3
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q6 = 3
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -506,7 +646,7 @@ library.html
 index.html#fundamentals
 glossary-documentation-assessment.html#forms
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors
 langBtn
