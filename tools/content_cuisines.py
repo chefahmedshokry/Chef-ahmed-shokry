@@ -272,3 +272,15 @@ REFS = [
 ]
 
 import content_cuisines_world  # noqa: E402,F401  appends the other cuisines
+
+# ---- P10b: objectives/mistakes per cuisine, 4-option balanced quiz (after the world half has been appended) ----
+import content_cuisines_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_DISTRACTOR = [('Taameya','الطعمية'),('Rice','الأرز'),('Ghee','السمن'),('Baked','يخبز'),('Lupin','الترمس'),('Tomato','طماطم'),('Reduces the need for freezing','يقلل الحاجة إلى التجميد'),('Is a type of vinegar','نوع من الخل')]
+assert len(QUIZ) == len(_DISTRACTOR)
+QUIZ[:] = build_quiz(list(QUIZ), _DISTRACTOR, X.EXTRA_QUIZ)
+for _i, (_t, _u) in enumerate(REFS):
+    if _u == 'https://www.fda.gov/media/164194/download':
+        REFS[_i] = (_t.replace('Food Code 2022', 'Food Code 2026'), 'https://www.fda.gov/media/194741/download?attachment')
+REFS += X.EXTRA_REFS

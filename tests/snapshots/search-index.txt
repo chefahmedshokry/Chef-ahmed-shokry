@@ -204,27 +204,27 @@ modernist-cuisine.html#troubleshooting | Texture modification and scientific tro
 modernist-cuisine.html#mod-001 | MOD-001 · Mango Fluid Gel | MOD-001 · هلام المانجو السائل | 3140d6ecb604cf53 | b89c2b7493499786
 modernist-cuisine.html#mod-002 | MOD-002 · Reverse Yoghurt Spheres | MOD-002 · كرات الزبادي بالتكوير العكسي | d2f222886873e111 | 442565d5f02f4b19
 modernist-cuisine.html#mod-003 | MOD-003 · Parmesan Espuma | MOD-003 · إسبوما البارميزان | 0fc9fb1f3649c7f3 | f8f72a79a9b8e689
-international-cuisines.html#approach | How to study a cuisine professionally | كيف تدرس مطبخًا دراسة مهنية | 25451d643c75e10f | 42da18acdc8fb1cd
-international-cuisines.html#egyptian | Egyptian cuisine | المطبخ المصري | 393bbbde648287a1 | 7a86f0c0d8a3fddf
-international-cuisines.html#levantine | Levantine cuisine: the shared table | المطبخ الشامي: المائدة المشتركة | ebc689fd48924c3d | 25263fd0e55855f1
-international-cuisines.html#lebanese | Lebanese cuisine | المطبخ اللبناني | 2cdb4626f41ed8f9 | 5ae2cc9d0c46a785
-international-cuisines.html#syrian | Syrian cuisine | المطبخ السوري | aa214542180c07b0 | 2a89cc56a3448cf8
-international-cuisines.html#palestinian | Palestinian cuisine | المطبخ الفلسطيني | 98dd7710ac2d9408 | 2c86b6a7feb93a40
-international-cuisines.html#jordanian | Jordanian cuisine | المطبخ الأردني | cca73f257135c779 | 76ad4d8400635674
-international-cuisines.html#gulf | Gulf cuisine | المطبخ الخليجي | 0c35bd05f9b0d484 | 34162730c7ee5344
-international-cuisines.html#moroccan | Moroccan cuisine | المطبخ المغربي | fa96bf3108020303 | 5d1f1ab5b9f10ab2
-international-cuisines.html#tunisian | Tunisian cuisine | المطبخ التونسي | 2cfd0eb7156bba61 | bdef623c86994f03
-international-cuisines.html#italian | Italian cuisine | المطبخ الإيطالي | 490ee49cf6b86ce0 | f28733a88ce99065
-international-cuisines.html#french | French cuisine | المطبخ الفرنسي | 818d5aad63406fc8 | ad8254c6dfe73655
-international-cuisines.html#spanish | Spanish cuisine | المطبخ الإسباني | a53a904d423265c1 | d5a4768bf04dcb6c
-international-cuisines.html#greek | Greek cuisine | المطبخ اليوناني | 4d4e956805eed6f9 | b7eac3997acf2949
-international-cuisines.html#turkish | Turkish cuisine | المطبخ التركي | ef89240fe294f846 | e4e599f1751ecf4b
-international-cuisines.html#indian | Indian cuisine | المطبخ الهندي | eebba12b9514a6c6 | 1f0b4ec9c566884c
-international-cuisines.html#japanese | Japanese cuisine | المطبخ الياباني | 12ae0018bc94da34 | 2e1e1e03cf16a6c0
-international-cuisines.html#chinese | Chinese cuisine | المطبخ الصيني | 92678fb3ce306829 | 8fc967460e9593df
-international-cuisines.html#thai | Thai cuisine | المطبخ التايلندي | 7fe88b46ee3bd050 | 171e09fc06e8cfe7
-international-cuisines.html#mexican | Mexican cuisine | المطبخ المكسيكي | ae196936b54468b4 | d4e42fef007f03cb
-international-cuisines.html#american | American cuisine (United States) | المطبخ الأمريكي (الولايات المتحدة) | 37060dd4b49ced38 | df361a2a13e0cc00
+international-cuisines.html#approach | How to study a cuisine professionally | كيف تدرس مطبخًا دراسة مهنية | 12cd1f2dd366fc86 | 9d4795fb4b87df78
+international-cuisines.html#egyptian | Egyptian cuisine | المطبخ المصري | 4e4a90c768ca5823 | cc461ce7eabb0ea2
+international-cuisines.html#levantine | Levantine cuisine: the shared table | المطبخ الشامي: المائدة المشتركة | 9f674356fa929a82 | 7d5d7c7cc9f151ab
+international-cuisines.html#lebanese | Lebanese cuisine | المطبخ اللبناني | ea602df408768852 | 5bb2c71e38032864
+international-cuisines.html#syrian | Syrian cuisine | المطبخ السوري | adc714c784eabd6b | 6c3af74e4bf16edc
+international-cuisines.html#palestinian | Palestinian cuisine | المطبخ الفلسطيني | b7fafd50c8daf7e9 | 0db947260419191a
+international-cuisines.html#jordanian | Jordanian cuisine | المطبخ الأردني | 5f2cfb396f0f6b26 | 1ff5f3a603f1cf1c
+international-cuisines.html#gulf | Gulf cuisine | المطبخ الخليجي | e608f3dfef8cb59e | 3ae6e14e66e63ab1
+international-cuisines.html#moroccan | Moroccan cuisine | المطبخ المغربي | 1260eb662886cdab | e067abc11c385b5d
+international-cuisines.html#tunisian | Tunisian cuisine | المطبخ التونسي | 8e83316f49f6f84a | 5dddccd785b414b2
+international-cuisines.html#italian | Italian cuisine | المطبخ الإيطالي | 7676d9f77392544c | ef933d4cd9c4fbc9
+international-cuisines.html#french | French cuisine | المطبخ الفرنسي | db985241823c21cf | ae32c5b2101e77c4
+international-cuisines.html#spanish | Spanish cuisine | المطبخ الإسباني | 66b33d3d9ea45c02 | 110f5b0ed1ffc43f
+international-cuisines.html#greek | Greek cuisine | المطبخ اليوناني | a027c002960352f8 | d643e40c720d0214
+international-cuisines.html#turkish | Turkish cuisine | المطبخ التركي | 85385ca4d94f44a8 | 1f0af8097f4901e5
+international-cuisines.html#indian | Indian cuisine | المطبخ الهندي | 6c496ae8af0dfc7b | 44a69a548808ae5f
+international-cuisines.html#japanese | Japanese cuisine | المطبخ الياباني | f46396cb22694b1e | 3db8e6418b1400fa
+international-cuisines.html#chinese | Chinese cuisine | المطبخ الصيني | 8f95244acb2e964c | d6138aa2933b954c
+international-cuisines.html#thai | Thai cuisine | المطبخ التايلندي | 2aeaa93d1853614e | db1ae9f4ad460562
+international-cuisines.html#mexican | Mexican cuisine | المطبخ المكسيكي | 8b284cacc10cdb04 | 390731cf33d73f3b
+international-cuisines.html#american | American cuisine (United States) | المطبخ الأمريكي (الولايات المتحدة) | e21b4767bd245d0a | f020d042b6121b77
 international-cuisines.html#cui-001 | CUI-001 · Koshari | CUI-001 · الكشري | 611f9e53233dbd42 | adc91a24bd7d2a92
 international-cuisines.html#cui-002 | CUI-002 · Hummus bi Tahina | CUI-002 · حمص بالطحينة | f0d18c8e6b77bd9c | 21d26ba05f4bd7d7
 international-cuisines.html#cui-003 | CUI-003 · Tabbouleh | CUI-003 · تبولة | 2535c315a975144c | 215099c34653001a
