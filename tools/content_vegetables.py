@@ -57,11 +57,18 @@ RECIPES = [
  V('VEG-004','Lentil and Mushroom Ragout','راجو العدس والفطر',('Braise','طهي بطيء'),2000,250,25,50,[I('Brown lentils','عدس بني',400),I('Mushrooms','فطر',600),I('Onion','بصل',200),I('Carrot','جزر',150),I('Tomato paste','معجون طماطم',60),I('Vegetable stock','مرق خضراوات',1200,'ml'),I('Olive oil','زيت زيتون',60,'ml'),I('Garlic','ثوم',15),I('Salt','ملح',14),I('Thyme','زعتر',4)],
   [('Brown mushrooms in batches.','حمّر الفطر على دفعات.'),('Sweat onion, carrot and garlic; add paste.','شوح البصل والجزر والثوم ثم المعجون.'),('Add lentils, stock, thyme; simmer 30–35 minutes.','أضف العدس والمرق والزعتر 30–35 دقيقة.'),('Return mushrooms; season.','أعد الفطر وتبّل.')],('Gentle simmer','غليان هادئ'),('Thick, tender','سميك طري'),('Rich brown','بني غني'),('Savoury','مالح عميق'),('Celery (stock)','الكرفس'),('Crowding mushrooms.','تكديس الفطر.'),('A vegan main with rice or mash.','طبق رئيسي نباتي مع أرز أو هريس.'),('250 g.','250 جم.')),
 ]
-QUIZ = [
+import content_vegetables_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('Which keeps red cabbage red?','ما الذي يحفظ لون الكرنب الأحمر؟'),[('Bicarbonate','البيكربونات'),('A little acid','قليل من الحمض'),('Aluminium','الألومنيوم')],1,('Anthocyanins stay red in acid.','الأنثوسيانين يظل أحمر في الحمض.')),
  (('Kidney beans must be:','الفاصوليا الحمراء يجب:'),[('Eaten raw','أكلها نيئة'),('Boiled vigorously before simmering','غليها بشدة قبل الطهي الهادئ'),('Slow-cooked from dry','طهيها ببطء جافة')],1,('This destroys the lectin.','يقضي على اللكتين.')),
  (('Julienne size is about:','مقاس الجوليان نحو:'),[('12 mm cube','مكعب 12 مم'),('3 × 3 mm × 5 cm','3×3 مم × 5 سم'),('Fine ribbons of leaves','شرائط أوراق')],1,('Thin matchsticks.','أعواد رفيعة.')),
  (('Is ghee vegan?','هل السمن نباتي صرف؟'),[('Yes','نعم'),('No','لا'),('Only if clarified','إذا كان مصفى')],1,('It is dairy.','منتج ألبان.')),
 ]
+_DISTRACTOR = [('Boiling hard','الغليان الشديد'),('Boiled for 2 minutes only','مغلية دقيقتين فقط'),('1 cm slices','شرائح 1 سم'),('Yes, if homemade','نعم إن كان منزليًا')]
+QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
+
 CHECKLIST = [('Produces the classic cuts to size','ينفذ القطعيات بمقاساتها'),('Blanches and refreshes with good colour','يسلق ويبرد مع حفظ اللون'),('Cooks legumes safely','يطهو البقول بأمان'),('Designs a complete vegan plate','يصمم طبقًا نباتيًا متكاملًا')]
-REFS = [('U.S. FDA. <i>Bad Bug Book</i>, 2nd ed.','https://www.fda.gov/media/83271/download'),('U.S. FDA. <i>Food Code 2022</i>.','https://www.fda.gov/media/164194/download'),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1')]
+REFS = [('U.S. FDA. <i>Bad Bug Book</i>, 2nd ed.','https://www.fda.gov/media/83271/download'),('U.S. FDA. <i>Food Code 2026</i>.','https://www.fda.gov/media/194741/download?attachment'),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1')]
+REFS += X.EXTRA_REFS

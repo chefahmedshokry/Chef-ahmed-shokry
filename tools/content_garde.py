@@ -50,11 +50,18 @@ RECIPES = [
  K('GM-005','Quick Pickled Vegetables','مخلل خضار سريع',('Pickle','مخلل'),1500,50,25,10,[I('Mixed vegetables','خضار مشكلة',1000),I('Vinegar (5% acidity)','خل (حموضة 5%)',500,'ml'),I('Water','ماء',500,'ml'),I('Sugar','سكر',60),I('Salt','ملح',30),I('Spices','توابل',10)],
   [('Wash and cut vegetables.','اغسل وقطع الخضار.'),('Boil vinegar, water, sugar, salt and spices.','اغلِ الخل والماء والسكر والملح والتوابل.'),('Pour over in a clean heat-proof container.','صب فوقها في وعاء نظيف يتحمل الحرارة.'),('Cool promptly; refrigerate at least 24 h.','برد سريعًا واحفظ بالثلاجة 24 ساعة على الأقل.')],('Boiling brine; store ≤5°C','محلول يغلي وحفظ 5°م أو أقل'),('Crisp','مقرمش'),('Bright colours','ألوان زاهية'),('Sour-sweet','حلو حامض'),('Check spice label','راجع ملصق التوابل'),('Treating it as shelf stable.','اعتباره صالحًا خارج الثلاجة.'),('Drained yield is approximate.','العائد المصفى تقريبي.'),('50 g drained.','50 جم مصفى.'),store=('Refrigerated only, up to 2 weeks (kitchen recommendation).','بالثلاجة فقط حتى أسبوعين (توصية مطبخية).')),
 ]
-QUIZ = [
+import content_garde_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('A classic vinaigrette ratio is about:','نسبة الفينيجريت الكلاسيكية نحو:'),[('1 oil : 3 acid','1 زيت : 3 حمض'),('3 oil : 1 acid','3 زيت : 1 حمض'),('10 : 1','10 : 1')],1,('Adjust to taste.','تضبط بالتذوق.')),
  (('Mayonnaise in a professional kitchen should use:','المايونيز الاحترافي يستخدم:'),[('Cracked raw eggs','بيضًا نيئًا'),('Pasteurised egg','بيضًا مبسترًا'),('No acid','دون حمض')],1,('It is not cooked.','لأنه لا يطهى.')),
  (('Does a fat cap preserve rillettes at room temperature?','هل تحفظ طبقة الدهن الرييت خارج الثلاجة؟'),[('Yes','نعم'),('No','لا'),('For a week','لأسبوع')],1,('Keep refrigerated.','تحفظ مبردة.')),
  (('Garlic in oil at room temperature risks:','الثوم في الزيت خارج الثلاجة يعرض لـ:'),[('Botulism','البوتيوليزم'),('Nothing','لا شيء'),('Histamine','الهيستامين')],0,('Low oxygen, low acid.','قلة أكسجين وحموضة.')),
 ]
+_DISTRACTOR = [('1 oil : 1 acid','1 زيت : 1 حمض'),('Egg white only','بياض البيض فقط'),('Only with salt','مع الملح فقط'),('Oxidation only','التأكسد فقط')]
+QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
+
 CHECKLIST = [('Makes a stable mayonnaise and vinaigrette','يعد مايونيز وفينيجريت ثابتين'),('Produces a terrine with recorded core temperature and cooling','ينتج تيرين مع تسجيل الحرارة والتبريد'),('Sets up and controls a cold buffet','يجهز بوفيه باردًا ويضبطه'),('Labels allergens on every item','يعلّم مسببات الحساسية لكل صنف')]
-REFS = [('U.S. FDA. <i>Food Code 2022</i>, §§3-501.16, 3-501.19, 3-502.11, 3-502.12.','https://www.fda.gov/media/164194/download'),('U.S. FDA. <i>Bad Bug Book</i>, 2nd ed.','https://www.fda.gov/media/83271/download'),('The Culinary Institute of America. <i>Garde Manger: The Art and Craft of the Cold Kitchen</i>. Wiley.',None),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None)]
+REFS = [('U.S. FDA. <i>Food Code 2026</i>, §§3-501.16, 3-501.19, 3-502.11, 3-502.12.','https://www.fda.gov/media/194741/download?attachment'),('U.S. FDA. <i>Bad Bug Book</i>, 2nd ed.','https://www.fda.gov/media/83271/download'),('The Culinary Institute of America. <i>Garde Manger: The Art and Craft of the Cold Kitchen</i>. Wiley.',None),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None)]
+REFS += X.EXTRA_REFS

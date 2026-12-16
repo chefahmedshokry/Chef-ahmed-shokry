@@ -54,11 +54,18 @@ RECIPES = [
  G('RPG-005','Tabbouleh','تبولة',('Grain salad','سلطة حبوب'),1200,150,35,0,[I('Fine bulgur','برغل ناعم',80),I('Flat parsley','بقدونس مفرود',500,'g','Washed, dry, hand cut','مغسول ومجفف ومفروم بالسكين'),I('Mint','نعناع',60),I('Tomato','طماطم',400),I('Green onion','بصل أخضر',80),I('Lemon juice','عصير ليمون',90,'ml'),I('Olive oil','زيت زيتون',90,'ml'),I('Salt','ملح',10)],
   [('Soften bulgur in lemon and tomato juices.','لين البرغل بعصير الليمون والطماطم.'),('Cut herbs finely without bruising.','افرم الأعشاب دقيقًا دون هرس.'),('Toss just before service.','قلب قبل التقديم مباشرة.')],('Cold, ≤5°C','بارد 5°م أو أقل'),('Fresh, loose','طازج مفكك'),('Bright green','أخضر زاهٍ'),('Lemon, herb','ليمون وأعشاب'),('Gluten','الجلوتين'),('Too much bulgur; wet herbs.','برغل زائد وأعشاب مبللة.'),('Parsley is the main ingredient.','البقدونس هو المكون الرئيسي.'),('150 g on lettuce.','150 جم مع ورق خس.')),
 ]
-QUIZ = [
+import content_grains_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('Higher amylose rice is:','الأرز الأعلى أميلوز يكون:'),[('Stickier','ألزج'),('Firmer and more separate','أكثر تماسكًا وانفصالًا'),('Always sweeter','أحلى دائمًا')],1,('Linear starch.','نشا خطي.')),
  (('The risk in warm cooked rice is mainly:','الخطر في الأرز الدافئ أساسًا:'),[('B. cereus','B. cereus'),('Anisakis','Anisakis'),('Histamine','الهيستامين')],0,('Its toxin resists reheating.','سمه يقاوم إعادة التسخين.')),
  (('Which is gluten-free?','أيها خالٍ من الجلوتين طبيعيًا؟'),[('Bulgur','برغل'),('Freekeh','فريك'),('Quinoa','كينوا')],2,('Still check cross-contact.','مع مراعاة التلوث المتبادل.')),
  (('Al dente means:','«أل دنتي» تعني:'),[('Very soft','طرية جدًا'),('A slight firm bite','قوام متماسك خفيف'),('Raw','نيئة')],1,('Literally “to the tooth”.','حرفيًا «على السن».')),
 ]
+_DISTRACTOR = [('Creamier','أكثر كريمية'),('Norovirus','نوروفيروس'),('Couscous','الكسكسي'),('Overcooked','زائد النضج')]
+QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
+
 CHECKLIST = [('Cooks separate, tender rice repeatably','يطهو أرزًا منفصلًا طريًا بثبات'),('Makes and rolls fresh pasta','يعجن ويفرد مكرونة طازجة'),('Emulsifies pasta sauce with cooking water','يربط الصلصة بماء السلق'),('Cools starches safely with records','يبرد النشويات بأمان مع التسجيل')]
-REFS = [('U.S. FDA. <i>Bad Bug Book</i>, 2nd ed. (<i>Bacillus cereus</i>).','https://www.fda.gov/media/83271/download'),('U.S. FDA. <i>Food Code 2022</i>.','https://www.fda.gov/media/164194/download'),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('Gisslen, W. <i>Professional Cooking</i>, 10th ed. Wiley.',None)]
+REFS = [('U.S. FDA. <i>Bad Bug Book</i>, 2nd ed. (<i>Bacillus cereus</i>).','https://www.fda.gov/media/83271/download'),('U.S. FDA. <i>Food Code 2026</i>.','https://www.fda.gov/media/194741/download?attachment'),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('Gisslen, W. <i>Professional Cooking</i>, 10th ed. Wiley.',None)]
+REFS += X.EXTRA_REFS

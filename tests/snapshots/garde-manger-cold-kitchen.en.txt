@@ -22,12 +22,23 @@ Salads, emulsions, canapés, terrines, preservation and buffets.
 09 · Knowledge assessment
 10 · References
 01 · Cold kitchen organisation
+Learning objectives
+Set up a cold station that prevents cross-contamination.
+Apply no-bare-hand-contact rules to ready-to-eat food.
 Garde manger is the station for cold preparations: salads, cold sauces, canapés, terrines and buffet work. Much of its food has no later cooking step, so hygiene and temperature are the controls.
 Separate area, boards and knives for ready-to-eat food.
 Work in small chilled batches; return to refrigeration quickly.
 No bare-hand contact with ready-to-eat food where law forbids it.
 Label with preparation time, use-by and allergens.
+Ready-to-eat food is not touched with bare hands where the law forbids it (FDA Food Code §3-301.11): use tongs, deli tissue, spoons or gloves changed between tasks, and wash hands before putting gloves on.
+Common mistakes
+Using the same board for raw chicken and salad.
+Wearing the same gloves for several tasks.
+Professional recommendation: work cold preparations from the cleanest to the most contaminated item and return trays to refrigeration after each batch.
 02 · Salads, dressings and vinaigrettes
+Learning objectives
+Build a salad with base, body, dressing and garnish.
+Make and rescue a vinaigrette and a mayonnaise.
 A salad has a base, body, dressing and garnish. A vinaigrette is a temporary emulsion, commonly 3 parts oil to 1 part acid, adjusted by taste. Mustard or honey slows separation. A mayonnaise is a stable emulsion of oil in a small water phase held by egg-yolk emulsifiers.
 Use pasteurised egg for mayonnaise and other uncooked sauces.
 Problem
@@ -39,12 +50,28 @@ Whisk slowly into a new yolk or a spoon of water
 Watery salad
 Wet leaves, early salting
 Dry well; dress late
+Worked example: a vinaigrette at 3 oil : 1 acid for 1 L uses 750 ml oil and 250 ml vinegar. Mayonnaise made with pasteurised egg yolk is held at 5°C or below (FDA §3-302.13 for the egg; §3-501.16 for holding). Declare mustard, egg, sesame, nuts and soy in dressings.
+Common mistakes
+Dressing leaves too early so they wilt.
+Using raw shell egg in mayonnaise for the buffet.
+Professional recommendation: keep dressings in labelled squeeze bottles, dated, and discard them according to your written shelf life.
 03 · Canapés, hors d’oeuvres and sandwiches
+Learning objectives
+Plan quantities per guest for receptions.
+Prevent sogginess and keep small items cold.
 A canapé is one bite on a base with a spread, a main item and a garnish. Hors d’oeuvres are small preparations served before the meal. Plan 4–6 pieces per guest for a short reception and 10–12 when it replaces a meal, then adjust from your own records.
 Barrier of fat or a crisp base prevents sogginess.
 Build in batches and hold covered at ≤5°C.
 Sandwiches: bread, spread to the edge, even filling, sharp cut, labelled allergens.
+Quantity example: 120 guests at 5 pieces each is 600 pieces; at 10 pieces each it is 1,200. Add a small margin from your own sales records.
+Common mistakes
+Assembling hours ahead and leaving the trays out.
+Unlabelled fillings containing nuts or fish.
+Professional recommendation: assemble in small batches and hold the rest chilled at 5°C or below until the tray leaves the kitchen.
 04 · Terrines, pâtés, rillettes and charcuterie
+Learning objectives
+Distinguish terrine, pâté, rillettes and charcuterie.
+Cook and chill forcemeats to safe temperatures.
 Product
 Definition
 Key control
@@ -61,20 +88,43 @@ Cold cuts / charcuterie
 Cooked, cured, smoked or fermented meats
 Buy from approved producers; clean slicer
 Traditional charcuterie often uses pork and alcohol, which are not halal. Use certified halal poultry, beef or lamb, or fish and vegetables, and label clearly.
+Cook poultry-based forcemeats to 74°C and minced meat or fish to 68°C for 17 seconds (§3-401.11). Chill rapidly (57°C to 21°C within 2 hours and to 5°C within 6 hours, §3-501.14), keep at 5°C or below, and date-mark with Day 1 as the preparation day, no more than 7 days (§3-501.17).
+Common mistakes
+Slicing a warm terrine.
+Relying on a fat cap to preserve rillettes at room temperature.
+Professional recommendation: probe the centre of every terrine and record the temperature before it enters the blast chiller.
 05 · Pickling, curing, smoking and preservation principles
+Learning objectives
+Explain preservation hurdles: acidity, salt, water activity, temperature and packaging.
+Recognise which processes need a validated procedure.
 Preservation controls microbial growth through acidity, water activity (salt, sugar, drying), temperature, competing cultures, heat and packaging, often combined as hurdles.
 Quick (refrigerator) pickles are kept cold and are not shelf stable.
 Curing with nitrite requires measured commercial curing mixes and a validated, approved process.
 Hot smoking cooks and flavours; cold smoking does not cook.
 Under the FDA Food Code, smoking or curing for preservation, acidifying to make food shelf stable and reduced-oxygen packaging need a variance and/or HACCP plan.
 Never store garlic or herbs in oil at room temperature (botulism).
+Fish served raw or marinated and not fully cooked must be frozen to destroy parasites unless an exemption applies: −20°C for 7 days or −35°C for 15 hours (the code lists other options; FDA §3-402.11); keep the freezing records. Garlic or herbs in oil kept at room temperature carry a botulism risk: refrigerate and use quickly, or follow an approved process.
+Common mistakes
+Keeping homemade pickles as shelf-stable without validation.
+Curing with unmeasured nitrite.
+Professional recommendation: label quick pickles as refrigerated, with a date, and do not sell shelf-stable preserved food without an approved process.
 06 · Cold plating, buffet display and holding
+Learning objectives
+Hold cold buffet food at 5°C or below.
+Use time as a public health control correctly.
 Cold holding 5°C or below (FDA). Ice or refrigerated display must reach the food, not just the air around it.
 Time as a control (FDA 3-501.19): a written procedure allows up to 4 hours out of temperature control, marked and then discarded; cold food may go to 6 hours only if it starts at 5°C and never exceeds 21°C.
 Replace small platters; never top up.
 One utensil per dish, sneeze guard, allergen cards, attendant.
 Design with height, colour contrast, negative space and clear flow.
+Common mistakes
+Topping up an old platter with fresh food.
+Ice that surrounds the dish but does not touch it.
+Professional recommendation: log the temperature of each cold dish at set intervals and replace small platters before they warm.
 07 · Cold kitchen HACCP
+Learning objectives
+Identify hazards and controls at each step of cold production.
+Record monitoring and corrective action.
 Step
 Hazard
 Control
@@ -93,6 +143,11 @@ Spores
 Display
 Growth, guest contamination
 ≤5°C or time control
+Reduced-oxygen packaging (vacuum or sous vide) in a cold kitchen needs a HACCP plan accepted by the regulator and specific cooling and storage limits (FDA Food Code §3-502.11/.12). Do not introduce it without approval.
+Common mistakes
+Writing a monitoring log after the shift from memory.
+A corrective action with no cause recorded.
+Professional recommendation: review the logs weekly and retrain on the step where limits are missed most often.
 Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 GM-001
@@ -453,22 +508,74 @@ Knowledge assessment
 1 oil : 3 acid
 3 oil : 1 acid
 10 : 1
+1 oil : 1 acid
 Answer: 3 oil : 1 acid. Adjust to taste.
 2. Mayonnaise in a professional kitchen should use:
-Cracked raw eggs
 Pasteurised egg
+Cracked raw eggs
 No acid
+Egg white only
 Answer: Pasteurised egg. It is not cooked.
 3. Does a fat cap preserve rillettes at room temperature?
 Yes
-No
 For a week
+Only with salt
+No
 Answer: No. Keep refrigerated.
 4. Garlic in oil at room temperature risks:
-Botulism
 Nothing
 Histamine
+Botulism
+Oxidation only
 Answer: Botulism. Low oxygen, low acid.
+5. Ready-to-eat food should be handled with:
+Bare hands
+Tongs, tissue or clean gloves
+The same gloves all shift
+A wet cloth
+Answer: Tongs, tissue or clean gloves. FDA §3-301.11.
+6. Fish served raw is frozen at:
+−20°C for 7 days (or −35°C for 15 h)
+−5°C for 1 day
+0°C for 7 days
+No freezing needed
+Answer: −20°C for 7 days (or −35°C for 15 h). FDA §3-402.11.
+7. A 1 L vinaigrette at 3:1 uses oil of:
+250 ml
+500 ml
+900 ml
+750 ml
+Answer: 750 ml. 3 ÷ 4 of 1 L.
+8. Vacuum or sous vide packaging in a kitchen needs:
+Nothing special
+Only a label
+A HACCP plan accepted by the regulator
+A taste test
+Answer: A HACCP plan accepted by the regulator. §3-502.11/.12.
+9. The date-mark ceiling for RTE food at 5°C:
+3 weeks
+7 days, Day 1 = preparation day
+1 day only
+No date
+Answer: 7 days, Day 1 = preparation day. §3-501.17.
+10. Cold buffet dishes are replaced rather than:
+Topped up with fresh food
+Covered
+Chilled
+Labelled
+Answer: Topped up with fresh food. Never mix batches.
+11. Garlic in oil at room temperature risks:
+Oxidation only
+Nothing
+Histamine
+Botulism
+Answer: Botulism. Low-oxygen, low-acid conditions.
+12. 600 canapé pieces for 120 guests means:
+1 piece each
+10 pieces each
+5 pieces each
+50 pieces each
+Answer: 5 pieces each. 600 ÷ 120.
 Check answers
 Reset
 Practical assessment checklist
@@ -478,10 +585,11 @@ Sets up and controls a cold buffet
 Labels allergens on every item
 Candidate: ____________ Assessor: ____________ Date: ________
 References
-U.S. FDA. Food Code 2022, §§3-501.16, 3-501.19, 3-502.11, 3-502.12. https://www.fda.gov/media/164194/download
+U.S. FDA. Food Code 2026, §§3-501.16, 3-501.19, 3-502.11, 3-502.12. https://www.fda.gov/media/194741/download?attachment
 U.S. FDA. Bad Bug Book, 2nd ed. https://www.fda.gov/media/83271/download
 The Culinary Institute of America. Garde Manger: The Art and Craft of the Cold Kitchen. Wiley.
 McGee, H. (2004). On Food and Cooking. Scribner.
+U.S. FDA. Food Code 2026 (§§3-301.11, 3-302.13, 3-402.11, 3-501.14, 3-501.16, 3-501.17, 3-501.19, 3-502.11/.12). https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -558,15 +666,51 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q5 = 3
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q6 = 3
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -593,8 +737,9 @@ library.html
 #recipes
 #assessment
 #references
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
 https://www.fda.gov/media/83271/download
+https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors
 langBtn

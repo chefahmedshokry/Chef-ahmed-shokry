@@ -22,6 +22,9 @@ Structure, handling, cooking, colour and plant-based menus.
 09 · Knowledge assessment
 10 · References
 01 · Vegetable classification and botanical structure
+Learning objectives
+Classify vegetables by plant part and predict their cooking behaviour.
+Explain the role of pectin, cellulose and starch in texture.
 Plant part
 Examples
 Culinary behaviour
@@ -50,7 +53,14 @@ Seeds and pods
 Peas, green beans, fava beans
 Sugar turns to starch after harvest
 Plant cells are held by cellulose, hemicellulose and pectin. Heat softens pectin; acid slows softening, alkali speeds it (and destroys texture and vitamins).
+Common mistakes
+Cooking roots and leaves for the same time.
+Undercooking taro or other tubers that must be fully cooked.
+Professional recommendation: group vegetables by density and cut them to match so each pan cooks evenly.
 02 · Seasonality, storage and cleaning
+Learning objectives
+Store vegetables at the right temperature and apart from raw animal food.
+Wash produce correctly.
 Buy in season for flavour and cost. Seasons differ by country and growing method; build a local calendar with your supplier.
 Keep
 Where
@@ -66,7 +76,16 @@ Remove soil and damaged leaves.
 Wash in potable running water or an immersed wash, lifting produce out so grit stays behind.
 Use a produce sanitizer only as labelled, then rinse if required.
 Dry and protect from raw animal food.
+Cut leafy greens, cut tomatoes and cut melons are held at 5°C or below (FDA Food Code §3-501.16). Prepared ready-to-eat vegetable dishes held at 5°C are date-marked with the preparation day as Day 1 and kept no more than 7 days (§3-501.17); the 3-day recipe figure is a conservative house policy.
+Common mistakes
+Storing onions and potatoes together.
+Washing leaves in a standing sink with no change of water.
+Placing produce under raw meat in the cold room.
+Professional recommendation: wash leafy vegetables in fresh, potable water, lifting them out so grit stays behind, and use a sanitizer only as labelled.
 03 · Preparation and knife cuts
+Learning objectives
+Produce standard vegetable cuts to size.
+Calculate trim yield.
 Cut
 Typical size
 Use
@@ -92,7 +111,15 @@ Chiffonade
 Fine ribbons
 Leaves and herbs
 Sizes follow common culinary-school standards and vary by book. Consistent size gives even cooking. Yield trim goes to stock only if clean and sound.
+Yield example: 5.0 kg whole carrots peeled and trimmed give 3.9 kg usable, a yield of 78%; for 3.9 kg needed, buy 3.9 ÷ 0.78 = 5.0 kg.
+Common mistakes
+Uneven cuts that cook at different speeds.
+Cutting too early so vegetables dry or brown.
+Professional recommendation: keep cut vegetables covered and chilled and cut close to service; check a sample against a ruler.
 04 · Cooking methods
+Learning objectives
+Choose blanching, steaming, roasting, grilling or sautéing for a vegetable.
+Prevent soggy, burnt and waterlogged results.
 Method
 Execution
 Common fault
@@ -120,7 +147,15 @@ Mushy
 Purée
 Cook until fully soft, drain or dry, blend hot, pass
 Gluey potato from blade blending
+Starchy vegetables browned at high heat (roast potatoes, chips) can form acrylamide; aim for golden rather than dark brown. A calibrated fryer thermometer controls oil temperature.
+Common mistakes
+Crowding the tray so vegetables steam.
+Leaving blanched vegetables in ice water.
+Professional recommendation: salt the blanching water generously, time from the return to the boil, and chill briefly.
 05 · Colour preservation and nutrient retention
+Learning objectives
+Explain how acid and alkali change vegetable pigments.
+Retain colour and nutrients in practice.
 Pigment
 Acid
 Practice
@@ -137,17 +172,36 @@ Anthoxanthin (white)
 Keeps white
 Short cooking; avoid aluminium
 Water-soluble vitamins leach and degrade: cut close to service, use little water or steam, cook no longer than needed, and do not add bicarbonate.
+Common mistakes
+Adding bicarbonate to keep greens green.
+Dressing green vegetables with acid long before service.
+Professional recommendation: cook green vegetables briefly and dress them at the last moment.
 06 · Plant-based proteins, legumes and mushrooms
+Learning objectives
+Cook legumes, tofu and mushrooms safely and well.
+Declare soy, sesame, nuts and gluten in plant-based dishes.
 Legumes: pick, rinse, soak where needed, cook from fresh water until creamy. Salt during soaking or cooking is acceptable; strong acid early slows softening.
 Kidney beans contain a lectin (phytohaemagglutinin): soak for at least 5 hours, discard the water, then boil vigorously in fresh water for at least 30 minutes before simmering. Never slow-cook them from raw.
 Tofu (soy) and tempeh (fermented soy); seitan is wheat gluten. Declare soy and gluten.
 Mushrooms: buy cultivated or certified supply only; brush or rinse quickly; cook in a hot wide pan until water evaporates, then brown.
 Fava beans can trigger haemolysis in people with G6PD deficiency: name them clearly on the menu.
+Cooked legume dishes are cooled like any cooked food: 57°C to 21°C within 2 hours and to 5°C within 6 hours in total (§3-501.14), and reheated to 74°C for 15 seconds within 2 hours (§3-403.11). Only use mushrooms from an approved supplier; do not serve foraged wild mushrooms unless identified by a qualified expert and permitted by local law.
+Common mistakes
+Slow-cooking kidney beans from raw.
+Using seitan in a “gluten-free” dish.
+Professional recommendation: label every plant-based dish with its major allergens; plant-based does not mean allergen-free.
 07 · Vegan and vegetarian menu development
+Learning objectives
+Design a balanced vegan or vegetarian plate.
+Avoid hidden animal ingredients and cross-contact.
 Vegetarian excludes meat and fish; many diets include dairy and eggs. Vegan excludes all animal products, including ghee, honey, gelatin and animal stock. A good plate is a designed dish with protein, starch, vegetables, sauce and contrast, not the side dishes left over.
 Check hidden animal ingredients and shared fryers.
 Build savoury depth with roasting, mushrooms, tomato, fermented seasonings.
 Sprouts are high risk: serve cooked unless a validated supply and process exist.
+Common mistakes
+Cooking vegan dishes in shared fryer oil.
+Using animal stock, gelatin or ghee in a “vegan” dish.
+Professional recommendation: read every ingredient label at each delivery; formulations change.
 Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 VEG-001
@@ -474,22 +528,74 @@ Knowledge assessment
 Bicarbonate
 A little acid
 Aluminium
+Boiling hard
 Answer: A little acid. Anthocyanins stay red in acid.
 2. Kidney beans must be:
-Eaten raw
 Boiled vigorously before simmering
+Eaten raw
 Slow-cooked from dry
+Boiled for 2 minutes only
 Answer: Boiled vigorously before simmering. This destroys the lectin.
 3. Julienne size is about:
 12 mm cube
-3 × 3 mm × 5 cm
 Fine ribbons of leaves
+1 cm slices
+3 × 3 mm × 5 cm
 Answer: 3 × 3 mm × 5 cm. Thin matchsticks.
 4. Is ghee vegan?
 Yes
-No
 Only if clarified
+No
+Yes, if homemade
 Answer: No. It is dairy.
+5. Cut leafy greens are held at:
+15°C
+5°C or below
+25°C
+Room temperature
+Answer: 5°C or below. FDA §3-501.16.
+6. 5.0 kg carrots give 3.9 kg usable. Yield:
+78%
+22%
+128%
+39%
+Answer: 78%. 3.9 ÷ 5.0.
+7. Why not add bicarbonate to green vegetables?
+It adds protein
+It prevents all cooking
+It makes them crisp
+It destroys texture and vitamins
+Answer: It destroys texture and vitamins. Alkali softens cell walls.
+8. A “vegan” dish may contain:
+Ghee
+Gelatin
+Only plant ingredients, checked on labels
+Chicken stock
+Answer: Only plant ingredients, checked on labels. Hidden animal items are common.
+9. Cooked bean dishes are cooled from 57°C to 21°C within:
+30 minutes
+2 hours
+6 hours
+12 hours
+Answer: 2 hours. Then 5°C within 6 h total.
+10. Roast vegetables brown best when:
+The tray is not crowded
+Covered with foil
+Piled high
+Roasted wet
+Answer: The tray is not crowded. Space lets moisture escape.
+11. Plant-based food and allergens:
+It is allergen-free
+Never contains nuts
+Needs no labels
+It can contain soy, sesame, nuts and gluten
+Answer: It can contain soy, sesame, nuts and gluten. Declare major allergens.
+12. Foraged wild mushrooms may be served only if:
+A cook thinks it looks safe
+It was washed
+A qualified expert identified it and local law permits
+It smells fine
+Answer: A qualified expert identified it and local law permits. Misidentification is dangerous.
 Check answers
 Reset
 Practical assessment checklist
@@ -500,7 +606,7 @@ Designs a complete vegan plate
 Candidate: ____________ Assessor: ____________ Date: ________
 References
 U.S. FDA. Bad Bug Book, 2nd ed. https://www.fda.gov/media/83271/download
-U.S. FDA. Food Code 2022. https://www.fda.gov/media/164194/download
+U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
 McGee, H. (2004). On Food and Cooking. Scribner.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
@@ -584,15 +690,51 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q5 = 3
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q6 = 3
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -620,7 +762,7 @@ library.html
 #assessment
 #references
 https://www.fda.gov/media/83271/download
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 #main
 --- anchors
