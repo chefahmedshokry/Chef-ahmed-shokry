@@ -80,13 +80,33 @@ RECIPES = [
    [('Dry and season the meat; sear in batches.','جفف اللحم وتبله وحمره على دفعات.'),('Colour vegetables and paste; deglaze with stock.','حمر الخضار والمعجون وفك الرواسب بالمرق.'),('Return meat; liquid to about two thirds.','أعد اللحم والسائل حتى ثلثي ارتفاعه.'),('Cover; cook at about 150°C until fork-tender.','غطِّ واطهُ نحو 150°م حتى يطرى بالشوكة.'),('Strain, degrease and reduce sauce.','صفِّ الصلصة وأزل الدهن واختزلها.')],
    ('Simmering liquid; tender beyond 63°C.','سائل هادئ الغليان، والطراوة أعلى من 63°م بكثير.'),('Fork-tender, coating sauce.','يتفكك بالشوكة وصلصة كاسية.'),('Deep brown.','بني غامق.'),('Rich, savoury.','غني مالح.'),('Celery only if in the stock.','الكرفس إن وجد بالمرق.'),('Crowded searing; boiling hard.','تحمير مزدحم أو غلي شديد.'),('Better after correct chilling.','أطيب بعد تبريد صحيح.'),('Sauce over, vegetable garnish.','صلصة فوقه وزينة خضار.')),
 ]
-QUIZ = [
+import content_fund_ext as X
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('A brunoise is about:','البرونواز تقريبًا:'),[('3 mm cubes','مكعبات 3 مم'),('2 cm cubes','مكعبات 2 سم'),('Long ribbons','شرائط طويلة')],0,('The finest classical dice.','أدق المكعبات الكلاسيكية.')),
  (('Braising is:','التسبيك طريقة:'),[('Dry','جافة'),('Moist only','رطبة فقط'),('Combination','مركبة')],2,('Sear, then cook in liquid.','تحمير ثم طهي في سائل.')),
  (('4,000 ml recipe, need 10,000 ml. Factor:','وصفة 4,000 مل والمطلوب 10,000 مل، المعامل:'),[('0.4','0.4'),('2.5','2.5'),('6','6')],1,('10,000 ÷ 4,000.','10,000 ÷ 4,000.')),
  (('A flat soup: first try','شوربة باهتة: جرب أولًا'),[('Sugar','السكر'),('A little salt, then acid','قليل ملح ثم حمض'),('Flour','الدقيق')],1,('Then taste again.','ثم تذوق ثانية.')),
 ]
+_DISTRACTOR = [('Thin ribbons','شرائط رقيقة'),('Radiant only','إشعاعية فقط'),('0.25','0.25'),('Boil it hard','اغلها بشدة')]
+
+def _build_quiz():
+    base = []
+    for (q, opts, ans, why), d in zip(_OLD_QUIZ, _DISTRACTOR):
+        base.append((q, opts[ans], [o for i, o in enumerate(opts) if i != ans] + [d], why))
+    base += list(X.EXTRA_QUIZ)
+    out = []
+    for n, (q, correct, others, why) in enumerate(base):
+        pos = (n * 3 + 1) % 4
+        out.append((q, others[:pos] + [correct] + others[pos:], pos, why))
+    return out
+
+QUIZ = _build_quiz()
+assert len(QUIZ) == 12 and all(len(o) == 4 for _, o, _, _ in QUIZ)
+
 CHECKLIST = [('Writes and follows a station time plan','يكتب خطة زمنية للمحطة ويتبعها'),('Produces the standard cuts evenly','ينتج القطعيات بالتساوي'),('Chooses and controls a dry, moist or combination method','يختار طريقة جافة أو رطبة أو مركبة ويضبطها'),
              ('Probes and logs temperatures','يقيس الحرارة ويسجلها'),('Standardizes and scales a recipe','يوحد وصفة ويوسعها')]
 REFS = [('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),
-        ('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2022</i>.','https://www.fda.gov/media/164194/download')]
+        ('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2026</i>.','https://www.fda.gov/media/194741/download?attachment')]
+
+REFS += X.EXTRA_REFS

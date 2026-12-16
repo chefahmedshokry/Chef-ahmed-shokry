@@ -1,11 +1,11 @@
-index.html#lesson-1 | The Professional Kitchen & Mise en Place | المطبخ الاحترافي والتحضير المسبق | fe5b9df9762b9812 | 3981d471bc663436
-index.html#lesson-2 | Heat Transfer & Cooking Methods | انتقال الحرارة وطرق الطهي | b2aca051079f7e4e | 292b834e77ee6a9b
-index.html#lesson-3 | Knife Skills & Precision Cuts | مهارات السكاكين ودقة التقطيع | e4d94120a3aec134 | d409aaaab8c04e7b
-index.html#lesson-4 | Ingredients, Seasoning & Flavour Building | المكونات والتتبيل وبناء النكهة | 49300f701c132a63 | 3fa68c836894fb70
-index.html#lesson-5 | Browning, Maillard Reaction & Caramelisation | تفاعلات التحمير ومايار والكرملة | 1966e6a68a0cfa26 | c0eae159b20803a4
-index.html#lesson-6 | Stocks, Broths & Foundational Liquids | المرق والأسهم والسوائل الأساسية | 23830162b0945c33 | 6306457a03ba7e2a
-index.html#lesson-7 | Eggs, Dairy, Starches & Basic Binding | البيض والألبان والنشويات ومواد الربط | e63b99b963b71f16 | 9f5179900ae2c066
-index.html#lesson-8 | Temperature, Doneness & Service Control | درجات الحرارة والنضج وضبط الخدمة | e0040d988c31c975 | e3fe8eb697139614
+index.html#lesson-1 | The Professional Kitchen & Mise en Place | المطبخ الاحترافي والتحضير المسبق | 4820578f6a9907f1 | 5fa21764d1e77d9d
+index.html#lesson-2 | Heat Transfer & Cooking Methods | انتقال الحرارة وطرق الطهي | 3e4665d796740659 | 5bd38b64bf69ded7
+index.html#lesson-3 | Knife Skills & Precision Cuts | مهارات السكاكين ودقة التقطيع | ab0173a96edf2b52 | a3071dc4d6c20db0
+index.html#lesson-4 | Ingredients, Seasoning & Flavour Building | المكونات والتتبيل وبناء النكهة | efe7f707eb28f4d0 | 07a4fc07cd99b08d
+index.html#lesson-5 | Browning, Maillard Reaction & Caramelisation | تفاعلات التحمير ومايار والكرملة | 51c8ca3034fba5dc | 6a196a47838664f0
+index.html#lesson-6 | Stocks, Broths & Foundational Liquids | المرق والأسهم والسوائل الأساسية | 738ec26731e92ccb | 2b49d64233b7e43a
+index.html#lesson-7 | Eggs, Dairy, Starches & Basic Binding | البيض والألبان والنشويات ومواد الربط | 872af0908f477c0c | 42916872d498296e
+index.html#lesson-8 | Temperature, Doneness & Service Control | درجات الحرارة والنضج وضبط الخدمة | bed680ba7da49d2c | cc0b7a91509e37d4
 sauces-emulsions.html#chapter-1 | 01 · Sauce architecture & culinary function | 01 · بنية الصلصة ووظيفتها في الطبق | 132eca1887f5ca53 | c0ab3ab33bbfe1df
 sauces-emulsions.html#chapter-2 | 02 · The five French mother sauces | 02 · الصلصات الأم الفرنسية الخمس | 8a5d3af1958d2fd8 | 6ea36daa3c65f742
 sauces-emulsions.html#chapter-3 | 03 · Stocks, jus, fond and reduction | 03 · المرق والـJus والاختزال | 50ec8da820a2505b | eaa7f37ccb3ff77a
@@ -70,13 +70,13 @@ glossary-documentation-assessment.html#abbreviations | Abbreviations | الاخ�
 glossary-documentation-assessment.html#written-exam | Written examination | الاختبار التحريري | 62db8e5d702bbfa8 | b81709886a834dcf
 glossary-documentation-assessment.html#practical-exam | Practical assessments | التقييم العملي | 28a3fb84b4060ac4 | 5572d99f53f75eac
 glossary-documentation-assessment.html#advanced-competency | Advanced chef competency assessment | تقييم كفاءة الشيف المتقدم | 7f577092832fdfcc | 14c4ae50019b0ba5
-cooking-fundamentals-advanced.html#terminology | Culinary terminology and kitchen organization | المصطلحات وتنظيم المطبخ | b8456eb19adf06c8 | 33abf4196633e951
-cooking-fundamentals-advanced.html#mise-time | Mise en place, time management and workflow | التحضير المسبق وإدارة الوقت ومسار العمل | 5263c48abb81d4e5 | a7dc3761062e2ad7
-cooking-fundamentals-advanced.html#cuts | Knife skills and classical cutting dimensions | مهارات السكين وأبعاد التقطيع الكلاسيكية | b53720d17f7a5f46 | 2b674cdf67cbb90a
-cooking-fundamentals-advanced.html#methods | Heat transfer and dry, moist and combination methods | انتقال الحرارة وطرق الطهي الجافة والرطبة والمركبة | 6c82037af5cd2580 | a1ea2be3ccff0cf9
-cooking-fundamentals-advanced.html#temperature | Temperature control | ضبط الحرارة | c18d4c98f4660e9c | 634acf757d7384c7
-cooking-fundamentals-advanced.html#flavour | Seasoning, flavour and texture development | التتبيل وبناء النكهة والقوام | f751bb73240c5d77 | 2afdaf19d729fe0c
-cooking-fundamentals-advanced.html#standardization | Recipe standardization | توحيد الوصفات | 5567800e9ab26b19 | 9076b96e9fb96d40
+cooking-fundamentals-advanced.html#terminology | Culinary terminology and kitchen organization | المصطلحات وتنظيم المطبخ | 4e32e0b8a02923a5 | 5c947746b6330adf
+cooking-fundamentals-advanced.html#mise-time | Mise en place, time management and workflow | التحضير المسبق وإدارة الوقت ومسار العمل | d098d7a1c0df0a80 | 348ccbddea8274fe
+cooking-fundamentals-advanced.html#cuts | Knife skills and classical cutting dimensions | مهارات السكين وأبعاد التقطيع الكلاسيكية | a92868ad3408769c | c7d99785c1a4df7f
+cooking-fundamentals-advanced.html#methods | Heat transfer and dry, moist and combination methods | انتقال الحرارة وطرق الطهي الجافة والرطبة والمركبة | de82f3a84a10896b | aa085010d4e7203c
+cooking-fundamentals-advanced.html#temperature | Temperature control | ضبط الحرارة | fed040ca43501925 | e847b33f625c5515
+cooking-fundamentals-advanced.html#flavour | Seasoning, flavour and texture development | التتبيل وبناء النكهة والقوام | d5b1560f30ba7961 | c7c5aa5f515edd10
+cooking-fundamentals-advanced.html#standardization | Recipe standardization | توحيد الوصفات | dd43d44700b6e2c3 | 0c206d2799da5844
 cooking-fundamentals-advanced.html#fnd-001 | FND-001 · Roasted Seasonal Vegetables (dry heat) | FND-001 · خضار موسمية محمرة (حرارة جافة) | c5281898a676f4a7 | 6b0533e815661776
 cooking-fundamentals-advanced.html#fnd-002 | FND-002 · Poached Chicken Breast (moist heat) | FND-002 · صدر دجاج مسلوق بهدوء (حرارة رطبة) | 20c0b26a6da65fc4 | 8271b68aa0f5b14c
 cooking-fundamentals-advanced.html#fnd-003 | FND-003 · Braised Beef (combination method) | FND-003 · لحم بقري مسبك (طريقة مركبة) | be5a005571a4cd3a | 821ae79da39ca9b4
