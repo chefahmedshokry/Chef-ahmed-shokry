@@ -118,6 +118,25 @@ OBJ['yield'] = objectives(
     ('Calculate yield and cost per usable kilo for seafood.', 'حساب العائد والتكلفة للكيلو الصالح من المأكولات البحرية.'),
     ('Diagnose common quality defects.', 'تشخيص عيوب الجودة الشائعة.'))
 
+# ------------------------------------------------ P12b depth pass (verified: FDA Fish and Fishery Products Hazards and Controls Guidance, ch. 7)
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT.get(slug, '')
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('safety',
+  H('Histamine (scombrotoxin): what the FDA guidance states', 'الهيستامين (سم السكومبرويد): ما يذكره إرشاد FDA') +
+  P('The FDA Hazards and Controls Guidance (chapter 7) associates scombrotoxin poisoning primarily with tuna, mahi-mahi, marlin and bluefin; other species are listed in the guidance’s own table. In illness cases the histamine level has been above 200 ppm and often above 500 ppm. A level of 50 ppm histamine in the edible portion is used as a guidance level for rejection. Once histamine has formed it cannot be removed by heat (including canning/retorting) or by freezing, so the only control is temperature from the moment of catch.',
+    'يربط الفصل 7 من إرشاد FDA للمخاطر والضوابط التسمم بالسكومبرويد بصورة أساسية بالتونة وماهي ماهي والمارلن والبلوفيش؛ وتُذكر أنواع أخرى في جدول الإرشاد نفسه. وفي حالات المرض كان مستوى الهيستامين فوق 200 جزء في المليون وغالبًا فوق 500. ويُستخدم مستوى 50 جزءًا في المليون في الجزء الصالح للأكل كمستوى إرشادي للرفض. وبعد تكوّن الهيستامين لا يزيله الطهي (بما فيه التعليب) ولا التجميد، فالضابط الوحيد هو الحرارة منذ لحظة الصيد.') +
+  TABLE([('Condition (fresh fish not previously frozen or heat-processed)', 'الحالة (سمك طازج لم يُجمَّد أو يُعالج حراريًا من قبل)'), ('Cumulative exposure above 4.4°C (40°F)', 'التعرض التراكمي فوق 4.4°م (40°ف)')], [
+    [('If any part of the time is above 21.1°C (70°F)', 'إذا كان أي جزء من الوقت فوق 21.1°م (70°ف)'), ('No more than 4 hours', '4 ساعات على الأكثر')],
+    [('If no part of the time is above 21.1°C (70°F)', 'إذا لم يكن أي جزء من الوقت فوق 21.1°م (70°ف)'), ('No more than 8 hours', '8 ساعات على الأكثر')]]) +
+  P('For fish previously frozen or heat-processed and open to recontamination the guidance gives 12 hours (any time above 21.1°C) or 24 hours (none above 21.1°C). These limits are for processors and primary suppliers; for the kitchen they mean: receive scombroid fish cold with a temperature record, keep it on ice, and reject fish that has been out of temperature or shows any sign of decomposition. Ask suppliers for their time-and-temperature records.',
+    'وللسمك المجمد أو المعالج حراريًا سابقًا والمعرض لإعادة التلوث يعطي الإرشاد 12 ساعة (إذا كان أي وقت فوق 21.1°م) أو 24 ساعة (إذا لم يكن فوقها). وهذه الحدود للمعالجين والموردين الأوائل؛ وللمطبخ تعني: استلم سمك السكومبرويد باردًا مع سجل حرارة، وأبقِه على الثلج، وارفض السمك الذي تعرض لحرارة غير مناسبة أو تظهر عليه أي علامة تحلل. واطلب من الموردين سجلات الزمن والحرارة.') +
+  NOTE('Do not rely on smell or appearance alone. A guest who becomes ill soon after eating these fish needs medical attention; report the lot to the supplier and, where required, the authority, and keep a sample.',
+       'لا تعتمد على الرائحة أو المظهر وحدهما. والضيف الذي يمرض بعد وقت قصير من أكل هذه الأسماك يحتاج رعاية طبية؛ أبلغ المورد وعند الاقتضاء الجهة الرقابية عن التشغيلة واحتفظ بعينة.'))
+
 EXTRA_QUIZ = [
  (('Which freezing option meets FDA parasite destruction?', 'أي خيار تجميد يحقق قتل الطفيليات وفق FDA؟'),
   ('−20°C or below for at least 7 days', '−20°م أو أقل 7 أيام على الأقل'), [('−10°C for 24 hours', '−10°م لمدة 24 ساعة'), ('−18°C for 12 hours', '−18°م لمدة 12 ساعة'), ('0°C for 7 days', '0°م لمدة 7 أيام')],
@@ -148,6 +167,8 @@ EXTRA_QUIZ = [
   ('Fillet weight ÷ whole weight × 100.', 'وزن الفيليه ÷ الوزن الكامل × 100.')),
 ]
 
+EXTRA_REFS_DEPTH = [('U.S. FDA. <i>Fish and Fishery Products Hazards and Controls Guidance</i>, chapter 7 (scombrotoxin/histamine).', 'https://www.fda.gov/files/food/published/Fish-and-Fishery-Products-Hazards-and-Controls-Guidance-Chapter-7-Download.pdf')]
 EXTRA_REFS = [
  ('U.S. Food and Drug Administration. <i>Food Code 2026</i> (published 30 September 2026): §§3-201.14, 3-201.15, 3-202.17, 3-202.18, 3-203.12, 3-401.11, 3-402.11, 3-402.12, 3-501.13, 3-502.12, 3-603.11.', 'https://www.fda.gov/media/194741/download?attachment'),
 ]
+EXTRA_REFS = EXTRA_REFS + EXTRA_REFS_DEPTH

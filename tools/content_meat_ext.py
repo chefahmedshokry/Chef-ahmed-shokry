@@ -161,6 +161,56 @@ EXT['safety-yield'] = (
 
 OBJ['troubleshooting'] = objectives(('Diagnose common quality defects and name the corrective action.', 'تشخيص عيوب الجودة الشائعة وتحديد الإجراء التصحيحي.'),)
 
+# ------------------------------------------------ P12b depth pass (verified: USDA FSIS "Beef From Farm to Table")
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT.get(slug, '')
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('preparation',
+  H('Thawing methods (USDA FSIS)', 'طرق الإذابة (USDA FSIS)') +
+  UL(('Refrigerator: ground beef, stew meat and steaks take about 1 day; bone-in parts and whole roasts 2 days or more. Cook within 3 to 5 days after thawing; unused thawed beef can be refrozen without cooking.', 'الثلاجة: اللحم المفروم ولحم اليخني والستيك نحو يوم؛ والقطع بالعظم وقطع الروست الكاملة يومان أو أكثر. اطهُ خلال 3 إلى 5 أيام بعد الإذابة؛ ويمكن إعادة تجميد اللحم المذاب غير المستخدم دون طهي.'),
+     ('Cold water: keep the package sealed or in a leakproof bag, submerge it and change the water every 30 minutes. Small packages take up to 1 hour; a 3–4 lb (about 1.4–1.8 kg) roast takes 2 to 3 hours.', 'الماء البارد: أبقِ العبوة مغلقة أو في كيس محكم وأغمرها وغيّر الماء كل 30 دقيقة. العبوات الصغيرة حتى ساعة؛ وروست 3–4 رطل (نحو 1.4–1.8 كجم) ساعتان إلى 3.'),
+     ('Microwave: cook immediately after thawing. Meat thawed by cold water or microwave is cooked before it is refrozen.', 'الميكروويف: اطهُ فورًا بعد الإذابة. واللحم المذاب بالماء البارد أو الميكروويف يُطهى قبل إعادة تجميده.'),
+     ('Never thaw on the counter. Beef can also be cooked from frozen; it takes about 50% longer.', 'لا تُذِب على الطاولة أبدًا. ويمكن طهي اللحم مجمدًا ويستغرق نحو 50% وقتًا أطول.')) +
+  P('These are USDA consumer-guidance methods. A professional kitchen also follows the thawing conditions in its own food code and HACCP plan.', 'هذه طرق إرشاد المستهلك من USDA. ويتبع المطبخ المهني أيضًا شروط الإذابة في قانون الغذاء المعمول به وخطة HACCP.') +
+  H('Marinating safely', 'التتبيل المسبق بأمان') +
+  UL(('Marinate in the refrigerator, not on the counter; USDA gives up to 5 days for beef.', 'تبّل في الثلاجة لا على الطاولة؛ وتحدد USDA حتى 5 أيام للحم البقري.'),
+     ('Discard uncooked leftover marinade; boil used marinade before using it as a sauce on cooked meat.', 'تخلّص من بقايا التتبيلة غير المطهوة؛ واغلِ التتبيلة المستعملة قبل استخدامها كصلصة على لحم مطهو.'),
+     ('Keep a separate, clean portion of marinade for serving.', 'احتفظ بجزء منفصل نظيف من التتبيلة للتقديم.')))
+
+_ins('doneness',
+  H('Two standards: USDA and FDA', 'معياران: USDA وFDA') +
+  TABLE([('Product', 'المنتج'), ('USDA consumer guidance', 'إرشاد المستهلك USDA'), ('FDA Food Code 2026 (§3-401.11)', 'كود الغذاء FDA 2026 (البند 3-401.11)')], [
+    [('Steaks and roasts', 'الستيك وقطع الروست'), ('62.8°C (145°F), then rest at least 3 minutes', '62.8°م (145°ف) ثم راحة 3 دقائق على الأقل'), ('63°C for 15 seconds (roasts also have a table of times at lower temperatures)', '63°م لمدة 15 ثانية (ولقطع الروست جدول أزمنة عند حرارة أقل)')],
+    [('Ground beef, burgers, meatloaf', 'اللحم المفروم والبرغر ورغيف اللحم'), ('71.1°C (160°F)', '71.1°م (160°ف)'), ('68°C for 17 seconds', '68°م لمدة 17 ثانية')],
+    [('Organ and variety meats', 'الأحشاء واللحوم المتنوعة'), ('71.1°C (160°F)', '71.1°م (160°ف)'), ('Follow the category the code assigns', 'اتبع الفئة التي يحددها الكود')]]) +
+  P('The two sources differ because they serve different audiences. Your regulator decides which applies to you. Choose one standard per product in your HACCP plan, write it on the recipe card and apply it consistently; where a guest is vulnerable (young child, elderly, pregnant, immunocompromised), the higher cooking temperature is the prudent choice. Do not partly cook meat to finish later; partial cooking is only for meat that goes straight to the hot grill.',
+    'يختلف المصدران لأن جمهورهما مختلف. وتحدد جهتك الرقابية أيهما ينطبق عليك. اختر معيارًا واحدًا لكل منتج في خطة HACCP واكتبه على بطاقة الوصفة وطبّقه باستمرار؛ وحين يكون الضيف ضعيف المناعة (طفل صغير أو مسن أو حامل أو ضعيف المناعة) فالحرارة الأعلى هي الخيار الحكيم. ولا تطهُ اللحم جزئيًا لإنهائه لاحقًا؛ فالطهي الجزئي لا يجوز إلا للحم ينتقل مباشرة إلى الشواية الساخنة.'))
+
+_ins('science',
+  H('Colour is not a safety test', 'اللون ليس اختبار سلامة') +
+  UL(('Vacuum-packed beef looks purple and turns bright red after about 15 minutes in air.', 'اللحم المعبأ بالتفريغ يبدو بنفسجيًا ويتحول إلى أحمر زاهٍ بعد نحو 15 دقيقة في الهواء.'),
+     ('Beef that has turned brown after long storage may be spoiled if it also smells off or feels tacky; brown alone is not proof.', 'اللحم الذي صار بنيًا بعد تخزين طويل قد يكون فاسدًا إذا كانت رائحته كريهة أو ملمسه لزجًا؛ واللون البني وحده ليس دليلًا.'),
+     ('The red liquid in a pack is mostly moisture, not blood.', 'السائل الأحمر في العبوة رطوبة في معظمه وليس دمًا.'),
+     ('Cooked meat can look iridescent without being spoiled; slime, stickiness and off-odour are the warning signs. Use a probe, not colour, to judge doneness.', 'قد يبدو اللحم المطهو بألوان قوس قزح دون أن يكون فاسدًا؛ واللزوجة والرائحة الكريهة هما علامات التحذير. استخدم المسبار لا اللون للحكم على النضج.')))
+
+_ins('safety-yield',
+  H('Cooling cooked meat: USDA consumer timing', 'تبريد اللحم المطبوخ: توقيت المستهلك من USDA') +
+  P('USDA advises refrigerating cooked leftovers within 2 hours, or within 1 hour when the air temperature is above 32°C (90°F), in shallow covered containers, and eating them within 3 to 4 days or reheating to 74°C (165°F). Professional kitchens work to the stricter staged cooling limits of their food code (for example 57°C to 21°C in 2 hours and to 5°C within 6 hours under FDA §3-501.14).',
+    'توصي USDA بتبريد المتبقي المطبوخ خلال ساعتين، أو خلال ساعة عندما تتجاوز حرارة الجو 32°م (90°ف)، في أوعية ضحلة مغطاة، وتناوله خلال 3 إلى 4 أيام أو إعادة تسخينه إلى 74°م (165°ف). وتعمل المطابخ المهنية بحدود التبريد المرحلي الأشد في قانونها (مثل 57°م إلى 21°م في ساعتين وإلى 5°م خلال 6 ساعات وفق البند 3-501.14 من FDA).') +
+  P('Freezing: beef kept at −17.8°C (0°F) is safe indefinitely, but quality falls with time; overwrap packages that will be frozen longer than 2 months. Sell-by dates are quality dates, not safety dates: use or freeze products within 3 to 5 days of the date.',
+    'التجميد: اللحم المحفوظ عند −17.8°م (0°ف) آمن إلى أجل غير محدد لكن الجودة تنخفض مع الزمن؛ وغلّف العبوات التي ستُجمَّد أكثر من شهرين. وتواريخ البيع تواريخ جودة لا سلامة: استخدم المنتج أو جمّده خلال 3 إلى 5 أيام من التاريخ.'))
+
+EXT['troubleshooting'] = EXT.get('troubleshooting', '') + (
+  H('Scenarios from the USDA guidance', 'سيناريوهات من إرشاد USDA') +
+  TABLE([('Situation', 'الموقف'), ('What to check', 'ما يجب فحصه'), ('Action', 'الإجراء')], [
+    [('Vacuum pack is purple', 'عبوة التفريغ بنفسجية'), ('Open and wait about 15 minutes: normal meat blooms to bright red', 'افتحها وانتظر نحو 15 دقيقة: اللحم الطبيعي يتحول إلى أحمر زاهٍ'), ('Accept if odour and temperature are normal', 'اقبل إن كانت الرائحة والحرارة طبيعيتين')],
+    [('Surface is brown after storage', 'السطح بني بعد التخزين'), ('Smell and touch: sour smell, tacky or slimy surface', 'الرائحة واللمس: رائحة حامضة أو سطح لزج'), ('Discard if either sign is present; do not rely on colour alone', 'تخلّص إذا وُجدت إحدى العلامتين؛ ولا تعتمد على اللون وحده')],
+    [('Cooked slices look iridescent', 'شرائح مطهوة بألوان قوس قزح'), ('Slime, stickiness, off-odour', 'لزوجة أو التصاق أو رائحة كريهة'), ('Serve if none is present; iridescence alone is not spoilage', 'قدّم إن لم توجد؛ فألوان قوس قزح وحدها ليست فسادًا')],
+    [('Roast thawed on the counter overnight', 'روست أُذيب على الطاولة طوال الليل'), ('Not an accepted method', 'ليست طريقة مقبولة'), ('Discard per your plan; thaw in the refrigerator or cold water', 'تخلّص حسب خطتك؛ وأذِب في الثلاجة أو الماء البارد')]]))
+
 EXTRA_QUIZ = [
  (('How long may raw ground meat stay in the refrigerator (USDA consumer guidance)?', 'كم تبقى اللحوم المفرومة النيئة في الثلاجة (إرشاد USDA للمستهلك)؟'),
   ('1–2 days', 'يوم إلى يومين'), [('3–5 days', '3–5 أيام'), ('7 days', '7 أيام'), ('10 days', '10 أيام')],
@@ -191,7 +241,9 @@ EXTRA_QUIZ = [
   ('Slow rendering gives crisp skin and less fat.', 'التذويب البطيء يعطي جلدًا مقرمشًا ودهنًا أقل.')),
 ]
 
+EXTRA_REFS_DEPTH = [('U.S. Department of Agriculture, FSIS. <i>Beef From Farm to Table</i> (handling, thawing, marinating, safe minimum internal temperatures).', 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat-catfish/beef-farm-table')]
 EXTRA_REFS = [
  ('U.S. Food and Drug Administration. <i>Food Code 2026</i> (published 30 September 2026): §§3-401.11, 3-501.13 to 3-501.19, 3-502.11, 3-502.12, 3-603.11.', 'https://www.fda.gov/media/194741/download?attachment'),
  ('FoodSafety.gov (USDA/HHS). <i>Cold Food Storage Charts</i> (refrigerator at 4°C / 40°F or below; freezer times are for quality).', 'https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts'),
 ]
+EXTRA_REFS = EXTRA_REFS + EXTRA_REFS_DEPTH

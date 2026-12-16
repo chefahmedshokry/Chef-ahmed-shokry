@@ -211,6 +211,16 @@ Curing with nitrite salts is a separate, regulated process; do not improvise it.
 Note on figures: brine strength, brining times and dry-brine percentages in the table are culinary practice ranges, not regulatory limits. Test and record them for your own product and equipment.
 Safety of mechanically tenderised and injected meat
 Piercing, injecting or needling can push surface bacteria into the centre. Treat the product as non-intact and cook it to the minced-meat reference (FDA: 68°C for 17 s, §3-401.11(A)(2)). Label it for guests who order steak “pink”.
+Thawing methods (USDA FSIS)
+Refrigerator: ground beef, stew meat and steaks take about 1 day; bone-in parts and whole roasts 2 days or more. Cook within 3 to 5 days after thawing; unused thawed beef can be refrozen without cooking.
+Cold water: keep the package sealed or in a leakproof bag, submerge it and change the water every 30 minutes. Small packages take up to 1 hour; a 3–4 lb (about 1.4–1.8 kg) roast takes 2 to 3 hours.
+Microwave: cook immediately after thawing. Meat thawed by cold water or microwave is cooked before it is refrozen.
+Never thaw on the counter. Beef can also be cooked from frozen; it takes about 50% longer.
+These are USDA consumer-guidance methods. A professional kitchen also follows the thawing conditions in its own food code and HACCP plan.
+Marinating safely
+Marinate in the refrigerator, not on the counter; USDA gives up to 5 days for beef.
+Discard uncooked leftover marinade; boil used marinade before using it as a sauce on cooked meat.
+Keep a separate, clean portion of marinade for serving.
 Common mistakes
 Dry-aging in a general-purpose cold room.
 Reusing raw marinade as a sauce without boiling.
@@ -237,6 +247,11 @@ Gives collagen time to convert to gelatin
 Brown crust
 Dry surface, hot pan, no crowding
 Surface water must evaporate before browning starts
+Colour is not a safety test
+Vacuum-packed beef looks purple and turns bright red after about 15 minutes in air.
+Beef that has turned brown after long storage may be spoiled if it also smells off or feels tacky; brown alone is not proof.
+The red liquid in a pack is mostly moisture, not blood.
+Cooked meat can look iridescent without being spoiled; slime, stickiness and off-odour are the warning signs. Use a probe, not colour, to judge doneness.
 Common mistakes
 Moving meat constantly in the pan so it never browns.
 Salting wet meat and searing at once, which steams it.
@@ -299,6 +314,20 @@ Undercooked service (FDA Food Code §3-401.11(C)–(D), §3-603.11)
 Serving animal food raw or undercooked on guest request is allowed only under the code’s conditions, including a written consumer advisory, and not for highly susceptible populations. The advisory can describe the item (for example “raw oysters”) or mark it with an asterisk and a footnote that raw or undercooked animal foods may increase the risk of foodborne illness.
 Practical application: planning a roast
 A large roast to finish at 57°C core: with about 5°C carryover, remove it near 52°C, rest 15–30 minutes, and re-probe before carving. Record the real carryover for your oven and size.
+Two standards: USDA and FDA
+Product
+USDA consumer guidance
+FDA Food Code 2026 (§3-401.11)
+Steaks and roasts
+62.8°C (145°F), then rest at least 3 minutes
+63°C for 15 seconds (roasts also have a table of times at lower temperatures)
+Ground beef, burgers, meatloaf
+71.1°C (160°F)
+68°C for 17 seconds
+Organ and variety meats
+71.1°C (160°F)
+Follow the category the code assigns
+The two sources differ because they serve different audiences. Your regulator decides which applies to you. Choose one standard per product in your HACCP plan, write it on the recipe card and apply it consistently; where a guest is vulnerable (young child, elderly, pregnant, immunocompromised), the higher cooking temperature is the prudent choice. Do not partly cook meat to finish later; partial cooking is only for meat that goes straight to the hot grill.
 Common mistakes
 Serving minced meat pink because the steak was pink.
 Probing once and not rechecking after rest.
@@ -333,6 +362,9 @@ Cooked meat or poultry
 These are consumer guidance from USDA/FoodSafety.gov. In a professional kitchen, date-mark under the FDA Food Code (§3-501.17): ready-to-eat TCS food prepared on site and held more than 24 hours at 5°C or below may be kept up to 7 days, with the preparation day as Day 1. Your HACCP plan or a validated shelf life may set a shorter period; never extend it.
 Worked yield example
 2.0 kg trimmed shin braised to 1.3 kg cooked: yield = 1.3 ÷ 2.0 × 100 = 65%. If trimmed shin costs 400 per kg, cost per cooked kg = 400 ÷ 0.65 = 615.38.
+Cooling cooked meat: USDA consumer timing
+USDA advises refrigerating cooked leftovers within 2 hours, or within 1 hour when the air temperature is above 32°C (90°F), in shallow covered containers, and eating them within 3 to 4 days or reheating to 74°C (165°F). Professional kitchens work to the stricter staged cooling limits of their food code (for example 57°C to 21°C in 2 hours and to 5°C within 6 hours under FDA §3-501.14).
+Freezing: beef kept at −17.8°C (0°F) is safe indefinitely, but quality falls with time; overwrap packages that will be frozen longer than 2 months. Sell-by dates are quality dates, not safety dates: use or freeze products within 3 to 5 days of the date.
 Common mistakes
 Costing on as-purchased weight, ignoring trim and cooking loss.
 Storing raw meat above cooked food.
@@ -359,6 +391,22 @@ Thaw fully; moderate heat
 Burnt marinade
 Sugar on high heat
 Wipe off; glaze late
+Scenarios from the USDA guidance
+Situation
+What to check
+Action
+Vacuum pack is purple
+Open and wait about 15 minutes: normal meat blooms to bright red
+Accept if odour and temperature are normal
+Surface is brown after storage
+Smell and touch: sour smell, tacky or slimy surface
+Discard if either sign is present; do not rely on colour alone
+Cooked slices look iridescent
+Slime, stickiness, off-odour
+Serve if none is present; iridescence alone is not spoilage
+Roast thawed on the counter overnight
+Not an accepted method
+Discard per your plan; thaw in the refrigerator or cold water
 Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 MPG-001
@@ -851,6 +899,7 @@ McGee, H. (2004). On Food and Cooking. Scribner.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 U.S. Food and Drug Administration. Food Code 2026 (published 30 September 2026): §§3-401.11, 3-501.13 to 3-501.19, 3-502.11, 3-502.12, 3-603.11. https://www.fda.gov/media/194741/download?attachment
 FoodSafety.gov (USDA/HHS). Cold Food Storage Charts (refrigerator at 4°C / 40°F or below; freezer times are for quality). https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts
+U.S. Department of Agriculture, FSIS. Beef From Farm to Table (handling, thawing, marinating, safe minimum internal temperatures). https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat-catfish/beef-farm-table
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -1031,6 +1080,7 @@ https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-sa
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 https://www.fda.gov/media/194741/download?attachment
 https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts
+https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/meat-catfish/beef-farm-table
 #main
 --- anchors
 langBtn
