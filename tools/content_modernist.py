@@ -46,11 +46,18 @@ RECIPES = [
  M('MOD-003','Parmesan Espuma','إسبوما البارميزان',('Espuma','إسبوما'),500,40,20,10,[I('Cream','كريمة',350,'ml'),I('Milk','حليب',100,'ml'),I('Hard cheese (check rennet)','جبن صلب (تحقق من المنفحة)',120),I('Salt','ملح',2)],
   [('Warm cream and milk; melt in cheese without boiling.','دفئ الكريمة والحليب وأذب الجبن دون غليان.'),('Blend; pass through fine chinois.','اخلط وصفِّ بمصفاة دقيقة.'),('Fill a 0.5 L siphon to its limit; charge per maker.','عبئ سيفون 0.5 لتر حتى حده واشحنه حسب الشركة.'),('Hold warm (≥57°C) or chilled; shake and dispense.','احفظ دافئًا 57°م أو أعلى أو مبردًا ورج واستخدم.')],('Do not boil; hold ≥57°C','دون غليان وحفظ 57°م أو أعلى'),('Light, creamy','خفيف كريمي'),('Ivory','عاجي'),('Savoury cheese','جبني عميق'),('Milk','الحليب'),('Unstrained base blocks the siphon.','أساس غير مصفى يسد السيفون.'),('Never exceed the siphon fill line or heat above its rating.','لا تتجاوز خط التعبئة أو حرارة الجهاز.'),('40 g on a warm dish.','40 جم على طبق دافئ.')),
 ]
-QUIZ = [
+import content_modernist_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('0.5% xanthan in 400 g liquid equals:','0.5% زانثان في 400 جم سائل تساوي:'),[('0.2 g','0.2 جم'),('2 g','2 جم'),('20 g','20 جم')],1,('400 × 0.005.','400 × 0.005.')),
  (('In reverse spherification the bath contains:','في التكوير العكسي يحتوي الحمام على:'),[('Calcium','الكالسيوم'),('Alginate','الألجينات'),('Gelatin','الجيلاتين')],1,('Calcium is in the food.','الكالسيوم في الطعام.')),
  (('Agar needs:','الأجار يحتاج:'),[('Boiling to hydrate','الغليان للترطيب'),('Cold water only','ماء باردًا فقط'),('Freezing','التجميد')],0,('Then it sets on cooling.','ثم يتماسك بالتبريد.')),
  (('Liquid nitrogen in a sealed container:','النيتروجين السائل في وعاء مغلق:'),[('Is recommended','موصى به'),('Is dangerous and must not be done','خطر وممنوع'),('Keeps food safe','يحفظ الطعام')],1,('Pressure can burst it.','الضغط يفجره.')),
 ]
+_DISTRACTOR = [('0.002 g','0.002 جم'),('Salt','الملح'),('Sugar only','السكر فقط'),('Is harmless in kitchens','غير ضار في المطابخ')]
+QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
+
 CHECKLIST = [('Calculates and weighs doses accurately','يحسب ويزن الجرعات بدقة'),('Produces a stable fluid gel','ينتج هلامًا سائلًا ثابتًا'),('Uses a siphon safely','يستخدم السيفون بأمان'),('States limits and allergens','يذكر الحدود ومسببات الحساسية')]
-REFS = [('Myhrvold, N., Young, C., &amp; Bilet, M. (2011). <i>Modernist Cuisine: The Art and Science of Cooking</i>. The Cooking Lab.',None),('FAO/WHO Codex. <i>General Standard for Food Additives</i> (GSFA Online).','https://www.fao.org/gsfaonline/index.html'),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2022</i>, §§3-502.11, 3-502.12.','https://www.fda.gov/media/164194/download')]
+REFS = [('Myhrvold, N., Young, C., &amp; Bilet, M. (2011). <i>Modernist Cuisine: The Art and Science of Cooking</i>. The Cooking Lab.',None),('FAO/WHO Codex. <i>General Standard for Food Additives</i> (GSFA Online).','https://www.fao.org/gsfaonline/index.html'),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2026</i>, §§3-502.11, 3-502.12.','https://www.fda.gov/media/194741/download?attachment')]
+REFS += X.EXTRA_REFS
