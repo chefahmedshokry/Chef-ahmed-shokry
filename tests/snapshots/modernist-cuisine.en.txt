@@ -21,12 +21,23 @@ Hydrocolloids, spherification, foams and precision, with their limits and hazard
 08 · Knowledge assessment
 09 · References
 01 · Principles of modernist cuisine and safe practice
+Learning objectives
+State when a modernist technique improves a dish and when it does not.
+Calculate a dose as a percentage of total liquid weight.
 Modernist cooking applies food science and measured control to texture, temperature and form. It serves flavour; a technique that does not improve the dish is decoration. No method here is safe or suitable for every ingredient.
 Weigh powders on a 0.01 g or 0.1 g scale.
 Buy food-grade products with specification; follow the permitted-use rules of your country.
 Dose as % of the total liquid weight: 0.5% of 1000 g = 5 g.
 Check ingredient source for halal status (for example gelatin or some emulsifiers).
+Worked example: 0.8% of 650 g liquid = 650 × 0.008 = 5.2 g; weigh it on a 0.01 g scale, not by spoon. Record the supplier, batch and date of every additive, and keep specification sheets and allergen declarations on file.
+Common mistakes
+Using a kitchen scale that reads only to 1 g for 0.3% doses.
+Using an additive that is not permitted in your country.
+Professional recommendation: test every new technique on a small batch and write the result before putting it on a menu.
 02 · Hydrocolloids: dosage, hydration and behaviour
+Learning objectives
+Choose a hydrocolloid for a target texture.
+Hydrate it correctly and troubleshoot lumps and weak gels.
 Agent
 Typical dose
 Hydration
@@ -52,7 +63,15 @@ Soy or sunflower lecithin
 Disperse and blend
 Light airs, emulsions; soy is an allergen
 Doses are starting ranges; the product specification and a test batch decide.
+Fine powders are an inhalation hazard: weigh in a draught-free area and wear a mask if the supplier advises it. Agar and gellan gels are typically plant-based; gelatin is animal-derived and must be halal-certified where required.
+Common mistakes
+Sprinkling powder onto liquid without shear so it forms lumps.
+Adding acid before the agent is hydrated.
+Professional recommendation: premix the powder with a little sugar or oil, disperse with a blender and rest the liquid to remove air.
 03 · Spherification and reverse spherification
+Learning objectives
+Differentiate direct and reverse spherification.
+Adjust pH and viscosity for reliable spheres.
 Direct
 Reverse
 In the flavoured liquid
@@ -65,16 +84,38 @@ Gelling
 Continues inward: serve at once
 Stops after rinsing: holds longer; suits dairy and alcohol-free calcium-rich liquids
 Calcium chloride tastes bitter; rinse in clean water. Acidity below about pH 3.6 may need sodium citrate to raise pH before alginate works.
+Common mistakes
+Serving direct spheres long after making them: they keep gelling to the centre.
+Skipping the clean-water rinse after a calcium bath.
+Professional recommendation: use reverse spherification when the sphere must wait; use direct when it is served at once.
 04 · Foams, espumas, emulsions and fluid gels
+Learning objectives
+Prepare a siphon espuma, an air and a fluid gel.
+Operate pressurised equipment safely.
 Espuma: a base with fat, protein, starch or gelatin charged in a siphon with N₂O. Fill to the maker’s limit, strain finely, use rated equipment and never open under pressure.
 Air: lecithin liquid blended at the surface; fragile, serve immediately.
 Fluid gel: set an agar or gellan gel, then blend to a smooth, pourable sauce that holds on the plate.
+Siphons: use only the manufacturer’s charger, never exceed the fill line, release pressure before opening and clean all parts after each use. Foams containing cream, egg or dairy are chilled and held at 5°C or below (FDA §3-501.16).
+Common mistakes
+Opening a siphon that is still under pressure.
+Putting thick or fibrous mixtures that were not strained into a siphon.
+Professional recommendation: strain every base through a fine sieve and test on a small amount before filling the siphon.
 05 · Dehydration, vacuum, sous vide and precision temperature
+Learning objectives
+Explain why vacuum and sous vide need a HACCP plan.
+Chill vacuum-packed food correctly.
 Dehydration removes water at controlled low heat; not a kill step for raw animal food. Store airtight.
 Vacuum compression and infusion change texture of fruit and vegetables.
 Sous vide requires validated time–temperature, probe checks, rapid ice-bath chilling and HACCP: vacuum favours Clostridium botulinum and Listeria control failures.
 Liquid nitrogen causes cold burns and displaces oxygen: trained staff, ventilation, eye and hand protection, no sealed vessels, and nothing served while still boiling off.
+FDA Food Code §3-502.11/.12: reduced-oxygen packaging, including sous vide and cook–chill, requires a HACCP plan accepted by the regulator. Cook–chill food is cooled to 5°C in the package and then to 1°C within 48 hours, with limited storage (7 and 30 day options). Confirm the rules and approvals that apply in your country before operating. Dehydration alone does not make raw animal food safe, and ice-bath chilling should be logged with start time and temperature.
+Common mistakes
+Holding vacuum-packed food at room temperature “to rest”.
+Using liquid nitrogen in a sealed container.
+Professional recommendation: do not introduce sous vide or vacuum storage until the HACCP plan, probes, chilling capacity and training are in place.
 06 · Texture modification and scientific troubleshooting
+Learning objectives
+Diagnose a failed gel, sphere or foam by changing one variable at a time.
 Problem
 Likely cause
 Test
@@ -90,6 +131,10 @@ Adjust thickness; drop close to bath
 Foam collapses
 Too little stabiliser or warm
 Change one variable and record
+Common mistakes
+Changing dose, pH and temperature at once.
+Not recording the failed batch.
+Professional recommendation: keep a lab notebook: formula in grams, method, result and photo for every test.
 Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 MOD-001
@@ -290,22 +335,74 @@ Knowledge assessment
 0.2 g
 2 g
 20 g
+0.002 g
 Answer: 2 g. 400 × 0.005.
 2. In reverse spherification the bath contains:
-Calcium
 Alginate
+Calcium
 Gelatin
+Salt
 Answer: Alginate. Calcium is in the food.
 3. Agar needs:
-Boiling to hydrate
 Cold water only
 Freezing
+Sugar only
+Boiling to hydrate
 Answer: Boiling to hydrate. Then it sets on cooling.
 4. Liquid nitrogen in a sealed container:
 Is recommended
-Is dangerous and must not be done
 Keeps food safe
+Is dangerous and must not be done
+Is harmless in kitchens
 Answer: Is dangerous and must not be done. Pressure can burst it.
+5. 0.8% of 650 g liquid is:
+0.52 g
+5.2 g
+52 g
+8 g
+Answer: 5.2 g. 650 × 0.008.
+6. Cook–chill in the package must reach 1°C within:
+48 hours (after 5°C)
+48 minutes
+7 days
+2 hours
+Answer: 48 hours (after 5°C). FDA §3-502.12 with a HACCP plan.
+7. Sous vide in a restaurant first needs:
+A new menu
+A bigger bag
+Nothing
+A HACCP plan accepted by the regulator
+Answer: A HACCP plan accepted by the regulator. §3-502.11/.12.
+8. Soy lecithin must be declared because:
+It is a dye
+It is a salt
+Soy is an allergen
+It is illegal
+Answer: Soy is an allergen. Declare soy.
+9. Reverse spherification suits a sphere that:
+Is served at once only
+Must wait before serving
+Contains no liquid
+Is frozen
+Answer: Must wait before serving. Gelling stops after rinsing.
+10. Fine hydrocolloid powders are weighed:
+In a draught-free area, avoiding inhalation
+In front of a fan
+With a spoon
+By eye
+Answer: In a draught-free area, avoiding inhalation. Powder drifts and irritates.
+11. A siphon must never be:
+Cleaned after use
+Filled to the line
+Strained into
+Opened while under pressure
+Answer: Opened while under pressure. Release pressure first.
+12. When a gel fails, change:
+Everything at once
+Nothing, repeat
+One variable at a time
+The brand of scale only
+Answer: One variable at a time. Record each test.
 Check answers
 Reset
 Practical assessment checklist
@@ -318,7 +415,7 @@ References
 Myhrvold, N., Young, C., & Bilet, M. (2011). Modernist Cuisine: The Art and Science of Cooking. The Cooking Lab.
 FAO/WHO Codex. General Standard for Food Additives (GSFA Online). https://www.fao.org/gsfaonline/index.html
 McGee, H. (2004). On Food and Cooking. Scribner.
-U.S. FDA. Food Code 2022, §§3-502.11, 3-502.12. https://www.fda.gov/media/164194/download
+U.S. FDA. Food Code 2026, §§3-502.11, 3-502.12. https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -359,15 +456,51 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q5 = 3
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q6 = 3
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -394,7 +527,7 @@ library.html
 #assessment
 #references
 https://www.fao.org/gsfaonline/index.html
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors
 langBtn
