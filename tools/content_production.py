@@ -81,15 +81,22 @@ ch('audits', 'Audits, KPIs and continuous improvement', 'التدقيق ومؤش
  OL(('Set scope and checklist.','حدد النطاق والقائمة.'),('Observe, sample records, interview.','لاحظ وافحص السجلات واسأل.'),('Grade findings: critical (fix now), major, minor.','صنف الملاحظات: حرجة (فورًا) وكبرى وصغرى.'),('Find the root cause; assign owner and date.','حدد السبب الجذري والمسؤول والموعد.'),('Verify the fix and update the standard.','تحقق من الإصلاح وحدث المعيار.')),
  P('Plan–Do–Check–Act: test a change on a small scale, measure, then adopt or drop it. Never tune a KPI by weakening a safety control or falsifying a log.','خطط ونفذ وتحقق وصحح: جرب التغيير صغيرًا وقسه ثم اعتمده أو اتركه. ولا تحسن مؤشرًا بإضعاف ضابط سلامة أو تزوير سجل.'))
 
-QUIZ = [
+import content_production_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('Need 80 portions of 150 g, on hand 3 kg safe stock. Make:','المطلوب 80 حصة × 150 جم والمتاح 3 كجم صالحة، أنتج:'), [('12 kg','12 كجم'),('9 kg','9 كجم'),('15 kg','15 كجم')], 1, ('12 kg − 3 kg.','12 − 3 = 9.')),
  (('Hot buffet food is held at:','طعام البوفيه الساخن يحفظ عند:'), [('45°C','45°م'),('57°C or above','57°م أو أعلى'),('Room temperature','حرارة الغرفة')], 1, ('Following the FDA Food Code hot-holding limit; check local law.','وفق حد FDA للحفظ الساخن، وراجع القانون المحلي.')),
  (('240 covers at 6 plates per minute take:','240 طبقًا بمعدل 6 في الدقيقة تستغرق:'), [('40 min','40 دقيقة'),('24 min','24 دقيقة'),('60 min','60 دقيقة')], 0, ('240 ÷ 6.','240 ÷ 6.')),
  (('A broken slicer guard means:','تلف حاجز آلة الشرائح يعني:'), [('Use carefully','استخدمها بحذر'),('Isolate, tag and report','افصلها وعلق بطاقة وأبلغ'),('Remove the guard','أزل الحاجز')], 1, ('Never defeat safety devices.','لا تعطل أجهزة السلامة.')),
 ]
+_DISTRACTOR = [('6 kg','6 كجم'),('Cold at 20°C','بارد عند 20°م'),('15 min','15 دقيقة'),('Use it for one more shift','استخدمه لوردية أخرى')]
+QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
+
 CHECKLIST = [('Builds a production sheet from a forecast','يعد ورقة إنتاج من التوقعات'), ('Calculates par and net production','يحسب المخزون القياسي والإنتاج الصافي'),
              ('Completes opening and closing checks','ينفذ فحوص الفتح والإغلاق'), ('Scores a dish with the sensory scale and corrects it','يقيّم طبقًا حسيًا ويصححه'),
              ('Records waste by type','يسجل الهدر حسب النوع'), ('Writes a finding with cause, owner and date','يكتب ملاحظة تدقيق بالسبب والمسؤول والموعد')]
-REFS = [('U.S. FDA. <i>Food Code 2022</i>.', 'https://www.fda.gov/media/164194/download'),
+REFS = [('U.S. FDA. <i>Food Code 2026</i>.', 'https://www.fda.gov/media/194741/download?attachment'),
         ('FAO/WHO Codex. <i>General Principles of Food Hygiene</i> (CXC 1-1969).', 'https://openknowledge.fao.org/handle/20.500.14283/cc6125en'),
         ('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1')]
+REFS += X.EXTRA_REFS

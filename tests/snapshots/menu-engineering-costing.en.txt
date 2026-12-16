@@ -27,6 +27,9 @@ From butcher test to profit report: worked examples and working templates. All p
 14 · Knowledge assessment
 15 · References
 01 · Standardized recipes and recipe yield
+Learning objectives
+Write and version a standardized recipe.
+Scale a recipe by a factor.
 A standardized recipe is a tested instruction that gives the same quality, quantity and cost each time in a specific kitchen. It is the base of purchasing, production, allergen information and costing.
 How to standardize
 Write ingredients by weight or volume with specification.
@@ -35,7 +38,14 @@ Taste with a panel and correct.
 Fix portion size, plating photo and allergens.
 Version and date it; recost when prices or suppliers change.
 Scaling factor = required yield ÷ original yield. 25 portions from a 10-portion recipe is ×2.5. Check seasoning, leavening, evaporation and vessel size; they do not always scale linearly.
+Common mistakes
+Costing an untested recipe.
+Scaling salt and spice linearly without tasting.
+Professional recommendation: cook a new recipe three times and record actual yield and time before costing it.
 02 · Yield percentage, as-purchased and edible portion cost
+Learning objectives
+Calculate yield %, EP cost and purchase quantity.
+Run a butcher test.
 AP (as purchased) is what you buy. EP (edible portion) is what you can serve. Yield % = EP weight ÷ AP weight × 100. EP cost per kg = AP price per kg ÷ yield (as a decimal), after crediting any trim you really use.
 Worked butcher test (illustrative prices)
 Line
@@ -55,7 +65,15 @@ Waste and loss
 0.00
 Yield = 3500 ÷ 5000 = 70%. Net cost = 2000 − 108 = 1892. EP cost per kg = 1892 ÷ 3.5 = 540.57. A 200 g portion = 108.11. Cost factor = 540.57 ÷ 400 = 1.3514: when the price changes, multiply the new price per kg by this factor, as long as yield and trim value hold.
 Purchase quantity = EP needed ÷ yield. For 50 portions × 200 g = 10 kg EP: 10 ÷ 0.70 = 14.29 kg to buy.
+Second example: whole salmon 6.0 kg at 300/kg = 1,800; fillets 3.6 kg; yield 60%; EP cost = 300 ÷ 0.60 = 500 per kg. A 180 g portion costs 90.
+Common mistakes
+Using one yield figure for all suppliers and seasons.
+Crediting trim that is not actually used.
+Professional recommendation: repeat butcher tests when the supplier, grade or cut changes, and date them.
 03 · Food cost percentage, selling price and contribution margin
+Learning objectives
+Calculate food cost % and contribution margin.
+Derive a price from a target percentage.
 Food cost % = food cost ÷ net food sales × 100. Contribution margin (CM) = selling price − food cost. Price from target % = plate cost ÷ target (decimal). Use prices net of tax and service charge.
 Plate component
 Cost
@@ -68,7 +86,14 @@ Sauce
 Total plate cost
 150.00
 At a 32% target the calculated price is 150 ÷ 0.32 = 468.75. Listed at 480: food cost 31.25%, CM 330. The calculation is a floor check; the final price also depends on guest value, competitors, menu position and labour intensity. A lower percentage is not always more profit: 30% on a 100 dish leaves 70; 40% on a 300 dish leaves 180.
+Common mistakes
+Pricing with tax-inclusive sales.
+Chasing the lowest food cost % instead of total margin.
+Professional recommendation: show both food cost % and contribution margin on every costing sheet; decide on both.
 04 · Menu engineering, menu mix and profitability
+Learning objectives
+Classify items as star, plowhorse, puzzle or dog.
+Propose tested actions for each class.
 Menu engineering (Kasavana and Smith) classifies items within one category by popularity and contribution margin. Menu mix % = item sales ÷ total units sold. An item is popular if its mix is at least 70% of an equal share: (1 ÷ number of items) × 0.70. Margin is high if it is at least the weighted average CM.
 Item
 Price
@@ -122,12 +147,26 @@ Dog
 Low on both
 Redesign or remove, unless it has a necessary role
 Analyse a representative period, one category at a time, and consider labour, station load and allergen needs before deciding.
+Common mistakes
+Analysing items from different categories together.
+Using one week with a special event.
+Professional recommendation: review the menu quarterly and change only one or two items at a time so the effect can be read.
 05 · Portion control
+Learning objectives
+Set and control portion weights.
+Calculate the cost of over-portioning.
 Define weight or volume in the recipe and issue the right tool: scale, scoop, ladle.
 Pre-portion expensive items; spot-check during service.
 Use plating photos.
 Cost of over-portioning: 15 g extra on the tenderloin above = 0.015 × 540.57 = 8.11 per plate. At 40 plates a day for 30 days that is 9,730.
+Common mistakes
+No scale or scoop at the station.
+Judging portion by eye.
+Professional recommendation: weigh five random portions per shift and record them; the average and spread show the drift.
 06 · Purchasing specifications and supplier evaluation
+Learning objectives
+Write a purchase specification with delivery temperature.
+Score suppliers with a weighted matrix.
 A purchase specification states exactly what is acceptable: name, grade or origin, size or cut, fat trim, pack, delivery temperature, shelf life on arrival, certification (for example halal) and substitution rules.
 Sample specification
 Requirement
@@ -166,14 +205,39 @@ Total
 100%
 3.95 / 5
 Set a minimum food safety score that cannot be offset by a low price. Separate who orders, receives and pays where staffing allows.
+Receiving check (FDA Food Code §3-202.11)
+Limit
+Cold TCS food
+5°C or below
+Shell eggs
+7°C or below
+Hot food
+57°C or above
+Frozen food
+Frozen solid, no thaw signs
+Keep shellfish tags for 90 days from the date the container is emptied (§3-203.12). State allergen declarations and traceability as part of every specification.
+Common mistakes
+Accepting a delivery without a temperature check.
+Choosing a supplier on price alone.
+Professional recommendation: give every delivery a reject rule and a named person with authority to refuse it.
 07 · Receiving, inventory, par stock, FIFO and FEFO
+Learning objectives
+Set par levels and order quantities.
+Apply FIFO and FEFO.
 At receiving, compare the delivery with the purchase order, specification and invoice: count, weigh, check temperature and dates, and record shortages with a credit note.
 FIFO: first in, first out. FEFO: first expired, first out, and it takes priority when dates differ from arrival order.
 Par level = average daily use × delivery cycle or lead time (days) + safety stock. Example: 12 kg × 2 + 8 = 32 kg. With 10 kg on hand and nothing on order, order 22 kg, subject to shelf life.
 Count at the same time, with two people for high-value stock.
 Value at a consistent method and record transfers between outlets.
 Review slow-moving and near-date stock weekly.
+Common mistakes
+Storing new stock in front of old.
+Counting different units in different weeks.
+Professional recommendation: count high-value items weekly and low-value monthly (ABC approach), always in the same shelf order.
 08 · Waste control
+Learning objectives
+Classify waste by type and cause.
+Prioritise the largest cost first.
 Waste type
 Cause
 Control
@@ -190,12 +254,26 @@ Plate waste
 Portion too large or disliked item
 Portion and recipe review
 Weigh and record waste by type and reason for two weeks, fix the largest cost first, then measure again. Never save unsafe food to reduce waste.
+Common mistakes
+Saving unsafe food to avoid waste.
+No record of reasons.
+Professional recommendation: price waste in money as well as weight so priorities are clear.
 09 · Production forecasting and budgeting
+Learning objectives
+Forecast portions from covers and menu mix.
+Set a food budget from sales and target cost %.
 Forecast portions = expected covers × item menu mix. 200 covers × 24% = 48 portions of item A; add an agreed buffer based on past accuracy and on whether surplus can be safely reused.
 Forecast covers and average spend by period, using bookings, history, season, events and religious calendar such as Ramadan.
 Food sales × target food cost % = food budget. 360,000 × 31% = 111,600.
 Plan purchasing and labour against it and review weekly.
+Common mistakes
+Ignoring the calendar (holidays, Ramadan, events).
+Never checking forecast against actual.
+Professional recommendation: record forecast versus actual each day; the gap is your forecasting accuracy.
 10 · Food cost analysis, variance and profitability reporting
+Learning objectives
+Calculate actual food cost and variance.
+List causes of variance in order.
 Actual food used = opening inventory + purchases − closing inventory. Then adjust for transfers, staff meals and other non-sale uses according to your accounting policy.
 Line
 Value
@@ -218,7 +296,14 @@ Theoretical (recipes × units sold)
 Variance
 6,840 = 1.9 points
 Investigate in order: counting and cut-off errors, unrecorded transfers, price changes, yield, portioning, waste, voids and unrecorded meals, then loss. Report sales, actual and theoretical cost, variance, top causes, actions, owner and date.
+Variance = actual cost % − theoretical cost %. In the example, actual 32.5% against a theoretical figure gives the points to explain; investigate counting and cut-off first because they are the cheapest to check.
+Common mistakes
+Blaming theft before checking counts.
+Reporting numbers with no actions.
+Professional recommendation: close the month on the same day each period so figures compare.
 11 · Common mistakes and troubleshooting
+Learning objectives
+Recognise common costing errors and correct them.
 Mistake
 Effect
 Correction
@@ -237,6 +322,7 @@ Check dietary and group demand
 One stock count error
 False variance
 Recount high-value items
+Professional recommendation: before trusting any costing sheet, recompute one line by hand with a calculator.
 Calculation templates
 Recipe costing sheet
 Number of portions
@@ -322,37 +408,86 @@ Knowledge assessment
 30%
 70%
 143%
+7%
 Answer: 70%. EP ÷ AP.
 2. Price 400, cost 120. Food cost %?
 30%
 33%
 70%
+0.3%
 Answer: 30%. 120 ÷ 400.
 3. Popular item with low contribution margin is a:
 Star
-Plowhorse
 Puzzle
+Dog
+Plowhorse
 Answer: Plowhorse. High mix, low CM.
 4. Need 7 kg EP at 70% yield. Buy:
 4.9 kg
 9.1 kg
 10 kg
+7 kg
 Answer: 10 kg. 7 ÷ 0.70.
 5. FEFO means:
-First expired, first out
 First entered, first out
+First expired, first out
 Free extra for orders
+First eaten, first out
 Answer: First expired, first out. Dates take priority.
 6. Opening 10,000, purchases 30,000, closing 12,000. Used:
 28,000
 32,000
 52,000
+42,000
 Answer: 28,000. 10 + 30 − 12 thousand.
 7. With 5 items, the popularity threshold is:
 20%
-14%
 70%
+7%
+14%
 Answer: 14%. 0.70 ÷ 5.
+8. Whole salmon 6.0 kg, fillets 3.6 kg. Yield:
+40%
+167%
+60%
+36%
+Answer: 60%. 3.6 ÷ 6.0.
+9. Shell eggs are received at:
+15°C
+7°C or below
+20°C
+Any temperature
+Answer: 7°C or below. FDA §3-202.11.
+10. Shellfish tags are kept for:
+90 days
+7 days
+1 day
+1 year
+Answer: 90 days. §3-203.12.
+11. Par = 12 kg/day × 2 days + 8 kg. Par is:
+20 kg
+24 kg
+44 kg
+32 kg
+Answer: 32 kg. 12 × 2 + 8.
+12. Selling price 480, plate cost 150. Contribution margin:
+150
+480
+330
+630
+Answer: 330. Price − cost.
+13. A Dog item should be:
+Promoted heavily
+Redesigned or removed unless it has a necessary role
+Priced higher without change
+Ignored forever
+Answer: Redesigned or removed unless it has a necessary role. Low on both measures.
+14. Sales 360,000, target food cost 31%. Food budget:
+111,600
+31,000
+120,000
+11,160
+Answer: 111,600. 360,000 × 0.31.
 Check answers
 Reset
 Practical assessment checklist
@@ -368,6 +503,7 @@ References
 Kasavana, M. L., & Smith, D. I. (1982). Menu Engineering: A Practical Guide to Menu Analysis. Hospitality Publications.
 Dopson, L. R., & Hayes, D. K. Food and Beverage Cost Control. Wiley.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+U.S. FDA. Food Code 2026 (§§3-202.11, 3-203.12). https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -676,24 +812,59 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
 value: q5 = 0
 value: q5 = 1
 value: q5 = 2
+value: q5 = 3
 value: q6 = 0
 value: q6 = 1
 value: q6 = 2
+value: q6 = 3
 value: q7 = 0
 value: q7 = 1
 value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
+value: q13 = 0
+value: q13 = 1
+value: q13 = 2
+value: q13 = 3
+value: q14 = 0
+value: q14 = 1
+value: q14 = 2
+value: q14 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -729,6 +900,7 @@ library.html
 #assessment
 #references
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors
 langBtn

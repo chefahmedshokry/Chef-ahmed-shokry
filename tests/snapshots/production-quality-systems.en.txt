@@ -22,6 +22,9 @@ Production planning, service systems, equipment, quality control, waste, audits 
 09 · Knowledge assessment
 10 · References
 01 · Daily production planning, production sheets and prep lists
+Learning objectives
+Build a production sheet from a forecast.
+Calculate net production after stock on hand.
 Take the forecast: covers, events, reservations, sales mix.
 Convert to portions per dish.
 Subtract safe, labelled stock on hand.
@@ -53,13 +56,29 @@ Diced onion
 4 kg
 Commis
 09:30
+Common mistakes
+Producing from habit instead of the forecast.
+Counting stock that is out of date.
+Professional recommendation: start each day by checking date marks (7-day maximum from Day 1 under FDA Food Code §3-501.17) and discard items past them before you plan.
 02 · Par stock, batch cooking and central production
+Learning objectives
+Set a par level and size batches to demand.
+Apply cook–chill controls.
 Par is the amount needed to cover demand until the next production or delivery, plus a safety margin, limited by shelf life and storage space.
 Batch cooking: cook in waves matched to demand, using validated load sizes for each oven or kettle.
 Cook–chill: cook, portion into shallow containers, cool within limits, label, hold at 5°C or below, reheat to 74°C.
 Central production: one specification, batch codes, temperature-logged transport, receiving check at the outlet, and a recall route.
 Label: product, batch, production date and time, use-by, allergens, maker.
+Cook–chill and sous vide count as reduced-oxygen packaging: the FDA Food Code (§3-502.11/.12) requires a HACCP plan accepted by the regulator, cooling to 5°C in the package and then to 1°C within 48 hours, and limits storage (7 and 30 day options). Confirm the rules and approvals that apply in your country before operating.
+Cooling: 57°C to 21°C within 2 hours and to 5°C within 6 hours in total (§3-501.14); reheat to 74°C for 15 seconds within 2 hours (§3-403.11).
+Common mistakes
+Cooking one huge batch that cannot cool in time.
+Unlabelled central-production containers.
+Professional recommendation: size batches to the cooling capacity of your blast chiller or ice bath, not to the pot size.
 03 · Banquet, à la carte, buffet, room service and events
+Learning objectives
+Compare the risks and controls of banquet, buffet and room service.
+Calculate plating time for a banquet.
 Style
 Planning point
 Main risk
@@ -86,7 +105,15 @@ Transport time and temperature
 Validated boxes, departure and arrival logs
 Banquet timing example
 300 covers, two plating lines, 4 plates per minute per line: 8 per minute, about 38 minutes for one course. If the service window is 20 minutes, add lines or people, or change the dish.
+Hot buffet food is held at 57°C or above and cold food at 5°C or below (FDA Food Code §3-501.16). Where food is displayed without temperature control, use a written time limit of 4 hours from removal from control (§3-501.19) and discard afterwards. Provide serving utensils for each dish and protect food from guests’ breath and hands.
+Common mistakes
+Refilling a buffet dish by topping up old food with new.
+Forgetting allergen cards at the buffet.
+Professional recommendation: replace a buffet dish with a fresh one rather than topping up, and log the temperature at set times.
 04 · Service coordination, opening and closing
+Learning objectives
+Run the pass and time courses together.
+Complete opening and closing checklists.
 Opening
 Closing
 Staff fit and in clean uniform
@@ -100,7 +127,14 @@ Clean, sanitise, floors dry, waste out
 Tasting and mise en place check
 Orders sent; handover written
 One person runs the pass: reads tickets, calls, times courses together and refuses plates that miss the standard. Kitchen and service agree on modifications, delays and unavailable dishes before guests are told.
+Common mistakes
+Letting plates leave the pass that miss the standard.
+Telling guests about delays before agreeing with the kitchen.
+Professional recommendation: use a fixed call sequence (fire, hold, away) so everyone hears the same words.
 05 · Equipment management and preventive maintenance
+Learning objectives
+Keep an equipment register and a maintenance plan.
+Isolate and report faulty equipment.
 Keep a register: asset number, maker, model, supplier, manual, warranty, service history. Follow the maker’s intervals and local legal inspections; the table is a planning example only.
 Equipment
 Daily user check
@@ -121,7 +155,14 @@ Slicers and mixers
 Guards and stop switch
 Electrical and mechanical check
 Faulty equipment: isolate, tag “do not use”, report, record. Never defeat a guard or interlock.
+Common mistakes
+Using faulty equipment “just for tonight”.
+Not calibrating thermometers.
+Professional recommendation: calibrate probes by the ice-point method (0°C) at the start of each shift and record it; replace one that cannot be adjusted.
 06 · Quality control, sensory evaluation and plating standards
+Learning objectives
+Score a dish with a 1–5 sensory scale.
+Write a plating specification.
 Quality is conformity to an agreed specification, checked at receiving, preparation, cooking, holding and the pass.
 Sensory point
 1 – reject
@@ -150,7 +191,14 @@ On target
 Plating specification
 Photo, plate code, component weights, placement, sauce volume, garnish, temperature, allergens, time limit on the pass.
 Taste with a clean spoon each time; never return it.
+Common mistakes
+Tasting from the pot with a used spoon.
+Standards that exist only in someone’s head.
+Professional recommendation: calibrate the team monthly: everyone scores the same plate and the differences are discussed.
 07 · Recipe compliance and waste monitoring
+Learning objectives
+Check recipe compliance by random sampling.
+Measure waste per cover.
 Check random portions against the recipe: weight, yield, method and photo. Change the recipe formally when the better way is proven; do not let each shift invent its own.
 Waste type
 Example
@@ -168,7 +216,15 @@ Plate
 Returned garnish or large portion
 Review portion and design
 Weigh waste by type for two weeks to set a baseline. Example: 42 kg in week one, 33 kg in week four is a 21% reduction, if covers are comparable; better still, compare grams per cover.
+Waste per cover = waste weight ÷ covers. Example: 33 kg on 1,100 covers = 30 g per cover; compare weeks on this basis, not on raw weight.
+Common mistakes
+Changing a recipe informally on one shift.
+Not recording the reason for waste.
+Professional recommendation: weigh waste on the same scale and in the same categories every week.
 08 · Audits, KPIs and continuous improvement
+Learning objectives
+Plan and run a kitchen audit.
+Use Plan–Do–Check–Act for improvements.
 KPI
 Definition
 Review
@@ -197,27 +253,83 @@ Grade findings: critical (fix now), major, minor.
 Find the root cause; assign owner and date.
 Verify the fix and update the standard.
 Plan–Do–Check–Act: test a change on a small scale, measure, then adopt or drop it. Never tune a KPI by weakening a safety control or falsifying a log.
+Common mistakes
+Fixing the symptom without the cause.
+Closing a finding without verifying it.
+Professional recommendation: keep a corrective-action log with owner, date and verification, and review open items every week.
 Knowledge assessment
 1. Need 80 portions of 150 g, on hand 3 kg safe stock. Make:
 12 kg
 9 kg
 15 kg
+6 kg
 Answer: 9 kg. 12 kg − 3 kg.
 2. Hot buffet food is held at:
-45°C
 57°C or above
+45°C
 Room temperature
+Cold at 20°C
 Answer: 57°C or above. Following the FDA Food Code hot-holding limit; check local law.
 3. 240 covers at 6 plates per minute take:
-40 min
 24 min
 60 min
+15 min
+40 min
 Answer: 40 min. 240 ÷ 6.
 4. A broken slicer guard means:
 Use carefully
-Isolate, tag and report
 Remove the guard
+Isolate, tag and report
+Use it for one more shift
 Answer: Isolate, tag and report. Never defeat safety devices.
+5. A cook–chill product must cool to 5°C in the package and then to:
+10°C within a week
+1°C within 48 hours
+20°C within 2 hours
+0°C within 5 minutes
+Answer: 1°C within 48 hours. FDA §3-502.12 (HACCP plan needed).
+6. Waste: 33 kg on 1,100 covers. Per cover:
+30 g
+3 g
+300 g
+33 g
+Answer: 30 g. 33,000 ÷ 1,100.
+7. Unrefrigerated display food: written time limit at most:
+8 hours
+Until sold out
+12 hours
+4 hours
+Answer: 4 hours. §3-501.19.
+8. Reheated leftovers must reach:
+50°C
+57°C only
+74°C for 15 s within 2 h
+Warm to touch
+Answer: 74°C for 15 s within 2 h. §3-403.11.
+9. The prepared ready-to-eat food date-mark limit is:
+14 days
+7 days at 5°C with Day 1 as preparation day
+1 month
+No limit
+Answer: 7 days at 5°C with Day 1 as preparation day. §3-501.17.
+10. A PDCA cycle tests a change:
+Small first, measure, then adopt or drop
+Everywhere at once
+Without measuring
+Only on paper
+Answer: Small first, measure, then adopt or drop. Plan–Do–Check–Act.
+11. Probe calibration by ice point should read:
+5°C
+10°C
+100°C
+0°C
+Answer: 0°C. Adjust or replace if not.
+12. A buffet dish is best refreshed by:
+Topping up the old food
+Mixing old and new
+Replacing it with a fresh dish
+Leaving it empty
+Answer: Replacing it with a fresh dish. Do not mix batches.
 Check answers
 Reset
 Practical assessment checklist
@@ -229,7 +341,7 @@ Records waste by type
 Writes a finding with cause, owner and date
 Candidate: ____________ Assessor: ____________ Date: ________
 References
-U.S. FDA. Food Code 2022. https://www.fda.gov/media/164194/download
+U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
 FAO/WHO Codex. General Principles of Food Hygiene (CXC 1-1969). https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
@@ -243,15 +355,51 @@ aria-label: Breadcrumb
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q5 = 3
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q6 = 3
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -280,7 +428,7 @@ library.html
 #audits
 #assessment
 #references
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
 https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 #main
