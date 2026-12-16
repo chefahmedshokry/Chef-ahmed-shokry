@@ -43,7 +43,7 @@ ch('methods', 'Cooking methods', 'طرق الطهي',
   [('Deep-frying','القلي العميق'),('170–180°C; small batches; drain','170–180°م على دفعات صغيرة مع التصفية'),('Squid, white fish, shrimp','السبيط والأبيض والجمبري')],
   [('Baking','الخبز بالفرن'),('180–200°C, often with sauce or parcel','180–200°م غالبًا بصلصة أو في ورق'),('Whole fish, sayadeya','السمك الكامل والصيادية')],
   [('Sous vide','السو فيد'),('Validated time–temperature only; fish at low temperatures needs parasite control and HACCP','بزمن وحرارة متحقق منها فقط، والحرارة المنخفضة تتطلب ضبط الطفيليات والهاسب'),('Salmon, octopus','السلمون والأخطبوط')]]),
- P('<b>Doneness:</b> flesh turns opaque and flakes. FDA cooking reference 63°C for 15 s. As a time guide, about 8–10 minutes per 2.5 cm of thickness in moderate-high dry heat; always confirm.', '<b>النضج:</b> يصبح اللحم معتمًا وينفصل طبقات. مرجع FDA هو 63°م لمدة 15 ثانية. ودليل زمني نحو 8–10 دقائق لكل 2.5 سم سمك بحرارة جافة متوسطة عالية مع التأكيد بالقياس.'))
+ P('<b>Doneness:</b> flesh turns opaque and flakes. FDA cooking reference 63°C for 15 s. As a rule of thumb, the traditional “10 minutes per 2.5 cm of thickness” guide (about 8–10 minutes in moderate-high dry heat) helps plan the pass; it is not a regulatory limit, so always confirm with a probe.', '<b>النضج:</b> يصبح اللحم معتمًا وينفصل طبقات. مرجع FDA هو 63°م لمدة 15 ثانية. وقاعدة تقريبية تقليدية «10 دقائق لكل 2.5 سم سمك» (نحو 8–10 دقائق بحرارة جافة متوسطة عالية) تساعد في تخطيط الخدمة؛ وهي ليست حدًا تنظيميًا فأكّد دائمًا بالمسبار.'))
 
 ch('safety', 'Seafood safety and raw preparations', 'سلامة المأكولات البحرية والتحضيرات النيئة',
  TABLE([('Hazard','الخطر'),('Where','أين'),('Control','الضابط')], [
@@ -87,12 +87,33 @@ RECIPES = [
   [('Discard broken or open mussels that do not close; scrub and debeard just before cooking.','أتلف المكسور أو المفتوح الذي لا ينغلق، ونظف وانزع اللحية قبل الطهي مباشرة.'),('Sweat onion and garlic in butter.','شوح البصل والثوم في الزبدة.'),('Add fumet and lemon; bring to a strong boil.','أضف الفوميه والليمون حتى غليان قوي.'),('Add mussels, cover, steam 3–5 minutes until open and fully cooked.','أضف البلح وغطه 3–5 دقائق حتى ينفتح وينضج تمامًا.'),('Discard any that stay closed; add parsley.','أتلف ما بقي مغلقًا وأضف البقدونس.')],
   ('Full boil with steam','غليان كامل ببخار'),('Plump, tender','ممتلئ طري'),('Open shells, bright herbs','أصداف مفتوحة وأعشاب زاهية'),('Briny, fresh','مالح منعش'),('Molluscs, fish, milk','الرخويات والسمك والحليب'),('Overloading the pot; overcooking.','تكديس القدر والإفراط.'),('Mussels are salty: taste before adding salt.','البلح مالح فتذوق قبل الملح.'),('500 g in shell per main portion.','500 جم بالصدف للحصة الرئيسية.'),unit='g',ccp=('Approved live source with tag; cook immediately.','مصدر حي معتمد ببطاقة؛ يطهى فورًا.'),store=('Do not hold; serve immediately.','لا يحفظ؛ يقدم فورًا.')),
 ]
-QUIZ = [
+import content_fish_ext as X
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+
+_OLD_QUIZ = [
  (('A flat fish yields how many fillets?','كم فيليه يعطي السمك المفلطح؟'),[('2','2'),('4','4'),('6','6')],1,('Two per side.','اثنان لكل جانب.')),
  (('Can cooking destroy histamine?','هل يقضي الطهي على الهيستامين؟'),[('Yes','نعم'),('No','لا'),('Only frying','القلي فقط')],1,('Control temperature from catch.','التحكم بالتبريد منذ الصيد.')),
  (('A live mussel that stays open when tapped should be:','بلح بحر مفتوح لا ينغلق عند الطرق:'),[('Cooked first','يطهى أولًا'),('Discarded','يتلف'),('Frozen','يجمد')],1,('It is likely dead.','غالبًا ميت.')),
  (('Lemon juice on raw fish:','الليمون على السمك النيئ:'),[('Kills all parasites','يقتل كل الطفيليات'),('Does not make it safe','لا يجعله آمنًا'),('Replaces freezing','يغني عن التجميد')],1,('Only texture changes.','يغير القوام فقط.')),
  (('Fresh gills should be:','الخياشيم الطازجة:'),[('Brown and slimy','بنية لزجة'),('Red to pink and moist','حمراء وردية رطبة'),('Grey','رمادية')],1,('One sign among several.','علامة ضمن عدة علامات.')),
 ]
+_DISTRACTOR = [('8','8'),('Only baking','الخبز فقط'),('Rinsed and served','يشطف ويقدم'),('Cooks it safely','يطهوه بأمان'),('Dry and white','جافة بيضاء')]
+_PATTERN = [3, 0, 2, 1, 1, 3, 0, 2, 3, 0, 2, 1, 1, 0]
+
+def _build_quiz():
+    base = []
+    for (q, opts, ans, why), d in zip(_OLD_QUIZ, _DISTRACTOR):
+        base.append((q, opts[ans], [o for i, o in enumerate(opts) if i != ans] + [d], why))
+    base += list(X.EXTRA_QUIZ)
+    out = []
+    for n, (q, correct, others, why) in enumerate(base):
+        pos = _PATTERN[n]
+        out.append((q, others[:pos] + [correct] + others[pos:], pos, why))
+    return out
+
+QUIZ = _build_quiz()
+assert len(QUIZ) == 14 and all(len(o) == 4 for _, o, _, _ in QUIZ)
+
 CHECKLIST = [('Assesses freshness and rejects correctly','يقيم الطزاجة ويرفض الصحيح'),('Fillets, skins and pin-bones with good yield','يخلي وينزع الجلد والأشواك بعائد جيد'),('Ices and labels seafood','يثلج البحريات ويعلمها'),('Cooks fish to target without breaking it','يطهو السمك للهدف دون تفتيت'),('Prevents allergen cross-contact','يمنع انتقال مسببات الحساسية')]
-REFS = [('U.S. FDA. <i>Fish and Fishery Products Hazards and Controls Guidance</i>.','https://www.fda.gov/food/seafood-guidance-documents-regulatory-information/fish-and-fishery-products-hazards-and-controls'),('U.S. FDA. <i>Food Code 2022</i>, §§3-401.11, 3-402.11.','https://www.fda.gov/media/164194/download'),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1')]
+REFS = [('U.S. FDA. <i>Fish and Fishery Products Hazards and Controls Guidance</i>.','https://www.fda.gov/food/seafood-guidance-documents-regulatory-information/fish-and-fishery-products-hazards-and-controls'),('U.S. FDA. <i>Food Code 2026</i>, §§3-401.11, 3-402.11.','https://www.fda.gov/media/194741/download?attachment'),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1')]
+REFS += X.EXTRA_REFS

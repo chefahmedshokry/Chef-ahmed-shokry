@@ -23,6 +23,9 @@ Selection, fabrication, cooking and seafood safety.
 10 · Knowledge assessment
 11 · References
 01 · Classification of fish and seafood
+Learning objectives
+Classify fish and shellfish into round, flat, oily, freshwater, crustacean and mollusc groups.
+Choose a cooking method suited to the group.
 Group
 Features
 Examples
@@ -48,7 +51,30 @@ Cephalopods
 Muscular; no outer shell
 Squid, cuttlefish, octopus
 Local names vary; record the scientific name on the specification for traceability. Religious rulings on some seafood differ between schools; follow your operation’s halal policy.
+Practical application: group to method
+Group
+Suitable methods
+Note
+Lean white fish
+Steaming, poaching, pan-frying, baking in parchment
+Dries quickly; do not overcook
+Oily fish
+Grilling, roasting, curing
+Fat protects flesh; spoils faster, so ice well
+Crustaceans
+Boiling, grilling, sautéing
+Short cooking; a major allergen group
+Molluscs
+Steaming open, grilling, raw if approved
+Source and tag rules apply (see safety)
+Common mistakes
+Using a delicate flat fish for long, rough cooking.
+Naming a species on the menu that is not what is served.
+Professional recommendation: record the accepted species, market name and scientific name for each fish you buy; it helps allergen labelling and honest menu wording.
 02 · Identification and freshness assessment
+Learning objectives
+Assess freshness with several indicators and decide to accept or reject.
+Recognise signs of spoilage and temperature abuse.
 Check
 Accept
 Reject
@@ -74,13 +100,55 @@ Shrimp
 Firm, shells intact
 Black spotting with softness, ammonia
 Appearance cannot detect histamine, many toxins or parasites reliably. Approved suppliers and temperature history matter as much as the look.
+Freshness indicators
+Indicator
+Fresh
+Reject
+Eyes
+Clear, full, bright
+Cloudy, sunken
+Gills
+Red to pink, moist
+Brown, grey, slimy
+Flesh
+Firm, springs back to the finger
+Soft, leaves a dent
+Smell
+Clean, of the sea or water
+Sour, ammonia, strong
+Temperature
+On ice, 5°C or below
+Above 5°C at receipt
+No single indicator decides: combine them with the delivery date, supplier records and temperature. Use the 5°C receiving limit of the FDA Food Code (§3-202.11) as the reject line for chilled fish.
+Common mistakes
+Judging by smell alone while eyes and gills are poor.
+Accepting a delivery with no ice “because it is quick to use”.
+Professional recommendation: rotate who inspects deliveries so more than one person can judge freshness, and keep photos of accepted and rejected examples for training.
 03 · Receiving and storage
+Learning objectives
+Store fresh, frozen and live seafood correctly.
+Thaw fish safely, including vacuum-packed frozen fish.
 Fresh fish arrives in ice, 5°C or below; aim near 0°C.
 Store on drained ice in a perforated pan; renew ice; keep flesh out of meltwater.
 Use whole fish and fillets ideally the same day, normally within 1–2 days.
 Keep live bivalves cold, damp and breathing, not sealed or in fresh water; retain supplier tags (FDA: 90 days).
 Frozen: −18°C or below; thaw in the refrigerator. Open vacuum-packed frozen fish before thawing.
+Thawing frozen fish (FDA Food Code §3-501.13)
+Refrigerator at 5°C or below, or completely submerged under running water at 21°C or below. Raw animal food needing cooking must not spend more than 4 hours above 5°C in total.
+Vacuum or reduced-oxygen packed frozen fish labelled “keep frozen until used”: take it out of the package before refrigerated thawing, or before or immediately when water thawing is complete (§3-501.13(E)). Thawing it inside the bag can allow Clostridium botulinum type E toxin to form.
+Reduced-oxygen packaging of raw fish by the kitchen is generally not allowed unless the fish stays frozen and is labelled so (§3-502.12).
+Live shellfish
+Keep tagged shellstock in its container, cold, covered with a damp cloth, and not submerged in fresh water.
+Discard dead shellstock and shellstock with broken shells (§3-202.17).
+Common mistakes
+Thawing a whole vacuum pack in warm water.
+Letting fish sit in meltwater.
+Refreezing thawed fish with no record.
+Professional recommendation: plan thawing a day ahead on a drained tray in the cold room, and label the thaw time on the container.
 04 · Filleting, skinning, pin bones and portioning
+Learning objectives
+Fillet round and flat fish and remove skin and pin bones.
+Record the yield of a fillet test.
 Round fish
 Scale in a bag or under controlled spray; gut; rinse cold; dry.
 Cut behind the head and pectoral fin to the backbone.
@@ -89,7 +157,17 @@ Release over the ribs; repeat on the other side.
 Trim ribs; pull pin bones towards the head end with tweezers.
 To skin, grip the tail, angle the blade slightly down and pull the skin while sawing.
 Flat fish: cut down the lateral line and lift two fillets from each side. Portion for even thickness: fold thin tails under. Return fish to ice between steps.
+Practical application: fillet yield test
+Weigh the whole fish, then the clean fillets, the head, frame, skin and trim. Yield % = fillet weight ÷ whole weight × 100. Example: 5.0 kg whole fish gives 2.0 kg of fillets, so the yield is 40%. Cost per kg of fillet = cost per kg whole ÷ 0.40. The figure is only an illustration; it varies with species, size and skill.
+Common mistakes
+A dull knife that tears the flesh.
+Leaving flesh on the frame, which lowers yield and wastes money.
+Filleting on a board used for raw meat without cleaning.
+Professional recommendation: keep frames and heads for stock only if they are cleanly handled and chilled; remove gills and blood first.
 05 · Cooking methods
+Learning objectives
+Select and execute pan-frying, grilling, steaming, poaching and baking for fish.
+Judge doneness by appearance and by probe.
 Method
 Execution
 Suits
@@ -114,8 +192,18 @@ Whole fish, sayadeya
 Sous vide
 Validated time–temperature only; fish at low temperatures needs parasite control and HACCP
 Salmon, octopus
-Doneness: flesh turns opaque and flakes. FDA cooking reference 63°C for 15 s. As a time guide, about 8–10 minutes per 2.5 cm of thickness in moderate-high dry heat; always confirm.
+Doneness: flesh turns opaque and flakes. FDA cooking reference 63°C for 15 s. As a rule of thumb, the traditional “10 minutes per 2.5 cm of thickness” guide (about 8–10 minutes in moderate-high dry heat) helps plan the pass; it is not a regulatory limit, so always confirm with a probe.
+Doneness and undercooked service
+The FDA reference for fish is 63°C for 15 seconds (§3-401.11(A)(1)(b)). Serving fish that is raw or lightly cooked (for example tuna or salmon served medium-rare) on guest request is allowed only under the code’s conditions, including a consumer advisory (§3-603.11), and not for highly susceptible populations.
+Common mistakes
+Moving the fish too early so the skin sticks and tears.
+Cooking from cold in a pan that is not hot enough.
+Trusting a time table without probing.
+Professional recommendation: use the time guide to plan the pass, and the probe to decide; remove delicate fillets a little early because carryover continues.
 06 · Seafood safety and raw preparations
+Learning objectives
+Control parasites, histamine, shellfish hazards and cross-contamination.
+Keep the records the FDA Food Code requires for raw fish and shellfish.
 Hazard
 Where
 Control
@@ -132,12 +220,36 @@ Marine biotoxins, ciguatera
 Shellfish, some reef fish
 Source control; cooking does not remove them
 Lemon juice or a ceviche marinade changes texture but does not make raw fish safe. Egyptian fesikh and similar salted fish carry a serious botulism risk when poorly processed: use only licensed, approved producers.
+Parasite destruction for raw or undercooked fish (§3-402.11)
+Freeze and hold at −20°C or below for at least 7 days (168 hours); or
+−35°C or below until solid, then at −35°C or below for at least 15 hours; or
+−35°C or below until solid, then at −20°C or below for at least 24 hours.
+Exemptions in the code include molluscan shellfish, a scallop product of only the shucked adductor muscle, specified tuna species (yellowfin, bigeye, bluefin), aquacultured fish raised and fed as the code describes, and fish eggs removed from the skein and rinsed. The term “sushi grade” has no regulatory meaning. Keep freezing records, or the supplier’s written statement, for 90 calendar days (§3-402.12).
+Shellfish sources and tags
+Fish must be commercially and legally caught or approved; recreationally caught molluscan shellfish may not be received (§3-201.14).
+Keep the tag or label attached until the container is empty, record the date the last shellfish was served, and keep the tag for 90 calendar days from that date (§3-203.12).
+Common mistakes
+Treating lemon juice or marinating as a parasite control.
+Throwing away shellfish tags at the end of service.
+Serving raw fish from an unknown source.
+Professional recommendation: ask suppliers for a written parasite-destruction statement and file it with the delivery note; it is faster than freezing your own fish.
 07 · Allergens and cross-contamination
+Learning objectives
+Identify fish, crustacean and mollusc allergen groups and hidden sources.
+Prevent cross-contact in frying and preparation.
 Fish, crustaceans and molluscs are separate allergen groups in some laws; declare each.
 Do not fry chips or other food in oil used for seafood if serving allergic guests.
 Watch hidden sources: fumet, fish sauce, shrimp paste, dressings.
 Use separate boards and knives; clean and sanitize between species and before ready-to-eat work.
+Fish and crustaceans are both among the nine major US allergens; the EU and UK lists name crustaceans, fish and molluscs separately. A guest allergic to one group is not necessarily allergic to another, but never assume: ask which are avoided and handle each as its own allergen. Anchovy in dressings, fish sauce, shrimp paste, fumet and stock are common hidden sources.
+Common mistakes
+Frying allergen-free food in seafood oil.
+Using one tong for prawns and fish.
+Professional recommendation: keep a seafood allergen line on the matrix: species, sauce, stock and fryer for every dish.
 08 · Yield, cost control and quality troubleshooting
+Learning objectives
+Calculate yield and cost per usable kilo for seafood.
+Diagnose common quality defects.
 Product
 Typical edible yield from whole
 Round fish, skinless fillet
@@ -567,29 +679,88 @@ Print this recipe
 Knowledge assessment
 1. A flat fish yields how many fillets?
 2
-4
 6
+8
+4
 Answer: 4. Two per side.
 2. Can cooking destroy histamine?
-Yes
 No
+Yes
 Only frying
+Only baking
 Answer: No. Control temperature from catch.
 3. A live mussel that stays open when tapped should be:
 Cooked first
-Discarded
 Frozen
+Discarded
+Rinsed and served
 Answer: Discarded. It is likely dead.
 4. Lemon juice on raw fish:
 Kills all parasites
 Does not make it safe
 Replaces freezing
+Cooks it safely
 Answer: Does not make it safe. Only texture changes.
 5. Fresh gills should be:
 Brown and slimy
 Red to pink and moist
 Grey
+Dry and white
 Answer: Red to pink and moist. One sign among several.
+6. Which freezing option meets FDA parasite destruction?
+−10°C for 24 hours
+−18°C for 12 hours
+0°C for 7 days
+−20°C or below for at least 7 days
+Answer: −20°C or below for at least 7 days. Other options use −35°C.
+7. Which fish is exempt from the freezing requirement under §3-402.11(B)?
+Aquacultured fish raised and fed as the code describes
+Wild-caught cod
+Wild herring
+Any fish sold as “sushi grade”
+Answer: Aquacultured fish raised and fed as the code describes. “Sushi grade” has no regulatory meaning.
+8. Shellfish tags must be kept for:
+7 days
+30 days
+90 calendar days from the date the last shellfish was served
+One year
+Answer: 90 calendar days from the date the last shellfish was served. §3-203.12.
+9. Frozen fish in a bag labelled “keep frozen until used” should be thawed:
+Inside the bag in the refrigerator
+Inside the bag on the counter
+Inside the bag in warm water
+After removing it from the package
+Answer: After removing it from the package. Thawing in the bag risks botulinum type E toxin.
+10. In allergen management, fish and crustaceans are:
+Separate allergen groups to be handled and declared separately
+One group
+Not allergens
+Allergens only in Europe
+Answer: Separate allergen groups to be handled and declared separately. A guest may react to one group only, but never assume.
+11. The “10 minutes per 2.5 cm” guide for fish is:
+An FDA legal limit
+A guarantee of safety
+A rule of thumb to be confirmed with a probe
+Only for microwave cooking
+Answer: A rule of thumb to be confirmed with a probe. The FDA reference is 63°C for 15 s.
+12. A guest asks for salmon cooked medium-rare. This is:
+Always allowed
+Allowed only under the code’s conditions with a consumer advisory
+Allowed with a verbal warning only
+Never allowed anywhere
+Answer: Allowed only under the code’s conditions with a consumer advisory. §3-401.11(C)–(D) and §3-603.11.
+13. Chilled fish is delivered at 9°C. You should:
+Accept and ice it
+Reject and record it
+Cook it at once and keep quiet
+Freeze it
+Answer: Reject and record it. It exceeds the 5°C receiving limit.
+14. A 5.0 kg whole fish gives 2.0 kg of fillets. The yield is:
+40%
+25%
+60%
+250%
+Answer: 40%. Fillet weight ÷ whole weight × 100.
 Check answers
 Reset
 Practical assessment checklist
@@ -601,9 +772,10 @@ Prevents allergen cross-contact
 Candidate: ____________ Assessor: ____________ Date: ________
 References
 U.S. FDA. Fish and Fishery Products Hazards and Controls Guidance. https://www.fda.gov/food/seafood-guidance-documents-regulatory-information/fish-and-fishery-products-hazards-and-controls
-U.S. FDA. Food Code 2022, §§3-401.11, 3-402.11. https://www.fda.gov/media/164194/download
+U.S. FDA. Food Code 2026, §§3-401.11, 3-402.11. https://www.fda.gov/media/194741/download?attachment
 McGee, H. (2004). On Food and Cooking. Scribner.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+U.S. Food and Drug Administration. Food Code 2026 (published 30 September 2026): §§3-201.14, 3-201.15, 3-202.17, 3-202.18, 3-203.12, 3-401.11, 3-402.11, 3-402.12, 3-501.13, 3-502.12, 3-603.11. https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -698,18 +870,59 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
 value: q5 = 0
 value: q5 = 1
 value: q5 = 2
+value: q5 = 3
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q6 = 3
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
+value: q13 = 0
+value: q13 = 1
+value: q13 = 2
+value: q13 = 3
+value: q14 = 0
+value: q14 = 1
+value: q14 = 2
+value: q14 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -739,8 +952,9 @@ library.html
 #assessment
 #references
 https://www.fda.gov/food/seafood-guidance-documents-regulatory-information/fish-and-fishery-products-hazards-and-controls
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors
 langBtn
