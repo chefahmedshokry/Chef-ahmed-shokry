@@ -90,12 +90,19 @@ RECIPES = [
   ('Gentle simmer','غليان هادئ'),('Silky; leaves stay suspended','حريري والورق معلق'),('Bright deep green','أخضر زاهٍ'),('Garlic, coriander, broth','ثوم وكزبرة ومرق'),('Milk (ghee), celery (broth)','الحليب والكرفس'),('Hard boiling, which makes the leaves sink; burnt garlic.','الغليان الشديد الذي يسقط الورق وحرق الثوم.'),('Season lightly first; broth may be salted.','ابدأ بملح قليل فالمرقة متبلة.'),('250 ml with rice and lemon or vinegar-onion.','250 مل مع أرز وليمون أو بصل بالخل.')),
 ]
 
-QUIZ = [
+import content_soups_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('A bisque is mainly based on:','يقوم البيسك أساسًا على:'),[('Shellfish','القشريات'),('Lentils','العدس'),('Milk only','الحليب فقط')],0,('Shellfish stock and flesh.','مرق القشريات ولحمها.')),
  (('Why temper a liaison?','لماذا نعادل الليزون؟'),[('To add colour','لإضافة لون'),('To stop the yolks curdling','لمنع تخثر الصفار'),('To salt the soup','للتمليح')],1,('Warm gradually.','سخّنه تدريجيًا.')),
  (('Where should you season a soup?','عند أي حرارة تتبل الشوربة؟'),[('Ice cold','باردة جدًا'),('At serving temperature','عند حرارة التقديم'),('Before any liquid','قبل أي سائل')],1,('Perception changes with temperature.','الإحساس بالطعم يتغير بالحرارة.')),
  (('A thick soup cools slowly. Best action?','شوربة كثيفة تبرد ببطء. الأفضل؟'),[('Leave overnight','تركها ليلًا'),('Shallow pans and rapid chilling','أوانٍ ضحلة وتبريد سريع'),('Cover the deep pot in the fridge','قدر عميق مغطى بالثلاجة')],1,('Depth controls cooling rate.','العمق يحدد سرعة التبريد.')),
  (('Why not boil molokhia hard?','لماذا لا نغلي الملوخية بشدة؟'),[('The leaves sink','يسقط الورق'),('It becomes clear','تصبح صافية'),('No reason','لا سبب')],0,('The suspension breaks.','ينفصل الورق عن السائل.')),
 ]
+_DISTRACTOR = [('Beef bones only','عظام البقر فقط'),('To cool it quickly','لتبريده بسرعة'),('Any temperature','أي حرارة'),('Stir in raw rice','إضافة أرز نيئ'),('It turns sweet','تصبح حلوة')]
+QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
+
 CHECKLIST = [('Produces a smooth velouté without lumps','ينتج فيلوتيه ناعمة دون تكتل'),('Judges and corrects thickness at serving temperature','يقيّم القوام ويصححه عند حرارة التقديم'),('Blends hot liquid safely','يخلط السائل الساخن بأمان'),('Holds and cools a batch within limits, with records','يحفظ ويبرد الدفعة ضمن الحدود مع التسجيل'),('States allergens of each soup on the menu','يذكر مسببات الحساسية لكل شوربة')]
-REFS = [('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),('Gisslen, W. <i>Professional Cooking</i>, 10th ed. Wiley.',None),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2022</i>.','https://www.fda.gov/media/164194/download')]
+REFS = [('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),('Gisslen, W. <i>Professional Cooking</i>, 10th ed. Wiley.',None),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2026</i>.','https://www.fda.gov/media/194741/download?attachment')]
+REFS += X.EXTRA_REFS

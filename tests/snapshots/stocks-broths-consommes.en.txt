@@ -24,6 +24,9 @@ The liquid foundations of the professional kitchen: what to do, why it works, ho
 11 · Knowledge assessment
 12 · References
 01 · Definitions and classification
+Learning objectives
+Define stock, broth, fumet, glace, remouillage and consommé.
+Choose the correct liquid for a dish and write it on the prep sheet.
 A stock is a flavoured liquid made by simmering bones or shells with vegetables and aromatics in water. It is a foundation, so it is normally left unsalted. A broth is made mainly from meat, poultry or vegetables, is seasoned, and can be served as it is. Usage differs between kitchens and countries, so define the terms in your recipe file.
 Term
 Meaning
@@ -50,7 +53,14 @@ Consommé
 Stock or broth fortified and clarified
 Clear soup
 Practical application: Before production, write on the prep sheet which liquid is required, for which dishes, how many litres, and by when. “Make stock” is not a production instruction.
+Common mistakes
+Using “stock” and “broth” interchangeably on a prep list.
+Salting a stock that will be reduced.
+Professional recommendation: keep one defined term per liquid in your kitchen and use it on every label and recipe.
 02 · Ingredient functionality
+Learning objectives
+Explain what bones, trim, vegetables and aromatics contribute.
+Reject spoiled or unsafe bones at receiving.
 Ingredient
 What it contributes
 Control point
@@ -79,7 +89,15 @@ Salt
 Normally omitted
 Reduction would concentrate it
 Halal and alcohol note: Classical fumet and shellfish stock often use white wine, and some consommés are finished with fortified wine. These are not halal. The recipes here are written without alcohol; lemon juice supplies the acidity. Use bones from halal-slaughtered animals where the operation serves halal food, and keep them specified and traceable.
+Receive chilled bones at 5°C or below (FDA Food Code §3-202.11); reject any with off odour, slime or a broken cold chain, and keep poultry and fish bones apart from ready-to-eat food.
+Common mistakes
+Using bones kept too long at room temperature.
+Adding strongly flavoured vegetables (cabbage, beetroot) that taint the stock.
+Professional recommendation: freeze bones in labelled, dated bags and use them first-in first-out.
 03 · Scientific principles: extraction, gelatin and clarity
+Learning objectives
+Explain collagen-to-gelatin conversion, extraction and clarity.
+Link boiling hard with cloudiness and emulsified fat.
 Collagen to gelatin
 Connective tissue and bone contain collagen. In hot water it slowly unwinds and dissolves as gelatin. Younger animals have collagen that dissolves more readily, which is one reason veal bones give a full body. Time, temperature, surface area and the bone mix all affect the result. A good meat stock usually gels softly when chilled.
 Why a gentle simmer
@@ -104,7 +122,15 @@ Shellfish
 30–45 min
 Flavour extracts quickly
 These windows are professional starting points, not rules. Pot shape, heat source, bone size and pressure equipment change them. Taste and record.
+Practical test: chill a spoonful of finished stock; it should set to a soft jelly if enough collagen was extracted. Reducing by volume concentrates flavour, salt and gelatin together, so season after reduction.
+Common mistakes
+Boiling hard “to save time”.
+Stirring the pot, which clouds the liquid.
+Professional recommendation: keep the surface barely trembling and skim regularly; a clear stock is a result of heat control, not of straining.
 04 · Equipment, mise en place and bone preparation
+Learning objectives
+Prepare bones and set up the station safely.
+Handle large hot containers without injury.
 Equipment
 Tall, narrow stockpot with a tap for large volumes: less evaporation and easier draining.
 Perforated basket or rack to keep bones off the base.
@@ -122,7 +148,15 @@ Roasting for brown stock
 Spread dry bones in one layer; roast at 210–220°C until deep golden brown, typically 40–60 minutes, turning once.
 Roast or pan-brown the mirepoix separately; add tomato paste late and cook until brick red.
 Pour off fat, then deglaze the tray with water and add the dissolved fond to the pot. Never add blackened residue.
+A pot of 40 L of stock at about 90°C weighs over 40 kg and causes severe scalds if spilled. Use a tap-drained kettle where available, two people for lifting, and a clear route with no wet floor.
+Common mistakes
+Overfilling the pot so that it cannot be moved safely.
+Dull knives and wet boards during bone preparation.
+Professional recommendation: mark a maximum fill line on each stockpot and never exceed it.
 05 · Master method, skimming, straining and degreasing
+Learning objectives
+Carry out the master method in order.
+Skim, strain and degrease without disturbing the stock.
 Load bones into the pot and cover with cold water by about 5 cm.
 Heat gradually to a simmer. Skim the grey foam, especially in the first 30–45 minutes.
 Keep bones submerged; add hot water only if needed. Do not stir.
@@ -131,10 +165,17 @@ Taste, then ladle or drain gently through a chinois lined with muslin. Do not pr
 Degrease: skim hot with a ladle, or chill and lift off the solid fat.
 Cool immediately by the approved two-stage procedure, label and store.
 Chef tips: Start the chill-down plan before the stock is ready. Draw from the tap instead of lifting a heavy hot pot. Keep a tasting spoon record at the same dilution and salt level so batches can be compared fairly.
+Common mistakes
+Adding more water late and diluting the flavour.
+Leaving the stock sitting on its solids for hours.
+Professional recommendation: weigh bones and measure water in litres so the yield percentage can be calculated every batch.
 06 · Cooling, storage, reheating and HACCP
+Learning objectives
+Cool, label and store a stock within FDA limits.
+Reheat to 74°C and record the checks.
 Stock is a moist, protein-containing, low-acid food that supports bacterial growth. Simmering does not destroy all spores; Clostridium perfringens and Bacillus cereus can grow if cooling is slow. Law differs by country: the two published examples below are not universal limits.
 Stage
-US FDA Food Code 2022
+US FDA Food Code 2026
 Dubai Municipality Food Code 2013
 Cooling, first stage
 57°C to 21°C within 2 h
@@ -158,7 +199,16 @@ Shelf life
 A cautious kitchen recommendation is up to 3 days at 5°C or below (fish and shellfish stock: 1–2 days) and frozen at −18°C for up to 3 months for quality. This is a recommendation, not a legal allowance: use the shorter of your validated shelf life and local rules. For reference, the FDA Food Code limits date-marked ready-to-eat food held at 5°C to 7 days; that is a ceiling in its scope, not a quality target.
 Allergens
 Fish and crustacean stocks are major allergens. Celery is a declarable allergen in the EU and UK. Egg whites used in consommé must be declared even though the raft is removed. Keep separate, labelled equipment or a validated cleaning step, and never substitute a fish stock into another dish without telling service.
+The 3-day figure is a conservative house recommendation; the FDA ceiling for date-marked ready-to-eat food at 5°C is 7 days (Day 1 is the preparation day, §3-501.17). Use the shorter, validated period.
+Common mistakes
+Cooling a full stockpot in the walk-in.
+Missing the 21°C checkpoint at 2 hours.
+Reheating the whole batch repeatedly.
+Professional recommendation: portion into batches that cool in time and reheat only what you need.
 07 · Yield, reduction, production and costing
+Learning objectives
+Calculate yield %, reduction ratio and cost per litre.
+Plan production from demand.
 Yield % = usable litres ÷ starting water litres × 100. Example: 7 L strained from 10 L water is 70%. Bones retain water and the pot evaporates, so record both.
 Reduction factor = starting volume ÷ final volume. Reducing 4 L to 1 L is a factor of 4; anything non-volatile, including salt, is about four times as concentrated.
 Costing considerations
@@ -167,7 +217,15 @@ Production planning
 Forecast litres from portions: portions × millilitres per portion, plus reduction loss and an agreed safety margin.
 Schedule long stocks when a chef is present and the cooling equipment will be free.
 Freeze in labelled portions sized to one production use.
+Cost per litre = (bones + vegetables + aromatics + labour/energy allowance) ÷ litres strained. Example: ingredients 150 for 7 L gives 21.43 per litre; reduced to a 1 L glace (7 : 1) the cost is about 150 per litre before labour.
+Common mistakes
+Costing only bones and ignoring labour and energy.
+Reducing before storing when volume is needed later.
+Professional recommendation: freeze reduced stock in small, labelled portions to save space and cooling time.
 08 · Quality standards, sensory evaluation and troubleshooting
+Learning objectives
+Evaluate a stock by sight, smell, taste and body.
+Diagnose cloudy, weak, greasy and bitter stock.
 Attribute
 Standard
 How to check
@@ -213,7 +271,14 @@ Discard. Do not reboil.
 Rapid cooling and date labels
 Production and service applications
 White stock: velouté, risotto and pilaf, soups. Brown stock: jus, braises, demi-glace. Fumet: fish velouté and poaching. Vegetable stock: vegan soups and grains. Shellfish stock: bisque and seafood sauces. Consommé: banquet first course, poured over garnish at the table.
+Common mistakes
+Tasting without a clean spoon.
+Releasing a stock that failed a check.
+Professional recommendation: write the sensory result on the batch label so cooks know what they are using.
 09 · Consommé clarification
+Learning objectives
+Build a raft and clarify a consommé.
+Handle the clarification safely, including egg-white allergen.
 A clarification mixture of lean minced meat (or fish, or vegetables), egg white, finely chopped mirepoix and an acid ingredient is mixed well, rested cold and whisked into cold stock. As the temperature rises, the proteins coagulate, trap suspended particles and float as a raft. The meat also restores flavour.
 Stir gently and continuously while heating so nothing catches, until about 45–50°C.
 Stop stirring. Let the raft form, then make a small vent with a ladle.
@@ -221,6 +286,10 @@ Simmer very gently and baste the raft through the vent.
 Drain from the tap or ladle through the vent into muslin. Do not break the raft.
 Blot surface fat with kitchen paper, then season.
 Broken raft rescue: strain, chill the liquid rapidly to cold, whisk in fresh cold egg white and repeat gently. The quality standard is a clear liquid through which the pattern on the bowl is sharply visible.
+Common mistakes
+Stirring after the raft sets.
+Starting with a stock that still contains fat.
+Professional recommendation: strain through a damp cloth and degrease with paper at the end; declare egg white on the allergen sheet.
 Standardized recipes
 Quantities are net of trimming. Yields are estimates until you test them on your own equipment. Price fields are not saved.
 STK-001
@@ -968,42 +1037,74 @@ Knowledge assessment
 To shorten cooking
 To allow gradual extraction and let proteins gather as skimmable scum
 To add salt
+To add colour
 Answer: To allow gradual extraction and let proteins gather as skimmable scum. Gradual heating supports a clearer result.
 2. A chilled chicken stock does not gel at all. The best prevention next time?
 Add collagen-rich feet or joints and check the water ratio
 Boil harder
 Add more carrot
+Reduce the simmering time
 Answer: Add collagen-rich feet or joints and check the water ratio. Body comes mainly from gelatin and concentration.
 3. Usual simmering time for fish fumet?
 4 hours
-20–30 minutes
 8 hours
+10 minutes
+20–30 minutes
 Answer: 20–30 minutes. Long cooking damages its delicate flavour.
 4. Under the FDA Food Code, the first cooling stage is:
-57°C to 21°C within 2 hours
 57°C to 5°C within 8 hours
 Any time if reboiled
+57°C to 21°C within 2 hours
+57°C to 40°C within 1 hour
 Answer: 57°C to 21°C within 2 hours. Your local code and HACCP plan govern your kitchen.
 5. When do you stop stirring a consommé?
 Never
 As the raft begins to set, about 45–50°C
 After boiling 10 minutes
+When it boils vigorously
 Answer: As the raft begins to set, about 45–50°C. Stirring later breaks the raft.
 6. 4 L reduced to 1 L. What happens to salt concentration?
-Unchanged
 About four times higher
+Unchanged
 Halved
+Slightly lower
 Answer: About four times higher. Water leaves; salt stays.
 7. A stored stock smells sour. You should:
 Reboil and use
 Add lemon
+Leave it, it is fine
 Discard and investigate cooling and dating
 Answer: Discard and investigate cooling and dating. Reboiling does not make spoiled or toxin-affected food safe.
 8. 7 L strained from 10 L starting water is a yield of:
 30%
-70%
 143%
+70%
+7%
 Answer: 70%. 7 ÷ 10 × 100.
+9. Chilled bones are received at:
+15°C
+5°C or below
+25°C
+Any temperature if sealed
+Answer: 5°C or below. FDA §3-202.11.
+10. Date-marked ready-to-eat food held at 5°C has an FDA ceiling of:
+7 days (Day 1 = preparation)
+30 days
+1 day
+No limit
+Answer: 7 days (Day 1 = preparation). §3-501.17.
+11. Stock is reheated to:
+50°C
+57°C only
+Warm
+74°C for 15 s within 2 h
+Answer: 74°C for 15 s within 2 h. §3-403.11.
+12. 7 L strained at 150 cost: cost per litre about
+1,050
+2.14
+21.43
+150
+Answer: 21.43. 150 ÷ 7.
 Check answers
 Reset
 Practical assessment checklist
@@ -1016,7 +1117,7 @@ Label shows name, date, time, use-by and allergens
 Yield, cost per litre and sensory result recorded
 Candidate: ____________ Assessor: ____________ Date: ________
 References
-U.S. Food and Drug Administration. Food Code 2022, §§3-403.11, 3-501.14, 3-501.16, 3-501.17. https://www.fda.gov/media/164194/download
+U.S. Food and Drug Administration. Food Code 2026, §§3-403.11, 3-501.14, 3-501.16, 3-501.17. https://www.fda.gov/media/194741/download?attachment
 Dubai Municipality. Food Code (2013 edition), sections 3.2.10, 3.2.11, 3.2.13. https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
 FAO/WHO Codex Alimentarius. General Principles of Food Hygiene, CXC 1-1969. https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 World Health Organization. Five Keys to Safer Food Manual. https://www.who.int/publications/i/item/9789241594639
@@ -1220,27 +1321,51 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
 value: q5 = 0
 value: q5 = 1
 value: q5 = 2
+value: q5 = 3
 value: q6 = 0
 value: q6 = 1
 value: q6 = 2
+value: q6 = 3
 value: q7 = 0
 value: q7 = 1
 value: q7 = 2
+value: q7 = 3
 value: q8 = 0
 value: q8 = 1
 value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -1272,7 +1397,7 @@ library.html
 #recipes
 #assessment
 #references
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
 https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
 https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 https://www.who.int/publications/i/item/9789241594639
