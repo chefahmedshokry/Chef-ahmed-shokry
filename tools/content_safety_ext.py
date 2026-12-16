@@ -327,6 +327,58 @@ EXT['troubleshooting'] = (
     ]))
 
 # ---------------------------------------------------------------- additions to assessment
+
+# ------------------------------------------------ P12a depth pass (verified: FDA Food Code 2026 chapters 4, 6, 7)
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT[slug]
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('pests',
+  H('What the Food Code requires (§6-501.111, §6-202.15)', 'ما يشترطه كود الغذاء (البندان 6-501.111 و6-202.15)') +
+  P('FDA Food Code 2026 §6-501.111: the premises must be maintained free of insects, rodents and other pests. Control includes routine inspection of incoming shipments and of the premises, using traps or other approved pest-control methods when pests are found, and eliminating harborage conditions (places that give pests shelter).',
+    'كود الغذاء FDA 2026 البند 6-501.111: يجب إبقاء المنشأة خالية من الحشرات والقوارض والآفات الأخرى. وتشمل المكافحة الفحص الدوري للشحنات الواردة وللمنشأة، واستخدام المصائد أو وسائل المكافحة المعتمدة عند ظهور الآفات، وإزالة أماكن الإيواء (الأماكن التي توفر مأوى للآفات).') +
+  P('§6-202.15: outer openings are protected against insects and rodents by filling or closing holes and other gaps along floors, walls and ceilings; windows are closed and tight-fitting, and outside doors are solid, self-closing and tight-fitting. Where a window or door is kept open, screens, air curtains or another effective means are used.',
+    'البند 6-202.15: تُحمى الفتحات الخارجية من الحشرات والقوارض بسد الثقوب والفجوات في الأرضيات والجدران والأسقف؛ وتكون النوافذ محكمة الإغلاق والأبواب الخارجية مصمتة ذاتية الإغلاق ومحكمة. وحيث تبقى نافذة أو باب مفتوحًا تُستخدم شبكات أو ستائر هواء أو وسيلة فعالة أخرى.') +
+  H('Pesticides and other toxic materials (§7-201.11, §7-102.11)', 'المبيدات والمواد السامة الأخرى (البندان 7-201.11 و7-102.11)') +
+  P('Poisonous or toxic materials, including pesticides, are stored so that they cannot contaminate food, equipment, utensils, linens or single-service articles: by spacing or partitioning, and never above those items (a narrow exception covers cleaners and sanitizers kept in warewashing areas if contamination is prevented). A working container filled from a bulk supply must be clearly and individually identified with the common name of the material.',
+    'تُخزَّن المواد السامة ومنها المبيدات بحيث لا تلوث الأغذية أو المعدات أو الأدوات أو المفروشات أو مواد الاستعمال الواحد: بالمباعدة أو الفصل ولا توضع فوقها أبدًا (ويوجد استثناء ضيق للمنظفات والمطهرات في مناطق غسل الأواني إذا مُنع التلوث). ويجب أن يُعرَّف الوعاء العامل المعبأ من مصدر كبير بوضوح وبصورة فردية باسمه الشائع.') +
+  H('Worked scenario: a delivery with droppings on the cartons', 'سيناريو تطبيقي: توريد عليه فضلات على الكراتين') +
+  UL(('Reject or quarantine the delivery; do not bring the cartons into dry storage (§6-501.111 requires inspecting incoming shipments).', 'ارفض التوريد أو احجزه ولا تُدخل الكراتين إلى المخزن الجاف (البند 6-501.111 يوجب فحص الشحنات الواردة).'),
+     ('Record supplier, product, lot, time and what was seen; photograph it.', 'سجّل المورد والمنتج والتشغيلة والوقت وما شوهد وصوّره.'),
+     ('Inspect the receiving area and neighbouring stock; report to the pest contractor the same day.', 'افحص منطقة الاستلام والمخزون المجاور وأبلغ شركة المكافحة في اليوم نفسه.'),
+     ('Review the supplier: corrective action in writing before the next order.', 'راجع المورد: إجراء تصحيحي كتابي قبل الطلب التالي.')))
+
+_ins('cross-cleaning',
+  H('Chemical sanitizing: what the Food Code sets (§4-501.114, §4-703.11, §4-302.14)', 'التطهير الكيميائي: ما يحدده كود الغذاء') +
+  TABLE([('Sanitizer', 'المطهر'), ('Minimum concentration and temperature (FDA Food Code 2026)', 'الحد الأدنى للتركيز والحرارة (كود الغذاء 2026)')], [
+    [('Chlorine, 25–49 mg/L (pH 10 or less)', 'الكلور 25–49 مجم/لتر (pH 10 أو أقل)'), ('At least 49°C', '49°م على الأقل')],
+    [('Chlorine, 50–99 mg/L', 'الكلور 50–99 مجم/لتر'), ('At least 38°C at pH 10 or less, or 24°C at pH 8 or less', '38°م على الأقل عند pH 10 أو أقل أو 24°م عند pH 8 أو أقل')],
+    [('Chlorine, 100 mg/L', 'الكلور 100 مجم/لتر'), ('At least 13°C', '13°م على الأقل')],
+    [('Iodine, 12.5–25 mg/L', 'اليود 12.5–25 مجم/لتر'), ('At least 20°C, pH 5.0 or less (or the manufacturer’s maximum)', '20°م على الأقل وpH 5.0 أو أقل (أو الحد الأقصى للمصنع)')],
+    [('Quaternary ammonium', 'الأمونيوم الرباعي'), ('At least 24°C, concentration per the label, water hardness within the label limit (500 mg/L or less)', '24°م على الأقل والتركيز حسب الملصق وعسر الماء ضمن حد الملصق (500 مجم/لتر أو أقل)')]]) +
+  P('Contact time for immersion: at least 10 seconds for chlorine (or 7 seconds for 50 mg/L chlorine at pH 10 or less and at least 38°C, or pH 8 or less and at least 24°C); at least 30 seconds for other chemicals. Use every sanitizer as its EPA label directs. A test kit that measures the concentration in mg/L must be available (§4-302.14).',
+    'زمن التلامس عند الغمر: 10 ثوانٍ على الأقل للكلور (أو 7 ثوانٍ للكلور 50 مجم/لتر عند pH 10 أو أقل و38°م على الأقل، أو pH 8 أو أقل و24°م على الأقل)؛ و30 ثانية على الأقل للمواد الأخرى. استخدم كل مطهر كما يوجه ملصقه المعتمد (EPA). ويجب توفر طقم اختبار يقيس التركيز بالمجم/لتر (البند 4-302.14).') +
+  H('Hot-water sanitizing (§4-501.112, §4-703.11)', 'التطهير بالماء الساخن') +
+  P('Manual immersion: water at 77°C or above for at least 30 seconds. Mechanical warewashing: the final sanitizing rinse reaching the manifold is at most 90°C and at least 74°C for a stationary-rack single-temperature machine, or at least 82°C for all other machines. Read the machine’s data plate and record the final-rinse reading at each shift.',
+    'الغمر اليدوي: ماء عند 77°م أو أكثر لمدة 30 ثانية على الأقل. غسل الأواني الآلي: الشطفة التطهيرية النهائية عند المشعب لا تتجاوز 90°م وتبلغ 74°م على الأقل لآلة الرف الثابت ذات الحرارة الواحدة، أو 82°م على الأقل لجميع الآلات الأخرى. اقرأ لوحة بيانات الآلة وسجّل قراءة الشطفة النهائية في كل وردية.') +
+  NOTE('The sanitizer figures above are from the FDA Food Code. Your local authority and the product label take precedence in your country; check the label before using any figure from this table.',
+       'أرقام المطهرات أعلاه من كود الغذاء FDA. وتسبق جهتك الرقابية المحلية وملصق المنتج في بلدك؛ فراجع الملصق قبل استخدام أي رقم من هذا الجدول.'))
+
+_ins('chemical-physical',
+  H('Food Code basis for chemical storage (§7-201.11, §7-102.11)', 'أساس كود الغذاء لتخزين المواد الكيميائية') +
+  P('Poisonous or toxic materials are stored so they cannot contaminate food, equipment, utensils, linens or single-service articles, by spacing or partitioning and not above them (§7-201.11). Working containers of cleaners, sanitizers or disinfectants taken from a bulk supply are clearly and individually identified with the common name of the material (§7-102.11).',
+    'تُخزَّن المواد السامة بحيث لا تلوث الأغذية أو المعدات أو الأدوات أو المفروشات أو مواد الاستعمال الواحد، بالمباعدة أو الفصل ودون وضعها فوقها (البند 7-201.11). والأوعية العاملة للمنظفات والمطهرات والمعقمات المعبأة من مصدر كبير تُعرَّف بوضوح وبصورة فردية بالاسم الشائع للمادة (البند 7-102.11).'))
+
+_ins('troubleshooting',
+  H('Further scenarios from the Food Code limits', 'سيناريوهات إضافية من حدود كود الغذاء') +
+  TABLE([('Situation', 'الموقف'), ('Immediate action', 'الإجراء الفوري'), ('Root-cause fix', 'معالجة السبب')], [
+    [('Dish machine final rinse reads 70°C (single-temperature stationary rack)', 'شطفة آلة الغسيل النهائية 70°م (رف ثابت بحرارة واحدة)'), ('Below the 74°C minimum (§4-501.112): stop using the machine for sanitizing; wash again after repair or sanitize chemically; record', 'دون الحد الأدنى 74°م (البند 4-501.112): أوقف استخدامها للتطهير؛ أعد الغسل بعد الإصلاح أو طهّر كيميائيًا وسجّل'), ('Service the booster heater; add a shift check and a reading log', 'صيانة سخان الدعم وإضافة فحص وسجل قراءات في كل وردية')],
+    [('Chlorine sanitizer tests at 40 mg/L in 20°C water', 'مطهر كلور 40 مجم/لتر في ماء 20°م'), ('Below the temperature the Food Code gives for that concentration (49°C at 25–49 mg/L): remake at the labelled strength and recheck', 'دون الحرارة التي يحددها الكود لهذا التركيز (49°م عند 25–49 مجم/لتر): أعد التحضير بالتركيز الموسوم وأعد الفحص'), ('Dosing dispenser calibration; staff training on test strips', 'معايرة موزع الجرعات وتدريب العاملين على الأشرطة')],
+    [('Unlabelled spray bottle at the station', 'عبوة رذاذ بلا ملصق عند المحطة'), ('Remove it; identify the contents or discard; check nearby food and surfaces (§7-102.11)', 'أزلها؛ حدد محتواها أو تخلّص منها؛ افحص الأغذية والأسطح المجاورة (البند 7-102.11)'), ('Pre-printed labels and a decanting procedure', 'ملصقات مطبوعة مسبقًا وإجراء للتعبئة')],
+    [('Back door propped open in summer', 'الباب الخلفي مفتوح صيفًا'), ('Close it and inspect for pests (§6-202.15 wants self-closing, tight-fitting doors)', 'أغلقه وافحص الآفات (البند 6-202.15 يشترط أبوابًا ذاتية الإغلاق ومحكمة)'), ('Screen door or air curtain; ventilation fix', 'باب شبكي أو ستارة هواء؛ علاج التهوية')]]))
+
 EXTRA_QUIZ = [
  (('Which food may be hot-held at 54°C under the FDA Food Code?', 'أي غذاء يجوز حفظه ساخنًا عند 54°م وفق قانون FDA؟'),
   ('Roasts cooked to the code’s time and temperature table', 'شواء مطهو وفق جدول الزمن والحرارة في القانون'),

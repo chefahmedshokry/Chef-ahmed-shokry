@@ -186,6 +186,8 @@ Preparation
 Sieve flour and sugar; check bones in fish and poultry; inspect blades before and after service.
 Service
 Use brightly coloured dressings; no glass for ice scooping; report any breakage.
+Food Code basis for chemical storage (§7-201.11, §7-102.11)
+Poisonous or toxic materials are stored so they cannot contaminate food, equipment, utensils, linens or single-service articles, by spacing or partitioning and not above them (§7-201.11). Working containers of cleaners, sanitizers or disinfectants taken from a bulk supply are clearly and individually identified with the common name of the material (§7-102.11).
 Common mistakes
 Storing chemicals above food or in drink bottles.
 Using a metal scourer that sheds fibres into a pan.
@@ -362,6 +364,23 @@ Clean extraction filters and hob tops as scheduled.
 Clean floors and drains; leave no standing water.
 Replace cloths; empty and sanitize bins.
 Supervisor signs the closing checklist.
+Chemical sanitizing: what the Food Code sets (§4-501.114, §4-703.11, §4-302.14)
+Sanitizer
+Minimum concentration and temperature (FDA Food Code 2026)
+Chlorine, 25–49 mg/L (pH 10 or less)
+At least 49°C
+Chlorine, 50–99 mg/L
+At least 38°C at pH 10 or less, or 24°C at pH 8 or less
+Chlorine, 100 mg/L
+At least 13°C
+Iodine, 12.5–25 mg/L
+At least 20°C, pH 5.0 or less (or the manufacturer’s maximum)
+Quaternary ammonium
+At least 24°C, concentration per the label, water hardness within the label limit (500 mg/L or less)
+Contact time for immersion: at least 10 seconds for chlorine (or 7 seconds for 50 mg/L chlorine at pH 10 or less and at least 38°C, or pH 8 or less and at least 24°C); at least 30 seconds for other chemicals. Use every sanitizer as its EPA label directs. A test kit that measures the concentration in mg/L must be available (§4-302.14).
+Hot-water sanitizing (§4-501.112, §4-703.11)
+Manual immersion: water at 77°C or above for at least 30 seconds. Mechanical warewashing: the final sanitizing rinse reaching the manifold is at most 90°C and at least 74°C for a stationary-rack single-temperature machine, or at least 82°C for all other machines. Read the machine’s data plate and record the final-rinse reading at each shift.
+The sanitizer figures above are from the FDA Food Code. Your local authority and the product label take precedence in your country; check the label before using any figure from this table.
 Common mistakes
 Using one cloth for several surfaces.
 Spraying sanitizer on a dirty surface.
@@ -386,6 +405,16 @@ Floors and drains clear of food and water.
 Doors closed and sealed; no gaps at the bottom.
 Dry goods in closed containers off the floor.
 Any sighting recorded and reported to the contractor.
+What the Food Code requires (§6-501.111, §6-202.15)
+FDA Food Code 2026 §6-501.111: the premises must be maintained free of insects, rodents and other pests. Control includes routine inspection of incoming shipments and of the premises, using traps or other approved pest-control methods when pests are found, and eliminating harborage conditions (places that give pests shelter).
+§6-202.15: outer openings are protected against insects and rodents by filling or closing holes and other gaps along floors, walls and ceilings; windows are closed and tight-fitting, and outside doors are solid, self-closing and tight-fitting. Where a window or door is kept open, screens, air curtains or another effective means are used.
+Pesticides and other toxic materials (§7-201.11, §7-102.11)
+Poisonous or toxic materials, including pesticides, are stored so that they cannot contaminate food, equipment, utensils, linens or single-service articles: by spacing or partitioning, and never above those items (a narrow exception covers cleaners and sanitizers kept in warewashing areas if contamination is prevented). A working container filled from a bulk supply must be clearly and individually identified with the common name of the material.
+Worked scenario: a delivery with droppings on the cartons
+Reject or quarantine the delivery; do not bring the cartons into dry storage (§6-501.111 requires inspecting incoming shipments).
+Record supplier, product, lot, time and what was seen; photograph it.
+Inspect the receiving area and neighbouring stock; report to the pest contractor the same day.
+Review the supplier: corrective action in writing before the next order.
 Common mistakes
 Propping the back door open for ventilation.
 Storing cardboard and clutter that give shelter.
@@ -616,6 +645,22 @@ Check dilution method and dosing
 Droppings found in dry store
 Isolate the area and stock; call the pest contractor; discard exposed food
 Seal entry points; review storage and waste
+Further scenarios from the Food Code limits
+Situation
+Immediate action
+Root-cause fix
+Dish machine final rinse reads 70°C (single-temperature stationary rack)
+Below the 74°C minimum (§4-501.112): stop using the machine for sanitizing; wash again after repair or sanitize chemically; record
+Service the booster heater; add a shift check and a reading log
+Chlorine sanitizer tests at 40 mg/L in 20°C water
+Below the temperature the Food Code gives for that concentration (49°C at 25–49 mg/L): remake at the labelled strength and recheck
+Dosing dispenser calibration; staff training on test strips
+Unlabelled spray bottle at the station
+Remove it; identify the contents or discard; check nearby food and surfaces (§7-102.11)
+Pre-printed labels and a decanting procedure
+Back door propped open in summer
+Close it and inspect for pests (§6-202.15 wants self-closing, tight-fitting doors)
+Screen door or air curtain; ventilation fix
 Editable forms
 Entries stay in this browser tab only and are not saved. Print or download before leaving.
 Temperature log
