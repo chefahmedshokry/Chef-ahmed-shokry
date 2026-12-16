@@ -53,11 +53,31 @@ RECIPES = [
  Y('PDC-004','Om Ali','أم علي',('Baked dessert','حلوى فرن'),2000,200,20,25,[I('Baked puff pastry','عجينة مورقة مخبوزة',400),I('Milk','حليب',1200,'ml'),I('Cream','كريمة',250,'ml'),I('Sugar','سكر',160),I('Raisins','زبيب',80),I('Mixed nuts','مكسرات مشكلة',120),I('Coconut','جوز هند',40)],
   [('Break pastry into a dish with nuts, raisins and coconut.','فتت العجينة في طاجن مع المكسرات والزبيب وجوز الهند.'),('Heat milk and sugar to a boil.','سخن الحليب والسكر للغليان.'),('Pour over; spread cream on top.','اسكب وافرد الكريمة.'),('Bake 220°C until bubbling and browned.','اخبز 220°م حتى الفوران والتحمير.')],('220°C; centre ≥74°C','220°م والقلب 74°م أو أعلى'),('Soft, creamy, crisp top','طري كريمي بوجه مقرمش'),('Golden','ذهبي'),('Milky, nutty','لبني بالمكسرات'),('Gluten, milk, nuts; check pastry fat','الجلوتين والحليب والمكسرات، وتحقق من دهن العجينة'),('Cold milk: soggy.','حليب بارد يعجنها.'),('Use certified halal pastry.','استخدم عجينة معتمدة حلالًا.'),('200 g hot.','200 جم ساخنة.'),store=('Serve hot; or cool fast, ≤5°C, 1 day.','تقدم ساخنة أو تبرد سريعًا وتحفظ يومًا.')),
 ]
-QUIZ = [
+import content_pastry_ext as X
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('Working temperature of tempered dark chocolate:','درجة عمل الداكنة المقساة:'),[('45°C','45°م'),('31–32°C','31–32°م'),('20°C','20°م')],1,('Check the maker’s curve.','راجع منحنى المصنع.')),
  (('Crème anglaise is cooked to about:','يطهى كريم أنجليز إلى نحو:'),[('100°C','100°م'),('82–85°C','82–85°م'),('55°C','55°م')],1,('Above this it scrambles.','فوقها يتخثر.')),
  (('Choux rises mainly from:','ينتفخ الشو أساسًا بـ:'),[('Yeast','الخميرة'),('Steam','البخار'),('Baking soda','البيكربونات')],1,('Water turns to steam.','الماء يتبخر.')),
  (('Fresh pineapple in a gelatin mousse:','الأناناس الطازج في موس بالجيلاتين:'),[('Stops setting','يمنع التماسك'),('Sets harder','يزيد التماسك'),('No effect','لا يؤثر')],0,('Cook it first.','اطهه أولًا.')),
 ]
+_DISTRACTOR = [('60°C','60°م'),('120°C','120°م'),('Cold water','ماء بارد'),('Makes no difference','لا فرق')]
+
+def _build_quiz():
+    base = []
+    for (q, opts, ans, why), d in zip(_OLD_QUIZ, _DISTRACTOR):
+        base.append((q, opts[ans], [o for i, o in enumerate(opts) if i != ans] + [d], why))
+    base += list(X.EXTRA_QUIZ)
+    out = []
+    for n, (q, correct, others, why) in enumerate(base):
+        pos = (n * 3 + 1) % 4
+        out.append((q, others[:pos] + [correct] + others[pos:], pos, why))
+    return out
+
+QUIZ = _build_quiz()
+assert len(QUIZ) == 12 and all(len(o) == 4 for _, o, _, _ in QUIZ)
+
 CHECKLIST = [('Tempers chocolate and passes a strip test','يقسي الشوكولاتة وينجح باختبار الشريط'),('Makes custards without curdling','يصنع الكاسترد دون تخثر'),('Laminates with distinct layers','يورق بطبقات واضحة'),('Plates a balanced dessert','يقدم طبق حلوى متوازنًا')]
-REFS = [('Gisslen, W. <i>Professional Baking</i>. Wiley.',None),('Friberg, B. <i>The Professional Pastry Chef</i>. Wiley.',None),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2022</i>.','https://www.fda.gov/media/164194/download')]
+REFS = [('Gisslen, W. <i>Professional Baking</i>. Wiley.',None),('Friberg, B. <i>The Professional Pastry Chef</i>. Wiley.',None),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2026</i>.','https://www.fda.gov/media/194741/download?attachment')]
+
+REFS += X.EXTRA_REFS
