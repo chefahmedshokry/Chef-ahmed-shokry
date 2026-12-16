@@ -139,35 +139,35 @@ fish-seafood.html#fsh-002 | FSH-002 · Gently Poached Salmon | FSH-002 · سلم
 fish-seafood.html#fsh-003 | FSH-003 · Egyptian Sayadeya | FSH-003 · صيادية السمك | 5d02a757f20674c2 | 43958e30d2636c8c
 fish-seafood.html#fsh-004 | FSH-004 · Fried Calamari | FSH-004 · كاليماري مقلي | fa0e397d6daf27ec | 597200aff5390d3d
 fish-seafood.html#fsh-005 | FSH-005 · Steamed Mussels with Herbs (alcohol-free) | FSH-005 · بلح البحر بالأعشاب دون كحول | c01b1a5c899d25c4 | c86955bac35efd60
-vegetables-plant-based.html#classification | Vegetable classification and botanical structure | تصنيف الخضراوات وتركيبها النباتي | 445d1ebc5672b660 | 7cfa40a3226437ea
-vegetables-plant-based.html#season-storage | Seasonality, storage and cleaning | الموسمية والتخزين والتنظيف | c30588d42b3734e3 | 4dc53d3ef4ff1b51
-vegetables-plant-based.html#cuts | Preparation and knife cuts | التحضير وأشكال التقطيع | da0d35e86eab9a54 | cc0ad5b38bae5c9f
-vegetables-plant-based.html#cooking | Cooking methods | طرق الطهي | 4fe3a286b8906a52 | a532bdf43a3dc3f1
-vegetables-plant-based.html#colour-nutrients | Colour preservation and nutrient retention | حفظ اللون والقيمة الغذائية | 8263f4ed39ffe478 | e58ab96fe77a1378
-vegetables-plant-based.html#proteins-mushrooms | Plant-based proteins, legumes and mushrooms | البروتينات النباتية والبقول والفطر | 170d63fbf9aff5a6 | ce2962b28c78bb7c
-vegetables-plant-based.html#menus | Vegan and vegetarian menu development | تطوير قوائم النباتيين | 6730d7ab6a3a050c | 4e2f71e8a0dae1ee
+vegetables-plant-based.html#classification | Vegetable classification and botanical structure | تصنيف الخضراوات وتركيبها النباتي | bc429c6198b10442 | 5b24401b8e52fd78
+vegetables-plant-based.html#season-storage | Seasonality, storage and cleaning | الموسمية والتخزين والتنظيف | e78891ba5e7f8d80 | e7c296d5a579e6f2
+vegetables-plant-based.html#cuts | Preparation and knife cuts | التحضير وأشكال التقطيع | 25226fdd787fe001 | 3edb0f332db7a542
+vegetables-plant-based.html#cooking | Cooking methods | طرق الطهي | ae070f8a3309b0ec | cd86ac0b326fd808
+vegetables-plant-based.html#colour-nutrients | Colour preservation and nutrient retention | حفظ اللون والقيمة الغذائية | 367bd172223ede52 | d664d41da998549b
+vegetables-plant-based.html#proteins-mushrooms | Plant-based proteins, legumes and mushrooms | البروتينات النباتية والبقول والفطر | 37f1591282d3b678 | 3865345f098710e9
+vegetables-plant-based.html#menus | Vegan and vegetarian menu development | تطوير قوائم النباتيين | 302435bb1528b81d | 1a9cc4e592e39d56
 vegetables-plant-based.html#veg-001 | VEG-001 · Glazed Carrots | VEG-001 · جزر ملمّع | 100c3e6ee7cafa75 | 4d49b826dcf1516f
 vegetables-plant-based.html#veg-002 | VEG-002 · Roasted Eggplant with Tahini | VEG-002 · باذنجان مشوي بالطحينة | a42a5e733f0b6ea8 | 2eb35ba14302b7cc
 vegetables-plant-based.html#veg-003 | VEG-003 · Egyptian Ta’ameya (fava falafel) | VEG-003 · طعمية الفول المصرية | b4069a7e477bf3b2 | 2e5015b917dc50a8
 vegetables-plant-based.html#veg-004 | VEG-004 · Lentil and Mushroom Ragout | VEG-004 · راجو العدس والفطر | 6fbf84563bf57a16 | 4861bcaffe5efe3e
-rice-pasta-grains.html#starch | Rice starch science: amylose and amylopectin | علم نشا الأرز: الأميلوز والأميلوبكتين | ec297a0648cb16ba | e6ada6bb5ac36ae6
-rice-pasta-grains.html#varieties | Rice varieties | أنواع الأرز | bc11d1c54324bdab | a20b7915123ebc94
-rice-pasta-grains.html#rice-methods | Rice methods: absorption, steaming, pilaf, risotto and biryani | طرق الأرز: الامتصاص والبخار والبيلاف والريزوتو والبرياني | 982f0bdb5653ad4b | 9d2e1f3a4c614e88
-rice-pasta-grains.html#pasta | Pasta: fresh, dried, hydration and gluten | المكرونة: الطازجة والجافة والترطيب والجلوتين | 3924ee3995ce6d69 | f1ec875d2fe66455
-rice-pasta-grains.html#grains | Couscous, bulgur, quinoa, barley, farro and others | الكسكس والبرغل والكينوا والشعير والفارو وغيرها | 5e83bb4ce7bebf01 | 05e92b18f326ef7d
-rice-pasta-grains.html#safety-yield | Safety, holding, yield and portion control | السلامة والحفظ والعائد وضبط الحصص | e09d62dbc72cfb97 | bca8ee25e4b824ae
+rice-pasta-grains.html#starch | Rice starch science: amylose and amylopectin | علم نشا الأرز: الأميلوز والأميلوبكتين | 7e7e4abc877cdca5 | 3d966a2a016a51ad
+rice-pasta-grains.html#varieties | Rice varieties | أنواع الأرز | b4f97f6fe6df3967 | 8226d46565e6e2f7
+rice-pasta-grains.html#rice-methods | Rice methods: absorption, steaming, pilaf, risotto and biryani | طرق الأرز: الامتصاص والبخار والبيلاف والريزوتو والبرياني | be023bf5a2376372 | 1456dca4d6f15176
+rice-pasta-grains.html#pasta | Pasta: fresh, dried, hydration and gluten | المكرونة: الطازجة والجافة والترطيب والجلوتين | db018587588a0e73 | 56bfe77ca3523d89
+rice-pasta-grains.html#grains | Couscous, bulgur, quinoa, barley, farro and others | الكسكس والبرغل والكينوا والشعير والفارو وغيرها | 931ad6a9192837be | b09a722f62ef620b
+rice-pasta-grains.html#safety-yield | Safety, holding, yield and portion control | السلامة والحفظ والعائد وضبط الحصص | 38bb6c1b6d4be667 | a876544166314c04
 rice-pasta-grains.html#rpg-001 | RPG-001 · Egyptian Rice with Vermicelli | RPG-001 · الأرز المصري بالشعرية | c392ad9ca95a2d66 | bb6998e8df75b84d
 rice-pasta-grains.html#rpg-002 | RPG-002 · Basmati Pilaf | RPG-002 · بيلاف بسمتي | 5eac64ea817f6db0 | e48150c269b57eca
 rice-pasta-grains.html#rpg-003 | RPG-003 · Mushroom Risotto (alcohol-free) | RPG-003 · ريزوتو الفطر دون كحول | 77f6dd06df935317 | 1578f34f6c7bc6d2
 rice-pasta-grains.html#rpg-004 | RPG-004 · Fresh Egg Pasta | RPG-004 · مكرونة طازجة بالبيض | 360b0a3e11d0ec0d | c4be00888d2cab8c
 rice-pasta-grains.html#rpg-005 | RPG-005 · Tabbouleh | RPG-005 · تبولة | 76e1164ba8568144 | e201996cd0cd6637
-garde-manger-cold-kitchen.html#organisation | Cold kitchen organisation | تنظيم المطبخ البارد | 76b574bb7ee6ff84 | 5fc0552b5d8ff59b
-garde-manger-cold-kitchen.html#salads-dressings | Salads, dressings and vinaigrettes | السلطات والتتبيلات والفينيجريت | e1636c938a978575 | 7bb3a77fc188c168
-garde-manger-cold-kitchen.html#canapes | Canapés, hors d’oeuvres and sandwiches | الكانابيه والمقبلات والساندوتشات | 69d8f250a4b3aa33 | 9b09f2e9c522bb69
-garde-manger-cold-kitchen.html#forcemeats | Terrines, pâtés, rillettes and charcuterie | التيرين والباتيه والرييت والشاركوتيري | a19ff7b685849640 | 6d6b45bcdf0bb5e1
-garde-manger-cold-kitchen.html#preservation | Pickling, curing, smoking and preservation principles | التخليل والتقديد والتدخين ومبادئ الحفظ | db5643be3da66d21 | 66ba72b6c21b5e69
-garde-manger-cold-kitchen.html#buffet | Cold plating, buffet display and holding | التقديم البارد وعرض البوفيه والحفظ | c282295b61012a93 | b8d2c73c95182608
-garde-manger-cold-kitchen.html#haccp-cold | Cold kitchen HACCP | هاسب المطبخ البارد | f61ee6735f0722ec | 9d97e3aafb661e12
+garde-manger-cold-kitchen.html#organisation | Cold kitchen organisation | تنظيم المطبخ البارد | d282c0afda6b7059 | 82d69a7050cb4a7b
+garde-manger-cold-kitchen.html#salads-dressings | Salads, dressings and vinaigrettes | السلطات والتتبيلات والفينيجريت | f514670b316065e9 | fa0c8b4e547addf9
+garde-manger-cold-kitchen.html#canapes | Canapés, hors d’oeuvres and sandwiches | الكانابيه والمقبلات والساندوتشات | cf24560c0a0bffd0 | 75399431185f9930
+garde-manger-cold-kitchen.html#forcemeats | Terrines, pâtés, rillettes and charcuterie | التيرين والباتيه والرييت والشاركوتيري | 297f89d715956bfd | 46a1a96a2fcdacfd
+garde-manger-cold-kitchen.html#preservation | Pickling, curing, smoking and preservation principles | التخليل والتقديد والتدخين ومبادئ الحفظ | 257e132c89ea567c | 38e0c2df9470f21f
+garde-manger-cold-kitchen.html#buffet | Cold plating, buffet display and holding | التقديم البارد وعرض البوفيه والحفظ | 3295793d5702c6c3 | dc1f236941361a97
+garde-manger-cold-kitchen.html#haccp-cold | Cold kitchen HACCP | هاسب المطبخ البارد | db904f0caae8a408 | 6b3728427df9960e
 garde-manger-cold-kitchen.html#gm-001 | GM-001 · Classic Vinaigrette | GM-001 · فينيجريت كلاسيكي | dfdbc17a0a6cb89a | 54ad9218a7d5d684
 garde-manger-cold-kitchen.html#gm-002 | GM-002 · Mayonnaise with Pasteurised Egg | GM-002 · مايونيز ببيض مبستر | 3b4c058d47177077 | 221b67020a12e6ff
 garde-manger-cold-kitchen.html#gm-003 | GM-003 · Cucumber-Labneh Canapés | GM-003 · كانابيه اللبنة والخيار | 193cff75aaeed52b | 47b64eba72e3eab9

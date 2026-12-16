@@ -21,8 +21,18 @@ Starch science, rice and pasta methods, grains and safe holding.
 08 · Knowledge assessment
 09 · References
 01 · Rice starch science: amylose and amylopectin
+Learning objectives
+Explain amylose, amylopectin, gelatinisation and retrogradation.
+Predict the texture of a rice from its starch.
 Rice starch contains amylose (mostly linear chains) and amylopectin (highly branched). More amylose gives firmer, separate grains that harden on cooling; more amylopectin gives softer, stickier or creamier rice. On heating in water, granules absorb water and gelatinise; on cooling, starch recrystallises (retrogradation) and rice firms.
+Common mistakes
+Expecting long-grain rice to cook sticky.
+Reheating hardened rice without adding moisture.
+Professional recommendation: choose the rice from the texture the dish needs, then test the water ratio in your own pot.
 02 · Rice varieties
+Learning objectives
+Match the rice variety to the dish.
+Test and record the water ratio.
 Rice
 Character
 Use
@@ -48,7 +58,14 @@ Bran on, longer cooking
 Salads, sides
 1 : 2–2.5
 Ratios depend on pot, lid, heat, batch size, age of rice and soaking. Test and record.
+Common mistakes
+Substituting basmati for short grain in mahshi.
+Using the same ratio for old and new-crop rice.
+Professional recommendation: keep a written ratio card per rice and pot size, with the date it was tested.
 03 · Rice methods: absorption, steaming, pilaf, risotto and biryani
+Learning objectives
+Carry out absorption, pilaf, risotto and biryani methods.
+Control heat and rest time.
 Method
 Key steps
 Absorption
@@ -62,7 +79,14 @@ Toast, add hot stock in stages with stirring, finish off heat with butter and ch
 Biryani
 Parboil rice, layer over marinated or cooked filling, seal, steam gently
 Rinsing removes surface starch for separate grains; do not rinse risotto rice.
+Common mistakes
+Lifting the lid during absorption.
+Adding cold stock to risotto.
+Professional recommendation: rest rice covered for about 10 minutes before fluffing so moisture equalises.
 04 · Pasta: fresh, dried, hydration and gluten
+Learning objectives
+Cook pasta al dente and finish it in the sauce.
+Make fresh egg pasta and judge hydration.
 Fresh egg pasta: a common start is 100 g flour to 1 egg (about 55–60 g edible). Hydration is liquid ÷ flour × 100; egg is not all water. Kneading develops gluten; resting at least 30 minutes relaxes it. Dried pasta is usually durum semolina and water, dried industrially.
 Cooking al dente
 Use ample boiling water, about 1 L and 10 g salt per 100 g pasta.
@@ -80,7 +104,16 @@ Tubes and ridged
 Chunky sauces, baked dishes
 Filled
 Butter or light broth
+Fresh egg pasta that is held before cooking is stored at 5°C or below. Declare wheat (gluten), egg and any filling allergens; dried pasta cooked in shared water can transfer allergens.
+Common mistakes
+Salting too little water.
+Rinsing pasta that will be sauced.
+Adding oil to the water instead of stirring.
+Professional recommendation: cook pasta 1–2 minutes short of the packet time and finish it in the sauce with some starchy water.
 05 · Couscous, bulgur, quinoa, barley, farro and others
+Learning objectives
+Choose a method for each grain.
+Identify gluten-containing and gluten-free grains and cross-contact.
 Grain
 What it is
 Method
@@ -113,7 +146,15 @@ Millet, buckwheat, oats
 Various
 Test ratios
 Oats only if certified
+Gluten-free grains (for example quinoa) can be contaminated with gluten during growing, processing or in the kitchen; use dedicated equipment and a certified gluten-free supply when a guest has coeliac disease.
+Common mistakes
+Treating bulgur, freekeh or couscous as gluten-free.
+Not rinsing quinoa, leaving bitterness.
+Professional recommendation: post a gluten list at the station so every cook can answer a guest quickly.
 06 · Safety, holding, yield and portion control
+Learning objectives
+Hold, cool and reheat rice and pasta safely.
+Calculate portions and purchase quantities.
 Cooked rice and pasta: Bacillus cereus spores survive cooking and can form a heat-stable toxin in warm food. Hold at 57°C or above, or cool fast in shallow layers (57→21°C in 2 h, 5°C within 6 h, FDA). Reheating will not destroy the toxin.
 Product
 Dry per side / main portion
@@ -145,6 +186,12 @@ Loosen with stock; serve at once
 Sticky pasta
 Little water, no stirring
 More water; stir early
+Worked example: 120 main portions at 85 g dry rice = 10.2 kg dry rice; at ×2.5 cooked weight that is about 25.5 kg cooked, or 212 g per portion. Cooling (§3-501.14): 57°C to 21°C within 2 hours, then to 5°C within 6 hours in total. Reheat to 74°C for 15 seconds within 2 hours (§3-403.11); date-mark with Day 1 as the preparation day (§3-501.17). Never leave cooked rice at room temperature overnight.
+Common mistakes
+Holding rice warm below 57°C for hours.
+Cooling rice in a deep container.
+Assuming reheating makes old rice safe.
+Professional recommendation: cook rice in batches sized to demand and spread the excess in thin layers to cool.
 Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 RPG-001
@@ -515,22 +562,74 @@ Knowledge assessment
 Stickier
 Firmer and more separate
 Always sweeter
+Creamier
 Answer: Firmer and more separate. Linear starch.
 2. The risk in warm cooked rice is mainly:
 B. cereus
 Anisakis
 Histamine
+Norovirus
 Answer: B. cereus. Its toxin resists reheating.
 3. Which is gluten-free?
 Bulgur
 Freekeh
+Couscous
 Quinoa
 Answer: Quinoa. Still check cross-contact.
 4. Al dente means:
 Very soft
-A slight firm bite
 Raw
+A slight firm bite
+Overcooked
 Answer: A slight firm bite. Literally “to the tooth”.
+5. 120 portions at 85 g dry rice need:
+1.02 kg
+10.2 kg dry rice
+102 kg
+25.5 kg
+Answer: 10.2 kg dry rice. 120 × 85 g.
+6. Reheating rice makes it safe from toxin?
+No, the toxin is heat-stable
+Yes, always
+Yes, if microwaved
+Yes, if salted
+Answer: No, the toxin is heat-stable. B. cereus toxin survives reheating.
+7. Cooked rice is cooled to 5°C within a total of:
+1 hour
+12 hours
+24 hours
+6 hours
+Answer: 6 hours. Including 21°C within 2 h.
+8. Which is NOT gluten-free?
+Plain rice
+Quinoa (certified)
+Couscous
+Buckwheat groats (certified)
+Answer: Couscous. Couscous is made from wheat semolina.
+9. Risotto stock should be:
+Cold and added at once
+Hot and added in stages
+Omitted
+Boiled away first
+Answer: Hot and added in stages. Cold stock stops cooking.
+10. Pasta for a sauced dish is cooked:
+1–2 minutes short and finished in the sauce
+Until very soft
+Rinsed in cold water
+Without salt
+Answer: 1–2 minutes short and finished in the sauce. Starchy water helps the sauce cling.
+11. A coeliac guest needs:
+Smaller portions of wheat
+Reheated pasta
+Nothing special
+Gluten-free supply and dedicated equipment
+Answer: Gluten-free supply and dedicated equipment. Cross-contact matters.
+12. Fresh egg pasta waiting for cooking is kept at:
+25°C
+35°C
+5°C or below
+Any cool corner
+Answer: 5°C or below. Egg-containing food.
 Check answers
 Reset
 Practical assessment checklist
@@ -541,9 +640,10 @@ Cools starches safely with records
 Candidate: ____________ Assessor: ____________ Date: ________
 References
 U.S. FDA. Bad Bug Book, 2nd ed. (Bacillus cereus). https://www.fda.gov/media/83271/download
-U.S. FDA. Food Code 2022. https://www.fda.gov/media/164194/download
+U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
 McGee, H. (2004). On Food and Cooking. Scribner.
 Gisslen, W. Professional Cooking, 10th ed. Wiley.
+U.S. FDA. Food Code 2026 (§§3-403.11, 3-501.14, 3-501.17). https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -624,15 +724,51 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q5 = 3
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q6 = 3
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -659,7 +795,8 @@ library.html
 #assessment
 #references
 https://www.fda.gov/media/83271/download
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
+https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors
 langBtn
