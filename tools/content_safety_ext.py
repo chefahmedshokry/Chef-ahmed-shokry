@@ -273,7 +273,7 @@ EXT['haccp'] = (
     TABLE([('Step', 'الخطوة'), ('Hazard', 'الخطر'), ('Significant?', 'مهم؟'), ('Control', 'الضابط'), ('Type', 'النوع')], [
         [('Receiving', 'الاستلام'), ('Growth from temperature abuse', 'نمو بسبب سوء الحرارة'), ('Yes', 'نعم'), ('Probe at receipt; supplier approval', 'قياس عند الاستلام واعتماد المورد'), ('PRP', 'برنامج تمهيدي')],
         [('Storage', 'التخزين'), ('Cross-contamination from drips', 'تلوث متبادل من القطرات'), ('Yes', 'نعم'), ('Bottom shelf, covered', 'الرف السفلي ومغطى'), ('PRP', 'برنامج تمهيدي')],
-        [('Cooking', 'الطهي'), ('Survival of <i>Salmonella</i>, <i>Campylobacter</i>', 'بقاء <i>Salmonella</i> و<i>Campylobacter</i>'), ('Yes', 'نعم'), ('74°C, probed each batch', '74°م مقاسة في كل دفعة'), ('CCP', 'نقطة حرجة')],
+        [('Cooking', 'الطهي'), ('Survival of <i>Salmonella</i>, <i>Campylobacter</i>', 'بقاء <i>Salmonella</i> و<i>Campylobacter</i>'), ('Yes', 'نعم'), ('74°C, probed each batch', '74°م مقاسة في كل دفعة'), ('CCP', 'نقطة التحكم')],
     ]) +
     H('Validation and verification compared', 'مقارنة بين التحقق من الصلاحية والتحقق') +
     UL(('<b>Validation:</b> before use, evidence that the control works, for example scientific references or tests that show a cooking time achieves the intended result.', '<b>التحقق من الصلاحية:</b> قبل التطبيق، دليل على فعالية الضابط، مثل مراجع علمية أو اختبارات تبين أن زمن الطهي يحقق النتيجة.'),

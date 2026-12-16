@@ -36,7 +36,7 @@ gloss('pastry-terms', 'Pastry and bakery', 'الحلويات والمخبوزا�
  ('Lamination','التوريق','Folding butter into dough','طي الزبدة في العجين'),('Tempering','تقسية الشوكولاتة','Controlled cooling and warming of chocolate','تبريد وتسخين محكوم للشوكولاتة'),
  ('Ganache','جاناش','Chocolate and cream emulsion','مستحلب شوكولاتة وكريمة'),('Crème anglaise','كريم أنجليز','Stirred egg custard sauce','صلصة كسترد بالبيض')])
 gloss('sauce-terms', 'Sauces', 'الصلصات', [
- ('Roux','الرو','Cooked flour and fat','دقيق ودهن مطهوان'),('Liaison','لييزون','Yolk and cream finishing thickener','صفار وكريمة للربط'),('Slurry','المحلول النشوي','Starch dispersed in cold liquid','نشا مذاب في سائل بارد'),
+ ('Roux','الرو','Cooked flour and fat','دقيق ودهن مطهوان'),('Liaison','ليزون','Yolk and cream finishing thickener','صفار وكريمة للربط'),('Slurry','المحلول النشوي','Starch dispersed in cold liquid','نشا مذاب في سائل بارد'),
  ('Emulsion','المستحلب','Droplets of one liquid dispersed in another','قطرات سائل معلقة في آخر'),('Jus','الجوس','Light meat juice sauce','صلصة عصارة لحم خفيفة'),('Coulis','الكوليه','Passed fruit or vegetable purée','هريس فاكهة أو خضار مصفى')])
 gloss('science-terms', 'Food science', 'علم الغذاء', [
  ('Maillard reaction','تفاعل ميلارد','Browning between amino acids and reducing sugars','تحمير بين الأحماض الأمينية والسكريات المختزلة'),('Caramelisation','الكرملة','Browning of sugar by heat','تغير السكر بالحرارة'),
@@ -78,7 +78,10 @@ ch('advanced-competency', 'Advanced chef competency assessment', 'تقييم ك�
   [('Leadership and training','القيادة والتدريب'),('Training records and team feedback','سجلات التدريب ورأي الفريق'),'__'],
   [('Financial and waste control','الضبط المالي والهدر'),('Variance report with actions','تقرير انحراف بإجراءات'),'__']]))
 
-QUIZ = [
+import content_glossary_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('“Nappé” means:','«ناباج» تعني:'),[('Coats a spoon','يكسو الملعقة'),('Burnt','محروق'),('Frozen','مجمد')],0,('A consistency term.','مصطلح قوام.')),
  (('CCP stands for:','CCP تعني:'),[('Chef cooking plan','خطة طهي الشيف'),('Critical control point','نقطة تحكم حرجة'),('Cold chain product','منتج سلسلة التبريد')],1,('A HACCP term.','مصطلح هاسب.')),
  (('Retrogradation is linked to:','ارتجاع النشا يرتبط بـ:'),[('Caramel colour','لون الكراميل'),('Staling of bread and rice','بيات الخبز والأرز'),('Gluten forming','تكون الجلوتين')],1,('Starch re-orders.','النشا يعيد ترتيبه.')),
@@ -88,6 +91,9 @@ QUIZ = [
  (('Mirepoix is:','الميربوا:'),[('Onion, carrot, celery','بصل وجزر وكرفس'),('Flour and butter','دقيق وزبدة'),('Cream and yolk','كريمة وصفار')],0,('An aromatic base.','أساس عطري.')),
  (('Cooling stage one is:','المرحلة الأولى للتبريد:'),[('57→21°C within 2 h','57←21°م خلال ساعتين'),('57→5°C within 8 h','57←5°م خلال 8 ساعات'),('No limit','دون حد')],0,('FDA Food Code.','كود الغذاء FDA.')),
 ]
+_DISTRACTOR = [('Whipped','مخفوق'),('Core cooking process','عملية طهي أساسية'),('Fat separation','انفصال الدهن'),('50°C','50°م'),('Fish ends on Friday','السمك ينتهي الجمعة'),('7%','7%'),('Garlic and chilli','ثوم وفلفل'),('No cooling needed','لا حاجة للتبريد')]
+QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
+
 CHECKLIST = [('Uses kitchen terminology correctly in both languages','يستخدم المصطلحات صحيحة باللغتين'),('Completes logs accurately and at the time','يملأ السجلات بدقة وفي وقتها'),('Passes the written and practical assessments','يجتاز التحريري والعملي')]
 
 def F(i, en, ar, *cols): return (i, en, ar, [c.split('|') for c in cols])
@@ -107,5 +113,6 @@ FORMS = [
  F('assessment-record','Assessment record','سجل التقييم','Candidate|المتدرب','Task|المهمة','Score|الدرجة','Feedback|الملاحظات','Assessor and date|المقيّم والتاريخ'),
 ]
 REFS = [('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),
-        ('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2022</i>.','https://www.fda.gov/media/164194/download'),
+        ('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2026</i>.','https://www.fda.gov/media/194741/download?attachment'),
         ('FAO/WHO Codex. <i>General Principles of Food Hygiene</i> (CXC 1-1969).','https://openknowledge.fao.org/handle/20.500.14283/cc6125en')]
+REFS += X.EXTRA_REFS

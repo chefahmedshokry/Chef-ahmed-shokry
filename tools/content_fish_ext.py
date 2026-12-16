@@ -28,7 +28,7 @@ OBJ['freshness'] = objectives(
 EXT['freshness'] = (
     H('Freshness indicators', 'مؤشرات الطزاجة') +
     TABLE([('Indicator', 'المؤشر'), ('Fresh', 'طازج'), ('Reject', 'ارفض')], [
-        [('Eyes', 'العيون'), ('Clear, full, bright', 'صافية ممتلئة لامعة'), ('Cloudy, sunken', 'عكرة غائرة')],
+        [('Eyes', 'العينان'), ('Clear, full, bright', 'صافية ممتلئة لامعة'), ('Cloudy, sunken', 'عكرة غائرة')],
         [('Gills', 'الخياشيم'), ('Red to pink, moist', 'حمراء إلى وردية رطبة'), ('Brown, grey, slimy', 'بنية رمادية لزجة')],
         [('Flesh', 'اللحم'), ('Firm, springs back to the finger', 'متماسك يرتد تحت الإصبع'), ('Soft, leaves a dent', 'رخو يترك أثرًا')],
         [('Smell', 'الرائحة'), ('Clean, of the sea or water', 'نظيفة برائحة البحر أو الماء'), ('Sour, ammonia, strong', 'حامضة أو أمونيا أو قوية')],

@@ -41,7 +41,7 @@ ch('coordination', 'Service coordination, opening and closing', 'تنسيق ال
 
 ch('equipment', 'Equipment management and preventive maintenance', 'إدارة المعدات والصيانة الوقائية',
  P('Keep a register: asset number, maker, model, supplier, manual, warranty, service history. Follow the maker’s intervals and local legal inspections; the table is a planning example only.','احتفظ بسجل: رقم الأصل والصانع والطراز والمورد والدليل والضمان وتاريخ الصيانة. التزم فترات الصانع والفحوص القانونية، والجدول مثال تخطيطي فقط.'),
- TABLE([('Equipment','المعدة'),('Daily user check','فحص يومي'),('Planned service (example)','صيانة مخططة (مثال)')], [
+ TABLE([('Equipment','المعدات'),('Daily user check','فحص يومي'),('Planned service (example)','صيانة مخططة (مثال)')], [
   [('Cold rooms and fridges','البرادات'),('Temperature, door seals, drainage','الحرارة والعزل والصرف'),('Quarterly condenser and seal service','صيانة ربع سنوية للمكثف والعزل')],
   [('Combi oven','الفرن المدمج'),('Door seal, cleaning cycle, probe','العزل ودورة التنظيف والمجس'),('Water filter and descaling per maker','فلتر الماء وإزالة الترسبات حسب الصانع')],
   [('Exhaust hood and ducts','شفاط ومجاري العادم'),('Filters clean, airflow','نظافة الفلاتر وسحب الهواء'),('Specialist duct cleaning by grease load and local fire code','تنظيف متخصص حسب الدهون وكود الحريق')],

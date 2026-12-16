@@ -31,13 +31,13 @@ ch('pricing', 'Food cost percentage, selling price and contribution margin', 'ن
 ch('menu-engineering', 'Menu engineering, menu mix and profitability', 'هندسة القوائم ومزيج المبيعات والربحية',
  P('Menu engineering (Kasavana and Smith) classifies items within one category by <b>popularity</b> and <b>contribution margin</b>. Menu mix % = item sales ÷ total units sold. An item is popular if its mix is at least 70% of an equal share: (1 ÷ number of items) × 0.70. Margin is high if it is at least the weighted average CM.','تصنف هندسة القوائم (Kasavana وSmith) أصناف الفئة الواحدة حسب <b>الشعبية</b> و<b>هامش المساهمة</b>. نسبة المزيج = مبيعات الصنف ÷ إجمالي الوحدات. ويعد الصنف شائعًا إذا بلغ مزيجه 70% على الأقل من الحصة المتساوية: (1 ÷ عدد الأصناف) × 0.70. والهامش مرتفع إذا ساوى أو تجاوز المتوسط المرجح.'),
  TABLE([('Item','الصنف'),('Price','السعر'),('Cost','التكلفة'),('Sold','المباع'),'CM',('Mix','المزيج'),('Class','التصنيف')], [
-  ['A','480','150','120','330','24%',('Star','نجم')],['B','320','80','260','240','52%',('Plowhorse','حصان العمل')],['C','520','210','60','310','12%',('Puzzle','لغز')],['D','260','100','60','160','12%',('Dog','ضعيف')]]),
+  ['A','480','150','120','330','24%',('Star','نجم')],['B','320','80','260','240','52%',('Plowhorse','حصان العمل')],['C','520','210','60','310','12%',('Puzzle','لغز')],['D','260','100','60','160','12%',('Dog','كلب')]]),
  P('Popularity threshold = 0.70 ÷ 4 = 17.5%. Weighted average CM = 130,200 ÷ 500 = 260.40. Total sales 187,600; food cost 57,400 = 30.6%.','حد الشعبية = 0.70 ÷ 4 = 17.5%. متوسط الهامش المرجح = 130,200 ÷ 500 = 260.40. إجمالي المبيعات 187,600 وتكلفة الطعام 57,400 أي 30.6%.'),
  TABLE([('Class','التصنيف'),('Meaning','المعنى'),('Actions to test','إجراءات للتجربة')], [
   [('Star','نجم'),('Popular, high margin','شائع وهامش مرتفع'),('Protect quality and position; review price carefully','حافظ على الجودة والموقع وراجع السعر بحذر')],
   [('Plowhorse','حصان العمل'),('Popular, low margin','شائع وهامش منخفض'),('Reduce cost without reducing value; small price step; pair with profitable sides','قلل التكلفة دون إنقاص القيمة؛ زيادة سعر طفيفة؛ إقران بإضافات مربحة')],
   [('Puzzle','لغز'),('High margin, low sales','هامش مرتفع ومبيعات ضعيفة'),('Rename, reposition, train service staff, review price','تغيير الاسم والموقع وتدريب الخدمة ومراجعة السعر')],
-  [('Dog','ضعيف'),('Low on both','منخفض في الاثنين'),('Redesign or remove, unless it has a necessary role','إعادة تصميم أو حذف ما لم يكن له دور ضروري')],
+  [('Dog','كلب'),('Low on both','منخفض في الاثنين'),('Redesign or remove, unless it has a necessary role','إعادة تصميم أو حذف ما لم يكن له دور ضروري')],
  ]),
  NOTE('Analyse a representative period, one category at a time, and consider labour, station load and allergen needs before deciding.','حلل فترة ممثلة، وفئة واحدة في كل مرة، وراعِ العمالة وضغط المحطات ومتطلبات الحساسية قبل القرار.'))
 
@@ -109,7 +109,7 @@ QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
 CHECKLIST = [('Standardizes and costs one recipe','يوحد وصفة ويحسب تكلفتها'),('Performs a yield or butcher test','ينفذ اختبار عائد أو جزارة'),('Writes a purchase specification','يكتب مواصفة شراء'),('Receives a delivery against order and specification','يستلم توريدًا مقابل الأمر والمواصفة'),('Sets a par level and order quantity','يحدد حد المخزون وكمية الطلب'),('Runs a menu engineering analysis and proposes actions','يحلل القائمة ويقترح إجراءات'),('Explains a food cost variance','يفسر انحراف تكلفة الطعام')]
 
 FORMS = [
- ('inventory-sheet','Inventory sheet','ورقة الجرد', [('Item','الصنف'),('Unit','الوحدة'),('Par','الحد'),('On hand','المتاح'),('Unit price','سعر الوحدة'),('Nearest expiry','أقرب انتهاء')]),
+ ('inventory-sheet','Inventory sheet','ورقة الجرد', [('Item','الصنف'),('Unit','الوحدة'),('Par','المخزون القياسي'),('On hand','المتاح'),('Unit price','سعر الوحدة'),('Nearest expiry','أقرب انتهاء')]),
  ('purchase-spec','Purchase specification','مواصفة الشراء', [('Product','المنتج'),('Grade / cut / size','الدرجة / القطعية / الحجم'),('Pack','العبوة'),('Delivery °C','حرارة التسليم'),('Shelf life on arrival','الصلاحية عند الوصول'),('Reject if','يرفض إذا')]),
  ('supplier-score','Supplier evaluation','تقييم المورد', [('Supplier','المورد'),('Safety /5','السلامة /5'),('Quality /5','الجودة /5'),('Delivery /5','التوريد /5'),('Price /5','السعر /5'),('Decision','القرار')]),
  ('waste-log','Waste log','سجل الهدر', [('Date','التاريخ'),('Item','الصنف'),('Weight g','الوزن جم'),('Type','النوع'),('Reason','السبب'),('Cost','التكلفة')]),

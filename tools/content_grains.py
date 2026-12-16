@@ -63,7 +63,7 @@ _OLD_QUIZ = [
  (('Which is gluten-free?','أيها خالٍ من الجلوتين طبيعيًا؟'),[('Bulgur','برغل'),('Freekeh','فريك'),('Quinoa','كينوا')],2,('Still check cross-contact.','مع مراعاة التلوث المتبادل.')),
  (('Al dente means:','«أل دنتي» تعني:'),[('Very soft','طرية جدًا'),('A slight firm bite','قوام متماسك خفيف'),('Raw','نيئة')],1,('Literally “to the tooth”.','حرفيًا «على السن».')),
 ]
-_DISTRACTOR = [('Creamier','أكثر كريمية'),('Norovirus','نوروفيروس'),('Couscous','الكسكسي'),('Overcooked','زائد النضج')]
+_DISTRACTOR = [('Creamier','أكثر كريمية'),('Norovirus','نوروفيروس'),('Couscous','الكسكس'),('Overcooked','زائد النضج')]
 QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
 
 CHECKLIST = [('Cooks separate, tender rice repeatably','يطهو أرزًا منفصلًا طريًا بثبات'),('Makes and rolls fresh pasta','يعجن ويفرد مكرونة طازجة'),('Emulsifies pasta sauce with cooking water','يربط الصلصة بماء السلق'),('Cools starches safely with records','يبرد النشويات بأمان مع التسجيل')]
