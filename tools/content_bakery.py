@@ -47,11 +47,31 @@ RECIPES = [
  B('BKY-003','Brioche','بريوش',('Enriched','عجين غني'),1000,50,45,18,[I('Strong flour','دقيق قوي',500),I('Eggs','بيض',275),I('Sugar','سكر',60),I('Salt','ملح',10),I('Instant yeast','خميرة فورية',8),I('Butter, soft','زبدة طرية',250),I('Milk','حليب',30,'ml')],
   [('Mix all but butter until well developed.','اعجن الكل عدا الزبدة حتى التطور.'),('Add butter gradually until smooth and elastic.','أضف الزبدة تدريجيًا حتى النعومة والمطاطية.'),('Ferment 1 h, then chill overnight.','خمر ساعة ثم برد ليلة.'),('Shape 20 pieces cold; proof at about 26°C until doubled.','شكل 20 قطعة باردة وخمر عند نحو 26°م حتى التضاعف.'),('Egg wash; bake 180°C 15–18 minutes.','ادهن بالبيض واخبز 180°م 15–18 دقيقة.')],('180°C','180°م'),('Tender, feathery','طري ريشي'),('Glossy mahogany','بني لامع'),('Buttery, sweet','زبدي حلو'),('Gluten, egg, milk','الجلوتين والبيض والحليب'),('Warm dough melting butter.','عجين دافئ يذيب الزبدة.'),('Proof below butter melting point.','التخمير دون حرارة ذوبان الزبدة.'),('One 50 g bun.','قطعة 50 جم.')),
 ]
-QUIZ = [
+import content_bakery_ext as X
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('1000 g flour, 650 g water. Hydration?','1000 جم دقيق و650 جم ماء. الترطيب؟'),[('35%','35%'),('65%','65%'),('154%','154%')],1,('Water ÷ flour.','الماء ÷ الدقيق.')),
  (('A poolish is:','البوليش هو:'),[('A stiff dough','عجينة متماسكة'),('A loose equal flour-water preferment','عجينة مبدئية رخوة متساوية'),('A glaze','دهان')],1,('Biga is the stiff one.','البيجا هي المتماسكة.')),
  (('Steam at the start of baking:','البخار في بداية الخبز:'),[('Lets the loaf expand and gloss','يسمح بالتمدد واللمعان'),('Stops all browning permanently','يمنع التلوين نهائيًا'),('Kills gluten','يقتل الجلوتين')],0,('Release it later for colour.','يصرف لاحقًا للتلوين.')),
  (('Over-proofed dough tends to:','العجين زائد التخمر:'),[('Spring higher','يقفز أكثر'),('Collapse','ينهار'),('Stay unchanged','لا يتغير')],1,('Gas structure is exhausted.','استُنفدت البنية.')),
 ]
+_DISTRACTOR = [('200%','200%'),('A fruit glaze','دهان فواكه'),('Raises crust gloss only','يرفع لمعان القشرة فقط'),('Rise more','ترتفع أكثر')]
+
+def _build_quiz():
+    base = []
+    for (q, opts, ans, why), d in zip(_OLD_QUIZ, _DISTRACTOR):
+        base.append((q, opts[ans], [o for i, o in enumerate(opts) if i != ans] + [d], why))
+    base += list(X.EXTRA_QUIZ)
+    out = []
+    for n, (q, correct, others, why) in enumerate(base):
+        pos = (n * 3 + 1) % 4
+        out.append((q, others[:pos] + [correct] + others[pos:], pos, why))
+    return out
+
+QUIZ = _build_quiz()
+assert len(QUIZ) == 12 and all(len(o) == 4 for _, o, _, _ in QUIZ)
+
 CHECKLIST = [('Calculates baker’s percentages','يحسب النسب الخبازية'),('Judges gluten development and proof','يقيم تطور العجين والتخمير'),('Shapes and scores consistently','يشكل ويشرط بثبات'),('Records dough temperature and bake','يسجل حرارة العجين والخبز')]
 REFS = [('Hamelman, J. <i>Bread: A Baker’s Book of Techniques and Recipes</i>. Wiley.',None),('Gisslen, W. <i>Professional Baking</i>. Wiley.',None),('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None)]
+
+REFS += X.EXTRA_REFS
