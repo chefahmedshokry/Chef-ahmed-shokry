@@ -163,6 +163,9 @@ Water available to microbes
 pH
 Measure of acidity
 09 · Abbreviations
+Learning objectives
+Use kitchen and food-safety abbreviations correctly.
+Write each abbreviation in full the first time it appears on a document.
 Abbreviation
 Meaning
 HACCP
@@ -185,7 +188,15 @@ TCS
 Time/Temperature Control for Safety food
 BEO
 Banquet Event Order
+Terminology governance: each English term in this library has one agreed Arabic rendering. When you write a new recipe, label or training sheet, take the term from the glossary rather than translating it again.
+Common mistakes
+Using an abbreviation that colleagues from another kitchen read differently.
+Two different Arabic words for the same term on two documents.
+Professional recommendation: keep a one-page abbreviation list at the pass and add a term only after the team agrees its single wording.
 10 · Written examination
+Learning objectives
+Answer applied questions on safety, costing, sauces, production and allergens.
+Show the calculation, not only the answer.
 Part A is the automatic quiz below (pass mark suggested: 80%). Part B is answered in writing and marked by an assessor.
 Part B (10 marks each)
 Draw a HACCP flow for cook–chill chicken and name two control points with limits.
@@ -193,7 +204,15 @@ A dish costs 72 and food cost target is 30%. Calculate the minimum price and dis
 Explain why a hollandaise splits and give two corrections.
 Plan production for a 150-guest buffet, including holding and discard rules.
 How do you handle an allergic guest’s order from ticket to table?
+Marking guide for Part B: 10 marks = 4 for correct method or reasoning, 3 for accurate numbers and limits (for example 63°C, 68°C or 74°C cooking limits, 5°C cold holding, 57°C hot holding, cooling 57°C to 21°C in 2 hours and to 5°C in 6 hours), 2 for practical detail and 1 for clear writing. Costing example: plate cost 72 at a 30% target gives 72 ÷ 0.30 = 240 as the minimum price before market review.
+Common mistakes
+Giving a number without the unit or the limit it refers to.
+Quoting a temperature without saying for which food.
+Professional recommendation: assessors should mark against this guide and have a second assessor review any borderline paper.
 11 · Practical assessments
+Learning objectives
+Perform timed practical tasks to a written standard.
+Understand that a critical food-safety breach fails the assessment.
 Task
 Time
 Evidence
@@ -222,7 +241,15 @@ Organisation and time
 10
 Presentation and waste
 10
+Examples of a critical breach: probing without sanitising, cooking poultry below 74°C, using the same board for raw and ready-to-eat food, or serving food held below 57°C or above 5°C outside a written time limit. Record the probe readings as evidence.
+Common mistakes
+Starting without setting up the station and labels.
+Not recording the temperature log.
+Professional recommendation: give candidates the task sheet and the marking rubric in advance, so the test measures skill, not surprise.
 12 · Advanced chef competency assessment
+Learning objectives
+Collect observed evidence for each competency over several weeks.
+Score 1–4 honestly and set a development plan.
 For sous chef candidates and above. Score each 1–4 (1 learning, 4 can teach) with evidence from observed work over several weeks. These are internal tools and grant no certificate or accreditation.
 Competency
 Evidence required
@@ -245,6 +272,11 @@ __
 Financial and waste control
 Variance report with actions
 __
+These are internal tools: they grant no certificate, licence or accreditation, and results should not be advertised as qualifications. Keep the evidence file (tastings, costed menu, HACCP review, banquet plan, training records, variance report) with the score sheet.
+Common mistakes
+Scoring from impression without evidence.
+Using the score as a promise of promotion or certification.
+Professional recommendation: review the scores with the candidate within a week and write two development actions with dates.
 Editable forms
 Entries stay in this browser tab only and are not saved. Print or download before leaving.
 Standard recipe template: identity
@@ -377,45 +409,89 @@ Print
 Download CSV
 Knowledge assessment
 1. “Nappé” means:
-Coats a spoon
 Burnt
+Coats a spoon
 Frozen
+Whipped
 Answer: Coats a spoon. A consistency term.
 2. CCP stands for:
-Chef cooking plan
 Critical control point
+Chef cooking plan
 Cold chain product
+Core cooking process
 Answer: Critical control point. A HACCP term.
 3. Retrogradation is linked to:
 Caramel colour
-Staling of bread and rice
 Gluten forming
+Fat separation
+Staling of bread and rice
 Answer: Staling of bread and rice. Starch re-orders.
 4. Poultry core temperature (FDA):
 63°C
 68°C
 74°C
+50°C
 Answer: 74°C. Follow local law.
 5. FEFO means:
-First expiring, first out
 First expensive, first out
+First expiring, first out
 Freeze early
+Fish ends on Friday
 Answer: First expiring, first out. Stock rotation.
 6. A yield of 750 g from 1 kg is:
-25%
 75%
+25%
 133%
+7%
 Answer: 75%. 750 ÷ 1000.
 7. Mirepoix is:
-Onion, carrot, celery
 Flour and butter
 Cream and yolk
+Garlic and chilli
+Onion, carrot, celery
 Answer: Onion, carrot, celery. An aromatic base.
 8. Cooling stage one is:
-57→21°C within 2 h
 57→5°C within 8 h
 No limit
+57→21°C within 2 h
+No cooling needed
 Answer: 57→21°C within 2 h. FDA Food Code.
+9. TCS means:
+Total cooking schedule
+Time/Temperature Control for Safety food
+Taste, colour, smell
+Table cleaning system
+Answer: Time/Temperature Control for Safety food. A food-safety category.
+10. Plate cost 72, target food cost 30%. Minimum price:
+240
+21.6
+102
+2,400
+Answer: 240. 72 ÷ 0.30.
+11. Hot food is held at:
+45°C
+30°C
+Room temperature
+57°C or above
+Answer: 57°C or above. FDA §3-501.16.
+12. An internal competency score grants:
+An official licence
+A university degree
+No certificate or accreditation
+A health permit
+Answer: No certificate or accreditation. Internal tools only.
+13. In the practical rubric a critical food-safety breach means:
+Lose 1 mark
+Fail
+Retake only the plating
+Nothing
+Answer: Fail. Safety carries 30 marks and any critical breach fails.
+14. Each English term in the library should have:
+One agreed Arabic rendering
+A new translation each time
+No Arabic
+Several rival translations
+Answer: One agreed Arabic rendering. Use the glossary.
 Check answers
 Reset
 Practical assessment checklist
@@ -426,7 +502,7 @@ Candidate: ____________ Assessor: ____________ Date: ________
 References
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 McGee, H. (2004). On Food and Cooking. Scribner.
-U.S. FDA. Food Code 2022. https://www.fda.gov/media/164194/download
+U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
 FAO/WHO Codex. General Principles of Food Hygiene (CXC 1-1969). https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
@@ -1199,27 +1275,59 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
 value: q5 = 0
 value: q5 = 1
 value: q5 = 2
+value: q5 = 3
 value: q6 = 0
 value: q6 = 1
 value: q6 = 2
+value: q6 = 3
 value: q7 = 0
 value: q7 = 1
 value: q7 = 2
+value: q7 = 3
 value: q8 = 0
 value: q8 = 1
 value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
+value: q13 = 0
+value: q13 = 1
+value: q13 = 2
+value: q13 = 3
+value: q14 = 0
+value: q14 = 1
+value: q14 = 2
+value: q14 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -1251,7 +1359,7 @@ library.html
 #assessment
 #references
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
 https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 #main
 --- anchors

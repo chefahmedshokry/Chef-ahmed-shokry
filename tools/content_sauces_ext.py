@@ -50,7 +50,7 @@ ORIG[2] = block(
     [('Name the five classical mother sauces and their bases and thickeners.', 'تسمية الصلصات الأم الكلاسيكية الخمس وقواعدها ومكثفاتها.'),
      ('Derive standard small sauces from each mother sauce.', 'اشتقاق الصلصات الصغيرة المعتادة من كل صلصة أم.'),
      ('Recognise egg, milk, wheat and fish allergens in derivatives.', 'التعرف على مسببات البيض والحليب والقمح والسمك في المشتقات.')],
-    [tbl([('Mother sauce', 'الصلصة الأم'), ('Base and thickener', 'القاعدة والمكثف'), ('Example derivatives', 'أمثلة مشتقات'), ('Main allergens', 'أهم المسببات')],
+    [tbl([('Mother sauce', 'الصلصة الأم'), ('Base and thickener', 'الأساس والمكثف'), ('Example derivatives', 'أمثلة مشتقات'), ('Main allergens', 'أهم المسببات')],
          [[('Béchamel', 'بشاميل'), ('Milk, white roux', 'حليب وروكس أبيض'), ('Mornay, soubise', 'مورناي وسوبيز'), ('Milk, wheat; cheese adds milk', 'حليب وقمح؛ والجبن يضيف حليبًا')],
           [('Velouté', 'فيلوتيه'), ('White stock, blond roux', 'مرق أبيض وروكس أشقر'), ('Suprême, allemande', 'سوپريم وألمان'), ('Wheat; egg and milk in finished derivatives', 'قمح؛ وبيض وحليب في المشتقات')],
           [('Espagnole / demi-glace', 'إسبانيول / ديمي جلاس'), ('Brown stock, brown roux, tomato', 'مرق بني وروكس بني وطماطم'), ('Robert, bordelaise', 'روبير وبوردليز'), ('Wheat; celery; wine sulphites', 'قمح وكرفس وكبريتيت النبيذ')],
@@ -233,7 +233,7 @@ EXTRA_QUIZ = [
  (('Agar differs from gelatin because it:', 'يختلف الأغار عن الجيلاتين في أنه:'),
   ('Is plant-based and sets as a more heat-stable gel', 'نباتي ويكوّن هلامًا أثبت للحرارة'), [('Melts in the mouth easily', 'يذوب بسهولة في الفم'), ('Is animal-derived', 'حيواني المصدر'), ('Needs no heating', 'لا يحتاج تسخينًا')], ('Agar must be boiled to dissolve.', 'يجب غليه ليذوب.')),
  (('A hydrocolloid should be measured:', 'تُقاس الهيدروكولويدات:'),
-  ('By weight to 0.01 g', 'بالوزن بدقة 0.01 جم'), [('By a heaped spoon', 'بملعقة مكومة'), ('By eye', 'بالنظر'), ('By colour', 'باللون')], ('Small errors change texture a lot.', 'الأخطاء الصغيرة تغير القوام كثيرًا.')),
+  ('By weight to 0.01 g', 'بالوزن بدقة 0.01 جم'), [('By a heaped spoon', 'بملعقة مكومة'), ('By eye', 'بالعين'), ('By colour', 'باللون')], ('Small errors change texture a lot.', 'الأخطاء الصغيرة تغير القوام كثيرًا.')),
 ]
 EXTRA_REFS = [
  ('U.S. Food and Drug Administration. <i>Food Code 2026</i> (published 30 September 2026): §§3-302.13, 3-403.11, 3-501.14, 3-501.16, 3-501.19, 3-801.11.', 'https://www.fda.gov/media/194741/download?attachment'),

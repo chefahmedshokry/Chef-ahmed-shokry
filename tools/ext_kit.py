@@ -15,5 +15,5 @@ def build_quiz(old, distractors, extra):
     for n, (q, correct, others, why) in enumerate(base):
         pos = (n * 3 + 1) % 4
         out.append((q, others[:pos] + [correct] + others[pos:], pos, why))
-    assert all(len(o) == 4 for _, o, _, _ in out)
+    assert all(len({x[0] for x in o}) == 4 for _, o, _, _ in out), 'duplicate quiz options'
     return out

@@ -23,7 +23,7 @@ ch('mise-time', 'Mise en place, time management and workflow', 'التحضير �
 
 ch('cuts', 'Knife skills and classical cutting dimensions', 'مهارات السكين وأبعاد التقطيع الكلاسيكية',
  P('Even cuts cook evenly. Dimensions below are common classical references; kitchens and textbooks differ slightly, so adopt one chart.','القطع المتساوية تنضج بالتساوي. الأبعاد أدناه مراجع كلاسيكية شائعة وتختلف قليلًا بين المطابخ والكتب، فاعتمد جدولًا واحدًا.'),
- TABLE([('Cut','القطعة'),('Approximate size','المقاس التقريبي'),('Use','الاستخدام')], [
+ TABLE([('Cut','القطعية'),('Approximate size','المقاس التقريبي'),('Use','الاستخدام')], [
   [('Brunoise','برونواز (مكعبات دقيقة)'),'3 × 3 × 3 mm',('Garnish, sauces','تزيين وصلصات')],[('Small dice','مكعبات صغيرة'),'6 mm',('Sauté, stuffing','سوتيه وحشوات')],
   [('Medium dice','مكعبات متوسطة'),'12 mm',('Soups, stews','شوربات ويخنات')],[('Large dice','مكعبات كبيرة'),'2 cm',('Roasting, mirepoix for long stock','تحمير وميربوا للمرق الطويل')],
   [('Julienne','جوليان'),'3 × 3 mm × 5 cm',('Salads, garnish','سلطات وتزيين')],[('Bâtonnet','باتونيه'),'6 × 6 mm × 6 cm',('Vegetable sticks, fries','أصابع خضار وبطاطس')],
@@ -45,7 +45,7 @@ ch('methods', 'Heat transfer and dry, moist and combination methods', 'انتق�
  NOTE('Water boils below 100°C at altitude. Safety is judged by the food’s core temperature, not the method’s temperature.','يغلي الماء دون 100°م في المرتفعات، ويحكم على السلامة بحرارة قلب الطعام لا بحرارة الطريقة.'))
 
 ch('temperature', 'Temperature control', 'ضبط الحرارة',
- TABLE([('Control point','نقطة الضبط'),('Reference (FDA Food Code)','المرجع (كود الغذاء FDA)')], [
+ TABLE([('Control point','نقطة التحكم'),('Reference (FDA Food Code)','المرجع (كود الغذاء FDA)')], [
   [('Cold holding','الحفظ البارد'),'≤ 5°C'],[('Hot holding','الحفظ الساخن'),'≥ 57°C'],[('Poultry, stuffed foods','الدواجن والمحشوات'),'74°C'],
   [('Minced meat','اللحم المفروم'),('68°C for 17 s','68°م لمدة 17 ثانية')],[('Fish and whole cuts of meat','السمك وقطع اللحم الكاملة'),('63°C for 15 s','63°م لمدة 15 ثانية')],
   [('Cooling','التبريد'),('57→21°C in 2 h; to 5°C within 6 h total','57←21°م خلال ساعتين وإلى 5°م خلال 6 ساعات إجمالًا')],[('Reheating for hot holding','إعادة التسخين'),('74°C for 15 s within 2 h','74°م لمدة 15 ثانية خلال ساعتين')]]),
