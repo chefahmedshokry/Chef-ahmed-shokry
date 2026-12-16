@@ -6,18 +6,18 @@ index.html#lesson-5 | Browning, Maillard Reaction & Caramelisation | تفاعل�
 index.html#lesson-6 | Stocks, Broths & Foundational Liquids | المرق والأسهم والسوائل الأساسية | 23830162b0945c33 | 6306457a03ba7e2a
 index.html#lesson-7 | Eggs, Dairy, Starches & Basic Binding | البيض والألبان والنشويات ومواد الربط | e63b99b963b71f16 | 9f5179900ae2c066
 index.html#lesson-8 | Temperature, Doneness & Service Control | درجات الحرارة والنضج وضبط الخدمة | e0040d988c31c975 | e3fe8eb697139614
-sauces-emulsions.html#chapter-1 | 01 · Sauce architecture & culinary function | 01 · بنية الصلصة ووظيفتها في الطبق | a5bd50fce56c4a23 | 6346bf1a907d7e43
-sauces-emulsions.html#chapter-2 | 02 · The five French mother sauces | 02 · الصلصات الأم الفرنسية الخمس | 1e6e3e8dabad0af4 | ce00c0c5f43f3ace
-sauces-emulsions.html#chapter-3 | 03 · Stocks, jus, fond and reduction | 03 · المرق والـJus والاختزال | 1f4cdd7f864d51f0 | 284581f924f1df5e
-sauces-emulsions.html#chapter-4 | 04 · Thickening systems & texture engineering | 04 · أنظمة التكثيف وهندسة القوام | c56f857494f84fdc | a425b99afe46a8e5
-sauces-emulsions.html#chapter-5 | 05 · Emulsion science & stability | 05 · علم الاستحلاب والثبات | e7f2abb922d00a99 | a57169d3edf52e18
-sauces-emulsions.html#chapter-6 | 06 · Classic emulsified sauces | 06 · الصلصات المستحلبة الكلاسيكية | eb9d3a703bc5f8ad | c45cec17a650dd16
-sauces-emulsions.html#chapter-7 | 07 · Modern sauces, gels, foams & plant-based systems | 07 · الصلصات الحديثة والجل والفقاعات والأنظمة النباتية | efea4c61c8664764 | d844f2f8c6a0605e
-sauces-emulsions.html#chapter-8 | 08 · Global sauce traditions & flavour systems | 08 · مدارس الصلصات العالمية | 5f0a040c0bb0bbf0 | e22b1d53056cead3
-sauces-emulsions.html#chapter-9 | 09 · Recipe formulation, scaling & yield control | 09 · بناء الوصفة والتوسيع والعائد والتكلفة | 528aef8542250879 | e4ad8b0f04885142
-sauces-emulsions.html#chapter-10 | 10 · Troubleshooting & corrective action | 10 · تشخيص العيوب والإجراءات التصحيحية | 2747f74034af9b37 | 8fbdc426b7117a79
-sauces-emulsions.html#chapter-11 | 11 · Production, service, holding & food safety | 11 · الإنتاج والخدمة والحفظ وسلامة الغذاء | 0238260f2de16f53 | 2ca537db48f83635
-sauces-emulsions.html#chapter-12 | 12 · Professional assessment & reference toolkit | 12 · التقييم المهني وأدوات المراجعة | 5d0395ad5b7b2940 | 18c45637a1b1200f
+sauces-emulsions.html#chapter-1 | 01 · Sauce architecture & culinary function | 01 · بنية الصلصة ووظيفتها في الطبق | 132eca1887f5ca53 | c0ab3ab33bbfe1df
+sauces-emulsions.html#chapter-2 | 02 · The five French mother sauces | 02 · الصلصات الأم الفرنسية الخمس | 8a5d3af1958d2fd8 | 6ea36daa3c65f742
+sauces-emulsions.html#chapter-3 | 03 · Stocks, jus, fond and reduction | 03 · المرق والـJus والاختزال | 50ec8da820a2505b | eaa7f37ccb3ff77a
+sauces-emulsions.html#chapter-4 | 04 · Thickening systems & texture engineering | 04 · أنظمة التكثيف وهندسة القوام | 49e2d81e4bde53a5 | 34b03ac4d4b1bb48
+sauces-emulsions.html#chapter-5 | 05 · Emulsion science & stability | 05 · علم الاستحلاب والثبات | 43639670da31f4a5 | a852660664578f4e
+sauces-emulsions.html#chapter-6 | 06 · Classic emulsified sauces | 06 · الصلصات المستحلبة الكلاسيكية | 27414a38b302d413 | f9cbd774a4bfc456
+sauces-emulsions.html#chapter-7 | 07 · Modern sauces, gels, foams & plant-based systems | 07 · الصلصات الحديثة والجل والفقاعات والأنظمة النباتية | 668c02061e9e7cfd | 246c72596f1980d0
+sauces-emulsions.html#chapter-8 | 08 · Global sauce traditions & flavour systems | 08 · مدارس الصلصات العالمية | 410807a79ed5d71e | dc59a1b9fa2de495
+sauces-emulsions.html#chapter-9 | 09 · Recipe formulation, scaling & yield control | 09 · بناء الوصفة والتوسيع والعائد والتكلفة | a0af2562488ebf59 | adc088d34a7e6a2c
+sauces-emulsions.html#chapter-10 | 10 · Troubleshooting & corrective action | 10 · تشخيص العيوب والإجراءات التصحيحية | 5d4dc911d9992f73 | a6a4f2671970557d
+sauces-emulsions.html#chapter-11 | 11 · Production, service, holding & food safety | 11 · الإنتاج والخدمة والحفظ وسلامة الغذاء | 4c2951ed193f395b | 456de5ba55c3adcd
+sauces-emulsions.html#chapter-12 | 12 · Professional assessment & reference toolkit | 12 · التقييم المهني وأدوات المراجعة | 832236f1fdc8c6c6 | 3e23c3771245a4d2
 stocks-broths-consommes.html#definitions | Definitions and classification | التعريفات والتصنيف | 963ac12369706ffc | 07941eed6cc3f353
 stocks-broths-consommes.html#ingredients | Ingredient functionality | وظائف المكونات | 8882e05b4b97bbeb | c07c2fbe32a61a1b
 stocks-broths-consommes.html#science | Scientific principles: extraction, gelatin and clarity | المبادئ العلمية: الاستخلاص والجيلاتين والصفاء | a60ccbb392a0dab2 | 4832d3b8469b9346
@@ -80,12 +80,12 @@ cooking-fundamentals-advanced.html#standardization | Recipe standardization | ت
 cooking-fundamentals-advanced.html#fnd-001 | FND-001 · Roasted Seasonal Vegetables (dry heat) | FND-001 · خضار موسمية محمرة (حرارة جافة) | c5281898a676f4a7 | 6b0533e815661776
 cooking-fundamentals-advanced.html#fnd-002 | FND-002 · Poached Chicken Breast (moist heat) | FND-002 · صدر دجاج مسلوق بهدوء (حرارة رطبة) | 20c0b26a6da65fc4 | 8271b68aa0f5b14c
 cooking-fundamentals-advanced.html#fnd-003 | FND-003 · Braised Beef (combination method) | FND-003 · لحم بقري مسبك (طريقة مركبة) | be5a005571a4cd3a | 821ae79da39ca9b4
-sauces-advanced.html#mothers | Mother sauces and their derivatives | الصلصات الأم ومشتقاتها | 200ca72d33e17cd2 | 8351d8f0f342199d
-sauces-advanced.html#thickeners | Roux, slurry, liaison and other thickeners | الرو والمحلول النشوي واللييزون والمكثفات | ce0ba80297619738 | 6f898017d87a16c0
-sauces-advanced.html#emulsions | Emulsified sauces: hollandaise, béarnaise, mayonnaise and beurre blanc | الصلصات المستحلبة: الهولنديز والبيارنيز والمايونيز وبير بلان | 66a333219de042ec | 396748870c76b41c
-sauces-advanced.html#gastrique-jus-gravy | Gastrique, jus and gravies | الجاستريك والجوس والجريفي | 11f3ce75eab898d9 | 980da04b0456d154
-sauces-advanced.html#modern | Modern sauces, foams and gels | الصلصات الحديثة والرغاوي والهلام | 015263dc23a6ccca | e6d89a1d691d219a
-sauces-advanced.html#production | Troubleshooting, production and holding | المشكلات والإنتاج والحفظ | 4a58b1f0c3a297b6 | 5a10566c58d758d9
+sauces-advanced.html#mothers | Mother sauces and their derivatives | الصلصات الأم ومشتقاتها | d8e977fb3082f9f7 | f526259a1549cfff
+sauces-advanced.html#thickeners | Roux, slurry, liaison and other thickeners | الرو والمحلول النشوي واللييزون والمكثفات | 61ff7f4441b88d12 | 8f2c6bb260e60b16
+sauces-advanced.html#emulsions | Emulsified sauces: hollandaise, béarnaise, mayonnaise and beurre blanc | الصلصات المستحلبة: الهولنديز والبيارنيز والمايونيز وبير بلان | 94b89d2edec6e063 | 76a0cf5fe510c9b0
+sauces-advanced.html#gastrique-jus-gravy | Gastrique, jus and gravies | الجاستريك والجوس والجريفي | fcc6e1d981e341d8 | 862418b5ea011905
+sauces-advanced.html#modern | Modern sauces, foams and gels | الصلصات الحديثة والرغاوي والهلام | c6f6ebc81424e071 | 4ba8ca968c957a91
+sauces-advanced.html#production | Troubleshooting, production and holding | المشكلات والإنتاج والحفظ | a51e2635305b0af2 | 4b5a8492e7dfafa0
 sauces-advanced.html#sau-001 | SAU-001 · Béchamel | SAU-001 · بشاميل | 42a4f4a8b88b271d | 5624abe5c3e3f8a5
 sauces-advanced.html#sau-002 | SAU-002 · Chicken Velouté | SAU-002 · فيلوتيه الدجاج | 88ef32f316abef7d | f9274a32391769d1
 sauces-advanced.html#sau-003 | SAU-003 · Espagnole | SAU-003 · إسبانيول | c234b27598c7d856 | 7bd5f2f7c066f0a6

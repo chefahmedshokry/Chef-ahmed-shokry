@@ -88,12 +88,32 @@ RECIPES = [
   [('Keep measured fat; cook flour in it.','احتفظ بدهن مقاس واطهُ الدقيق فيه.'),('Whisk in stock, scraping.','أضف المرق مع فك الرواسب.'),('Simmer 15 minutes.','اغلِ 15 دقيقة.'),('Strain and season.','صفِّ وتبّل.')],
   ('Boil; hold ≥57°C.','غلي وحفظ 57°م أو أعلى.'),('Pourable, smooth.','تنسكب ناعمة.'),('Brown.','بني.'),('Roasted.','طعم التحمير.'),('Wheat; check stock.','القمح وتحقق من المرق.'),('Burnt drippings.','رواسب محروقة.'),('Drippings only from safely cooked meat.','الرواسب من لحم مطهو بأمان فقط.'),('With roast and mash.','مع المشويات والبطاطس المهروسة.')),
 ]
-QUIZ = [
+import content_sauces_ext as X
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+
+_OLD_QUIZ = [
  (('Béarnaise derives from:','البيارنيز مشتقة من:'),[('Hollandaise family','عائلة الهولنديز'),('Espagnole','إسبانيول'),('Béchamel','بشاميل')],0,('A yolk-butter emulsion with a tarragon reduction.','مستحلب صفار وزبدة باختزال الطرخون.')),
  (('A liaison must not:','اللييزون يجب ألا:'),[('Be tempered','يعدل حرارته'),('Boil','يغلي'),('Contain cream','يحتوي كريمة')],1,('The yolks curdle.','الصفار يتخثر.')),
  (('A gastrique is:','الجاستريك هو:'),[('Caramel or sugar with vinegar','كراميل أو سكر مع خل'),('A butter sauce','صلصة زبدة'),('A roux','رو')],0,('Sweet-sour balance.','توازن حلو حامض.')),
  (('Leftover hollandaise at the end of service:','الهولنديز المتبقية بنهاية الخدمة:'),[('Refrigerate for tomorrow','تبرد للغد'),('Add to a new batch','تضاف لدفعة جديدة'),('Discard','يتخلص منها')],2,('Time-controlled egg sauce.','صلصة بيض محكومة بالوقت.')),
 ]
+_DISTRACTOR = [('Velouté','فيلوتيه'),('Be seasoned','يُتبَّل'),('A cold emulsion','مستحلب بارد'),('Reheat and serve tomorrow','تسخن وتقدم غدًا')]
+
+def _build_quiz():
+    base = []
+    for (q, opts, ans, why), d in zip(_OLD_QUIZ, _DISTRACTOR):
+        base.append((q, opts[ans], [o for i, o in enumerate(opts) if i != ans] + [d], why))
+    base += list(X.EXTRA_QUIZ)
+    out = []
+    for n, (q, correct, others, why) in enumerate(base):
+        pos = (n * 3 + 1) % 4           # balanced, non-sequential: 1,0,3,2,1,0,3,2 ...
+        out.append((q, others[:pos] + [correct] + others[pos:], pos, why))
+    return out
+
+QUIZ = _build_quiz()
+assert len(QUIZ) == 12 and all(len(o) == 4 for _, o, _, _ in QUIZ)
+
 CHECKLIST = [('Produces the five mother sauces to standard','ينتج الصلصات الأم الخمس بالمعيار'),('Chooses a thickener and dose','يختار المكثف وجرعته'),('Makes and rescues an emulsion','يصنع مستحلبًا وينقذه'),('Applies time and temperature control to sauces','يطبق ضبط الوقت والحرارة على الصلصات')]
 REFS = [('Peterson, J. (2017). <i>Sauces: Classical and Contemporary Sauce Making</i>, 4th ed. Houghton Mifflin Harcourt.',None),('Escoffier, A. (1903). <i>Le Guide Culinaire</i>.',None),
-        ('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2022</i>.','https://www.fda.gov/media/164194/download')]
+        ('McGee, H. (2004). <i>On Food and Cooking</i>. Scribner.',None),('U.S. FDA. <i>Food Code 2026</i>.','https://www.fda.gov/media/194741/download?attachment')]
+REFS += X.EXTRA_REFS

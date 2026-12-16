@@ -21,6 +21,9 @@ Derivative tables, thickener doses and standardized sauce recipes to use with th
 08 · Knowledge assessment
 09 · References
 01 · Mother sauces and their derivatives
+Learning objectives
+Build a mother sauce and derive three small sauces from it.
+Identify the thickener and allergens in each.
 This page adds working tables and recipes to the original twelve chapters.
 Mother
 Base and thickener
@@ -41,7 +44,14 @@ Hollandaise
 Egg yolk + butter emulsion
 Béarnaise, mousseline, maltaise, choron
 Several classical derivatives use wine or pork. State a halal substitution (stock, grape juice with vinegar, halal beef) where needed.
+Common mistakes
+Leaving lumps because cold milk was added to a hot roux too fast.
+Not simmering long enough to cook out the flour.
+Professional recommendation: strain every mother sauce through a fine sieve and keep a clean spoon-test habit: it should coat the spoon and hold a line drawn through it.
 02 · Roux, slurry, liaison and other thickeners
+Learning objectives
+Choose roux, slurry, liaison or purée for a purpose.
+Offer a gluten-free thickening option.
 Thickener
 Starting dose per 1 L
 Method
@@ -72,7 +82,14 @@ High-shear blend
 Easy to overdose
 Reduction
 Reduction concentrates flavour, gelatin, acid and salt. Season after reducing. Reducing 2 L to 0.5 L multiplies the concentration of non-volatile solids about four times.
+Common mistakes
+Adding dry starch straight into hot liquid.
+Boiling a yolk liaison.
+Professional recommendation: thicken slightly under target; starch keeps thickening on cooling.
 03 · Emulsified sauces: hollandaise, béarnaise, mayonnaise and beurre blanc
+Learning objectives
+Prepare hollandaise, béarnaise, mayonnaise and beurre blanc with correct temperature control.
+Use pasteurised egg where the FDA Food Code requires it and manage hot holding.
 Sauce
 Emulsifier
 Temperature behaviour
@@ -90,15 +107,38 @@ Butter milk solids
 Serve at gentle warmth, never boil. To hold: 57°C or above, or follow a written time control
 Whisk into a little warm cream or reduction
 Warm egg-butter sauces sit near the danger zone. Use pasteurised yolk, make small batches, hold at 57°C or above (FDA Food Code 2026 §3-501.16(A)(1)) or under a written time control of no more than 4 hours (§3-501.19), as your HACCP plan and local rules allow, and discard leftovers.
+The FDA Food Code (§3-302.13, §3-801.11) requires pasteurised eggs or egg products in raw-egg sauces such as hollandaise, béarnaise, mayonnaise and Caesar dressing unless they are cooked as the code specifies; highly susceptible populations have a stricter rule.
+Common mistakes
+Adding butter or oil too quickly.
+Holding at a “warm” temperature below 57°C without a time control.
+Professional recommendation: prepare small batches close to service and assign one named person to monitor the holding vessel.
 04 · Gastrique, jus and gravies
+Learning objectives
+Differentiate gastrique, jus, jus lié and gravy.
+Control caramelisation and reduction safely.
 Gastrique: sugar (dry or caramel) with vinegar, reduced to a syrup; balances rich meat and fruit sauces. Add vinegar to hot caramel carefully: it spits.
 Jus: a light, clear liquid from roasting juices and stock; jus lié is lightly thickened.
 Gravy: pan drippings, roux or starch and stock; strain and degrease.
+Common mistakes
+Burning the sugar in a gastrique, then adding acid too fast: it can spit and burn the skin.
+Reducing a salted stock until too salty.
+Professional recommendation: add the acid away from the heat and at arm’s length; wear sleeves and keep the pan lid at hand.
 05 · Modern sauces, foams and gels
+Learning objectives
+Use agar, gelatin, xanthan and lecithin by weight.
+Declare plant-based, animal-derived and allergen status.
 Purée sauces: cooked vegetable or fruit, blended and passed.
 Infused oils: cool quickly and hold chilled; fresh garlic or herbs in oil carry a botulism risk.
 Foams and fluid gels: doses and safety are in Section 12.
+Hydrocolloids are used in small amounts. Weigh to two decimals (0.01 g), disperse powders before heating, test a small batch and record grams and percentage on the card. Gelatin is animal-derived; lecithin is often soy-derived; declare both.
+Common mistakes
+Guessing quantities by spoon.
+Not stating the source of gelatin.
+Professional recommendation: keep a dedicated scale at 0.01 g for hydrocolloids and calibrate it with a reference weight.
 06 · Troubleshooting, production and holding
+Learning objectives
+Apply cooling, reheating and hot-holding limits to sauces.
+Diagnose and correct sauce faults.
 Problem
 Cause
 Correction
@@ -118,6 +158,20 @@ Skin on top
 Exposed cooling
 Butter film or contact wrap
 Production: label batch and time, cool starch sauces in shallow pans, reheat to 74°C once, hold hot at 57°C or above. Do not cool-and-reheat egg-emulsion sauces.
+Step
+FDA Food Code 2026
+Hot holding
+57°C or above (§3-501.16(A)(1))
+Cooling
+57°C to 21°C within 2 h; to 5°C within 6 h total (§3-501.14)
+Reheating
+74°C for 15 s, within 2 h from 5°C (§3-403.11)
+Time as a control
+Written procedure, up to 4 h, marked and discarded (§3-501.19)
+Common mistakes
+Cooling in a deep pot.
+Reheating egg emulsions after chilling.
+Professional recommendation: write the hold-or-discard time on every sauce container at the moment of filling.
 Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 SAU-001
@@ -866,25 +920,77 @@ Drippings only from safely cooked meat.
 Print this recipe
 Knowledge assessment
 1. Béarnaise derives from:
-Hollandaise family
 Espagnole
+Hollandaise family
 Béchamel
+Velouté
 Answer: Hollandaise family. A yolk-butter emulsion with a tarragon reduction.
 2. A liaison must not:
-Be tempered
 Boil
+Be tempered
 Contain cream
+Be seasoned
 Answer: Boil. The yolks curdle.
 3. A gastrique is:
-Caramel or sugar with vinegar
 A butter sauce
 A roux
+A cold emulsion
+Caramel or sugar with vinegar
 Answer: Caramel or sugar with vinegar. Sweet-sour balance.
 4. Leftover hollandaise at the end of service:
 Refrigerate for tomorrow
 Add to a new batch
 Discard
+Reheat and serve tomorrow
 Answer: Discard. Time-controlled egg sauce.
+5. Which sauce is a classic mother sauce?
+Chimichurri
+Béchamel
+Gastrique
+Pesto
+Answer: Béchamel. Béchamel, velouté, espagnole, tomate, hollandaise.
+6. A roux is made from:
+Equal weights of fat and flour
+Two parts water to one part starch
+Egg yolk and cream
+Reduced stock only
+Answer: Equal weights of fat and flour. It contains wheat.
+7. The FDA Food Code requires which egg type in hollandaise and mayonnaise?
+Fresh shell egg
+Any egg if refrigerated
+No requirement
+Pasteurised egg or egg product (unless cooked as specified)
+Answer: Pasteurised egg or egg product (unless cooked as specified). §3-302.13 and §3-801.11.
+8. Hot holding limit for a hollandaise held for service:
+45°C for any time
+50–60°C
+57°C or above, or a written time control up to 4 hours
+21°C overnight
+Answer: 57°C or above, or a written time control up to 4 hours. §3-501.16 and §3-501.19.
+9. A sauce is cooled from 57°C. By when must it reach 21°C?
+Within 30 minutes
+Within 2 hours
+Within 4 hours
+By next morning
+Answer: Within 2 hours. Then 5°C within 6 hours in total.
+10. Which thickener is gluten-free?
+Cornstarch slurry
+Roux with wheat flour
+Beurre manié
+Breadcrumb thickening
+Answer: Cornstarch slurry. Confirm there is no cross-contact.
+11. Agar differs from gelatin because it:
+Melts in the mouth easily
+Is animal-derived
+Needs no heating
+Is plant-based and sets as a more heat-stable gel
+Answer: Is plant-based and sets as a more heat-stable gel. Agar must be boiled to dissolve.
+12. A hydrocolloid should be measured:
+By a heaped spoon
+By eye
+By weight to 0.01 g
+By colour
+Answer: By weight to 0.01 g. Small errors change texture a lot.
 Check answers
 Reset
 Practical assessment checklist
@@ -897,7 +1003,8 @@ References
 Peterson, J. (2017). Sauces: Classical and Contemporary Sauce Making, 4th ed. Houghton Mifflin Harcourt.
 Escoffier, A. (1903). Le Guide Culinaire.
 McGee, H. (2004). On Food and Cooking. Scribner.
-U.S. FDA. Food Code 2022. https://www.fda.gov/media/164194/download
+U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
+U.S. Food and Drug Administration. Food Code 2026 (published 30 September 2026): §§3-302.13, 3-403.11, 3-501.14, 3-501.16, 3-501.19, 3-801.11. https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -1034,15 +1141,51 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q5 = 3
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q6 = 3
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -1070,7 +1213,8 @@ library.html
 #references
 sauces-emulsions.html#chapter-2
 modernist-cuisine.html
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
+https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors
 langBtn
