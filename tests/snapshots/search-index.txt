@@ -126,14 +126,14 @@ meat-poultry-game.html#mpg-002 | MPG-002 · Seared Beef Tenderloin with Pan Jus 
 meat-poultry-game.html#mpg-003 | MPG-003 · Braised Beef Short Ribs | MPG-003 · ريش بقري مطهوة ببطء | 248e3c505be460b1 | db8630f13746fa2f
 meat-poultry-game.html#mpg-004 | MPG-004 · Egyptian-style Grilled Kofta | MPG-004 · كفتة مشوية على الطريقة المصرية | 2b9b2044ba535863 | 03fa480d6ddd4248
 meat-poultry-game.html#mpg-005 | MPG-005 · Crisp-skin Duck Breast with Orange | MPG-005 · صدر بط مقرمش بالبرتقال | feea3e5df0912907 | 1efbc88a758c01c7
-fish-seafood.html#classification | Classification of fish and seafood | تصنيف الأسماك والمأكولات البحرية | 47337530b7d83b8a | 1d2d5ebf66ac6bc1
-fish-seafood.html#freshness | Identification and freshness assessment | التعرف وتقييم الطزاجة | b9cf3e624bc23b51 | dd72cbbd8a1da8f0
-fish-seafood.html#storage | Receiving and storage | الاستلام والتخزين | d71640da89f07bff | a7554391fb996b53
-fish-seafood.html#filleting | Filleting, skinning, pin bones and portioning | التخلية وإزالة الجلد والأشواك وتقسيم الحصص | bc5f24465220546f | a512e6360cab3009
-fish-seafood.html#methods | Cooking methods | طرق الطهي | 208f7700182f6e5d | 9a8487ffad196a5c
-fish-seafood.html#safety | Seafood safety and raw preparations | سلامة المأكولات البحرية والتحضيرات النيئة | 481aeff6f5f05622 | 499ec493e877f3cb
-fish-seafood.html#allergens | Allergens and cross-contamination | مسببات الحساسية والتلوث المتبادل | e23099dbf0643cb5 | e7bbe6e368dd7f58
-fish-seafood.html#yield | Yield, cost control and quality troubleshooting | العائد وضبط التكلفة ومعالجة العيوب | 67898ef5cf8026a5 | 076b916b46064da3
+fish-seafood.html#classification | Classification of fish and seafood | تصنيف الأسماك والمأكولات البحرية | c16a46bf92439b34 | 388412f9b77b8563
+fish-seafood.html#freshness | Identification and freshness assessment | التعرف وتقييم الطزاجة | a8ed392450c0a800 | 928bba734b8c4a59
+fish-seafood.html#storage | Receiving and storage | الاستلام والتخزين | a408c0e7f7790fa1 | 08aecbf2d2636c66
+fish-seafood.html#filleting | Filleting, skinning, pin bones and portioning | التخلية وإزالة الجلد والأشواك وتقسيم الحصص | efdc8b7a403bb5c8 | 65c709cc4a3ec842
+fish-seafood.html#methods | Cooking methods | طرق الطهي | acd3aca636dd3983 | 6a0eab7b8f6f7189
+fish-seafood.html#safety | Seafood safety and raw preparations | سلامة المأكولات البحرية والتحضيرات النيئة | 30e18aee922293e0 | 183ebc14dd4166e8
+fish-seafood.html#allergens | Allergens and cross-contamination | مسببات الحساسية والتلوث المتبادل | 2a7ec8001af08b06 | 91bd104f1ce5f8de
+fish-seafood.html#yield | Yield, cost control and quality troubleshooting | العائد وضبط التكلفة ومعالجة العيوب | 1debeebffe867d36 | 33a8d98e9ae7185a
 fish-seafood.html#fsh-001 | FSH-001 · Crisp-skin Sea Bass with Lemon Butter | FSH-001 · قاروص بجلد مقرمش مع زبدة الليمون | ef80616c559cf950 | e6d16bb65545f295
 fish-seafood.html#fsh-002 | FSH-002 · Gently Poached Salmon | FSH-002 · سلمون مسلوق برفق | e789b8c5fb5c6afd | c354f261e5b5d638
 fish-seafood.html#fsh-003 | FSH-003 · Egyptian Sayadeya | FSH-003 · صيادية السمك | 5d02a757f20674c2 | 43958e30d2636c8c
