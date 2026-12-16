@@ -115,12 +115,12 @@ meat-poultry-game.html#anatomy | Meat structure and anatomy | تركيب الل�
 meat-poultry-game.html#cuts | Primary and secondary cuts | القطعيات الرئيسية والفرعية | bbc81fe40976ff54 | 4ae739cdc948a8af
 meat-poultry-game.html#poultry-game | Poultry and game | الدواجن والطرائد | 43f6cc3534c17115 | 58ac2f58e8e3ece8
 meat-poultry-game.html#butchery | Butchery and portioning | الجزارة وتقطيع الحصص | 27ede9e2d0c73b80 | df7a9c16b6ee30ce
-meat-poultry-game.html#preparation | Aging, marinating, brining and tenderising | التعتيق والتتبيل والنقع الملحي والتطرية | 6e61bda33e13d7a8 | 1d6fd5303a9dfa71
-meat-poultry-game.html#science | Denaturation, collagen and Maillard reaction | تغير البروتين والكولاجين وتفاعل ميلارد | 711970112fa88bcc | a46689c4454139b7
+meat-poultry-game.html#preparation | Aging, marinating, brining and tenderising | التعتيق والتتبيل والنقع الملحي والتطرية | f5a9d4c5d6077a5d | 69fe16c5650f153b
+meat-poultry-game.html#science | Denaturation, collagen and Maillard reaction | تغير البروتين والكولاجين وتفاعل ميلارد | f2bd6e8cfb64bba6 | 9ec024d38385fe16
 meat-poultry-game.html#methods | Cooking methods | طرق الطهي | c909138628806826 | ae83ec8eae321cd3
-meat-poultry-game.html#doneness | Doneness, carryover and resting | درجات النضج والحرارة المتبقية والراحة | 52d94e239ce647a2 | 684b1ce4a861b21f
-meat-poultry-game.html#safety-yield | Safety, storage, yield and costing | السلامة والتخزين والعائد والتكلفة | 77abecf547249bc9 | 3d4753eae9fe28ae
-meat-poultry-game.html#troubleshooting | Quality standards and troubleshooting | معايير الجودة ومعالجة العيوب | 3c82895288e31f94 | e7eb29db886a9e1c
+meat-poultry-game.html#doneness | Doneness, carryover and resting | درجات النضج والحرارة المتبقية والراحة | e7f3b514344e1e7f | 2e1adba8aea27227
+meat-poultry-game.html#safety-yield | Safety, storage, yield and costing | السلامة والتخزين والعائد والتكلفة | 4450e7daeaeddadf | b60585f5a96a962c
+meat-poultry-game.html#troubleshooting | Quality standards and troubleshooting | معايير الجودة ومعالجة العيوب | 54549dba6e25b413 | 949fd01004478107
 meat-poultry-game.html#mpg-001 | MPG-001 · Brined Roast Chicken | MPG-001 · دجاج محمر منقوع ملحيًا | 66a613717543cc6a | b41cd028480cf311
 meat-poultry-game.html#mpg-002 | MPG-002 · Seared Beef Tenderloin with Pan Jus | MPG-002 · فيليه بقري مشوح مع صلصة الجو | cfdbcf9dd860e4e1 | bfd73578ba9355fe
 meat-poultry-game.html#mpg-003 | MPG-003 · Braised Beef Short Ribs | MPG-003 · ريش بقري مطهوة ببطء | 248e3c505be460b1 | 9eed65c0513e8eb0
@@ -131,7 +131,7 @@ fish-seafood.html#freshness | Identification and freshness assessment | التع
 fish-seafood.html#storage | Receiving and storage | الاستلام والتخزين | a408c0e7f7790fa1 | 08aecbf2d2636c66
 fish-seafood.html#filleting | Filleting, skinning, pin bones and portioning | التخلية وإزالة الجلد والأشواك وتقسيم الحصص | efdc8b7a403bb5c8 | 65c709cc4a3ec842
 fish-seafood.html#methods | Cooking methods | طرق الطهي | acd3aca636dd3983 | 6a0eab7b8f6f7189
-fish-seafood.html#safety | Seafood safety and raw preparations | سلامة المأكولات البحرية والتحضيرات النيئة | 30e18aee922293e0 | 183ebc14dd4166e8
+fish-seafood.html#safety | Seafood safety and raw preparations | سلامة المأكولات البحرية والتحضيرات النيئة | d5f2aad406e003da | 32171cb5b6ba4a74
 fish-seafood.html#allergens | Allergens and cross-contamination | مسببات الحساسية والتلوث المتبادل | 2a7ec8001af08b06 | 91bd104f1ce5f8de
 fish-seafood.html#yield | Yield, cost control and quality troubleshooting | العائد وضبط التكلفة ومعالجة العيوب | 1debeebffe867d36 | 33a8d98e9ae7185a
 fish-seafood.html#fsh-001 | FSH-001 · Crisp-skin Sea Bass with Lemon Butter | FSH-001 · قاروص بجلد مقرمش مع زبدة الليمون | ef80616c559cf950 | e6d16bb65545f295

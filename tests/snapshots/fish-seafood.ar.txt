@@ -228,6 +228,16 @@ Vibrio والنوروفيروس
 مصادر المحار وبطاقاته
 يجب أن يكون السمك مصيدًا تجاريًا وقانونيًا أو معتمدًا؛ ولا يُستلم المحار المصيد ترفيهيًا (البند 3-201.14).
 أبقِ البطاقة ملصقة حتى تفرغ العبوة، وسجّل تاريخ تقديم آخر محارة، واحتفظ بالبطاقة 90 يومًا تقويميًا من ذلك التاريخ (البند 3-203.12).
+الهيستامين (سم السكومبرويد): ما يذكره إرشاد FDA
+يربط الفصل 7 من إرشاد FDA للمخاطر والضوابط التسمم بالسكومبرويد بصورة أساسية بالتونة وماهي ماهي والمارلن والبلوفيش؛ وتُذكر أنواع أخرى في جدول الإرشاد نفسه. وفي حالات المرض كان مستوى الهيستامين فوق 200 جزء في المليون وغالبًا فوق 500. ويُستخدم مستوى 50 جزءًا في المليون في الجزء الصالح للأكل كمستوى إرشادي للرفض. وبعد تكوّن الهيستامين لا يزيله الطهي (بما فيه التعليب) ولا التجميد، فالضابط الوحيد هو الحرارة منذ لحظة الصيد.
+الحالة (سمك طازج لم يُجمَّد أو يُعالج حراريًا من قبل)
+التعرض التراكمي فوق 4.4°م (40°ف)
+إذا كان أي جزء من الوقت فوق 21.1°م (70°ف)
+4 ساعات على الأكثر
+إذا لم يكن أي جزء من الوقت فوق 21.1°م (70°ف)
+8 ساعات على الأكثر
+وللسمك المجمد أو المعالج حراريًا سابقًا والمعرض لإعادة التلوث يعطي الإرشاد 12 ساعة (إذا كان أي وقت فوق 21.1°م) أو 24 ساعة (إذا لم يكن فوقها). وهذه الحدود للمعالجين والموردين الأوائل؛ وللمطبخ تعني: استلم سمك السكومبرويد باردًا مع سجل حرارة، وأبقِه على الثلج، وارفض السمك الذي تعرض لحرارة غير مناسبة أو تظهر عليه أي علامة تحلل. واطلب من الموردين سجلات الزمن والحرارة.
+لا تعتمد على الرائحة أو المظهر وحدهما. والضيف الذي يمرض بعد وقت قصير من أكل هذه الأسماك يحتاج رعاية طبية؛ أبلغ المورد وعند الاقتضاء الجهة الرقابية عن التشغيلة واحتفظ بعينة.
 الأخطاء الشائعة
 اعتبار عصير الليمون أو التتبيل ضابطًا للطفيليات.
 رمي بطاقات المحار في نهاية الخدمة.
@@ -776,6 +786,7 @@ U.S. FDA. Food Code 2026, §§3-401.11, 3-402.11. https://www.fda.gov/media/1947
 McGee, H. (2004). On Food and Cooking. Scribner.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 U.S. Food and Drug Administration. Food Code 2026 (published 30 September 2026): §§3-201.14, 3-201.15, 3-202.17, 3-202.18, 3-203.12, 3-401.11, 3-402.11, 3-402.12, 3-501.13, 3-502.12, 3-603.11. https://www.fda.gov/media/194741/download?attachment
+U.S. FDA. Fish and Fishery Products Hazards and Controls Guidance, chapter 7 (scombrotoxin/histamine). https://www.fda.gov/files/food/published/Fish-and-Fishery-Products-Hazards-and-Controls-Guidance-Chapter-7-Download.pdf
 الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية ديسمبر 2026.
 CHEF AHMED SHOKRY
 المعرفة. الحرفة. الابتكار.
@@ -955,6 +966,7 @@ https://www.fda.gov/food/seafood-guidance-documents-regulatory-information/fish-
 https://www.fda.gov/media/194741/download?attachment
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 https://www.fda.gov/media/194741/download?attachment
+https://www.fda.gov/files/food/published/Fish-and-Fishery-Products-Hazards-and-Controls-Guidance-Chapter-7-Download.pdf
 #main
 --- anchors
 langBtn
