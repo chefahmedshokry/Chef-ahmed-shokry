@@ -90,7 +90,10 @@ ch('mistakes', 'Common mistakes and troubleshooting', 'الأخطاء الشائ
   [('Removing a Dog without checking role','حذف صنف ضعيف دون مراجعة دوره'),('Guest need unmet','احتياج ضيف غير ملبى'),('Check dietary and group demand','راجع الاحتياجات الغذائية وطلب المجموعات')],
   [('One stock count error','خطأ في الجرد'),('False variance','انحراف زائف'),('Recount high-value items','أعد جرد الأصناف الغالية')]]))
 
-QUIZ = [
+import content_costing_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('5 kg bought, 3.5 kg usable. Yield?','اشتريت 5 كجم والصالح 3.5 كجم. ما العائد؟'), [('30%','30%'),('70%','70%'),('143%','143%')], 1, ('EP ÷ AP.','الصالح ÷ المشترى.')),
  (('Price 400, cost 120. Food cost %?','السعر 400 والتكلفة 120. ما النسبة؟'), [('30%','30%'),('33%','33%'),('70%','70%')], 0, ('120 ÷ 400.','120 ÷ 400.')),
  (('Popular item with low contribution margin is a:','صنف شائع بهامش منخفض هو:'), [('Star','نجم'),('Plowhorse','حصان العمل'),('Puzzle','لغز')], 1, ('High mix, low CM.','مزيج مرتفع وهامش منخفض.')),
@@ -99,6 +102,9 @@ QUIZ = [
  (('Opening 10,000, purchases 30,000, closing 12,000. Used:','أول المدة 10,000 والمشتريات 30,000 وآخر المدة 12,000. الاستهلاك:'), [('28,000','28,000'),('32,000','32,000'),('52,000','52,000')], 0, ('10 + 30 − 12 thousand.','10 + 30 − 12 ألفًا.')),
  (('With 5 items, the popularity threshold is:','مع 5 أصناف يكون حد الشعبية:'), [('20%','20%'),('14%','14%'),('70%','70%')], 1, ('0.70 ÷ 5.','0.70 ÷ 5.')),
 ]
+
+_DISTRACTOR = [('7%','7%'),('0.3%','0.3%'),('Dog','كلب'),('7 kg','7 كجم'),('First eaten, first out','ما أُكل أولًا يخرج أولًا'),('42,000','42,000'),('7%','7%')]
+QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
 
 CHECKLIST = [('Standardizes and costs one recipe','يوحد وصفة ويحسب تكلفتها'),('Performs a yield or butcher test','ينفذ اختبار عائد أو جزارة'),('Writes a purchase specification','يكتب مواصفة شراء'),('Receives a delivery against order and specification','يستلم توريدًا مقابل الأمر والمواصفة'),('Sets a par level and order quantity','يحدد حد المخزون وكمية الطلب'),('Runs a menu engineering analysis and proposes actions','يحلل القائمة ويقترح إجراءات'),('Explains a food cost variance','يفسر انحراف تكلفة الطعام')]
 
@@ -114,3 +120,4 @@ REFS = [
  ('Dopson, L. R., &amp; Hayes, D. K. <i>Food and Beverage Cost Control</i>. Wiley.', None),
  ('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),
 ]
+REFS += X.EXTRA_REFS

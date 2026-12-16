@@ -87,15 +87,22 @@ ch('luxury', 'Luxury hotel standards', 'معايير الفنادق الفاخر
  UL(('Guest preference and allergy record handled with privacy.','سجل تفضيلات الضيف وحساسيته مع حفظ الخصوصية.'),('Written plating photos and tasting before service.','صور معتمدة للتقديم وتذوق قبل الخدمة.'),('Room service, VIP amenities and banquets held to the same safety limits.','خدمة الغرف وضيافة كبار الزوار والولائم بحدود السلامة نفسها.'),
     ('Service recovery: listen, apologise, act within authority, record, fix the cause.','معالجة الشكوى: استمع واعتذر وتصرف ضمن صلاحيتك وسجل وعالج السبب.'),('Sustainability: responsible sourcing and measured waste reduction, without unproven claims.','الاستدامة: توريد مسؤول وتقليل هدر مقاس دون ادعاءات غير مثبتة.')))
 
-QUIZ = [
+import content_management_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('Who normally runs one station?','من يدير عادة محطة واحدة؟'), [('Chef de Partie','رئيس المحطة'),('Executive Chef','الشيف التنفيذي'),('Commis','الكوميه')], 0, ('The station has one owner.','للمحطة مسؤول واحد.')),
  (('A closed-loop call means:','النداء المغلق يعني:'), [('Shouting once','الصياح مرة'),('The receiver repeats the message','تكرار المستلم للرسالة'),('No talking at the pass','الصمت عند الباس')], 1, ('Repetition confirms it.','التكرار يؤكد الفهم.')),
  (('Labour 60,000 and sales 250,000 give:','عمالة 60,000 ومبيعات 250,000 تساوي:'), [('24%','24%'),('41.7%','41.7%'),('4.2%','4.2%')], 0, ('60,000 ÷ 250,000.','60,000 ÷ 250,000.')),
  (('Before saying a task is learned, you should:','قبل اعتبار المهمة مكتسبة عليك:'), [('Ask “understood?”','أن تسأل «فهمت؟»'),('Observe it done to standard','أن تشاهد أداءها بالمعيار'),('Send a message','أن ترسل رسالة')], 1, ('Teach-back and observation.','إعادة الشرح والملاحظة.')),
 ]
+_DISTRACTOR = [('Restaurant manager','مدير المطعم'),('Silence at the pass','صمت عند المنفذ'),('0.24%','0.24%'),('Trust the nod','ثق بالإيماءة')]
+QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
+
 CHECKLIST = [('Runs a briefing covering allergies and one focus','يدير اجتماعًا يشمل الحساسية وهدفًا واحدًا'), ('Delegates with standard, deadline and check','يفوّض بمعيار وموعد ومراجعة'),
              ('Gives situation–behaviour–impact feedback','يقدم ملاحظة: موقف وسلوك وأثر'), ('Builds a rota from a forecast with skill cover','يبني جدولًا من التوقعات مع تغطية المهارات'),
              ('Writes a complete handover','يكتب تسليمًا مكتملًا'), ('Calculates labour and prime cost','يحسب تكلفة العمالة والتكلفة الأولية')]
 REFS = [('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),
         ('Egypt. Labour Law No. 14 of 2025 (record at UNEP LEAP).', 'https://leap.unep.org/en/countries/eg/national-legislation/law-no-14-2025-promulgating-labour-law'),
         ('Escoffier, A. (1903). <i>Le Guide Culinaire</i>.', None)]
+REFS += X.EXTRA_REFS

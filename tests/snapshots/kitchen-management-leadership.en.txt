@@ -23,6 +23,9 @@ Brigade, leadership, hiring, training, performance, scheduling and labour cost.
 10 · Knowledge assessment
 11 · References
 01 · Brigade and hierarchy
+Learning objectives
+Describe each brigade role, its reporting line and how it is measured.
+Draw an organisation chart for a kitchen.
 The brigade system, associated with Escoffier, gives each task one owner and one line of reporting. Titles and reporting lines differ between hotels; write your own organisation chart.
 Role
 Main responsibility
@@ -49,7 +52,14 @@ Steward and hygiene team
 Warewashing, cleaning, chemicals, waste
 Cleaning verification
 Every role includes food safety duty. “It is not my station” is never a reason to ignore a hazard.
+Common mistakes
+Two people each believing the other owns a task.
+Titles without written responsibilities.
+Professional recommendation: give every station one named owner on the rota; where two people share ownership, nobody owns it.
 02 · Leadership, communication and delegation
+Learning objectives
+Use closed-loop communication on the pass.
+Delegate an outcome with standard, deadline and check point.
 A kitchen leader sets the standard by behaviour: calm voice, clean station, fair treatment and keeping promises. Authority from a title does not replace trust.
 Closed-loop calls: the receiver repeats the order (“two sea bass, one no butter — heard”).
 Delegate the outcome: what, to what standard, by when, with what authority, and when to report.
@@ -65,7 +75,14 @@ Skilled
 Agree the result; support on request
 Expert and reliable
 Delegate; review outcomes
+Common mistakes
+Delegating a task with no standard or deadline.
+Correcting a cook in front of the team.
+Professional recommendation: use the situation–behaviour–impact structure: say what happened, what you saw and the effect, then agree the next step.
 03 · Recruitment, interviewing and probation
+Learning objectives
+Write a job description and a scoring sheet.
+Plan a lawful practical trial.
 Write the job description: tasks, standards, shift pattern, reporting line.
 Use the same questions and scorecard for every candidate.
 Run a short practical trial: knife work, one technique, hygiene behaviour, cleaning. Follow the law on paying trial work.
@@ -80,7 +97,25 @@ Speaks up, reports if repeated
 How do you check a sauce before service?
 Taste with clean spoon, texture, temperature, recipe
 Do not ask about religion, marriage, pregnancy plans or other protected matters. Selection criteria must relate to the job.
+Scorecard item
+Weight (example)
+Technical skills in the trial
+35%
+Hygiene and safe behaviour
+25%
+Teamwork and communication
+20%
+Reliability and references
+20%
+Weights are an illustrative example; set them to match the role.
+Common mistakes
+Hiring on impression without a scorecard.
+Skipping reference or work-permit checks.
+Professional recommendation: score each candidate immediately after the trial, before discussing, to avoid bias.
 04 · Training and staff development
+Learning objectives
+Design a training unit: standard, demonstration, practice, check.
+Use a skills matrix to track progress.
 Train in small units with a standard, a demonstration, supervised practice and a signed check. Training that is not observed on the job is not finished.
 Stage
 Content
@@ -99,7 +134,15 @@ Cross-training, new menu, refresher on safety
 Skills matrix
 Skills matrix levels
 1 — learning; 2 — works with support; 3 — works alone to standard; 4 — can teach.
+Training record (minimum fields): employee, topic, date, trainer, standard used, result, next review date. Food safety, allergen and equipment-safety training should be recorded and repeated at planned intervals.
+Common mistakes
+Showing once and assuming it is learned.
+Training with no record.
+Professional recommendation: use teach-back: ask the learner to demonstrate and explain the task before signing it off.
 05 · Performance, motivation and discipline
+Learning objectives
+Run a fact-based appraisal against agreed standards.
+Apply progressive discipline within company policy and law.
 Appraise against observable standards agreed in advance. Give feedback during the year, so an appraisal contains no surprises.
 Feedback step
 Example
@@ -118,7 +161,14 @@ Coaching and a written plan.
 Formal warnings as company policy and law allow.
 Escalate with Human Resources; serious misconduct follows the legal procedure.
 Disciplinary steps, working hours and dismissal are legal matters. In Egypt the Labour Law No. 14 of 2025 applies from 1 September 2025; confirm details with HR or a lawyer. Other countries differ.
+Common mistakes
+Saving all feedback for the annual appraisal.
+Skipping documentation of facts.
+Professional recommendation: keep short dated notes of observed behaviour; memory is not evidence.
 06 · Conflict, wellbeing and respect at work
+Learning objectives
+Handle a workplace conflict in four steps.
+Recognise and report harassment and heat stress.
 Separate the people; make the service safe.
 Hear each privately; write facts, not adjectives.
 Agree the shared standard and specific actions.
@@ -127,7 +177,14 @@ Harassment, violence, discrimination and retaliation are never “kitchen cultur
 Watch heat stress: water, breaks, ventilation.
 Plan rest between late and early shifts.
 Prevent slips, cuts, burns and lifting injuries; record near misses.
+Common mistakes
+Treating harassment as kitchen culture.
+Ignoring signs of fatigue and heat illness.
+Professional recommendation: provide a reporting route that does not depend on the person involved, and follow up on a stated date.
 07 · Scheduling and labour cost
+Learning objectives
+Build a rota from the forecast.
+Calculate labour cost percentage and prime cost.
 Build the rota from forecast covers and events, then skills cover, legal hours and leave. Do not copy last week.
 Measure
 Formula
@@ -147,7 +204,15 @@ Prime cost %
 Figures are illustrative. Targets depend on the concept, country and what each cost includes.
 Cover every shift with a safety lead, a trained first aider where required and someone who knows allergens.
 Publish early; record swaps.
+Worked example: food cost 90,000, labour 75,000 and sales 250,000 give prime cost 165,000 ÷ 250,000 = 66%. Labour per cover = 75,000 ÷ number of covers; compare it week to week.
+Common mistakes
+Copying last week’s rota without checking the forecast.
+Ignoring rest between shifts.
+Professional recommendation: publish the rota early and always keep one person per shift who knows allergens and holds the safety lead role.
 08 · Briefings, handover, meetings and planning
+Learning objectives
+Run a 10-minute pre-service briefing.
+Write a handover log that includes cooling items.
 Pre-service briefing (10 min)
 Content
 Business
@@ -161,34 +226,99 @@ One hazard and one quality target
 Handover log
 Stock, items cooling (with start time and temperature), equipment faults, guest issues, unfinished prep, orders due.
 Meetings need an agenda, decisions, owners and dates. Planning runs daily (prep), weekly (rota, orders), monthly (cost, training) and yearly (budget, menu cycle, maintenance, audits).
+Handover for items in cooling: write the start time and temperature so the next shift can check against FDA Food Code §3-501.14 (57°C to 21°C within 2 hours, then to 5°C within 6 hours in total).
+Common mistakes
+Verbal-only handover.
+Briefings that skip allergies and 86’d items.
+Professional recommendation: end every briefing with one focus point for the shift and one named owner.
 09 · Luxury hotel standards
+Learning objectives
+Describe consistency and anticipation as luxury standards.
+Apply service recovery.
 Luxury is consistency and anticipation: the same dish and welcome on a quiet day and a full house. Brand and rating schemes publish their own requirements; follow the current document of your property, not memory.
 Guest preference and allergy record handled with privacy.
 Written plating photos and tasting before service.
 Room service, VIP amenities and banquets held to the same safety limits.
 Service recovery: listen, apologise, act within authority, record, fix the cause.
 Sustainability: responsible sourcing and measured waste reduction, without unproven claims.
+Always verify brand or rating-scheme requirements in the current published document; this course does not state them from memory.
+Common mistakes
+Promising what the kitchen cannot deliver.
+Handling allergy information casually.
+Professional recommendation: write every guest allergy on the ticket and confirm it back at the pass.
 Knowledge assessment
 1. Who normally runs one station?
-Chef de Partie
 Executive Chef
+Chef de Partie
 Commis
+Restaurant manager
 Answer: Chef de Partie. The station has one owner.
 2. A closed-loop call means:
-Shouting once
 The receiver repeats the message
+Shouting once
 No talking at the pass
+Silence at the pass
 Answer: The receiver repeats the message. Repetition confirms it.
 3. Labour 60,000 and sales 250,000 give:
-24%
 41.7%
 4.2%
+0.24%
+24%
 Answer: 24%. 60,000 ÷ 250,000.
 4. Before saying a task is learned, you should:
 Ask “understood?”
-Observe it done to standard
 Send a message
+Observe it done to standard
+Trust the nod
 Answer: Observe it done to standard. Teach-back and observation.
+5. Food cost 90,000, labour 75,000, sales 250,000. Prime cost %:
+36%
+66%
+30%
+120%
+Answer: 66%. (90,000 + 75,000) ÷ 250,000.
+6. The best way to give feedback is:
+Specific, timely, in private
+Only at the yearly appraisal
+Publicly, to set an example
+Through rumours
+Answer: Specific, timely, in private. Situation–behaviour–impact.
+7. Teach-back means:
+The trainer repeats it louder
+Returning equipment
+A written warning
+The learner explains or shows the task
+Answer: The learner explains or shows the task. A nod is not proof.
+8. A cooling item is handed over to the next shift with:
+Nothing
+Only its name
+Start time and temperature
+Its price
+Answer: Start time and temperature. Needed for §3-501.14 limits.
+9. Selection questions in an interview must relate to:
+Marital status
+The job requirements
+Religion
+Pregnancy plans
+Answer: The job requirements. Protected matters are not asked.
+10. Who deals with legal discipline and dismissal?
+HR and the law, with the chef following the procedure
+The chef alone, at once
+The nearest colleague
+Nobody
+Answer: HR and the law, with the chef following the procedure. Confirm with HR or a lawyer.
+11. A skills matrix level 4 means:
+Just started
+Works with support
+Not trained
+Can teach the skill
+Answer: Can teach the skill. Levels 1–4.
+12. A rota should be built from:
+Last week’s copy
+Preferences only
+The forecast, skills and legal hours
+Chance
+Answer: The forecast, skills and legal hours. Plan from demand.
 Check answers
 Reset
 Practical assessment checklist
@@ -214,15 +344,51 @@ aria-label: Breadcrumb
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
+value: q5 = 0
+value: q5 = 1
+value: q5 = 2
+value: q5 = 3
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q6 = 3
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on

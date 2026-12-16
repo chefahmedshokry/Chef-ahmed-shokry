@@ -47,17 +47,17 @@ food-safety-haccp.html#temperatures | Temperature control: cooking, cooling, reh
 food-safety-haccp.html#haccp | HACCP: principles and a worked plan | الهاسب: المبادئ وخطة تطبيقية | 6b22b978d693e8e8 | 8e0b7c8ba24c4871
 food-safety-haccp.html#records-recall | Documentation, traceability, recalls and inspection | التوثيق والتتبع وسحب المنتجات والتفتيش | 598bf878053244a1 | 20c53a2fc949db3c
 food-safety-haccp.html#troubleshooting | Common failures and corrective actions | الأخطاء الشائعة والإجراءات التصحيحية | 5029c018c768f290 | aac7e3dd44c8fcd2
-menu-engineering-costing.html#standard-recipes | Standardized recipes and recipe yield | الوصفات القياسية وعائد الوصفة | b6133de4b000e398 | 6235b40b9b963b91
-menu-engineering-costing.html#yield | Yield percentage, as-purchased and edible portion cost | نسبة العائد وتكلفة المشترى والجزء الصالح | 05bc2f07e2c2d7bf | 58c6e85e722e8594
-menu-engineering-costing.html#pricing | Food cost percentage, selling price and contribution margin | نسبة تكلفة الطعام وسعر البيع وهامش المساهمة | b69b0a14abbafce2 | 007fc15df3c11743
-menu-engineering-costing.html#menu-engineering | Menu engineering, menu mix and profitability | هندسة القوائم ومزيج المبيعات والربحية | 476aaed91f0968c5 | 293c8f7d0b5a4527
-menu-engineering-costing.html#portion | Portion control | ضبط الحصص | f2f23b550898a49c | 0eb6914a2baee291
-menu-engineering-costing.html#purchasing | Purchasing specifications and supplier evaluation | مواصفات الشراء وتقييم الموردين | 6b9dd09188a10d7f | 344b98ba2e010d29
-menu-engineering-costing.html#inventory | Receiving, inventory, par stock, FIFO and FEFO | الاستلام والمخزون وحد الأمان وFIFO وFEFO | 0dfe4a760174bb37 | 36faacead1467cd2
-menu-engineering-costing.html#waste | Waste control | التحكم في الهدر | 3aa3d9fbd7a2c4ff | 595b0a32d3264870
-menu-engineering-costing.html#forecasting | Production forecasting and budgeting | توقع الإنتاج وإعداد الموازنة | 8cfb800b5689f6a5 | a85fade1f2e741dc
-menu-engineering-costing.html#variance | Food cost analysis, variance and profitability reporting | تحليل التكلفة والانحرافات وتقارير الربحية | 2d63a373ffaa5f2c | 19812c05211e609b
-menu-engineering-costing.html#mistakes | Common mistakes and troubleshooting | الأخطاء الشائعة ومعالجتها | d825e8c3f40d23dd | 9d37a20c9a48b0e7
+menu-engineering-costing.html#standard-recipes | Standardized recipes and recipe yield | الوصفات القياسية وعائد الوصفة | c77379355c7ad965 | 058163411fc21017
+menu-engineering-costing.html#yield | Yield percentage, as-purchased and edible portion cost | نسبة العائد وتكلفة المشترى والجزء الصالح | 9d49c066c08e7223 | 638d9e8ec627e366
+menu-engineering-costing.html#pricing | Food cost percentage, selling price and contribution margin | نسبة تكلفة الطعام وسعر البيع وهامش المساهمة | 33cf13c813577f1d | 55a7aedf79d2de5f
+menu-engineering-costing.html#menu-engineering | Menu engineering, menu mix and profitability | هندسة القوائم ومزيج المبيعات والربحية | 039d4abf94deb602 | 9bea79c89cbe94d9
+menu-engineering-costing.html#portion | Portion control | ضبط الحصص | beb1bfc288901c49 | a7f78ad543fc6e33
+menu-engineering-costing.html#purchasing | Purchasing specifications and supplier evaluation | مواصفات الشراء وتقييم الموردين | 1ee24461913ef9b0 | 677c18b2020a8852
+menu-engineering-costing.html#inventory | Receiving, inventory, par stock, FIFO and FEFO | الاستلام والمخزون وحد الأمان وFIFO وFEFO | 32c6b7479568950b | 86885fa16b1fa171
+menu-engineering-costing.html#waste | Waste control | التحكم في الهدر | ef2606ceb3550130 | 78d647cf7d86a68c
+menu-engineering-costing.html#forecasting | Production forecasting and budgeting | توقع الإنتاج وإعداد الموازنة | c15726e9e1ef58af | b3b7e5bd333732ec
+menu-engineering-costing.html#variance | Food cost analysis, variance and profitability reporting | تحليل التكلفة والانحرافات وتقارير الربحية | d7135d9c66c7db2d | 49081295870625b9
+menu-engineering-costing.html#mistakes | Common mistakes and troubleshooting | الأخطاء الشائعة ومعالجتها | 8c7f86d8ae8d7a98 | 94ccf3b80f7b2c30
 glossary-documentation-assessment.html#methods-terms | Cooking methods | طرق الطهي | 2bae3178d170f3bf | e96f02f3681441e5
 glossary-documentation-assessment.html#french-terms | French–English culinary terminology | المصطلحات الفرنسية والإنجليزية | e1d7c99f0c53569e | a79188d552c76b87
 glossary-documentation-assessment.html#equipment-terms | Kitchen equipment | معدات المطبخ | c823de197e3609b5 | 91becec5eb254360
@@ -245,20 +245,20 @@ international-cuisines.html#cui-017 | CUI-017 · Mapo Tofu with Beef | CUI-017 �
 international-cuisines.html#cui-018 | CUI-018 · Som Tam | CUI-018 · سوم تام (سلطة البابايا الخضراء) | 5917d51951d72aad | b544ee7056723e0f
 international-cuisines.html#cui-019 | CUI-019 · Salsa Verde Cocida | CUI-019 · الصلصة المكسيكية الخضراء المطبوخة | 81b476193fe2755a | f7748fa00fbe59d1
 international-cuisines.html#cui-020 | CUI-020 · Skillet Cornbread | CUI-020 · خبز الذرة في المقلاة | 0a0c43cc6bb031f8 | 73f55f9bc37d7047
-kitchen-management-leadership.html#brigade | Brigade and hierarchy | البريجاد والتسلسل الوظيفي | e797b69a00e4573d | 5ab973ab43bdfc92
-kitchen-management-leadership.html#leadership | Leadership, communication and delegation | القيادة والتواصل والتفويض | a0d728d0212ba5ab | 66239b114e59e1ad
-kitchen-management-leadership.html#recruitment | Recruitment, interviewing and probation | الاستقطاب والمقابلات وفترة الاختبار | ba468af7ce2fa0f3 | 7bbf754bce2a28c9
-kitchen-management-leadership.html#training | Training and staff development | التدريب وتطوير العاملين | 27287489c0d27451 | 55d58df952662273
-kitchen-management-leadership.html#performance | Performance, motivation and discipline | الأداء والتحفيز والانضباط | db8feb2344f2b0e1 | 1f7fb3c1dab03b0e
-kitchen-management-leadership.html#conflict | Conflict, wellbeing and respect at work | النزاعات وسلامة العاملين والاحترام | 7dd51428416c281c | 717692417a4ee664
-kitchen-management-leadership.html#scheduling | Scheduling and labour cost | الجدولة وتكلفة العمالة | c4ce90db6c707ed9 | 15e9a569fb10ca10
-kitchen-management-leadership.html#briefings | Briefings, handover, meetings and planning | الاجتماعات القصيرة والتسليم والتخطيط | 5cec910f69f6bd7c | fe3136a43d1238de
-kitchen-management-leadership.html#luxury | Luxury hotel standards | معايير الفنادق الفاخرة | ede98b7e84e23107 | 448db11e401b2b61
-production-quality-systems.html#planning | Daily production planning, production sheets and prep lists | تخطيط الإنتاج اليومي وأوراق الإنتاج وقوائم التحضير | fb4105ecd2ff44ec | 7ed6ec5053ef8553
-production-quality-systems.html#par-batch | Par stock, batch cooking and central production | المخزون القياسي والطهي على دفعات والمطبخ المركزي | a946d088422f2e9c | 00ec902b20b5c454
-production-quality-systems.html#service-styles | Banquet, à la carte, buffet, room service and events | الولائم والقائمة والبوفيه وخدمة الغرف والمناسبات | e701bd0124ac2832 | 95a3081cb9d29aa1
-production-quality-systems.html#coordination | Service coordination, opening and closing | تنسيق الخدمة والفتح والإغلاق | ae1d5dd62e3aec6f | a3bfdd023a08cf7b
-production-quality-systems.html#equipment | Equipment management and preventive maintenance | إدارة المعدات والصيانة الوقائية | daa0603fc9c25359 | b78baf73cc2534c7
-production-quality-systems.html#quality | Quality control, sensory evaluation and plating standards | ضبط الجودة والتقييم الحسي ومعايير التقديم | 5e8ba170e7db2f07 | e38becae61960d01
-production-quality-systems.html#compliance | Recipe compliance and waste monitoring | مطابقة الوصفات ومراقبة الهدر | 3746cc5fc15663b2 | da6b80531e37922f
-production-quality-systems.html#audits | Audits, KPIs and continuous improvement | التدقيق ومؤشرات الأداء والتحسين المستمر | a0f9bcc632d5bf79 | 93787c5372e85979
+kitchen-management-leadership.html#brigade | Brigade and hierarchy | البريجاد والتسلسل الوظيفي | 993c7ff81e90439f | 3c130f98b0da14b2
+kitchen-management-leadership.html#leadership | Leadership, communication and delegation | القيادة والتواصل والتفويض | 26eb0a5f0c950e21 | 0ce260297dfa9dc6
+kitchen-management-leadership.html#recruitment | Recruitment, interviewing and probation | الاستقطاب والمقابلات وفترة الاختبار | 79e0290051200953 | 5ab2459532829584
+kitchen-management-leadership.html#training | Training and staff development | التدريب وتطوير العاملين | 96f4c463b94a4abb | a296124eac29c57c
+kitchen-management-leadership.html#performance | Performance, motivation and discipline | الأداء والتحفيز والانضباط | 3563f6586614ade9 | 97c5431706042263
+kitchen-management-leadership.html#conflict | Conflict, wellbeing and respect at work | النزاعات وسلامة العاملين والاحترام | c0516128951ce2d1 | 05fdd95f5d680372
+kitchen-management-leadership.html#scheduling | Scheduling and labour cost | الجدولة وتكلفة العمالة | f5ff295524daaf2c | 00eadfbbf03c6112
+kitchen-management-leadership.html#briefings | Briefings, handover, meetings and planning | الاجتماعات القصيرة والتسليم والتخطيط | c5a870b30d7c42ce | 09575f01295f728e
+kitchen-management-leadership.html#luxury | Luxury hotel standards | معايير الفنادق الفاخرة | 86b7dc8dfc175e3a | 2b18ca8b6a1499f7
+production-quality-systems.html#planning | Daily production planning, production sheets and prep lists | تخطيط الإنتاج اليومي وأوراق الإنتاج وقوائم التحضير | 022ad4ea1821f352 | 9a8ca63b2a0f8bbe
+production-quality-systems.html#par-batch | Par stock, batch cooking and central production | المخزون القياسي والطهي على دفعات والمطبخ المركزي | 208a08f717b2ac87 | 7b594a6c8f2902ad
+production-quality-systems.html#service-styles | Banquet, à la carte, buffet, room service and events | الولائم والقائمة والبوفيه وخدمة الغرف والمناسبات | 4a4f1b4047bca2c0 | 34d1ecc7a17d5770
+production-quality-systems.html#coordination | Service coordination, opening and closing | تنسيق الخدمة والفتح والإغلاق | b22a6c8a38d1d3e6 | fe33c48901ce0a4f
+production-quality-systems.html#equipment | Equipment management and preventive maintenance | إدارة المعدات والصيانة الوقائية | 6d0d94529c6f7992 | d37c6fd37c5e73be
+production-quality-systems.html#quality | Quality control, sensory evaluation and plating standards | ضبط الجودة والتقييم الحسي ومعايير التقديم | 1204ff59db60ebdb | 992cdfb3d2ffbe88
+production-quality-systems.html#compliance | Recipe compliance and waste monitoring | مطابقة الوصفات ومراقبة الهدر | 20dd157c72da8597 | 840d78ed8ebd3a87
+production-quality-systems.html#audits | Audits, KPIs and continuous improvement | التدقيق ومؤشرات الأداء والتحسين المستمر | d5601ddcbc2f44d0 | a38624b265e8ce6a
