@@ -85,7 +85,7 @@ ch('method', 'Master method, skimming, straining and degreasing', 'الطريق�
 ch('safety', 'Cooling, storage, reheating and HACCP', 'التبريد والتخزين وإعادة التسخين والهاسب',
  P('Stock is a moist, protein-containing, low-acid food that supports bacterial growth. Simmering does not destroy all spores; <i>Clostridium perfringens</i> and <i>Bacillus cereus</i> can grow if cooling is slow. Law differs by country: the two published examples below are <b>not</b> universal limits.',
    'المرق غذاء رطب منخفض الحموضة يحتوي على البروتين ويساعد على نمو البكتيريا. الغليان الهادئ لا يقضي على جميع الجراثيم المتبوغة، ويمكن أن تنمو <i>Clostridium perfringens</i> و<i>Bacillus cereus</i> إذا كان التبريد بطيئًا. يختلف القانون من دولة لأخرى، والمثالان المنشوران أدناه <b>ليسا</b> حدودًا عالمية.'),
- TABLE([('Stage','المرحلة'),('US FDA Food Code 2022','قانون الغذاء الأمريكي FDA 2022'),('Dubai Municipality Food Code 2013','دليل الأغذية لبلدية دبي 2013')], [
+ TABLE([('Stage','المرحلة'),('US FDA Food Code 2026','قانون الغذاء الأمريكي FDA 2026'),('Dubai Municipality Food Code 2013','دليل الأغذية لبلدية دبي 2013')], [
   [('Cooling, first stage','التبريد: المرحلة الأولى'),('57°C to 21°C within 2 h','من 57°م إلى 21°م خلال ساعتين'),('60°C to 20°C or less within 2 h','من 60°م إلى 20°م أو أقل خلال ساعتين')],
   [('Cooling, total','التبريد: الإجمالي'),('To 5°C or less within 6 h total','إلى 5°م أو أقل خلال 6 ساعات إجمالًا'),('Then to 5°C or less within a further 4 h','ثم إلى 5°م أو أقل خلال 4 ساعات أخرى')],
   [('Reheating for hot holding','إعادة التسخين للحفظ الساخن'),('At least 74°C for 15 s, within 2 h','74°م على الأقل لمدة 15 ثانية خلال ساعتين'),('Above 75°C, within 1 h','أعلى من 75°م خلال ساعة')],
@@ -206,7 +206,10 @@ dict(code='STK-008', en='Classic Beef Consommé', ar='كونسوميه بقري 
  allergens=('Egg, celery','البيض والكرفس'), mistakes=('Warm stock at the start; stirring after the raft forms; boiling.','البدء بمرق دافئ أو التقليب بعد تكون الطوف أو الغليان.'), notes=('20 portions of 150 ml. Discard the used raft; do not repurpose it for service without a validated procedure.','20 حصة × 150 مل. تخلص من الطوف المستخدم ولا تعد استخدامه للتقديم دون إجراء متحقق منه.'), plate=('Arrange garnish in a warm bowl; pour 150 ml consommé at the table, above 60°C or your hot-holding limit.','رتب الزينة في وعاء دافئ وصب 150 مل عند المائدة بحرارة أعلى من 60°م أو حد الحفظ الساخن لديك.')),
 ]
 
-QUIZ = [
+import content_stocks_ext as X
+from ext_kit import build_quiz
+CHAPTERS[:] = [(s, en, ar, X.OBJ.get(s, '') + blocks + X.EXT.get(s, '')) for s, en, ar, blocks in CHAPTERS]
+_OLD_QUIZ = [
  (('Why start a stock with cold water?','لماذا يبدأ المرق بماء بارد؟'), [('To shorten cooking','لتقصير الطهي'),('To allow gradual extraction and let proteins gather as skimmable scum','لاستخلاص تدريجي وتجمع البروتينات كرغوة تُكشط'),('To add salt','لإضافة الملح')], 1, ('Gradual heating supports a clearer result.','التسخين التدريجي يساعد على صفاء أفضل.')),
  (('A chilled chicken stock does not gel at all. The best prevention next time?','مرق دجاج لا يتماسك إطلاقًا عند التبريد. ما أفضل وقاية لاحقًا؟'), [('Add collagen-rich feet or joints and check the water ratio','إضافة أرجل أو مفاصل غنية بالكولاجين ومراجعة نسبة الماء'),('Boil harder','زيادة شدة الغليان'),('Add more carrot','زيادة الجزر')], 0, ('Body comes mainly from gelatin and concentration.','القوام يأتي أساسًا من الجيلاتين والتركيز.')),
  (('Usual simmering time for fish fumet?','مدة الطهي المعتادة لفوميه السمك؟'), [('4 hours','4 ساعات'),('20–30 minutes','20–30 دقيقة'),('8 hours','8 ساعات')], 1, ('Long cooking damages its delicate flavour.','الطهي الطويل يفسد نكهته الرقيقة.')),
@@ -217,10 +220,13 @@ QUIZ = [
  (('7 L strained from 10 L starting water is a yield of:','تصفية 7 لترات من 10 لترات ماء تعني عائدًا قدره:'), [('30%','30%'),('70%','70%'),('143%','143%')], 1, ('7 ÷ 10 × 100.','7 ÷ 10 × 100.')),
 ]
 
+_DISTRACTOR = [('To add colour','لإضافة لون'),('Reduce the simmering time','تقصير زمن الغلي'),('10 minutes','10 دقائق'),('57°C to 40°C within 1 hour','من 57°م إلى 40°م خلال ساعة'),('When it boils vigorously','عندما يغلي بشدة'),('Slightly lower','أقل قليلًا'),('Leave it, it is fine','اتركه فهو سليم'),('7%','7%')]
+QUIZ = build_quiz(_OLD_QUIZ, _DISTRACTOR, X.EXTRA_QUIZ)
+
 CHECKLIST = [('Bones checked for smell, temperature and source','فحص العظام من حيث الرائحة والحرارة والمصدر'),('Weights and water measured against the recipe','قياس الأوزان والماء وفق الوصفة'),('Gentle simmer maintained and skimmed','الحفاظ على الغليان الهادئ مع الكشط'),('Strained without pressing and degreased','التصفية دون ضغط وإزالة الدهن'),('Two-stage cooling recorded','تسجيل التبريد على مرحلتين'),('Label shows name, date, time, use-by and allergens','الملصق يتضمن الاسم والتاريخ والوقت والصلاحية ومسببات الحساسية'),('Yield, cost per litre and sensory result recorded','تسجيل العائد وتكلفة اللتر والنتيجة الحسية')]
 
 REFS = [
- ('U.S. Food and Drug Administration. <i>Food Code 2022</i>, §§3-403.11, 3-501.14, 3-501.16, 3-501.17.','https://www.fda.gov/media/164194/download'),
+ ('U.S. Food and Drug Administration. <i>Food Code 2026</i>, §§3-403.11, 3-501.14, 3-501.16, 3-501.17.','https://www.fda.gov/media/194741/download?attachment'),
  ('Dubai Municipality. <i>Food Code</i> (2013 edition), sections 3.2.10, 3.2.11, 3.2.13.','https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf'),
  ('FAO/WHO Codex Alimentarius. <i>General Principles of Food Hygiene</i>, CXC 1-1969.','https://openknowledge.fao.org/handle/20.500.14283/cc6125en'),
  ('World Health Organization. <i>Five Keys to Safer Food Manual</i>.','https://www.who.int/publications/i/item/9789241594639'),
@@ -228,3 +234,4 @@ REFS = [
  ('The Culinary Institute of America (2024). <i>The Professional Chef</i>, 10th ed. Wiley. ISBN 978-1-119-49095-1.','https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1'),
  ('Gisslen, W. <i>Professional Cooking</i>, 10th ed. Wiley.', None),
 ]
+REFS += X.EXTRA_REFS

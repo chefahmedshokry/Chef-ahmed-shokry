@@ -18,15 +18,15 @@ sauces-emulsions.html#chapter-9 | 09 · Recipe formulation, scaling & yield cont
 sauces-emulsions.html#chapter-10 | 10 · Troubleshooting & corrective action | 10 · تشخيص العيوب والإجراءات التصحيحية | 5d4dc911d9992f73 | a6a4f2671970557d
 sauces-emulsions.html#chapter-11 | 11 · Production, service, holding & food safety | 11 · الإنتاج والخدمة والحفظ وسلامة الغذاء | 4c2951ed193f395b | 456de5ba55c3adcd
 sauces-emulsions.html#chapter-12 | 12 · Professional assessment & reference toolkit | 12 · التقييم المهني وأدوات المراجعة | 832236f1fdc8c6c6 | 3e23c3771245a4d2
-stocks-broths-consommes.html#definitions | Definitions and classification | التعريفات والتصنيف | 963ac12369706ffc | 07941eed6cc3f353
-stocks-broths-consommes.html#ingredients | Ingredient functionality | وظائف المكونات | 8882e05b4b97bbeb | c07c2fbe32a61a1b
-stocks-broths-consommes.html#science | Scientific principles: extraction, gelatin and clarity | المبادئ العلمية: الاستخلاص والجيلاتين والصفاء | a60ccbb392a0dab2 | 4832d3b8469b9346
-stocks-broths-consommes.html#equipment | Equipment, mise en place and bone preparation | المعدات والتحضير المسبق وتجهيز العظام | 91470fc4c980d927 | 94a49dea4b6d3b4a
-stocks-broths-consommes.html#method | Master method, skimming, straining and degreasing | الطريقة الرئيسية: الكشط والتصفية وإزالة الدهن | 93f8fc7dafcfc5ff | 0ee3e93ccc41a20a
-stocks-broths-consommes.html#safety | Cooling, storage, reheating and HACCP | التبريد والتخزين وإعادة التسخين والهاسب | bd6eb4e8a724bfc8 | d9e179a00bb8e72f
-stocks-broths-consommes.html#yield | Yield, reduction, production and costing | العائد والاختزال والإنتاج والتكلفة | 8e5650f9436dbc3c | eac0fa2b0be7ccd1
-stocks-broths-consommes.html#quality | Quality standards, sensory evaluation and troubleshooting | معايير الجودة والتقييم الحسي ومعالجة العيوب | a9482743e2c70971 | ab36309cf9a0b8c1
-stocks-broths-consommes.html#consomme | Consommé clarification | ترويق الكونسوميه | ea91913d6d263bdb | f32a5454c5a501c5
+stocks-broths-consommes.html#definitions | Definitions and classification | التعريفات والتصنيف | 01ae531fafa2e5e0 | e06de9fa8a8cb335
+stocks-broths-consommes.html#ingredients | Ingredient functionality | وظائف المكونات | 1d446f10c5dc6644 | fdf6526ce742f646
+stocks-broths-consommes.html#science | Scientific principles: extraction, gelatin and clarity | المبادئ العلمية: الاستخلاص والجيلاتين والصفاء | 1ba0f76571f26ca2 | 880c9db730755862
+stocks-broths-consommes.html#equipment | Equipment, mise en place and bone preparation | المعدات والتحضير المسبق وتجهيز العظام | be26f437dd5f36fa | 9b403b1b7b972ab5
+stocks-broths-consommes.html#method | Master method, skimming, straining and degreasing | الطريقة الرئيسية: الكشط والتصفية وإزالة الدهن | bda457feddf931c3 | bacd4427835ca259
+stocks-broths-consommes.html#safety | Cooling, storage, reheating and HACCP | التبريد والتخزين وإعادة التسخين والهاسب | fef805fee387dc62 | ebf59851b9bfb18d
+stocks-broths-consommes.html#yield | Yield, reduction, production and costing | العائد والاختزال والإنتاج والتكلفة | b85631dbeb48ffae | f79876db0891570a
+stocks-broths-consommes.html#quality | Quality standards, sensory evaluation and troubleshooting | معايير الجودة والتقييم الحسي ومعالجة العيوب | 5f605cce3f1a0537 | 1119713b56e9cbc8
+stocks-broths-consommes.html#consomme | Consommé clarification | ترويق الكونسوميه | fa7b181568308ab2 | ac18b3e7f15f4b12
 stocks-broths-consommes.html#stk-001 | STK-001 · White Chicken Stock | STK-001 · مرق دجاج أبيض | 39a2f7cfb56fb637 | 97812c7f9961cf22
 stocks-broths-consommes.html#stk-002 | STK-002 · White Veal Stock | STK-002 · مرق عجل أبيض | 0038713345840b1f | 2b910917ddea953b
 stocks-broths-consommes.html#stk-003 | STK-003 · Brown Beef or Veal Stock | STK-003 · مرق بني بقري أو عجل | 33d47afd98e3c048 | fc4f62a0129a0301
@@ -97,13 +97,13 @@ sauces-advanced.html#sau-008 | SAU-008 · Beurre Blanc (alcohol-free) | SAU-008 
 sauces-advanced.html#sau-009 | SAU-009 · Gastrique | SAU-009 · جاستريك | b72bb25c774fd032 | fd197ba2136c8f82
 sauces-advanced.html#sau-010 | SAU-010 · Jus Lié | SAU-010 · جوس ليه | 3060d6a36858b76d | c3b8f59018dbf872
 sauces-advanced.html#sau-011 | SAU-011 · Pan Gravy | SAU-011 · جريفي | 5aa56e9dc45850f9 | c29286050e579083
-soups-veloutes.html#classification | Classification of soups | تصنيف الشوربات | 344c6a1da20f3a12 | 10dea9311263b0b9
-soups-veloutes.html#bases | Bases, thickening and ingredient functionality | الأساسات والتكثيف ووظائف المكونات | 4f0731638189dbd3 | 78422252177aa770
-soups-veloutes.html#technique | Master method, texture and body | الطريقة الرئيسية والقوام | 3f79cfb08a8bdbdc | a8b4e8e729dee387
-soups-veloutes.html#balance | Flavour balancing and garnishing | موازنة النكهة والتزيين | 873e0132b240b714 | 44171f086425db91
-soups-veloutes.html#regional | Regional and international soups | شوربات إقليمية وعالمية | c806e6d0b1d4a698 | e8d8b1084f47041d
-soups-veloutes.html#production | Production planning, holding, service and safety | تخطيط الإنتاج والحفظ والخدمة والسلامة | 1d10b6d4c1757730 | ff3be65bd1be3182
-soups-veloutes.html#faults | Common faults and corrections | العيوب الشائعة وتصحيحها | 0e0ec68112b0f7cb | 9bf4705f74a13e77
+soups-veloutes.html#classification | Classification of soups | تصنيف الشوربات | 41391efbe3bfea4d | b48c7f459fdba150
+soups-veloutes.html#bases | Bases, thickening and ingredient functionality | الأساسات والتكثيف ووظائف المكونات | 87faff832856504a | 6586ba465d2bd8cf
+soups-veloutes.html#technique | Master method, texture and body | الطريقة الرئيسية والقوام | af65f54d61620b07 | c5e67cfaa02767a0
+soups-veloutes.html#balance | Flavour balancing and garnishing | موازنة النكهة والتزيين | 8f176adec3f8df12 | f0090b4404464032
+soups-veloutes.html#regional | Regional and international soups | شوربات إقليمية وعالمية | c89109cf6fd66716 | e75bce1cc42cde5a
+soups-veloutes.html#production | Production planning, holding, service and safety | تخطيط الإنتاج والحفظ والخدمة والسلامة | b78dfc1530cf9724 | 7ae51610fb251684
+soups-veloutes.html#faults | Common faults and corrections | العيوب الشائعة وتصحيحها | 3957c4c2dde8ceeb | 12ecfac9b10955e3
 soups-veloutes.html#sou-001 | SOU-001 · Cream of Mushroom (velouté method) | SOU-001 · كريمة الفطر بطريقة الفيلوتيه | f5698f812523a22f | 6e6aa57578601f1e
 soups-veloutes.html#sou-002 | SOU-002 · Egyptian-style Lentil Soup | SOU-002 · شوربة العدس على الطريقة المصرية | 74f9afad7c21af68 | a6ac756fe4933c55
 soups-veloutes.html#sou-003 | SOU-003 · Roasted Pumpkin Purée Soup | SOU-003 · شوربة القرع العسلي المحمر | e775556aae77bba1 | 83c82d2d62319201

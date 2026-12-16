@@ -22,6 +22,9 @@ Classification, method, texture, balance and production of professional soups.
 09 · Knowledge assessment
 10 · References
 01 · Classification of soups
+Learning objectives
+Classify a soup by how it gets its body.
+Predict the likely faults of each family.
 A soup is a liquid-based dish served as food in its own right. Classify it by how it gets its body; that decides the method, the faults to expect and how it holds.
 Family
 Body from
@@ -44,7 +47,15 @@ Shrimp bisque
 Chowder
 Chunky; potato, milk or tomato
 Seafood chowder
+Allergens by family: velouté and cream soups usually contain wheat and milk; bisque contains shellfish (and often milk and wheat); consommé uses egg white in clarification; chowder may contain fish, shellfish and milk.
+Common mistakes
+Calling every blended soup a cream soup.
+Not declaring wheat from the roux.
+Professional recommendation: state the soup family on the menu card and the allergen sheet.
 02 · Bases, thickening and ingredient functionality
+Learning objectives
+Choose and dose a thickener for a given soup.
+Make a roux and a liaison correctly.
 Method
 How it works
 Typical rate per 1 L
@@ -66,7 +77,15 @@ Yolk proteins thicken gently; temper first
 2–3 yolks + 150–250 ml cream
 Curdling above about 85°C; food safety
 Rates are starting points. Adjust by test, and judge thickness at serving temperature.
+Worked example: 10 L of velouté at 40 g flour per litre needs 400 g flour and 400 g butter. A liaison of 2 yolks per litre for 10 L is 20 yolks plus cream; use pasteurised egg yolk where the soup will not be cooked to 63°C for 15 seconds after the liaison is added (FDA Food Code §3-302.13).
+Common mistakes
+Adding a cold slurry to a boiling soup too fast, forming lumps.
+Boiling a soup after the liaison is added.
+Professional recommendation: record the thickener per litre on the recipe so the next cook starts from a tested dose.
 03 · Master method, texture and body
+Learning objectives
+Follow the master method for a smooth soup.
+Blend hot liquids safely.
 Sweat aromatics in fat without colour (or brown deliberately for roasted soups).
 Add the main ingredient and develop its flavour.
 Add hot or cold stock according to the thickener: cold liquid onto hot roux, or hot onto cool roux, with whisking.
@@ -74,7 +93,15 @@ Simmer until tender and starch is cooked.
 Blend and pass if smooth; vent the blender and fill no more than half with hot liquid.
 Finish with cream, butter or acid; season at serving temperature.
 Body standard: a smooth soup coats a spoon lightly and pours in a continuous stream; a drawn line closes slowly. It should not leave a watery ring on the bowl.
+Blender safety: fill no more than half, vent the lid and cover it with a folded cloth, start slowly. Use an immersion blender below the surface, and let a very hot soup rest for a minute before pouring.
+Common mistakes
+Filling a blender to the top with hot soup.
+Over-blending a starchy soup, making it gluey.
+Professional recommendation: pass smooth soups through a fine strainer and judge thickness at serving temperature.
 04 · Flavour balancing and garnishing
+Learning objectives
+Correct a soup that is flat, sharp, salty or rich.
+Garnish for texture and identity.
 If the soup tastes
 Try, on a 100 ml sample
 Flat
@@ -86,7 +113,14 @@ Dilute with unsalted base and re-thicken
 Too rich
 Acid, herbs, a lighter garnish
 A garnish must add texture, freshness or identity, be cut to fit a spoon, be edible and be prepared safely. Keep crisp garnishes separate until service and repeat no flavour without purpose.
+Common mistakes
+Salting only at the start of a long simmer.
+Garnish that sinks or turns soggy.
+Professional recommendation: correct on a 100 ml sample first, so that a mistake does not spoil the whole batch.
 05 · Regional and international soups
+Learning objectives
+Describe the defining technique of each regional soup.
+Record which version a menu represents.
 Origin
 Soup
 Defining technique
@@ -115,7 +149,14 @@ Morocco
 Harira
 Pulses, tomato, herbs, spices
 Recipes vary by region and household; record which version your menu represents.
+Common mistakes
+Presenting a dish as “authentic” without a stated version.
+Skipping allergens in regional spice pastes and pastes with fish or shellfish.
+Professional recommendation: write a one-line description of the version, region and main allergens on each recipe card.
 06 · Production planning, holding, service and safety
+Learning objectives
+Plan litres from covers and portion size.
+Hold, cool and reheat soups within FDA limits.
 Litres = covers × portion (usually 180–250 ml) + agreed margin.
 Hold hot at or above your legal limit (FDA: 57°C); measure the centre and stir.
 Hold small batches and replace the container; never top up old with new.
@@ -123,7 +164,15 @@ Cool thick soups in pans about 5 cm deep; they lose heat slowly. FDA: 57→21°C
 Cold soups stay at 5°C or below; raw vegetables need validated washing.
 Thick soups tighten on chilling; reheat to 74°C and adjust with hot stock.
 Costing: cost per portion = batch ingredient cost ÷ portions actually served, plus garnish. Track holding waste; it often costs more than the recipe error.
+Worked example: 150 covers × 220 ml = 33 L; adding a 10% margin gives 36.3 L. Cooling: 57°C to 21°C within 2 hours and to 5°C within 6 hours in total (§3-501.14). Reheat to 74°C for 15 seconds within 2 hours (§3-403.11). Date-mark with Day 1 as the preparation day, maximum 7 days at 5°C (§3-501.17).
+Common mistakes
+Topping up a hot-holding container with new soup.
+Cooling a large pot in a refrigerator.
+Professional recommendation: hold soup in small, labelled batches and stir with a clean utensil; measure the centre with a calibrated probe.
 07 · Common faults and corrections
+Learning objectives
+Diagnose lumpy, thin, thick, curdled and scorched soup.
+Apply a correction without compromising safety.
 Fault
 Cause
 Correction
@@ -145,6 +194,10 @@ Cook further, blend, pass
 Scorched
 Thick soup on direct heat
 Do not scrape; move to a clean pot; discard if tainted
+Common mistakes
+Scraping scorched soup from the pot bottom into the batch.
+Reboiling dairy soups to fix texture.
+Professional recommendation: record each fault and its cause on the shift log; repeated faults point to a recipe or equipment problem.
 Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 SOU-001
@@ -726,30 +779,77 @@ Season lightly first; broth may be salted.
 Print this recipe
 Knowledge assessment
 1. A bisque is mainly based on:
-Shellfish
 Lentils
+Shellfish
 Milk only
+Beef bones only
 Answer: Shellfish. Shellfish stock and flesh.
 2. Why temper a liaison?
-To add colour
 To stop the yolks curdling
+To add colour
 To salt the soup
+To cool it quickly
 Answer: To stop the yolks curdling. Warm gradually.
 3. Where should you season a soup?
 Ice cold
-At serving temperature
 Before any liquid
+Any temperature
+At serving temperature
 Answer: At serving temperature. Perception changes with temperature.
 4. A thick soup cools slowly. Best action?
 Leave overnight
-Shallow pans and rapid chilling
 Cover the deep pot in the fridge
+Shallow pans and rapid chilling
+Stir in raw rice
 Answer: Shallow pans and rapid chilling. Depth controls cooling rate.
 5. Why not boil molokhia hard?
-The leaves sink
 It becomes clear
+The leaves sink
 No reason
+It turns sweet
 Answer: The leaves sink. The suspension breaks.
+6. 150 covers × 220 ml. Litres needed (before margin):
+33 L
+3.3 L
+330 L
+22 L
+Answer: 33 L. 150 × 0.22.
+7. Hot-held soup should be at:
+40°C
+30°C
+Room temperature
+57°C or above
+Answer: 57°C or above. FDA §3-501.16.
+8. A blender is filled with hot soup to at most:
+The top
+Three quarters, sealed
+Half, with a vented lid
+Any level
+Answer: Half, with a vented lid. Steam expands.
+9. Reheated soup must reach:
+40°C
+74°C for 15 s within 2 h
+57°C
+Steaming only
+Answer: 74°C for 15 s within 2 h. §3-403.11.
+10. A cold soup such as gazpacho is held at:
+5°C or below
+15°C
+20°C
+Room temperature
+Answer: 5°C or below. Cold holding.
+11. A bisque must be declared for:
+Nothing
+Only salt
+Only colour
+Shellfish (and usually milk and wheat)
+Answer: Shellfish (and usually milk and wheat). Major allergens.
+12. 10 L velouté at 40 g flour per litre needs:
+40 g
+4 kg
+400 g flour
+1 kg
+Answer: 400 g flour. 10 × 40.
 Check answers
 Reset
 Practical assessment checklist
@@ -763,7 +863,8 @@ References
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 Gisslen, W. Professional Cooking, 10th ed. Wiley.
 McGee, H. (2004). On Food and Cooking. Scribner.
-U.S. FDA. Food Code 2022. https://www.fda.gov/media/164194/download
+U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
+U.S. FDA. Food Code 2026 (§§3-302.13, 3-403.11, 3-501.14, 3-501.16, 3-501.17). https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -904,18 +1005,51 @@ value: text =
 value: q1 = 0
 value: q1 = 1
 value: q1 = 2
+value: q1 = 3
 value: q2 = 0
 value: q2 = 1
 value: q2 = 2
+value: q2 = 3
 value: q3 = 0
 value: q3 = 1
 value: q3 = 2
+value: q3 = 3
 value: q4 = 0
 value: q4 = 1
 value: q4 = 2
+value: q4 = 3
 value: q5 = 0
 value: q5 = 1
 value: q5 = 2
+value: q5 = 3
+value: q6 = 0
+value: q6 = 1
+value: q6 = 2
+value: q6 = 3
+value: q7 = 0
+value: q7 = 1
+value: q7 = 2
+value: q7 = 3
+value: q8 = 0
+value: q8 = 1
+value: q8 = 2
+value: q8 = 3
+value: q9 = 0
+value: q9 = 1
+value: q9 = 2
+value: q9 = 3
+value: q10 = 0
+value: q10 = 1
+value: q10 = 2
+value: q10 = 3
+value: q11 = 0
+value: q11 = 1
+value: q11 = 2
+value: q11 = 3
+value: q12 = 0
+value: q12 = 1
+value: q12 = 2
+value: q12 = 3
 value: checkbox = on
 value: checkbox = on
 value: checkbox = on
@@ -944,7 +1078,8 @@ library.html
 #assessment
 #references
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
-https://www.fda.gov/media/164194/download
+https://www.fda.gov/media/194741/download?attachment
+https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors
 langBtn
