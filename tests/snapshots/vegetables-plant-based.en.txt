@@ -77,6 +77,10 @@ Wash in potable running water or an immersed wash, lifting produce out so grit s
 Use a produce sanitizer only as labelled, then rinse if required.
 Dry and protect from raw animal food.
 Cut leafy greens, cut tomatoes and cut melons are held at 5°C or below (FDA Food Code §3-501.16). Prepared ready-to-eat vegetable dishes held at 5°C are date-marked with the preparation day as Day 1 and kept no more than 7 days (§3-501.17); the 3-day recipe figure is a conservative house policy.
+Washing raw produce (FDA Food Code 2026 §3-302.15)
+Raw fruits and vegetables must be thoroughly washed in water to remove soil and other contaminants before they are cut, combined with other ingredients, cooked, served or offered ready to eat. Whole raw produce that the consumer will wash is exempt. A chemical wash is allowed only when a test kit or device verifies the concentration of the active ingredient, and an on-site chemical generator must be used as the manufacturer directs.
+Wash before cutting, not after: the knife carries surface soil into the flesh.
+If you use a chemical wash, keep the test kit at the sink and log each reading.
 Common mistakes
 Storing onions and potatoes together.
 Washing leaves in a standing sink with no change of water.
@@ -609,6 +613,7 @@ U.S. FDA. Bad Bug Book, 2nd ed. https://www.fda.gov/media/83271/download
 U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
 McGee, H. (2004). On Food and Cooking. Scribner.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+U.S. FDA. Food Code 2026 (§3-302.15). https://www.fda.gov/media/194741/download?attachment=
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -764,6 +769,7 @@ library.html
 https://www.fda.gov/media/83271/download
 https://www.fda.gov/media/194741/download?attachment
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+https://www.fda.gov/media/194741/download?attachment=
 #main
 --- anchors
 langBtn
