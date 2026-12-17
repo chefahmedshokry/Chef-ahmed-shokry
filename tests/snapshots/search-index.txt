@@ -23,7 +23,7 @@ stocks-broths-consommes.html#ingredients | Ingredient functionality | وظائف
 stocks-broths-consommes.html#science | Scientific principles: extraction, gelatin and clarity | المبادئ العلمية: الاستخلاص والجيلاتين والصفاء | 1ba0f76571f26ca2 | 880c9db730755862
 stocks-broths-consommes.html#equipment | Equipment, mise en place and bone preparation | المعدات والتحضير المسبق وتجهيز العظام | be26f437dd5f36fa | 9b403b1b7b972ab5
 stocks-broths-consommes.html#method | Master method, skimming, straining and degreasing | الطريقة الرئيسية: الكشط والتصفية وإزالة الدهن | bda457feddf931c3 | bacd4427835ca259
-stocks-broths-consommes.html#safety | Cooling, storage, reheating and HACCP | التبريد والتخزين وإعادة التسخين والهاسب | fef805fee387dc62 | ebf59851b9bfb18d
+stocks-broths-consommes.html#safety | Cooling, storage, reheating and HACCP | التبريد والتخزين وإعادة التسخين والهاسب | 4278e9602d6c48eb | a35c85494ff05938
 stocks-broths-consommes.html#yield | Yield, reduction, production and costing | العائد والاختزال والإنتاج والتكلفة | b85631dbeb48ffae | f79876db0891570a
 stocks-broths-consommes.html#quality | Quality standards, sensory evaluation and troubleshooting | معايير الجودة والتقييم الحسي ومعالجة العيوب | 5f605cce3f1a0537 | 1119713b56e9cbc8
 stocks-broths-consommes.html#consomme | Consommé clarification | ترويق الكونسوميه | fa7b181568308ab2 | ac18b3e7f15f4b12
@@ -39,7 +39,7 @@ food-safety-haccp.html#hazards | Food safety foundations and hazard types | أس
 food-safety-haccp.html#microbiology | Food microbiology and foodborne illness | ميكروبيولوجيا الغذاء والأمراض المنقولة بالغذاء | 98c41fd479f3d7a4 | 423c849715adf182
 food-safety-haccp.html#chemical-physical | Chemical and physical hazards | المخاطر الكيميائية والفيزيائية | cea5f83e9fd30420 | 3090294a998e4262
 food-safety-haccp.html#allergens | Allergen management | إدارة مسببات الحساسية | bdaf58f4df7ea0bb | 9a267f891dfdcf2a
-food-safety-haccp.html#hygiene | Personal hygiene, handwashing and illness reporting | النظافة الشخصية وغسل اليدين والإبلاغ عن المرض | 8bd22d5abb65ca3a | 122cce27219d223b
+food-safety-haccp.html#hygiene | Personal hygiene, handwashing and illness reporting | النظافة الشخصية وغسل اليدين والإبلاغ عن المرض | 459d381fb01c5a7b | 0d96febb9e31f21a
 food-safety-haccp.html#receiving-storage | Receiving and storage controls | ضوابط الاستلام والتخزين | 64d54d3149811e6a | 09a80c2d35d32638
 food-safety-haccp.html#cross-cleaning | Cross-contamination, cleaning and sanitizing | التلوث المتبادل والتنظيف والتطهير | b8b0c8ceec311ecb | 1bd75e1316a61054
 food-safety-haccp.html#pests | Pest control | مكافحة الآفات | e30791f80d6bbc0a | 5b1b6734548fdb05
@@ -98,11 +98,11 @@ sauces-advanced.html#sau-009 | SAU-009 · Gastrique | SAU-009 · جاستريك 
 sauces-advanced.html#sau-010 | SAU-010 · Jus Lié | SAU-010 · جوس ليه | 01c11278af705ba3 | 4b15bb8d1c098435
 sauces-advanced.html#sau-011 | SAU-011 · Pan Gravy | SAU-011 · جريفي | 7b9e440b747a6cb5 | b9fd849ff3517ff5
 soups-veloutes.html#classification | Classification of soups | تصنيف الشوربات | 41391efbe3bfea4d | b48c7f459fdba150
-soups-veloutes.html#bases | Bases, thickening and ingredient functionality | الأساسات والتكثيف ووظائف المكونات | 87faff832856504a | 6586ba465d2bd8cf
+soups-veloutes.html#bases | Bases, thickening and ingredient functionality | الأساسات والتكثيف ووظائف المكونات | dbf3a667d97df43d | c7c7184a272057f6
 soups-veloutes.html#technique | Master method, texture and body | الطريقة الرئيسية والقوام | af65f54d61620b07 | c5e67cfaa02767a0
 soups-veloutes.html#balance | Flavour balancing and garnishing | موازنة النكهة والتزيين | 8f176adec3f8df12 | f0090b4404464032
 soups-veloutes.html#regional | Regional and international soups | شوربات إقليمية وعالمية | c89109cf6fd66716 | e75bce1cc42cde5a
-soups-veloutes.html#production | Production planning, holding, service and safety | تخطيط الإنتاج والحفظ والخدمة والسلامة | b78dfc1530cf9724 | 7ae51610fb251684
+soups-veloutes.html#production | Production planning, holding, service and safety | تخطيط الإنتاج والحفظ والخدمة والسلامة | fe365934c8e982d0 | e8fa7bc4a281ef0f
 soups-veloutes.html#faults | Common faults and corrections | العيوب الشائعة وتصحيحها | 3957c4c2dde8ceeb | 12ecfac9b10955e3
 soups-veloutes.html#sou-001 | SOU-001 · Cream of Mushroom (velouté method) | SOU-001 · كريمة الفطر بطريقة الفيلوتيه | 2b033e1aac18c49d | 827639715da60ce7
 soups-veloutes.html#sou-002 | SOU-002 · Egyptian-style Lentil Soup | SOU-002 · شوربة العدس على الطريقة المصرية | 4bd95edfe1e487a0 | 4cd1237019dd4ec5
@@ -154,8 +154,8 @@ rice-pasta-grains.html#starch | Rice starch science: amylose and amylopectin | �
 rice-pasta-grains.html#varieties | Rice varieties | أنواع الأرز | b4f97f6fe6df3967 | 8226d46565e6e2f7
 rice-pasta-grains.html#rice-methods | Rice methods: absorption, steaming, pilaf, risotto and biryani | طرق الأرز: الامتصاص والبخار والبيلاف والريزوتو والبرياني | be023bf5a2376372 | 1456dca4d6f15176
 rice-pasta-grains.html#pasta | Pasta: fresh, dried, hydration and gluten | المكرونة: الطازجة والجافة والترطيب والجلوتين | db018587588a0e73 | 56bfe77ca3523d89
-rice-pasta-grains.html#grains | Couscous, bulgur, quinoa, barley, farro and others | الكسكس والبرغل والكينوا والشعير والفارو وغيرها | 931ad6a9192837be | 1e8877aeaaad82a5
-rice-pasta-grains.html#safety-yield | Safety, holding, yield and portion control | السلامة والحفظ والعائد وضبط الحصص | 38bb6c1b6d4be667 | a876544166314c04
+rice-pasta-grains.html#grains | Couscous, bulgur, quinoa, barley, farro and others | الكسكس والبرغل والكينوا والشعير والفارو وغيرها | a24aeffba0e3d228 | eab12729998d97f5
+rice-pasta-grains.html#safety-yield | Safety, holding, yield and portion control | السلامة والحفظ والعائد وضبط الحصص | 5918e59089e2f2cc | 6baac570801a197c
 rice-pasta-grains.html#rpg-001 | RPG-001 · Egyptian Rice with Vermicelli | RPG-001 · الأرز المصري بالشعرية | 0e65ded25c2c2147 | a5ff54740fa18db4
 rice-pasta-grains.html#rpg-002 | RPG-002 · Basmati Pilaf | RPG-002 · بيلاف بسمتي | f919a67183bb499b | 82acf3da6e5786c4
 rice-pasta-grains.html#rpg-003 | RPG-003 · Mushroom Risotto (alcohol-free) | RPG-003 · ريزوتو الفطر دون كحول | e5244cfcff68ab7a | 4927ea6d40b2c454
@@ -167,7 +167,7 @@ garde-manger-cold-kitchen.html#canapes | Canapés, hors d’oeuvres and sandwich
 garde-manger-cold-kitchen.html#forcemeats | Terrines, pâtés, rillettes and charcuterie | التيرين والباتيه والرييت والشاركوتيري | 297f89d715956bfd | f57c7fe9ca8cd152
 garde-manger-cold-kitchen.html#preservation | Pickling, curing, smoking and preservation principles | التخليل والتقديد والتدخين ومبادئ الحفظ | 257e132c89ea567c | 38e0c2df9470f21f
 garde-manger-cold-kitchen.html#buffet | Cold plating, buffet display and holding | التقديم البارد وعرض البوفيه والحفظ | 3295793d5702c6c3 | dc1f236941361a97
-garde-manger-cold-kitchen.html#haccp-cold | Cold kitchen HACCP | هاسب المطبخ البارد | db904f0caae8a408 | 6b3728427df9960e
+garde-manger-cold-kitchen.html#haccp-cold | Cold kitchen HACCP | هاسب المطبخ البارد | 59636eb12d2fa106 | 3398264121fcb624
 garde-manger-cold-kitchen.html#gm-001 | GM-001 · Classic Vinaigrette | GM-001 · فينيجريت كلاسيكي | 2e79770d2f588f4d | c51345b2c68948f0
 garde-manger-cold-kitchen.html#gm-002 | GM-002 · Mayonnaise with Pasteurised Egg | GM-002 · مايونيز ببيض مبستر | ac6fa7fbd1472bfa | 4b9133917db44e7b
 garde-manger-cold-kitchen.html#gm-003 | GM-003 · Cucumber-Labneh Canapés | GM-003 · كانابيه اللبنة والخيار | 65a5e9f97e6819d9 | 7c8243d57bcfa832

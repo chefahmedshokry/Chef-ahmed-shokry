@@ -266,6 +266,33 @@ No eating or drinking in preparation areas.
 Clean spoon for every taste.
 Illness reported to the manager.
 Training record up to date.
+Who says what: legal requirement or recommendation?
+Numbers in this library come from different kinds of source. Do not treat a recommendation as a law, or a foreign law as Egyptian law. The table states what each source is and what was actually read for this library (accessed 17 December 2026).
+Source
+Kind
+What was read and used
+Binding in Egypt?
+FDA Food Code 2026
+Code text with numeric limits. Whether it binds a given kitchen depends on the jurisdiction (not checked here)
+Full text read for the sections cited (cooking, cooling, holding, date marking, produce, parasites)
+Not confirmed. No Egyptian adoption was found in the sources read; used here as a reference standard
+USDA FSIS pages
+Consumer and educational guidance
+Leftovers and Food Safety; Beef From Farm to Table
+Not a regulation of your kitchen: consumer guidance
+WHO Five Keys to Safer Food
+Educational framework (WHO, 2012 manual)
+Five keys named on the WHO page: keep clean; separate raw and cooked; cook thoroughly; keep food at safe temperatures; use safe water and raw materials. Manual figures not read
+Not a regulation: educational guidance
+Codex General Principles of Food Hygiene (CXC 1-1969)
+International principles: good hygiene practice plus HACCP
+The official FAO/WHO CXC 1-1969 text was reviewed. The 2023 publication reproduces the 2022 revision (cover and publication details). Sections 5 and 7 describe science-based preventive food-safety systems, prerequisite programmes and GHPs, hazard awareness, and the circumstances in which HACCP controls are needed. Section 5 states that essential control measures should be scientifically validated and that their application should be monitored, with corrective actions, verification and documentation as appropriate. Sections 16–19 cover HACCP introduction, principles, application guidance and implementation; Annex IV provides tools for determining CCPs. The document is a general framework, not a universal schedule of cooking/cooling temperatures; operators must select controls based on the product, process, hazards and competent-authority requirements.
+Codex is an international reference, not automatically Egyptian law; local legal adoption and enforceable limits must be confirmed with the competent Egyptian authority.
+Egypt: Law No. 1 of 2017 and the NFSA
+National law and regulator
+Egyptian Law No. 1 of 2017 establishing the National Food Safety Authority (NFSA) was published in Official Gazette issue 1 bis (C), 10 January 2017. The FAOLEX legal record describes the law as a 19-article statute assigning NFSA food-safety oversight, mandatory criteria, inspection/control, licensing, risk analysis and communication, traceability, and rapid alert/recall functions. The Official Gazette text of Law No. 1 of 2017 confirms NFSA authority to issue mandatory food-safety technical criteria subject to national requirements (Article 3), alongside its inspection, licensing, traceability and HACCP functions. The Executive Regulation was issued by Prime Minister Resolution No. 412 of 2019 (Official Gazette, issue 7 bis, 18 February 2019). Article 13(3)(c)–(d) requires product-appropriate health measures including applicable food-temperature controls and maintenance of the cold chain for chilled and frozen foods; Article 13(4) requires ongoing procedures based on HACCP principles. The provisions reviewed do not state a single universal numeric cooking/cooling schedule; applicable NFSA technical rules and product-/facility-specific requirements still need to be checked.
+Legal duties for temperature control and cold chain verified; exact technical limits remain to be checked
+Egyptian legal framework: primary law verified; establishment-specific limits remain unverified. Law No. 1 of 2017 establishes NFSA and assigns statutory food-safety oversight and mandatory technical criteria. The law and its Executive Regulation (Prime Minister Resolution No. 412 of 2019) must be read with applicable NFSA decisions and current licensing conditions. Do not treat FDA figures or Codex guidance as a substitute for Egyptian legal requirements.
 Common mistakes
 Wearing one pair of gloves for the whole shift.
 Wiping hands on an apron or towel instead of washing.
@@ -831,6 +858,13 @@ FAO/WHO Codex Alimentarius. General Principles of Food Hygiene, CXC 1-1969. http
 World Health Organization. Five Keys to Safer Food Manual. https://www.who.int/publications/i/item/9789241594639
 Egypt. Law No. 1 of 2017 establishing the National Food Safety Authority (UNEP LEAP record). https://leap.unep.org/en/countries/eg/national-legislation/law-no1-2017-establishing-national-food-safety-authority-nfsa
 Dubai Municipality. Food Code (2013 edition). https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+FAO and WHO. General Principles of Food Hygiene, Codex Alimentarius Code of Practice No. CXC 1-1969. Rome, 2023; revised 2022. Sections 5, 7, 16–19 and Annex IV reviewed. https://doi.org/10.4060/cc6125en
+World Health Organization. Promoting safe food handling (Five Keys to Safer Food). Accessed 17 December 2026. https://who.int/activities/promoting-safe-food-handling
+World Health Organization. Five keys to safer food manual (2012, 30 pp., ISBN 9241594632). Catalogue page read; manual text not read. Accessed 17 December 2026. https://www.who.int/publications/i/item/five-keys-to-safer-food-manual
+FAO/WHO Codex Alimentarius Commission. Basic Texts, Food Hygiene, 2nd edition. Accessed 17 December 2026. https://www.fao.org/3/a-y1579e.pdf
+Food Safety Magazine. Codex Principles of Food Hygiene 3.0 (trade article on CXC 1-1969, 2020 edition; secondary source, not the Codex text). Accessed 17 December 2026. https://food-safety.com/articles/7483-codex-principles-of-food-hygiene-30
+Egypt. Law No. 1 of 2017 establishing the National Food Safety Authority; Official Gazette issue 1 bis (C), 10 January 2017. Official-gazette reproduction reviewed. https://faolex.fao.org/docs/pdf/egy165614EN.pdf
+Egypt. Prime Minister Resolution No. 412 of 2019 promulgating the Executive Regulation of Law No. 1 of 2017; Official Gazette issue 7 bis, 18 February 2019. Articles 12–13 reviewed. https://faolex.fao.org/docs/pdf/egy190534.pdf
 U.S. Food and Drug Administration. Food Code 2026 (full text, published 30 September 2026): §§2-301.12, 3-202.11, 3-301.11, 3-302.11, 3-305.11, 3-401.11, 3-401.12, 3-403.11, 3-501.13 to 3-501.19. https://www.fda.gov/media/194741/download?attachment
 International Organization for Standardization. ISO 22000:2018 Food safety management systems: Requirements for any organization in the food chain. https://www.iso.org/standard/65464.html
 FAO/WHO Codex Alimentarius. Standard for Foods for Special Dietary Use for Persons Intolerant to Gluten, CXS 118-1979 (gluten-free limit 20 mg/kg).
@@ -1249,6 +1283,13 @@ https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 https://www.who.int/publications/i/item/9789241594639
 https://leap.unep.org/en/countries/eg/national-legislation/law-no1-2017-establishing-national-food-safety-authority-nfsa
 https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+https://doi.org/10.4060/cc6125en
+https://who.int/activities/promoting-safe-food-handling
+https://www.who.int/publications/i/item/five-keys-to-safer-food-manual
+https://www.fao.org/3/a-y1579e.pdf
+https://food-safety.com/articles/7483-codex-principles-of-food-hygiene-30
+https://faolex.fao.org/docs/pdf/egy165614EN.pdf
+https://faolex.fao.org/docs/pdf/egy190534.pdf
 https://www.fda.gov/media/194741/download?attachment
 https://www.iso.org/standard/65464.html
 #main
