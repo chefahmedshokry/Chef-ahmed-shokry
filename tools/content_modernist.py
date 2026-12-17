@@ -37,7 +37,7 @@ ch('troubleshooting', 'Texture modification and scientific troubleshooting', 'ت
 def M(code,en,ar,cat,yld,portion,prep,cook,ing,method,temp,tex,app,flav,al,mist,note,plate):
     return R(code,en,ar,cat,yld,portion,prep,cook,ing,method,temp,tex,app,flav,al,mist,note,plate,unit='g',
              ccp=('Food-grade additives weighed; chill perishables to ≤5°C.','مضافات غذائية موزونة وتبريد القابل للتلف إلى 5°م أو أقل.'),
-             store=('≤5°C, 1 day (kitchen recommendation).','5°م أو أقل ليوم (توصية مطبخية).'))
+             store=('Refrigerate at ≤5°C; this recipe does not establish a validated shelf life. Follow the operation's approved date-marking plan.','يحفظ مبردًا عند 5°م أو أقل؛ لا تحدد هذه الوصفة مدة صلاحية متحققًا منها. اتبع خطة التأريخ المعتمدة للمنشأة.'))
 RECIPES = [
  M('MOD-001','Mango Fluid Gel','هلام المانجو السائل',('Fluid gel','هلام سائل'),480,30,20,5,[I('Mango purée (pasteurised)','هريس مانجو مبستر',400),I('Water','ماء',100,'ml'),I('Sugar','سكر',20),I('Agar-agar','أجار أجار',3.5),I('Lime juice','عصير ليم',10,'ml')],
   [('Disperse agar with sugar into water; boil 2 minutes.','انثر الأجار مع السكر في الماء واغلِ دقيقتين.'),('Whisk in warmed purée.','اخفق الهريس الدافئ.'),('Chill until fully set.','برد حتى التماسك التام.'),('Blend with lime until smooth; pass; remove air.','اخلط مع الليم حتى النعومة وصفِّ وأخرج الهواء.')],('Boil, then ≤5°C','غليان ثم 5°م أو أقل'),('Smooth, holds a dot','ناعم يثبت نقطة'),('Glossy orange','برتقالي لامع'),('Bright mango','مانجو منعش'),('None intended; check labels','لا يوجد مقصود؛ راجع الملصقات'),('Blending before set.','الخلط قبل التماسك.'),('About 0.66% agar.','أجار نحو 0.66%.'),('30 g dots.','30 جم نقاط.')),
