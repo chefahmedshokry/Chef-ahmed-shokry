@@ -49,10 +49,10 @@ function parseCsv(text) {
 }
 
 test('CSV parser rejects malformed quoting, duplicate headers and inconsistent rows', () => {
-  assert.throws(() => parseCsv('a,b\\n1,"unterminated'), /Unterminated quoted/);
-  assert.throws(() => parseCsv('a,a\\n1,2\\n'), /duplicate headers/);
-  assert.throws(() => parseCsv('a,b\\n1,2,3\\n'), /wrong number of fields/);
-  assert.throws(() => parseCsv('a,b\\n1,ab"c\\n'), /Quote inside unquoted/);
+  assert.throws(() => parseCsv('a,b\n1,"unterminated'), /Unterminated quoted/);
+  assert.throws(() => parseCsv('a,a\n1,2\n'), /duplicate headers/);
+  assert.throws(() => parseCsv('a,b\n1,2,3\n'), /wrong number of fields/);
+  assert.throws(() => parseCsv('a,b\n1,ab"c\n'), /Quote inside unquoted/);
 });
 
 test('all recipe pages expose one bilingual paper-review and not-tested status per recipe', () => {
