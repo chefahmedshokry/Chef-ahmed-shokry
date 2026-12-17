@@ -64,11 +64,11 @@ def recipe_html(r):
 <div class="scroll"><table><tbody>{spec}</tbody></table></div>
 <button type="button" class="print-recipe">{t('Print this recipe','اطبع هذه الوصفة')}</button></article>'''
 
-def section(file, num, title, intro, M, crumb, desc, extra=(), extra_js=()):
+def section(file, num, title, intro, M, crumb, desc, extra=(), extra_js=(), after_lead=''):
     """Shared layout: contents list, chapters, extra blocks (recipes, tools, forms), assessment and references."""
     toc = [(s, en, ar) for s, en, ar, _ in M.CHAPTERS] + [(x[0], x[1], x[2]) for x in extra] + [('assessment','Knowledge assessment','تقييم المعرفة'), ('references','References','المراجع')]
     toc_html = '<ul class="toc">' + ''.join(f'<li><a href="#{s}">{n:02d} · {t(en, ar)}</a></li>' for n, (s, en, ar) in enumerate(toc, 1)) + '</ul>'
-    body = f'<div class="tag">{t("SECTION "+num,"القسم "+num)}</div><h1>{t(*title)}</h1><p class="lead">{t(*intro)}</p>{toc_html}'
+    body = f'<div class="tag">{t("SECTION "+num,"القسم "+num)}</div><h1>{t(*title)}</h1><p class="lead">{t(*intro)}</p>{after_lead}{toc_html}'
     for n, (s, en, ar, blocks) in enumerate(M.CHAPTERS, 1):
         body += f'<section class="chapter" id="{s}"><h2>{n:02d} · {t(en, ar)}</h2>{blocks}</section>'
     body += ''.join(x[3] for x in extra)
@@ -165,7 +165,8 @@ def safety():
     section('food-safety-haccp.html', '14', ('Food Safety, HACCP & Hygiene','سلامة الغذاء والهاسب والنظافة'),
         ('Hazards, hygiene, temperature control and HACCP for professional kitchens. Legal limits differ by country.','المخاطر والنظافة وضبط الحرارة والهاسب في المطابخ الاحترافية. الحدود القانونية تختلف بين الدول.'), F, ('Food Safety','سلامة الغذاء'),
         'Bilingual professional food safety and HACCP guide with temperature references, allergen management and editable logs.',
-        extra=[('forms','Editable forms','نماذج قابلة للتعديل', forms_html(F.FORMS))], extra_js=['sheets.js'])
+        extra=[('forms','Editable forms','نماذج قابلة للتعديل', forms_html(F.FORMS))], extra_js=['sheets.js'],
+        after_lead='<div class="callout"><b>'+t('HACCP operational records','سجلات الهاسب التشغيلية')+'</b><p>'+t('Open the bilingual logbook to record receiving, temperatures, cleaning, allergens, corrective actions and verification.','افتح دفتر السجلات ثنائي اللغة لتوثيق الاستلام ودرجات الحرارة والتنظيف ومسببات الحساسية والإجراءات التصحيحية والتحقق.')+'</p><p><a href="haccp-records.html">'+t('Open HACCP Records →','افتح سجلات الهاسب ←')+'</a></p></div>')
 
 def costing():
     section('menu-engineering-costing.html', '15', ('Menu Engineering, Costing & Purchasing','هندسة القوائم والتكلفة والمشتريات'),
