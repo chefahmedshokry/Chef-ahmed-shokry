@@ -23,7 +23,7 @@ def rc(code, en, ar, yld, portion, prep, cook, ing, method, temp, tex, app, flav
     RECIPES.append(R(code, en, ar, ('International cuisine','مطبخ عالمي'), yld, portion, prep, cook, [I(*x) for x in ing], method,
                      temp, tex, app, flav, allergens, mistakes, notes, plate, unit='g',
                      ccp=CONTROLS[code],
-                     store=('Chill promptly; ≤5°C for up to 2 days (kitchen recommendation; confirm with your food safety plan).','برد سريعًا واحفظ عند 5°م أو أقل حتى يومين (توصية مطبخية تُراجع مع خطة سلامة الغذاء).')))
+                     store=('Chill promptly and hold at ≤5°C. This recipe does not establish a validated shelf life; follow the operation's approved date-marking plan.','برد سريعًا واحفظ عند 5°م أو أقل. لا تحدد هذه الوصفة مدة صلاحية متحققًا منها؛ اتبع خطة التأريخ المعتمدة للمنشأة.')))
 
 # ---------- method ----------
 CHAPTERS.append(('approach', 'How to study a cuisine professionally', 'كيف تدرس مطبخًا دراسة مهنية', ''.join([
@@ -205,7 +205,7 @@ cu('gulf', 'Gulf cuisine', 'المطبخ الخليجي',
  ('Kabsa, mandi and machboos are related but not identical in method; do not use the names interchangeably. Coffee service has its own etiquette.','الكبسة والمندي والمكبوس متقاربة لكنها ليست متطابقة الطريقة فلا تخلط أسماءها. ولتقديم القهوة آداب خاصة.'),
  ('Loomi can be approximated with lime zest and a squeeze of juice; choose seafood species that are legal and sustainably sourced.','يقارب اللومي ببرش الليم وقليل من عصيره، واختر أنواعًا بحرية مسموحًا بصيدها ومستدامة.'),
  ('Harees as a silky course with browned butter; camel loin cooked precisely; saffron-cardamom milk cake.','هريس ناعم مع زبدة محمرة، وخاصرة إبل بطهي دقيق، وكيك الحليب بالزعفران والهيل.'),
- ('Banquet rice is a classic cooling risk: never leave at room temperature; reheat leftovers to 74°C once only.','أرز الولائم خطر تبريد معروف: لا يترك بحرارة الغرفة، ويعاد تسخين الباقي إلى 74°م مرة واحدة فقط.'))
+ ('Banquet rice is a classic cooling risk: never leave at room temperature; if leftovers are reheated for hot holding, reheat all parts to 74°C for 15 seconds within 2 hours under the applicable food-safety plan.','أرز الولائم خطر تبريد معروف: لا يترك بحرارة الغرفة، إذا أعيد تسخين الباقي للحفظ الساخن، فيجب أن تصل جميع أجزائه إلى 74°م لمدة 15 ثانية خلال ساعتين وفق خطة سلامة الغذاء المعتمدة.'))
 rc('CUI-007', 'Chicken Machboos', 'مكبوس دجاج', 3000, 500, 30, 75,
  [('Chicken quarters','دجاج أرباع',1800),('Basmati rice','أرز بسمتي',750),('Onion','بصل',400),('Tomato','طماطم',300),('Dried lime','لومي',15),('Bezar spice mix','بهارات خليجية',25),('Ghee','سمن',80),('Water or stock','ماء أو مرق',1500,'ml'),('Salt','ملح',20),('Garlic and ginger','ثوم وزنجبيل',40)],
  [('Soften onion in ghee; add aromatics and spices.','ذبّل البصل في السمن وأضف المنكهات والبهارات.'),('Add chicken, tomato, loomi and water; simmer until chicken reaches 74°C.','أضف الدجاج والطماطم واللومي والماء واطهُ حتى يبلغ 74°م.'),('Remove chicken; colour it in the oven.','أخرج الدجاج وحمره في الفرن.'),('Measure liquid; add soaked rice; cover and cook gently.','قس السائل وأضف الأرز المنقوع وغطِّ واطهُ بهدوء.'),('Rest, fluff and top with chicken.','أرِح وفكك وضع الدجاج فوقه.')],
