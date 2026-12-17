@@ -56,7 +56,7 @@ test('kitchen log schema, evidence requirements and current counts are valid', (
     codes.add(row.code);
     assert.ok(['1','2'].includes(row.priority));
     if (row.priority === '1') p1++; else p2++;
-    assert.ok(['yes','no'].includes(row.temperature_required), row.code + ': invalid temperature_required');
+    assert.ok(['yes','no','review-required'].includes(row.temperature_required), row.code + ': invalid temperature_required');
     assert.ok(['not-tested','kitchen-tested'].includes(row.status), row.code + ': invalid status');
     if (row.status === 'kitchen-tested') {
       tested++;
