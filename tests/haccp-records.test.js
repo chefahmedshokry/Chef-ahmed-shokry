@@ -4,8 +4,8 @@ const vm = require('node:vm');
 const html = fs.readFileSync('haccp-records.html', 'utf8');
 const checks = [
   ['bilingual HACCP title', html.includes('HACCP Records & Logbook') && html.includes('سجلات الهاسب')],
-  ['receiving and temperature records', html.includes('Receiving / الاستلام') && html.includes('Chiller & freezer') && html.includes('Cooking / الطهي')],
-  ['cleaning, allergen and pest records', html.includes('Cleaning & sanitising') && html.includes('Allergen control') && html.includes('Pest control')],
+  ['receiving and temperature records', html.includes('Receiving & supplier approval') && html.includes('Chiller / freezer / cold room') && html.includes('Cooking / core temperature')],
+  ['cleaning, allergen and pest records', html.includes('Cleaning / disinfection / CIP') && html.includes('Allergen matrix / guest allergy order') && html.includes('Pest control')],
   ['corrective action record type', html.includes('Corrective action / إجراء تصحيحي')],
   ['deviation requires corrective action', html.includes("r.result.indexOf('Deviation')===0&&!r.action")],
   ['local saving is opt-in', html.includes('haccpRecords.v1') && html.includes('hLocal')],
