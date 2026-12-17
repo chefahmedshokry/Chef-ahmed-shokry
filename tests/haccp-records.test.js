@@ -6,7 +6,7 @@ const checks = [
   ['bilingual HACCP title', html.includes('HACCP Records & Logbook') && html.includes('سجلات الهاسب')],
   ['receiving and temperature records', html.includes('Receiving & supplier approval') && html.includes('Chiller / freezer / cold room') && html.includes('Cooking / core temperature')],
   ['cleaning, allergen and pest records', html.includes('Cleaning / disinfection / CIP') && html.includes('Allergen matrix / guest allergy order') && html.includes('Pest control')],
-  ['corrective action record type', html.includes('Corrective action / إجراء تصحيحي')],
+  ['corrective action record type', html.includes('Corrective action / non-conformance / إجراء تصحيحي / عدم مطابقة')],
   ['deviation requires corrective action', html.includes("r.result.indexOf('Deviation')===0&&(!r.action||!r.root)")],
   ['local saving is opt-in', html.includes('haccpRecords.v2') && html.includes('hLocal')],
   ['CSV and JSON backup/import', html.includes('hCsv') && html.includes('hJson') && html.includes('hImport')],
