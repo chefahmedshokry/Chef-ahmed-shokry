@@ -16,7 +16,7 @@ const checks = [
   ['traceability and process references', html.includes('hSupplier') && html.includes('hLot') && html.includes('hEquipment') && html.includes('hCCP')],
   ['product hold and disposition', html.includes('hDisposition') && html.includes('hRoot') && html.includes('hPrevent')],
   ['follow-up and evidence capture', html.includes('hFollow') && html.includes('hEvidence')],
-  ['accessible page landmarks and skip link', html.includes('href="#haccpMain"') && html.includes('<main id="haccpMain"') && html.includes('role="banner"')],
+  ['accessible page landmarks and skip link', html.includes('href="#main"') && html.includes('<main id="main"') && html.includes('role="banner"')],
   ['canonical and social metadata', html.includes('rel="canonical"') && html.includes('property="og:title"')],
   ['Arabic title and direction switching', html.includes('document.documentElement.dir=lang===\'ar\'?\'rtl\':\'ltr\'') && html.includes('سجلات الهاسب | الشيف أحمد شكري')],
   ['file input accessible label', html.includes('aria-label="Backup JSON file / ملف النسخة الاحتياطية"')],
