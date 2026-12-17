@@ -286,7 +286,7 @@ Five keys named on the WHO page: keep clean; separate raw and cooked; cook thoro
 Not a regulation: educational guidance
 Codex General Principles of Food Hygiene (CXC 1-1969)
 International principles: good hygiene practice plus HACCP
-The Codex text was not read. A trade article (secondary source) states the 2020 edition integrates HACCP and adds food-safety culture. The FAO Codex Basic Texts (food hygiene, 2nd ed.) require time and temperature control with tolerable limits and checked recording devices; no universal numeric temperatures were seen
+The official FAO/WHO CXC 1-1969 text was reviewed. The 2023 publication reproduces the 2022 revision (cover and publication details). Sections 5 and 7 describe science-based preventive food-safety systems, prerequisite programmes and GHPs, hazard awareness, and the circumstances in which HACCP controls are needed. Section 5 states that essential control measures should be scientifically validated and that their application should be monitored, with corrective actions, verification and documentation as appropriate. Sections 16–19 cover HACCP introduction, principles, application guidance and implementation; Annex IV provides tools for determining CCPs. The document is a general framework, not a universal schedule of cooking/cooling temperatures; operators must select controls based on the product, process, hazards and competent-authority requirements.
 Not confirmed. The Codex text itself was not read
 Egypt: Law No. 1 of 2017 and the NFSA
 National law and regulator
