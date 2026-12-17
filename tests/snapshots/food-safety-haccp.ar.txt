@@ -1283,11 +1283,13 @@ https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 https://www.who.int/publications/i/item/9789241594639
 https://leap.unep.org/en/countries/eg/national-legislation/law-no1-2017-establishing-national-food-safety-authority-nfsa
 https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
+https://doi.org/10.4060/cc6125en
 https://who.int/activities/promoting-safe-food-handling
 https://www.who.int/publications/i/item/five-keys-to-safer-food-manual
 https://www.fao.org/3/a-y1579e.pdf
 https://food-safety.com/articles/7483-codex-principles-of-food-hygiene-30
-https://nfsa.gov.eg/
+https://faolex.fao.org/docs/pdf/egy165614EN.pdf
+https://faolex.fao.org/docs/pdf/egy190534.pdf
 https://www.fda.gov/media/194741/download?attachment
 https://www.iso.org/standard/65464.html
 #main
