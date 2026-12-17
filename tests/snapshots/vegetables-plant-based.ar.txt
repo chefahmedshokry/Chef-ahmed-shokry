@@ -77,6 +77,10 @@ English
 استخدم مطهر الخضار حسب العبوة فقط ثم اشطف إن لزم.
 جفف واحمه من الأغذية الحيوانية النيئة.
 تُحفظ الخضروات الورقية المقطعة والطماطم المقطعة والبطيخ المقطع عند 5°م أو أقل (قانون FDA البند 3-501.16). والأطباق الجاهزة للأكل من الخضار المحفوظة عند 5°م تؤرَّخ بيوم التحضير اليوم الأول وبحد أقصى 7 أيام (البند 3-501.17)؛ ورقم 3 أيام في الوصفات سياسة داخلية متحفظة.
+غسل الخضار والفواكه النيئة (قانون FDA 2026 البند 3-302.15)
+يجب غسل الفواكه والخضار النيئة جيدًا بالماء لإزالة التراب والملوثات قبل تقطيعها أو خلطها مع مكونات أخرى أو طهيها أو تقديمها أو عرضها جاهزة للأكل. ويُستثنى المنتج النيئ الكامل الذي سيغسله المستهلك. ويُسمح بالغسل الكيميائي فقط إذا كان اختبار أو جهاز يتحقق من تركيز المادة الفعالة، ويجب استخدام المولّد الكيميائي في الموقع وفق تعليمات الشركة المصنعة.
+اغسل قبل التقطيع لا بعده: فالسكين تنقل أتربة السطح إلى اللب.
+إن استعملت غسلًا كيميائيًا فأبقِ شريط الاختبار عند الحوض وسجّل كل قراءة.
 الأخطاء الشائعة
 تخزين البصل والبطاطس معًا.
 غسل الأوراق في حوض ساكن دون تغيير الماء.
@@ -609,6 +613,7 @@ U.S. FDA. Bad Bug Book, 2nd ed. https://www.fda.gov/media/83271/download
 U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
 McGee, H. (2004). On Food and Cooking. Scribner.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+U.S. FDA. Food Code 2026 (§3-302.15). https://www.fda.gov/media/194741/download?attachment=
 الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية ديسمبر 2026.
 CHEF AHMED SHOKRY
 المعرفة. الحرفة. الابتكار.
@@ -764,6 +769,7 @@ library.html
 https://www.fda.gov/media/83271/download
 https://www.fda.gov/media/194741/download?attachment
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+https://www.fda.gov/media/194741/download?attachment=
 #main
 --- anchors
 langBtn

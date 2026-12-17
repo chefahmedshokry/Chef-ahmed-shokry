@@ -238,6 +238,8 @@ Vibrio والنوروفيروس
 8 ساعات على الأكثر
 وللسمك المجمد أو المعالج حراريًا سابقًا والمعرض لإعادة التلوث يعطي الإرشاد 12 ساعة (إذا كان أي وقت فوق 21.1°م) أو 24 ساعة (إذا لم يكن فوقها). وهذه الحدود للمعالجين والموردين الأوائل؛ وللمطبخ تعني: استلم سمك السكومبرويد باردًا مع سجل حرارة، وأبقِه على الثلج، وارفض السمك الذي تعرض لحرارة غير مناسبة أو تظهر عليه أي علامة تحلل. واطلب من الموردين سجلات الزمن والحرارة.
 لا تعتمد على الرائحة أو المظهر وحدهما. والضيف الذي يمرض بعد وقت قصير من أكل هذه الأسماك يحتاج رعاية طبية؛ أبلغ المورد وعند الاقتضاء الجهة الرقابية عن التشغيلة واحتفظ بعينة.
+قتل الطفيليات بالتجميد (قانون FDA 2026 البند 3-402.11)
+يجب أولًا تجميد السمك النيئ أو المتبّل النيئ أو المطهو جزئيًا أو المتبّل المطهو جزئيًا المقدم جاهزًا للأكل بإحدى طريقتين: −20°م (−4°ف) أو أقل لمدة 7 أيام على الأقل في الفريزر؛ أو −35°م (−31°ف) أو أقل حتى يتجمد تمامًا ثم الحفظ عند −35°م 15 ساعة على الأقل أو عند −20°م 24 ساعة على الأقل. ويستثني القانون الرخويات وعضلة إغلاق المحار المقشّرة وبعض أنواع التونة وبعض الأسماك المستزرعة على علف مكبّس بلا طفيليات حية وبيض السمك المغسول المنزوع من الكيس.
 الأخطاء الشائعة
 اعتبار عصير الليمون أو التتبيل ضابطًا للطفيليات.
 رمي بطاقات المحار في نهاية الخدمة.
@@ -787,6 +789,7 @@ McGee, H. (2004). On Food and Cooking. Scribner.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 U.S. Food and Drug Administration. Food Code 2026 (published 30 September 2026): §§3-201.14, 3-201.15, 3-202.17, 3-202.18, 3-203.12, 3-401.11, 3-402.11, 3-402.12, 3-501.13, 3-502.12, 3-603.11. https://www.fda.gov/media/194741/download?attachment
 U.S. FDA. Fish and Fishery Products Hazards and Controls Guidance, chapter 7 (scombrotoxin/histamine). https://www.fda.gov/files/food/published/Fish-and-Fishery-Products-Hazards-and-Controls-Guidance-Chapter-7-Download.pdf
+U.S. FDA. Food Code 2026 (§3-402.11). https://www.fda.gov/media/194741/download?attachment=
 الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية ديسمبر 2026.
 CHEF AHMED SHOKRY
 المعرفة. الحرفة. الابتكار.
@@ -967,6 +970,7 @@ https://www.fda.gov/media/194741/download?attachment
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 https://www.fda.gov/media/194741/download?attachment
 https://www.fda.gov/files/food/published/Fish-and-Fishery-Products-Hazards-and-Controls-Guidance-Chapter-7-Download.pdf
+https://www.fda.gov/media/194741/download?attachment=
 #main
 --- anchors
 langBtn

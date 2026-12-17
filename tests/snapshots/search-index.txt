@@ -131,7 +131,7 @@ fish-seafood.html#freshness | Identification and freshness assessment | التع
 fish-seafood.html#storage | Receiving and storage | الاستلام والتخزين | a408c0e7f7790fa1 | 08aecbf2d2636c66
 fish-seafood.html#filleting | Filleting, skinning, pin bones and portioning | التخلية وإزالة الجلد والأشواك وتقسيم الحصص | efdc8b7a403bb5c8 | 65c709cc4a3ec842
 fish-seafood.html#methods | Cooking methods | طرق الطهي | acd3aca636dd3983 | 6a0eab7b8f6f7189
-fish-seafood.html#safety | Seafood safety and raw preparations | سلامة المأكولات البحرية والتحضيرات النيئة | d5f2aad406e003da | 32171cb5b6ba4a74
+fish-seafood.html#safety | Seafood safety and raw preparations | سلامة المأكولات البحرية والتحضيرات النيئة | 4dde4244cb5964b5 | 0912239d0a0a57a3
 fish-seafood.html#allergens | Allergens and cross-contamination | مسببات الحساسية والتلوث المتبادل | 2a7ec8001af08b06 | 91bd104f1ce5f8de
 fish-seafood.html#yield | Yield, cost control and quality troubleshooting | العائد وضبط التكلفة ومعالجة العيوب | 1debeebffe867d36 | 33a8d98e9ae7185a
 fish-seafood.html#fsh-001 | FSH-001 · Crisp-skin Sea Bass with Lemon Butter | FSH-001 · قاروص بجلد مقرمش مع زبدة الليمون | ef80616c559cf950 | e6d16bb65545f295
@@ -140,7 +140,7 @@ fish-seafood.html#fsh-003 | FSH-003 · Egyptian Sayadeya | FSH-003 · صيادي
 fish-seafood.html#fsh-004 | FSH-004 · Fried Calamari | FSH-004 · كاليماري مقلي | fa0e397d6daf27ec | 597200aff5390d3d
 fish-seafood.html#fsh-005 | FSH-005 · Steamed Mussels with Herbs (alcohol-free) | FSH-005 · بلح البحر بالأعشاب دون كحول | c01b1a5c899d25c4 | c86955bac35efd60
 vegetables-plant-based.html#classification | Vegetable classification and botanical structure | تصنيف الخضراوات وتركيبها النباتي | bc429c6198b10442 | 5b24401b8e52fd78
-vegetables-plant-based.html#season-storage | Seasonality, storage and cleaning | الموسمية والتخزين والتنظيف | e78891ba5e7f8d80 | e7c296d5a579e6f2
+vegetables-plant-based.html#season-storage | Seasonality, storage and cleaning | الموسمية والتخزين والتنظيف | 3a73bed6b909a48c | d6bd27dc681ad84b
 vegetables-plant-based.html#cuts | Preparation and knife cuts | التحضير وأشكال التقطيع | 25226fdd787fe001 | 714a3d29c998467f
 vegetables-plant-based.html#cooking | Cooking methods | طرق الطهي | ae070f8a3309b0ec | d77ea9ea5c378846
 vegetables-plant-based.html#colour-nutrients | Colour preservation and nutrient retention | حفظ اللون والقيمة الغذائية | 367bd172223ede52 | d664d41da998549b

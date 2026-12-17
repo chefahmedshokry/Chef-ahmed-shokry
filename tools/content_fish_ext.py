@@ -137,6 +137,11 @@ _ins('safety',
   NOTE('Do not rely on smell or appearance alone. A guest who becomes ill soon after eating these fish needs medical attention; report the lot to the supplier and, where required, the authority, and keep a sample.',
        'لا تعتمد على الرائحة أو المظهر وحدهما. والضيف الذي يمرض بعد وقت قصير من أكل هذه الأسماك يحتاج رعاية طبية؛ أبلغ المورد وعند الاقتضاء الجهة الرقابية عن التشغيلة واحتفظ بعينة.'))
 
+_ins('safety',
+  H('Parasite destruction by freezing (FDA Food Code 2026 §3-402.11)', 'قتل الطفيليات بالتجميد (قانون FDA 2026 البند 3-402.11)') +
+  P('Raw, raw-marinated, partially cooked or marinated-partially cooked fish served ready to eat must first be frozen by one of two routes: −20°C (−4°F) or colder for at least 7 days in a freezer; or −35°C (−31°F) or colder until solid and then held at −35°C for at least 15 hours, or at −20°C for at least 24 hours. The code exempts molluscan shellfish, shucked scallop adductor muscle, certain tuna species, certain farmed fish raised on pelleted feed with no live parasites, and rinsed fish eggs removed from the skein.',
+    'يجب أولًا تجميد السمك النيئ أو المتبّل النيئ أو المطهو جزئيًا أو المتبّل المطهو جزئيًا المقدم جاهزًا للأكل بإحدى طريقتين: −20°م (−4°ف) أو أقل لمدة 7 أيام على الأقل في الفريزر؛ أو −35°م (−31°ف) أو أقل حتى يتجمد تمامًا ثم الحفظ عند −35°م 15 ساعة على الأقل أو عند −20°م 24 ساعة على الأقل. ويستثني القانون الرخويات وعضلة إغلاق المحار المقشّرة وبعض أنواع التونة وبعض الأسماك المستزرعة على علف مكبّس بلا طفيليات حية وبيض السمك المغسول المنزوع من الكيس.'))
+
 EXTRA_QUIZ = [
  (('Which freezing option meets FDA parasite destruction?', 'أي خيار تجميد يحقق قتل الطفيليات وفق FDA؟'),
   ('−20°C or below for at least 7 days', '−20°م أو أقل 7 أيام على الأقل'), [('−10°C for 24 hours', '−10°م لمدة 24 ساعة'), ('−18°C for 12 hours', '−18°م لمدة 12 ساعة'), ('0°C for 7 days', '0°م لمدة 7 أيام')],
@@ -171,4 +176,5 @@ EXTRA_REFS_DEPTH = [('U.S. FDA. <i>Fish and Fishery Products Hazards and Control
 EXTRA_REFS = [
  ('U.S. Food and Drug Administration. <i>Food Code 2026</i> (published 30 September 2026): §§3-201.14, 3-201.15, 3-202.17, 3-202.18, 3-203.12, 3-401.11, 3-402.11, 3-402.12, 3-501.13, 3-502.12, 3-603.11.', 'https://www.fda.gov/media/194741/download?attachment'),
 ]
+EXTRA_REFS_DEPTH.append(('U.S. FDA. <i>Food Code 2026</i> (§3-402.11).', 'https://www.fda.gov/media/194741/download?attachment='))
 EXTRA_REFS = EXTRA_REFS + EXTRA_REFS_DEPTH

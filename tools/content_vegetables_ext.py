@@ -1,6 +1,6 @@
 """P9a expansion of Section 07 (Vegetables & Plant-Based Cooking). Additive. FDA Food Code 2026: §3-501.16,
 §3-501.17, §3-501.14, §3-403.11, §3-301.11. Roasting range and similar are culinary practice."""
-from lib import P, TABLE
+from lib import P, TABLE, H, UL
 from ext_kit import add
 
 OBJ, EXT = {}, {}
@@ -36,6 +36,19 @@ A('menus', [('Design a balanced vegan or vegetarian plate.', 'تصميم طبق 
   miss=[('Cooking vegan dishes in shared fryer oil.', 'طهي أطباق نباتية في زيت قلاية مشتركة.'), ('Using animal stock, gelatin or ghee in a “vegan” dish.', 'استخدام مرق حيواني أو جيلاتين أو سمن في طبق «نباتي».')],
   rec=('read every ingredient label at each delivery; formulations change.', 'اقرأ ملصق كل مكوّن عند كل توريد؛ فالتركيبات تتغير.'))
 
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT.get(slug, '')
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('season-storage',
+  H('Washing raw produce (FDA Food Code 2026 §3-302.15)', 'غسل الخضار والفواكه النيئة (قانون FDA 2026 البند 3-302.15)') +
+  P('Raw fruits and vegetables must be thoroughly washed in water to remove soil and other contaminants before they are cut, combined with other ingredients, cooked, served or offered ready to eat. Whole raw produce that the consumer will wash is exempt. A chemical wash is allowed only when a test kit or device verifies the concentration of the active ingredient, and an on-site chemical generator must be used as the manufacturer directs.',
+    'يجب غسل الفواكه والخضار النيئة جيدًا بالماء لإزالة التراب والملوثات قبل تقطيعها أو خلطها مع مكونات أخرى أو طهيها أو تقديمها أو عرضها جاهزة للأكل. ويُستثنى المنتج النيئ الكامل الذي سيغسله المستهلك. ويُسمح بالغسل الكيميائي فقط إذا كان اختبار أو جهاز يتحقق من تركيز المادة الفعالة، ويجب استخدام المولّد الكيميائي في الموقع وفق تعليمات الشركة المصنعة.') +
+  UL(('Wash before cutting, not after: the knife carries surface soil into the flesh.', 'اغسل قبل التقطيع لا بعده: فالسكين تنقل أتربة السطح إلى اللب.'),
+     ('If you use a chemical wash, keep the test kit at the sink and log each reading.', 'إن استعملت غسلًا كيميائيًا فأبقِ شريط الاختبار عند الحوض وسجّل كل قراءة.')))
+
 EXTRA_QUIZ = [
  (('Cut leafy greens are held at:', 'تحفظ الخضروات الورقية المقطعة عند:'), ('5°C or below', '5°م أو أقل'), [('15°C', '15°م'), ('25°C', '25°م'), ('Room temperature', 'حرارة الغرفة')], ('FDA §3-501.16.', 'البند 3-501.16.')),
  (('5.0 kg carrots give 3.9 kg usable. Yield:', '5.0 كجم جزر أعطت 3.9 كجم صالحة. العائد:'), ('78%', '78%'), [('22%', '22%'), ('128%', '128%'), ('39%', '39%')], ('3.9 ÷ 5.0.', '3.9 ÷ 5.0.')),
@@ -46,4 +59,4 @@ EXTRA_QUIZ = [
  (('Plant-based food and allergens:', 'الغذاء النباتي والحساسية:'), ('It can contain soy, sesame, nuts and gluten', 'قد يحتوي الصويا والسمسم والمكسرات والجلوتين'), [('It is allergen-free', 'خالٍ من المسببات'), ('Never contains nuts', 'لا يحتوي مكسرات أبدًا'), ('Needs no labels', 'لا يحتاج ملصقات')], ('Declare major allergens.', 'أعلن عن المسببات الرئيسية.')),
  (('Foraged wild mushrooms may be served only if:', 'لا يقدّم الفطر البري المجموع إلا إذا:'), ('A qualified expert identified it and local law permits', 'حدده خبير مؤهل وسمح القانون المحلي'), [('A cook thinks it looks safe', 'ظن طباخ أنه آمن'), ('It was washed', 'غُسل'), ('It smells fine', 'رائحته جيدة')], ('Misidentification is dangerous.', 'الخطأ في التحديد خطر.')),
 ]
-EXTRA_REFS = []
+EXTRA_REFS = [('U.S. FDA. <i>Food Code 2026</i> (§3-302.15).', 'https://www.fda.gov/media/194741/download?attachment=')]

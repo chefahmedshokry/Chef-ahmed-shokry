@@ -238,6 +238,8 @@ If no part of the time is above 21.1°C (70°F)
 No more than 8 hours
 For fish previously frozen or heat-processed and open to recontamination the guidance gives 12 hours (any time above 21.1°C) or 24 hours (none above 21.1°C). These limits are for processors and primary suppliers; for the kitchen they mean: receive scombroid fish cold with a temperature record, keep it on ice, and reject fish that has been out of temperature or shows any sign of decomposition. Ask suppliers for their time-and-temperature records.
 Do not rely on smell or appearance alone. A guest who becomes ill soon after eating these fish needs medical attention; report the lot to the supplier and, where required, the authority, and keep a sample.
+Parasite destruction by freezing (FDA Food Code 2026 §3-402.11)
+Raw, raw-marinated, partially cooked or marinated-partially cooked fish served ready to eat must first be frozen by one of two routes: −20°C (−4°F) or colder for at least 7 days in a freezer; or −35°C (−31°F) or colder until solid and then held at −35°C for at least 15 hours, or at −20°C for at least 24 hours. The code exempts molluscan shellfish, shucked scallop adductor muscle, certain tuna species, certain farmed fish raised on pelleted feed with no live parasites, and rinsed fish eggs removed from the skein.
 Common mistakes
 Treating lemon juice or marinating as a parasite control.
 Throwing away shellfish tags at the end of service.
@@ -787,6 +789,7 @@ McGee, H. (2004). On Food and Cooking. Scribner.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 U.S. Food and Drug Administration. Food Code 2026 (published 30 September 2026): §§3-201.14, 3-201.15, 3-202.17, 3-202.18, 3-203.12, 3-401.11, 3-402.11, 3-402.12, 3-501.13, 3-502.12, 3-603.11. https://www.fda.gov/media/194741/download?attachment
 U.S. FDA. Fish and Fishery Products Hazards and Controls Guidance, chapter 7 (scombrotoxin/histamine). https://www.fda.gov/files/food/published/Fish-and-Fishery-Products-Hazards-and-Controls-Guidance-Chapter-7-Download.pdf
+U.S. FDA. Food Code 2026 (§3-402.11). https://www.fda.gov/media/194741/download?attachment=
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -967,6 +970,7 @@ https://www.fda.gov/media/194741/download?attachment
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 https://www.fda.gov/media/194741/download?attachment
 https://www.fda.gov/files/food/published/Fish-and-Fishery-Products-Hazards-and-Controls-Guidance-Chapter-7-Download.pdf
+https://www.fda.gov/media/194741/download?attachment=
 #main
 --- anchors
 langBtn
