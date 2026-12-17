@@ -147,6 +147,9 @@ Various
 Test ratios
 Oats only if certified
 Gluten-free grains (for example quinoa) can be contaminated with gluten during growing, processing or in the kitchen; use dedicated equipment and a certified gluten-free supply when a guest has coeliac disease.
+“Gluten-free” is a regulated claim (FDA)
+Source: FDA, Gluten and Food Labeling (fda.gov). Kind: a US labelling rule; not an Egyptian requirement. Accessed 17 December 2026.
+Gluten is a protein in wheat, barley, rye and their crossbreeds such as triticale. Under the FDA rule issued in 2013 (applied since 2014), a food labelled “gluten-free”, “no gluten”, “free of gluten” or “without gluten” must contain less than 20 parts per million of gluten. Professional recommendation (not from the FDA page): a kitchen that shares a fryer, board or water with wheat cannot promise that standard; say “prepared in a kitchen that handles wheat” and let the guest decide.
 Common mistakes
 Treating bulgur, freekeh or couscous as gluten-free.
 Not rinsing quinoa, leaving bitterness.
@@ -187,6 +190,12 @@ Sticky pasta
 Little water, no stirring
 More water; stir early
 Worked example: 120 main portions at 85 g dry rice = 10.2 kg dry rice; at ×2.5 cooked weight that is about 25.5 kg cooked, or 212 g per portion. Cooling (§3-501.14): 57°C to 21°C within 2 hours, then to 5°C within 6 hours in total. Reheat to 74°C for 15 seconds within 2 hours (§3-403.11); date-mark with Day 1 as the preparation day (§3-501.17). Never leave cooked rice at room temperature overnight.
+Bacillus cereus and cooked rice (FDA Bad Bug Book)
+Source: FDA, Bad Bug Book, 2nd ed. (2012), Bacillus cereus chapter (scientific reference); FDA Food Code 2026 §3-501.14 (US model code). US sources: not an Egyptian requirement. Accessed 17 December 2026.
+The FDA describes two illnesses from Bacillus cereus. The emetic (vomiting) type is caused by the toxin cereulide and is linked mainly to rice products, and also to potato, pasta and cheese; onset is 0.5 to 6 hours. The diarrhoeal type comes from a large protein toxin, with onset of 6 to 15 hours. Cereulide is described as heat-resistant (stable after 121°C for 30 minutes), so cooking may kill the bacteria but may not disable the toxin. Because the toxin may survive cooking, reheating may not rescue rice that has been left warm (an inference from the heat-stability statement): cool it fast and keep it cold.
+Cool cooked rice and pasta in shallow trays at once (FDA Food Code §3-501.14: 57→21°C in 2 h, then to 5°C within 6 h in total).
+Keep cooked rice refrigerated; the Bad Bug Book gives 4°C (40°F) or lower, and notes that a related species can grow at refrigerator temperatures, so refrigeration is not enough on its own.
+Professional recommendation: do not hold cooked rice at room temperature for later service.
 Common mistakes
 Holding rice warm below 57°C for hours.
 Cooling rice in a deep container.
@@ -663,6 +672,8 @@ U.S. FDA. Bad Bug Book, 2nd ed. (Bacillus cereus). https://www.fda.gov/media/832
 U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
 McGee, H. (2004). On Food and Cooking. Scribner.
 Gisslen, W. Professional Cooking, 10th ed. Wiley.
+U.S. FDA. Bad Bug Book, 2nd edition (2012): Bacillus cereus and Clostridium perfringens chapters. Accessed 17 December 2026. https://www.fda.gov/files/food/published/Bad-Bug-Book-2nd-Edition-(PDF).pdf
+U.S. FDA. Gluten and Food Labeling. Accessed 17 December 2026. https://www.fda.gov/food/nutrition-education-resources-materials/gluten-and-food-labeling
 U.S. FDA. Food Code 2026 (§§3-403.11, 3-501.14, 3-501.17). https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
@@ -816,6 +827,8 @@ library.html
 #references
 https://www.fda.gov/media/83271/download
 https://www.fda.gov/media/194741/download?attachment
+https://www.fda.gov/files/food/published/Bad-Bug-Book-2nd-Edition-(PDF).pdf
+https://www.fda.gov/food/nutrition-education-resources-materials/gluten-and-food-labeling
 https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors

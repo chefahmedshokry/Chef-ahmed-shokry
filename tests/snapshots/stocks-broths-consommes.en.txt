@@ -200,6 +200,12 @@ A cautious kitchen recommendation is up to 3 days at 5°C or below (fish and she
 Allergens
 Fish and crustacean stocks are major allergens. Celery is a declarable allergen in the EU and UK. Egg whites used in consommé must be declared even though the raft is removed. Keep separate, labelled equipment or a validated cleaning step, and never substitute a fish stock into another dish without telling service.
 The 3-day figure is a conservative house recommendation; the FDA ceiling for date-marked ready-to-eat food at 5°C is 7 days (Day 1 is the preparation day, §3-501.17). Use the shorter, validated period.
+Clostridium perfringens: the large-batch hazard (FDA Bad Bug Book)
+Source: FDA, Bad Bug Book, 2nd ed. (2012), Clostridium perfringens chapter (scientific reference; the 43–45°C range is the source’s 109–113°F converted). US source: not an Egyptian requirement. Accessed 17 December 2026.
+The FDA lists meats (especially beef and poultry) and meat-containing products such as gravies and stews among the foods associated with C. perfringens, and names institutional settings that prepare large batches hours before serving as the most common setting. Its spores are heat-resistant: some survive boiling water for an hour or longer in a protective medium such as cooked meat. Bacteria multiply quickly as food cools through roughly 43 to 45°C (109 to 113°F). Professional conclusion (not a quotation): a deep pot of stock should be divided into shallow pans and cooled at once rather than left to cool on the stove.
+Reheating and keeping (USDA FSIS)
+Source: USDA FSIS, Leftovers and Food Safety (consumer guidance); FDA Food Code 2026 §3-501.17 (US model code). Not an Egyptian requirement. Accessed 17 December 2026.
+FSIS advises reheating leftovers to 74°C (165°F) with a food thermometer, and bringing sauces, soups and gravies to a rolling boil. It says leftovers keep 3 to 4 days refrigerated, or 3 to 4 months frozen for best quality. Editor’s comparison: this consumer figure is shorter than the 7-day limit in the Food Code for date-marked ready-to-eat food (§3-501.17). The two documents have different audiences. In a licensed kitchen the local rule decides; choosing the shorter period for stocks is a professional choice, not a requirement.
 Common mistakes
 Cooling a full stockpot in the walk-in.
 Missing the 21°C checkpoint at 2 hours.
@@ -1156,6 +1162,8 @@ World Health Organization. Five Keys to Safer Food Manual. https://www.who.int/p
 McGee, H. (2004). On Food and Cooking: The Science and Lore of the Kitchen. Scribner.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 Gisslen, W. Professional Cooking, 10th ed. Wiley.
+U.S. FDA. Bad Bug Book, 2nd edition (2012): Bacillus cereus and Clostridium perfringens chapters. Accessed 17 December 2026. https://www.fda.gov/files/food/published/Bad-Bug-Book-2nd-Edition-(PDF).pdf
+U.S. Department of Agriculture, FSIS. Leftovers and Food Safety. Accessed 17 December 2026. https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -1434,6 +1442,8 @@ https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
 https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 https://www.who.int/publications/i/item/9789241594639
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+https://www.fda.gov/files/food/published/Bad-Bug-Book-2nd-Edition-(PDF).pdf
+https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety
 #main
 --- anchors
 langBtn

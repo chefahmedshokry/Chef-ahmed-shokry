@@ -144,6 +144,11 @@ Display
 Growth, guest contamination
 ≤5°C or time control
 Reduced-oxygen packaging (vacuum or sous vide) in a cold kitchen needs a HACCP plan accepted by the regulator and specific cooling and storage limits (FDA Food Code §3-502.11/.12). Do not introduce it without approval.
+Listeria in the cold kitchen (FDA)
+Source: FDA, What You Need to Know About Preventing Listeria Infections (US consumer guidance; not an Egyptian requirement). Accessed 17 December 2026.
+The FDA says Listeria can grow at refrigerator temperatures, so the risk rises the longer ready-to-eat food is stored, and it recommends a refrigerator at 4°C (40°F) or below, checked with a thermometer. Foods it lists as commonly linked are hot dogs and luncheon meats unless reheated to 74°C (165°F), unpasteurised milk and cheeses made from it, queso fresco-type cheeses, refrigerated pâtés and meat spreads, and refrigerated smoked seafood unless in a cooked dish. Those at higher risk include pregnant women, newborns, adults over 65 and people with weakened immune systems.
+Wipe up spills at once and clean refrigerator walls and shelves regularly with hot water and mild detergent, rinse, then dry.
+Professional recommendation (not from the FDA page): serve pâtés, terrines and smoked fish to guests in the higher-risk groups only with a clear warning on the menu.
 Common mistakes
 Writing a monitoring log after the shift from memory.
 A corrective action with no cause recorded.
@@ -609,6 +614,7 @@ U.S. FDA. Food Code 2026, §§3-501.16, 3-501.19, 3-502.11, 3-502.12. https://ww
 U.S. FDA. Bad Bug Book, 2nd ed. https://www.fda.gov/media/83271/download
 The Culinary Institute of America. Garde Manger: The Art and Craft of the Cold Kitchen. Wiley.
 McGee, H. (2004). On Food and Cooking. Scribner.
+U.S. FDA. What You Need to Know About Preventing Listeria Infections. Accessed 17 December 2026. https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-preventing-listeria-infections
 U.S. FDA. Food Code 2026 (§§3-301.11, 3-302.13, 3-402.11, 3-501.14, 3-501.16, 3-501.17, 3-501.19, 3-502.11/.12). https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
@@ -759,6 +765,7 @@ library.html
 #references
 https://www.fda.gov/media/194741/download?attachment
 https://www.fda.gov/media/83271/download
+https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-preventing-listeria-infections
 https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors

@@ -200,6 +200,12 @@ English
 مسببات الحساسية
 مرق الأسماك والقشريات من مسببات الحساسية الرئيسية. والكرفس مسبب حساسية واجب الإعلان في الاتحاد الأوروبي والمملكة المتحدة. ويجب الإعلان عن بياض البيض المستخدم في الكونسوميه حتى مع إزالة طبقة الترويق. استخدم أدوات منفصلة معلّمة أو خطوة تنظيف متحققًا منها، ولا تستبدل بمرق السمك في طبق آخر دون إبلاغ فريق الخدمة.
 رقم 3 أيام توصية داخلية متحفظة؛ أما سقف FDA للطعام الجاهز للأكل المؤرخ عند 5°م فهو 7 أيام (اليوم الأول يوم التحضير، البند 3-501.17). استخدم المدة الأقصر المعتمدة.
+كلوستريديوم بيرفرينجنز: خطر الدفعات الكبيرة (كتاب FDA)
+المصدر: FDA كتاب الجراثيم الضارة، الطبعة الثانية (2012)، فصل كلوستريديوم بيرفرينجنز (مرجع علمي؛ المدى 43–45°م محوَّل من 109–113°ف في المصدر). مصدر أمريكي: ليس اشتراطًا مصريًا. تاريخ الاطلاع: 17 ديسمبر 2026.
+تذكر FDA اللحوم (خصوصًا البقر والدواجن) والمنتجات المحتوية على اللحم مثل الصلصات المرقية واليخنات ضمن الأغذية المرتبطة بهذه البكتيريا، وتسمّي المؤسسات التي تحضّر دفعات كبيرة قبل التقديم بساعات أشيع بيئة لها. وأبواغها مقاومة للحرارة: بعضها ينجو من الماء المغلي ساعة أو أكثر في وسط واقٍ كاللحم المطهو. وتتضاعف البكتيريا بسرعة عندما يبرد الغذاء عبر نحو 43 إلى 45°م (109 إلى 113°ف). استنتاج مهني (ليس اقتباسًا): ينبغي تقسيم قدر المرق العميق إلى أوعية ضحلة وتبريده فورًا لا تركه يبرد على الموقد.
+إعادة التسخين والحفظ (USDA FSIS)
+المصدر: USDA FSIS، صفحة المتبقيات وسلامة الغذاء (إرشاد استهلاكي)؛ وقانون FDA 2026 البند 3-501.17 (قانون نموذجي أمريكي). ليس اشتراطًا مصريًا. تاريخ الاطلاع: 17 ديسمبر 2026.
+تنصح FSIS بإعادة تسخين المتبقي إلى 74°م (165°ف) بمقياس حرارة، وبإيصال الصلصات والشوربات والمرق إلى غليان قوي. وتذكر أن المتبقي يبقى 3 إلى 4 أيام في الثلاجة أو 3 إلى 4 أشهر في الفريزر لأفضل جودة. مقارنة المحرّر: هذا الرقم الاستهلاكي أقصر من حد 7 أيام في كود الغذاء للغذاء الجاهز المؤرَّخ (البند 3-501.17). والوثيقتان تخاطبان جمهورين مختلفين. وفي المطبخ المرخّص تحكم القاعدة المحلية؛ واختيار المدة الأقصر للمرق خيار مهني لا اشتراط.
 الأخطاء الشائعة
 تبريد قدر مرق ممتلئ في غرفة التبريد.
 تفويت نقطة 21°م عند الساعتين.
@@ -1156,6 +1162,8 @@ World Health Organization. Five Keys to Safer Food Manual. https://www.who.int/p
 McGee, H. (2004). On Food and Cooking: The Science and Lore of the Kitchen. Scribner.
 The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley. ISBN 978-1-119-49095-1. https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 Gisslen, W. Professional Cooking, 10th ed. Wiley.
+U.S. FDA. Bad Bug Book, 2nd edition (2012): Bacillus cereus and Clostridium perfringens chapters. Accessed 17 December 2026. https://www.fda.gov/files/food/published/Bad-Bug-Book-2nd-Edition-(PDF).pdf
+U.S. Department of Agriculture, FSIS. Leftovers and Food Safety. Accessed 17 December 2026. https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety
 الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية ديسمبر 2026.
 CHEF AHMED SHOKRY
 المعرفة. الحرفة. الابتكار.
@@ -1434,6 +1442,8 @@ https://dmpmedia.dm.gov.ae/uploads/2024/10/Food-Code-2013-English.pdf
 https://openknowledge.fao.org/handle/20.500.14283/cc6125en
 https://www.who.int/publications/i/item/9789241594639
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
+https://www.fda.gov/files/food/published/Bad-Bug-Book-2nd-Edition-(PDF).pdf
+https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety
 #main
 --- anchors
 langBtn

@@ -165,6 +165,12 @@ English
 تزداد الشوربات كثافة بالتبريد؛ أعد تسخينها إلى 74°م واضبطها بمرق ساخن.
 التكلفة: تكلفة الحصة = تكلفة خامات الدفعة ÷ الحصص المقدمة فعلًا، مع الزينة. تابع هدر الحفظ فهو غالبًا أغلى من خطأ الوصفة.
 مثال محلول: 150 غطاءً × 220 مل = 33 لترًا؛ وبإضافة هامش 10% تصبح 36.3 لترًا. التبريد: من 57°م إلى 21°م خلال ساعتين وإلى 5°م خلال 6 ساعات إجمالًا (البند 3-501.14). وإعادة التسخين إلى 74°م لمدة 15 ثانية خلال ساعتين (البند 3-403.11). أرّخ باليوم الأول يوم التحضير بحد أقصى 7 أيام عند 5°م (البند 3-501.17).
+تبريد الشوربة وإعادة تسخينها وتجميدها (USDA FSIS)
+المصدر: USDA FSIS، صفحة المتبقيات وسلامة الغذاء (إرشاد استهلاكي أمريكي؛ ليس اشتراطًا مصريًا). تاريخ الاطلاع: 17 ديسمبر 2026.
+قسّم قدر الشوربة الكبير إلى أوعية ضحلة ليصل إلى 4°م (40°ف) بسرعة؛ ويجوز وضع الطعام الساخن مباشرة في الثلاجة أو في حمام ثلج أو ماء بارد أولًا.
+أعد تسخين الشوربات والصلصات حتى الغليان القوي و74°م (165°ف) على الأقل بمقياس حرارة، وغطِّها أثناء التسخين.
+يمكن إعادة تسخين الشوربة المجمدة دون إذابة. وتُستعمل الشوربة المذابة خلال 3 إلى 4 أيام أو تُعاد إلى التجميد؛ وإن أُذيبت في ماء بارد أو ميكروويف فيجب تسخينها إلى 74°م (165°ف) قبل إعادة التجميد.
+هذه أرقام FSIS الاستهلاكية. أما وسم التاريخ في مطبخ خاضع للرقابة فاستعمل البند 3-501.17 من كود FDA أو القاعدة المحلية.
 الأخطاء الشائعة
 إضافة شوربة جديدة إلى وعاء الحفظ الساخن.
 تبريد قدر كبير في الثلاجة.
@@ -892,6 +898,7 @@ The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley.
 Gisslen, W. Professional Cooking, 10th ed. Wiley.
 McGee, H. (2004). On Food and Cooking. Scribner.
 U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
+U.S. Department of Agriculture, FSIS. Leftovers and Food Safety. Accessed 17 December 2026. https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety
 U.S. FDA. Food Code 2026 (§§3-302.13, 3-403.11, 3-501.14, 3-501.16, 3-501.17). https://www.fda.gov/media/194741/download?attachment
 الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية ديسمبر 2026.
 CHEF AHMED SHOKRY
@@ -1107,6 +1114,7 @@ library.html
 #references
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 https://www.fda.gov/media/194741/download?attachment
+https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety
 https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors

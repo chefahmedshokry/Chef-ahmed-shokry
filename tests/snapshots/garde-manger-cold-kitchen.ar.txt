@@ -144,6 +144,11 @@ English
 نمو وتلوث من الضيوف
 5°م أو أقل أو ضبط الزمن
 تتطلب التعبئة مخفضة الأكسجين (التفريغ أو السوس فيد) في المطبخ البارد خطة HACCP مقبولة من الجهة الرقابية وحدود تبريد وتخزين محددة (قانون FDA البند 3-502.11/.12). لا تدخلها دون موافقة.
+الليستيريا في المطبخ البارد (FDA)
+المصدر: FDA، ما تحتاج معرفته عن الوقاية من عدوى الليستيريا (إرشاد استهلاكي أمريكي؛ ليس اشتراطًا مصريًا). تاريخ الاطلاع: 17 ديسمبر 2026.
+تقول FDA إن الليستيريا تستطيع النمو عند حرارة الثلاجة، فيزداد الخطر كلما طال تخزين الغذاء الجاهز للأكل، وتوصي بثلاجة عند 4°م (40°ف) أو أقل بمقياس حرارة للتحقق. والأغذية المذكورة كثيرة الارتباط بها: النقانق ولحوم الشرائح إلا إذا أُعيد تسخينها إلى 74°م (165°ف)، والحليب غير المبستر وجبنه، وجبن كيسو فريسكو، والباتيه ومعجون اللحم المبرد، والمأكولات البحرية المدخنة المبردة إلا إذا كانت في طبق مطهو. والأكثر عرضة الحوامل والمواليد والبالغون فوق 65 عامًا وذوو المناعة الضعيفة.
+امسح الانسكابات فورًا ونظّف جدران الثلاجة ورفوفها دوريًا بماء ساخن ومنظف خفيف ثم اشطف وجفف.
+توصية مهنية (ليست من صفحة FDA): قدّم الباتيه والتيرين والسمك المدخن للفئات الأكثر عرضة فقط مع تنبيه واضح في القائمة.
 الأخطاء الشائعة
 كتابة سجل المراقبة بعد الوردية من الذاكرة.
 إجراء تصحيحي بلا سبب مسجل.
@@ -609,6 +614,7 @@ U.S. FDA. Food Code 2026, §§3-501.16, 3-501.19, 3-502.11, 3-502.12. https://ww
 U.S. FDA. Bad Bug Book, 2nd ed. https://www.fda.gov/media/83271/download
 The Culinary Institute of America. Garde Manger: The Art and Craft of the Cold Kitchen. Wiley.
 McGee, H. (2004). On Food and Cooking. Scribner.
+U.S. FDA. What You Need to Know About Preventing Listeria Infections. Accessed 17 December 2026. https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-preventing-listeria-infections
 U.S. FDA. Food Code 2026 (§§3-301.11, 3-302.13, 3-402.11, 3-501.14, 3-501.16, 3-501.17, 3-501.19, 3-502.11/.12). https://www.fda.gov/media/194741/download?attachment
 الكتب دون رابط مذكورة بالعنوان والناشر. يجب التحقق من الإرشادات العملية في مطبخك. تاريخ الاطلاع على المراجع الإلكترونية ديسمبر 2026.
 CHEF AHMED SHOKRY
@@ -759,6 +765,7 @@ library.html
 #references
 https://www.fda.gov/media/194741/download?attachment
 https://www.fda.gov/media/83271/download
+https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-preventing-listeria-infections
 https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors

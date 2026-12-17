@@ -165,6 +165,12 @@ Cold soups stay at 5°C or below; raw vegetables need validated washing.
 Thick soups tighten on chilling; reheat to 74°C and adjust with hot stock.
 Costing: cost per portion = batch ingredient cost ÷ portions actually served, plus garnish. Track holding waste; it often costs more than the recipe error.
 Worked example: 150 covers × 220 ml = 33 L; adding a 10% margin gives 36.3 L. Cooling: 57°C to 21°C within 2 hours and to 5°C within 6 hours in total (§3-501.14). Reheat to 74°C for 15 seconds within 2 hours (§3-403.11). Date-mark with Day 1 as the preparation day, maximum 7 days at 5°C (§3-501.17).
+Cooling, reheating and freezing soup (USDA FSIS)
+Source: USDA FSIS, Leftovers and Food Safety (US consumer guidance; not an Egyptian requirement). Accessed 17 December 2026.
+Divide a large pot of soup into shallow containers so it reaches 4°C (40°F) quickly; hot food may go straight into the refrigerator or into an ice or cold-water bath first.
+Reheat soups and sauces to a rolling boil and at least 74°C (165°F), checked with a thermometer; cover while reheating.
+Frozen soup can be reheated without thawing. Thawed soup is used within 3 to 4 days or refrozen; if it was thawed in cold water or the microwave it must be heated to 165°F before refreezing.
+These are FSIS consumer figures. For date marking in a regulated kitchen use FDA Food Code §3-501.17 or your local rule.
 Common mistakes
 Topping up a hot-holding container with new soup.
 Cooling a large pot in a refrigerator.
@@ -892,6 +898,7 @@ The Culinary Institute of America (2024). The Professional Chef, 10th ed. Wiley.
 Gisslen, W. Professional Cooking, 10th ed. Wiley.
 McGee, H. (2004). On Food and Cooking. Scribner.
 U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
+U.S. Department of Agriculture, FSIS. Leftovers and Food Safety. Accessed 17 December 2026. https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety
 U.S. FDA. Food Code 2026 (§§3-302.13, 3-403.11, 3-501.14, 3-501.16, 3-501.17). https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
@@ -1107,6 +1114,7 @@ library.html
 #references
 https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/the-professional-chef-978-1-119-49095-1
 https://www.fda.gov/media/194741/download?attachment
+https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety
 https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors
