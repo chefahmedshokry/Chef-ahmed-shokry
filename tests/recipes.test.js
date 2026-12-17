@@ -7,23 +7,53 @@ const root = path.resolve(__dirname, '..');
 
 function parseCsv(text) {
   const rows = [];
-  let row = [], field = '', quoted = false;
+  let row = [], field = '', quoted = false, afterQuote = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     if (quoted) {
       if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
-      else if (ch === '"') quoted = false;
+      else if (ch === '"') { quoted = false; afterQuote = true; }
       else field += ch;
-    } else if (ch === '"' && field === '') quoted = true;
+      continue;
+    }
+    if (afterQuote) {
+      if (ch === ',') { row.push(field); field = ''; afterQuote = false; }
+      else if (ch === '\n' || ch === '\r') {
+        row.push(field); rows.push(row); row = []; field = ''; afterQuote = false;
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+      } else {
+        throw new Error('Unexpected character after closing CSV quote');
+      }
+      continue;
+    }
+    if (ch === '"' && field === '') quoted = true;
     else if (ch === ',') { row.push(field); field = ''; }
-    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
-    else field += ch;
+    else if (ch === '\n' || ch === '\r') {
+      row.push(field); rows.push(row); row = []; field = '';
+      if (ch === '\r' && text[i + 1] === '\n') i++;
+    } else if (ch === '"') {
+      throw new Error('Quote inside unquoted CSV field');
+    } else field += ch;
   }
-  if (field.length || row.length) { row.push(field.replace(/\r$/, '')); rows.push(row); }
+  if (quoted) throw new Error('Unterminated quoted CSV field');
+  if (afterQuote || field.length || row.length) { row.push(field); rows.push(row); }
+  while (rows.length && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') rows.pop();
+  assert.ok(rows.length > 0, 'CSV is empty');
   const headers = rows.shift();
-  return rows.filter(r => r.some(v => v !== '')).map(values =>
-    Object.fromEntries(headers.map((h, i) => [h, values[i] ?? ''])));
+  assert.ok(headers.every(h => h.trim()), 'CSV contains a blank header');
+  assert.equal(new Set(headers).size, headers.length, 'CSV contains duplicate headers');
+  return rows.filter(r => r.some(v => v !== '')).map((values, index) => {
+    assert.equal(values.length, headers.length, 'CSV row ' + (index + 2) + ' has the wrong number of fields');
+    return Object.fromEntries(headers.map((h, i) => [h, values[i]]));
+  });
 }
+
+test('CSV parser rejects malformed quoting, duplicate headers and inconsistent rows', () => {
+  assert.throws(() => parseCsv('a,b\\n1,"unterminated'), /Unterminated quoted/);
+  assert.throws(() => parseCsv('a,a\\n1,2\\n'), /duplicate headers/);
+  assert.throws(() => parseCsv('a,b\\n1,2,3\\n'), /wrong number of fields/);
+  assert.throws(() => parseCsv('a,b\\n1,ab"c\\n'), /Quote inside unquoted/);
+});
 
 test('all recipe pages expose one bilingual paper-review and not-tested status per recipe', () => {
   const pages = fs.readdirSync(root).filter(f => f.endsWith('.html'));
