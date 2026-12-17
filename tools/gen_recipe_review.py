@@ -198,7 +198,7 @@ FDA Food Code references are US model-code references, not Egyptian law. Each es
 '''
     for r in rows:
         status = log_rows[r['code']]['status']
-        review += f'| {r["code"]} | {r["en"]} | {input_summary(r)} | {r["yld"]:g} {r.get("unit","")} | {comparable_yield(r)} | {status} | {FIX.get(r["code"], "No recipe-specific correction recorded; trial and source verification still required.")} |\\n'
+        review += f'| {r["code"]} | {r["en"]} | {input_summary(r)} | {r["yld"]:g} {r.get("unit","")} | {comparable_yield(r)} | {status} | {FIX.get(r["code"], "No recipe-specific correction recorded; trial and source verification still required.")} |\n'
     with open(os.path.join(root, 'recipe-review-2026-12.md'), 'w', encoding='utf-8') as f:
         f.write(review)
 
@@ -217,7 +217,7 @@ Record ingredient mass and volume separately, finished-product mass, yield basis
         measure = MEASURE.get(prefix, 'Ingredient quantities by unit, finished mass or volume, times and process-specific observations.')
         if r['code'] in {'CUI-012','CUI-018','RPG-005'}:
             measure = 'Cold/raw preparation: ingredient mass and volume separately, finished mass, portion count, product temperature and cold-holding record; no cooked weight or cooking core temperature.'
-        needs += f'| {priority(r["code"])} | {r["code"]} | {r["en"]} | {measure} |\\n'
+        needs += f'| {priority(r["code"])} | {r["code"]} | {r["en"]} | {measure} |\n'
     with open(os.path.join(root, 'recipes-needing-kitchen-test.md'), 'w', encoding='utf-8') as f:
         f.write(needs)
 
