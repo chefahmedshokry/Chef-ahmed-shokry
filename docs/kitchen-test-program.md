@@ -43,6 +43,19 @@ Never compare yields from trials that used different weight boundaries.
 - Do not assign a shelf life to pickles, sauces, emulsions, stocks or other prepared foods from sensory assessment or one trial. Shelf-life claims require an appropriate validated process and, where necessary, qualified food-safety/microbiological assessment.
 - Record allergen information from the actual ingredients and supplier specifications. Do not infer allergen absence from a recipe name or a substitution suggestion.
 
+## Reference hierarchy and jurisdiction
+
+- For operations in Egypt, identify the current applicable Egyptian laws, executive regulations, NFSA decisions, Egyptian standards and local competent-authority requirements before treating any numerical limit as a legal requirement. Law No. 1 of 2017 establishes the National Food Safety Authority; Prime Minister Resolution No. 412 of 2019 is its executive regulation. These instruments establish the authority and regulatory framework, but this document does not claim that they themselves specify every cooking, cooling or holding temperature used in these recipes.
+- The FDA Food Code 2026 is a U.S. model code offered for adoption by jurisdictions. It is a technical reference, not automatically Egyptian law. Cite it as a comparative technical reference only unless the relevant jurisdiction has adopted it.
+- Where an FDA 2026 benchmark is quoted, cite the exact section: §3-501.14 for cooling, §3-501.16 for hot/cold holding, and §3-403.11 for reheating for hot holding. Confirm the applicable local rule before using the benchmark as a compliance instruction.
+- Do not label a recipe or the site as legally compliant with Egyptian requirements until the relevant current Egyptian provisions have been obtained, checked in their authoritative form, and mapped to the recipe/process.
+
+Reference links:
+- FDA Food Code 2026 overview: https://www.fda.gov/food/fda-food-code/food-code-2026
+- FDA Food Code 2026 PDF: https://www.fda.gov/media/194741/download?attachment
+- Egypt Law No. 1 of 2017 (FAOLEX record): https://www.fao.org/faolex/ar/documents/LEX-FAOC165614/law-no-1-of-2017-establishing-the-national-food-safety-autho-egy-2017
+- Egypt Prime Minister Resolution No. 412 of 2019 (FAOLEX record): https://www.fao.org/faolex/en/documents/LEX-FAOC190534/prime-minister-resolution-no-412-of-2019-promulgating-the-ex-egy-2019
+
 ## Recipe-specific measurement notes
 
 - **Cold/no-cook dishes** (including gazpacho and Som Tam): record raw ingredient weight, finished drained/served weight, portion count, seasoning and product/service temperature. A cooked core temperature is not applicable.
