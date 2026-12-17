@@ -74,7 +74,7 @@ cooking-fundamentals-advanced.html#terminology | Culinary terminology and kitche
 cooking-fundamentals-advanced.html#mise-time | Mise en place, time management and workflow | التحضير المسبق وإدارة الوقت ومسار العمل | d098d7a1c0df0a80 | 348ccbddea8274fe
 cooking-fundamentals-advanced.html#cuts | Knife skills and classical cutting dimensions | مهارات السكين وأبعاد التقطيع الكلاسيكية | a92868ad3408769c | 9916da4dd22fc3a3
 cooking-fundamentals-advanced.html#methods | Heat transfer and dry, moist and combination methods | انتقال الحرارة وطرق الطهي الجافة والرطبة والمركبة | de82f3a84a10896b | aa085010d4e7203c
-cooking-fundamentals-advanced.html#temperature | Temperature control | ضبط الحرارة | fed040ca43501925 | b37786995b5c10ad
+cooking-fundamentals-advanced.html#temperature | Temperature control | ضبط الحرارة | 4fefd6848b2298e8 | b8a0fe83feb77221
 cooking-fundamentals-advanced.html#flavour | Seasoning, flavour and texture development | التتبيل وبناء النكهة والقوام | d5b1560f30ba7961 | c7c5aa5f515edd10
 cooking-fundamentals-advanced.html#standardization | Recipe standardization | توحيد الوصفات | dd43d44700b6e2c3 | 0c206d2799da5844
 cooking-fundamentals-advanced.html#fnd-001 | FND-001 · Roasted Seasonal Vegetables (dry heat) | FND-001 · خضار موسمية محمرة (حرارة جافة) | c5281898a676f4a7 | 6b0533e815661776

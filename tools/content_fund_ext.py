@@ -168,6 +168,32 @@ EXT['standardization'] = (P('Yield % = edible portion weight ÷ as-purchased wei
     mistakes(('Scaling spice and salt linearly without tasting.', 'توسيع التوابل والملح خطيًا دون تذوق.'), ('Mixing units, for example grams with millilitres.', 'خلط الوحدات مثل الجرام مع المللتر.')) +
     advice('write every standard recipe in weights and keep a version number and date.', 'اكتب كل وصفة قياسية بالأوزان مع رقم إصدار وتاريخ.'))
 
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT.get(slug, '')
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('temperature',
+  H('Cooking temperatures in full (FDA Food Code 2026 §3-401.11)', 'حرارة الطهي كاملة (قانون FDA 2026 البند 3-401.11)') +
+  TABLE([('Food', 'الغذاء'), ('Requirement', 'المطلوب')], [
+    [('Fish, intact meat, game (commercially raised or inspected), eggs broken to order for immediate service', 'السمك واللحم السليم والصيد (المربّى تجاريًا أو المفحوص) والبيض المكسور لطلب الزبون للتقديم الفوري'), ('63°C (145°F) for 15 s, all parts', '63°م (145°ف) لمدة 15 ثانية في كل الأجزاء')],
+    [('Non-intact or minced meat, comminuted fish or game, ratites, eggs not served immediately', 'اللحم غير السليم أو المفروم والسمك أو الصيد المفروم والنعام والبيض غير المقدم فورًا'), ('68°C (155°F) for 17 s, or 63°C for 3 min, 66°C for 1 min, or 70°C instantly', '68°م (155°ف) لمدة 17 ثانية أو 63°م 3 دقائق أو 66°م دقيقة أو 70°م فورًا')],
+    [('Poultry, stuffed fish, meat, pasta or poultry (including the stuffing)', 'الدواجن والسمك أو اللحم أو المعكرونة أو الدواجن المحشوة (مع الحشو)'), ('74°C (165°F), instantly', '74°م (165°ف) فورًا')],
+  ]) +
+  P('Whole meat roasts (beef, corned beef, lamb, pork, cured pork) may instead follow the time-temperature chart in §3-401.11(B), from 54.4°C held 112 minutes down to 70°C with no hold, provided the oven is preheated and set according to roast weight. That route needs the chart, a calibrated probe and a record; do not improvise it.',
+    'يجوز لقطع اللحم الكاملة المحمّرة (بقر ولحم مقدد وضأن وخنزير ولحم مقدد معالج) اتباع جدول الزمن والحرارة في 3-401.11(B)، من 54.4°م لمدة 112 دقيقة نزولًا إلى 70°م بلا مدة تثبيت، بشرط تسخين الفرن مسبقًا وضبطه بحسب وزن القطعة. وهذا المسار يتطلب الجدول ومسبارًا معايرًا وسجلًا؛ فلا يُرتجل.') +
+  H('Probe requirements', 'متطلبات المسبار') +
+  UL(('A thin-probe device must be available for thin foods such as patties and fish fillets (§4-302.12).', 'يجب توفير مسبار رفيع للأغذية الرقيقة مثل أقراص اللحم وشرائح السمك (4-302.12).'),
+     ('Devices must be accurate to ±1°C in the intended range (§4-203.11) and read in increments no greater than 1°C (§4-204.112).', 'يجب أن تكون الأجهزة دقيقة إلى ±1°م في النطاق المقصود (4-203.11) وأن تُقرأ بتدرج لا يتجاوز 1°م (4-204.112).'),
+     ('Calibrate as necessary according to the manufacturer’s specifications (§4-502.11).', 'تُعاير عند الحاجة وفق مواصفات الشركة المصنعة (4-502.11).')) +
+  H('Microwave cooking and slacking', 'الطهي بالميكروويف وإذابة التجميد الجزئية') +
+  P('Microwaving raw animal food (§3-401.12): rotate or stir midway, cover to retain surface moisture, heat all parts to at least 74°C (165°F) and let it stand covered for 2 minutes. Slacking frozen TCS food (§3-501.12) must happen under refrigeration at 5°C or below, or at any temperature as long as the food stays frozen.',
+    'الطهي بالميكروويف للأغذية الحيوانية النيئة (3-401.12): دوّر أو حرّك في منتصف الطهي، وغطِّ للحفاظ على رطوبة السطح، وسخّن كل الأجزاء إلى 74°م (165°ف) على الأقل، واتركها مغطاة دقيقتين. أما إذابة التجميد الجزئية للأغذية الخاضعة للتحكم بالزمن والحرارة (3-501.12) فتتم تحت التبريد عند 5°م أو أقل، أو عند أي درجة ما دام الغذاء متجمدًا.') +
+  H('Worked scenario', 'سيناريو تطبيقي') +
+  P('A chicken-and-rice stuffed pepper reads 71°C in the centre. Stuffed foods containing poultry need 74°C instantly, so keep cooking and re-probe the centre; 71°C is not a pass even though it is above the 68°C minced-meat limit.',
+    'فلفل محشو بالدجاج والأرز يقرأ 71°م في المركز. الأغذية المحشوة المحتوية على دواجن تحتاج 74°م فورًا، فتابع الطهي وأعد قياس المركز؛ 71°م ليست نجاحًا رغم أنها فوق حد المفروم 68°م.'))
+
 EXTRA_QUIZ = [
  (('What minimum internal temperature does the FDA Food Code set for poultry?', 'ما الحد الأدنى لحرارة القلب للدواجن في قانون FDA؟'), ('74°C', '74°م'), [('63°C', '63°م'), ('57°C', '57°م'), ('50°C', '50°م')], ('Minced meat is 68°C for 17 s.', 'والمفروم 68°م لمدة 17 ثانية.')),
  (('An ice-point probe check should read:', 'فحص نقطة الثلج للمسبار يجب أن يقرأ:'), ('0°C', '0°م'), [('5°C', '5°م'), ('10°C', '10°م'), ('−5°C', '−5°م')], ('Adjust or replace if it does not.', 'اضبطه أو استبدله إن لم يفعل.')),
