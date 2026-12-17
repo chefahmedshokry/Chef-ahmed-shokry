@@ -6,7 +6,7 @@
 
 ## Required evidence
 
-Required for every completed trial: `test_date` (ISO YYYY-MM-DD), `tester` (name and role), `raw_weight_g`, `finished_weight_g`, `measured_yield_pct`, `times_min`, `changes_made`, and `result_notes`. The `core_temp_required` column identifies whether a core-temperature reading is required for that recipe; if yes, `core_temp_C` must be recorded using a calibrated probe and a valid measurement location. If no, do not invent a core-temperature reading.
+Required for every completed trial: `test_date` (ISO YYYY-MM-DD), `tester` (name and role), a declared `yield_basis` (`mass`, `volume` or `not-comparable`), the corresponding input and finished measurement fields, `measured_yield_pct` (or `not-comparable` when the measurements cannot be compared), `times_min`, `changes_made`, and `result_notes`. The `temperature_required` column must be explicitly set to `yes` or `no` for a recipe before it can be marked kitchen-tested. If `yes`, record `temperature_C` and `temperature_method` using a calibrated instrument and a valid process-specific measurement location. If `no`, leave both temperature fields empty. `review-required` means the decision is unresolved and the recipe cannot be marked kitchen-tested.
 
 ## Trial method
 
