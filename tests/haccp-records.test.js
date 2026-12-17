@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const html = fs.readFileSync('haccp-records.html', 'utf8');
+const enterpriseSpec = fs.readFileSync('docs/haccp-enterprise-backend-spec.md', 'utf8');
 const checks = [
   ['bilingual HACCP title', html.includes('HACCP Records & Logbook') && html.includes('سجلات الهاسب')],
   ['receiving and temperature records', html.includes('Receiving & supplier approval') && html.includes('Chiller / freezer / cold room') && html.includes('Cooking / core temperature')],
@@ -43,7 +44,9 @@ const checks = [
   ['import cannot preserve a prior local review as trusted approval', html.includes("r.state='pending';r.reviewedAt='';r.verified=''") && html.includes('importedOriginalState')],
   ['backup import rejects duplicate record identifiers', html.includes('seenIds.has(r.id)||seenRecordIds.has(r.recordId)')],
   ['CAPA record requires root cause, owner, due date and effectiveness evidence', html.includes("if(hasAny(['corrective action / non-conformance']))required=required.concat(['area','parameter','action','root','prevent','actionOwner','actionDue','effectiveness','follow','evidence'])")],
-  ['deviation requires authorised disposition and product hold traceability', html.includes("required=required.concat(['action','root','authority','actionOwner','actionDue','follow','evidence'])") && html.includes("required=required.concat(['hold'])")]
+  ['deviation requires authorised disposition and product hold traceability', html.includes("required=required.concat(['action','root','authority','actionOwner','actionDue','follow','evidence'])") && html.includes("required=required.concat(['hold'])")],
+  ['enterprise recall specification covers lot transformations and mass balance', enterpriseSpec.includes('lot_transformations') && enterpriseSpec.includes('mass-balance variance') && enterpriseSpec.includes('quantity_recovered')),
+  ['enterprise approvals specify signed-version integrity and separation of duties', enterpriseSpec.includes('record/version hash') && enterpriseSpec.includes('cannot approve their own critical deviation') && enterpriseSpec.includes('signature cannot be replayed')]
 ];
 for (const [name, ok] of checks) {
   if (!ok) throw new Error('FAIL: ' + name);
