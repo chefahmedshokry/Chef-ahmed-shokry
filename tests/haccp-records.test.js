@@ -27,6 +27,9 @@ const checks = [
   ['deviation requires action and root cause', html.includes('!r.action||!r.root')],
   ['CSV formula injection mitigation', html.includes('replace(/^[=+@-]/')],
   ['backup import size and row limits', html.includes('f.size>5*1024*1024') && html.includes('d.rows.length>10000')],
+  ['record-type specific mandatory field validation', html.includes('function validateRecord(r)') && html.includes("required=required.concat(['item','reading','unit','limit','equipment','instrument','parameter','method','checkTime'])")],
+  ['cooling records require start and final readings', html.includes("required=required.concat(['start','end'])")],
+  ['allergen orders require menu, allergen, ticket and control action', html.includes("required=required.concat(['recipe','allergen','ticket','action','method'])")],
   ['version 2 backup format', html.includes('version:2') && html.includes('haccpRecords.v2')]
 ];
 for (const [name, ok] of checks) {
