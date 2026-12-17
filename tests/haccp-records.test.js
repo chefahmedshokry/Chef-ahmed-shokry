@@ -43,6 +43,26 @@ for (const [name, ok] of checks) {
   if (!ok) throw new Error('FAIL: ' + name);
   console.log('PASS: ' + name);
 }
+const validatorStart = html.indexOf('function validateRecord(r){');
+const validatorEnd = html.indexOf("\\n$('haccpForm')", validatorStart);
+if (validatorStart < 0 || validatorEnd < 0) throw new Error('Could not isolate record validator');
+const validatorSource = html.slice(validatorStart, validatorEnd);
+const validationContext = { msg: () => {}, fieldId: k => k, $: () => ({ focus: () => {} }) };
+const validateRecord = vm.runInNewContext('(' + validatorSource + ')', validationContext);
+const baseRecord = { outlet:'Main kitchen', station:'Hot kitchen', by:'Operator' };
+function expectValidation(name, record, expected) {
+  const actual = validateRecord(record);
+  if (actual !== expected) throw new Error('FAIL: behavioral validation — ' + name);
+  console.log('PASS: behavioral validation — ' + name);
+}
+expectValidation('rejects missing common fields', {}, false);
+expectValidation('accepts complete common record', baseRecord, true);
+expectValidation('rejects temperature log without actual reading', {...baseRecord, type:'Cooking / core temperature'}, false);
+expectValidation('accepts complete temperature log', {...baseRecord, type:'Cooking / core temperature', item:'Chicken', reading:'74', unit:'C', limit:'site approved', equipment:'Oven-1', instrument:'Probe-1', parameter:'Core temperature', method:'Probe', checkTime:'12:30'}, true);
+expectValidation('rejects cooling log without start and end readings', {...baseRecord, type:'Cooling / blast chilling', item:'Soup', reading:'4', unit:'C', limit:'site approved', equipment:'Blast chiller', instrument:'Probe-1', parameter:'Cooling profile', method:'Probe', checkTime:'14:00'}, false);
+expectValidation('rejects water test without lab evidence', {...baseRecord, type:'Water / ice quality', area:'Ice machine'}, false);
+expectValidation('rejects mock recall without lot and disposition', {...baseRecord, type:'Traceability / mock recall'}, false);
+expectValidation('rejects internal audit without action owner and due date', {...baseRecord, type:'Internal audit / verification'}, false);
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 if (scripts.length !== 1) throw new Error('Expected exactly one inline application script');
 new vm.Script(scripts[0][1], {filename:'haccp-records.inline.js'});
