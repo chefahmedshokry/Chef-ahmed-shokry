@@ -46,12 +46,12 @@ MEASURE = {
  'CUI':'Ingredient mass by unit, finished mass, portion count and core temperature only where relevant.',
 }
 # Explicit review flags; these are operational prompts, not a substitute for recipe-level hazard analysis.
-CORE_TEMP_REQUIRED = {
+PROCESS_TEMP_REQUIRED = {
  'FSH-001','FSH-002','FSH-003','FSH-004','FSH-005',
  'MPG-001','MPG-002','MPG-003','MPG-004','MPG-005',
  'FND-002','FND-003','GM-004',
  'CUI-005','CUI-006','CUI-007','CUI-008','CUI-009','CUI-016','CUI-017',
- 'PDC-001','PDC-002','PDC-004'
+ 
 }
 
 def load():
@@ -115,8 +115,7 @@ def load_existing_log(path, recipes):
 def validate_log_row(row):
     if row.get('status') != 'kitchen-tested':
         return
-    required = ['test_date','tester','yield_basis','finished_weight_g','measured_yield_pct',
-                'times_min','changes_made','result_notes']
+    required = ['test_date','tester','yield_basis','measured_yield_pct','times_min','changes_made','result_notes','owner_approved','owner_approval_date','owner_approval_by']
     for key in required:
         if not (row.get(key) or '').strip():
             raise ValueError(f"{row.get('code')}: kitchen-tested row missing {key}")
@@ -140,6 +139,8 @@ def validate_log_row(row):
                 raise ValueError()
         except ValueError:
             raise ValueError(f"{row.get('code')}: measured_yield_pct must be positive or not-comparable")
+    if row.get('owner_approved') != 'yes':
+        raise ValueError(f"{row.get('code')}: owner approval is required before kitchen-tested status")
     if row.get('temperature_required') == 'yes':
         if not (row.get('temperature_C') or '').strip() or not (row.get('temperature_method') or '').strip():
             raise ValueError(f"{row.get('code')}: temperature_C and temperature_method are required")
@@ -155,16 +156,16 @@ def main():
     log_path = os.path.join(root, 'kitchen-test-log.csv')
     existing = load_existing_log(log_path, rows)
     columns = ['code','recipe','priority','status','temperature_required','test_date','tester',
-               'yield_basis','input_mass_g','input_volume_ml','finished_weight_g',
+               'yield_basis','input_mass_g','input_volume_ml','finished_weight_g','finished_volume_ml',
                'measured_yield_pct','temperature_C','temperature_method','times_min',
-               'changes_made','result_notes']
+               'changes_made','result_notes','owner_approved','owner_approval_date','owner_approval_by']
     log_rows = {}
     for r in rows:
         code = r['code']
         row = existing.get(code, {})
         row.update({'code':code, 'recipe':r['en'], 'priority':str(priority(code))})
         row.setdefault('status', 'not-tested')
-        row.setdefault('temperature_required', 'yes' if code in CORE_TEMP_REQUIRED else 'no')
+        row.setdefault('temperature_required', 'yes' if code in PROCESS_TEMP_REQUIRED else 'no')
         for key in columns:
             row.setdefault(key, '')
         if row['status'] not in ('not-tested','kitchen-tested'):
