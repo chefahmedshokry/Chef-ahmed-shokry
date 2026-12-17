@@ -31,6 +31,12 @@ const checks = [
   ['cooling records require start and final readings', html.includes("required=required.concat(['start','end'])")],
   ['allergen orders require menu, allergen, ticket and control action', html.includes("required=required.concat(['recipe','allergen','ticket','action','method'])")],
   ['local calendar date avoids UTC day-shift', html.includes('function localDate()') && html.includes("getFullYear()") && html.includes("getMonth()+1") && html.includes("getDate()")],
+  ['water and ice quality records require sample and lab evidence', html.includes("required=required.concat(['area','sample','parameter','lab','result','evidence'])")],
+  ['traceability and mock recall require lot and disposition', html.includes("required=required.concat(['item','lot','supplier','delivery','qty','expiry','disposition','action','follow'])")],
+  ['food complaints require ticket and follow-up evidence', html.includes("required=required.concat(['ticket','item','action','follow','evidence'])")],
+  ['internal audits require owner and due date', html.includes("required=required.concat(['area','parameter','result','evidence','action','actionOwner','actionDue'])")],
+  ['CCP validation requires approved authority and evidence', html.includes("required=required.concat(['ccp','parameter','limit','method','authority','evidence','follow'])")],
+  ['shift handover requires assigned action owner', html.includes("required=required.concat(['shift','service','station','action','actionOwner','follow'])")],
   ['version 2 backup format', html.includes('version:2') && html.includes('haccpRecords.v2')]
 ];
 for (const [name, ok] of checks) {
