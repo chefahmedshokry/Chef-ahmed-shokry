@@ -142,3 +142,17 @@ Do not call the platform production-ready until all gates pass:
 6. Allergen, illness and guest data privacy review completed.
 7. Pilot in one outlet across all shifts, followed by documented QA sign-off.
 8. Rollout approval by property leadership and applicable competent authority where required.
+
+## 12. Backup import, provenance and trust boundaries
+
+A backup file is an untrusted data source, not proof that the source user performed or approved an action.
+
+- Preserve the source file hash, import actor, import timestamp (server-generated in production), source filename, schema version and import batch identifier.
+- Imported historical approvals, signatures, reviewer names and timestamps must never be silently promoted to verified approvals in the destination tenant.
+- Mark imported records with an explicit provenance state such as `imported_unverified`; retain source workflow state separately as historical metadata.
+- Require a destination-authorised reviewer to verify source evidence and approve any migration mapping before records are eligible for operational reliance.
+- Do not rewrite original event timestamps as destination creation timestamps. Store source timestamps and destination import timestamps in separate fields.
+- Reject malformed schemas, unknown mandatory fields, oversized files, duplicate identifiers and records that reference another tenant/property. Produce an import report with accepted, rejected and quarantined counts.
+- Imported attachments must be malware-scanned, hash-checked and access-controlled before being linked to a record.
+- Keep an append-only import event and per-record provenance trail. A migration must not create a backdated audit event or impersonate the original author.
+- Browser-only JSON import is a convenience for prototype data portability; it is not a compliant production migration mechanism.
