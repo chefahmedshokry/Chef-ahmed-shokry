@@ -8,10 +8,9 @@ CHEF AHMED SHOKRYموسوعة المعرفة الدولية في فنون الط
 الرئيسيةكل الأقسامالملف المهنيالسيرة الذاتيةالحاسباتالبحث
 English
 الرئيسية / سلامة الغذاء / سجلات الهاسب
-SECTION 14 · OPERATIONAL TOOLKIT
+القسم 14 · أدوات تشغيلية
 سجلات الهاسب وسجل المتابعة
 نماذج تشغيلية ثنائية اللغة لتوثيق المراقبة والانحرافات والإجراءات التصحيحية والتحقق في المطابخ الاحترافية.
-Hotel / fine-dining scope: This is an advanced bilingual template and pilot tool. Formal hotel-wide deployment requires a controlled backend with named user accounts, role permissions, trusted server timestamps, immutable audit trail, electronic-signature controls, backups, retention policy, outlet-specific approved limits and local authority validation. Browser-only local storage is not suitable as the sole official record system for a five-star property.
 نطاق الفنادق والفاين داينينج: هذا نموذج متقدم وأداة تجريبية. التشغيل الرسمي على مستوى الفندق يتطلب خادمًا آمنًا وحسابات مستخدمين وصلاحيات وتوقيتًا موثوقًا وسجل تدقيق غير قابل للعبث وضوابط توقيع إلكتروني ونسخًا احتياطية وسياسة احتفاظ وحدودًا معتمدة لكل منفذ ومراجعة وفق الجهة المحلية.
 تنبيه: هذه الأداة للمساعدة في التوثيق وليست خطة هاسب معتمدة أو موافقة قانونية. يجب أن يحدد فريق الهاسب بالمنشأة الحدود المعتمدة وتكرار المراقبة والإجراءات التصحيحية والتحقق ومدة الاحتفاظ. سجّل الملاحظات والقراءات الفعلية فقط ولا تختلق قراءات أو توقيعات.
 إضافة سجل

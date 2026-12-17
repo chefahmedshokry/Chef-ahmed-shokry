@@ -12,7 +12,6 @@ SECTION 14 · OPERATIONAL TOOLKIT
 HACCP Records & Logbook
 Bilingual operational forms to record monitoring, deviations, corrective actions and verification in professional kitchens.
 Hotel / fine-dining scope: This is an advanced bilingual template and pilot tool. Formal hotel-wide deployment requires a controlled backend with named user accounts, role permissions, trusted server timestamps, immutable audit trail, electronic-signature controls, backups, retention policy, outlet-specific approved limits and local authority validation. Browser-only local storage is not suitable as the sole official record system for a five-star property.
-نطاق الفنادق والفاين داينينج: هذا نموذج متقدم وأداة تجريبية. التشغيل الرسمي على مستوى الفندق يتطلب خادمًا آمنًا وحسابات مستخدمين وصلاحيات وتوقيتًا موثوقًا وسجل تدقيق غير قابل للعبث وضوابط توقيع إلكتروني ونسخًا احتياطية وسياسة احتفاظ وحدودًا معتمدة لكل منفذ ومراجعة وفق الجهة المحلية.
 Important: This logbook is a record-keeping aid, not a certified HACCP plan or legal approval. Your site HACCP team must set approved limits, monitoring frequency, corrective actions, verification and retention rules. Enter actual observations only; never invent readings or signatures.
 Add a record
 Record type
