@@ -181,6 +181,24 @@ Reheating for hot holding
 74°C for 15 s within 2 h
 Your national law or hotel standard prevails where it is stricter or different.
 FDA Food Code 2026: hold hot at 57°C or above and cold at 5°C or below; cook poultry to 74°C, minced meat to 68°C for 17 s, intact meat and fish to 63°C for 15 s; cool from 57°C to 21°C in 2 h and to 5°C within 6 h in total; reheat to 74°C for 15 s within 2 h.
+Cooking temperatures in full (FDA Food Code 2026 §3-401.11)
+Food
+Requirement
+Fish, intact meat, game (commercially raised or inspected), eggs broken to order for immediate service
+63°C (145°F) for 15 s, all parts
+Non-intact or minced meat, comminuted fish or game, ratites, eggs not served immediately
+68°C (155°F) for 17 s, or 63°C for 3 min, 66°C for 1 min, or 70°C instantly
+Poultry, stuffed fish, meat, pasta or poultry (including the stuffing)
+74°C (165°F), instantly
+Whole meat roasts (beef, corned beef, lamb, pork, cured pork) may instead follow the time-temperature chart in §3-401.11(B), from 54.4°C held 112 minutes down to 70°C with no hold, provided the oven is preheated and set according to roast weight. That route needs the chart, a calibrated probe and a record; do not improvise it.
+Probe requirements
+A thin-probe device must be available for thin foods such as patties and fish fillets (§4-302.12).
+Devices must be accurate to ±1°C in the intended range (§4-203.11) and read in increments no greater than 1°C (§4-204.112).
+Calibrate as necessary according to the manufacturer’s specifications (§4-502.11).
+Microwave cooking and slacking
+Microwaving raw animal food (§3-401.12): rotate or stir midway, cover to retain surface moisture, heat all parts to at least 74°C (165°F) and let it stand covered for 2 minutes. Slacking frozen TCS food (§3-501.12) must happen under refrigeration at 5°C or below, or at any temperature as long as the food stays frozen.
+Worked scenario
+A chicken-and-rice stuffed pepper reads 71°C in the centre. Stuffed foods containing poultry need 74°C instantly, so keep cooking and re-probe the centre; 71°C is not a pass even though it is above the 68°C minced-meat limit.
 Common mistakes
 Measuring the container rather than the food.
 Using an uncalibrated probe.
