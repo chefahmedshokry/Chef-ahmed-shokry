@@ -5,6 +5,9 @@ on:
   push:
     branches:
       - phase-2
+      - fix/p13a-recipe-audit
+      - fix/career-job-directory
+      - content/p13b-sources-stocks-grains
 
 permissions:
   contents: read
@@ -17,7 +20,7 @@ jobs:
       - name: Check out phase-2
         uses: actions/checkout@v4
         with:
-          ref: phase-2
+          ref: ${{ github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -36,6 +39,11 @@ jobs:
 
       - name: Compile Python source
         run: python -m compileall -q tools
+
+      - name: Validate recipe audit and kitchen-test register
+        run: |
+          python -m py_compile tools/gen_recipe_review.py
+          node --test tests/recipes.test.js
 
       - name: Rebuild generated pages and search index
         run: python tools/build.py
