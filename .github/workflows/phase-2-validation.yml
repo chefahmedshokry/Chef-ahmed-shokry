@@ -43,6 +43,7 @@ jobs:
       - name: Validate recipe audit and kitchen-test register
         run: |
           python -m py_compile tools/gen_recipe_review.py
+          python tools/gen_recipe_review.py
           node --test tests/recipes.test.js
 
       - name: Rebuild generated pages and search index
