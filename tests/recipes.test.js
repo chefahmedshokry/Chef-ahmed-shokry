@@ -64,7 +64,7 @@ test('kitchen log schema, evidence requirements and current counts are valid', (
         assert.ok(row[key].trim(), row.code + ': missing ' + key);
       assert.match(row.test_date, /^\d{4}-\d{2}-\d{2}$/);
       assert.ok(Number.isFinite(Date.parse(row.test_date)), row.code + ': invalid date');
-      assert.ok(Number(row.finished_weight_g) > 0);
+      assert.ok(Number.isFinite(Number(row.finished_weight_g)) && Number(row.finished_weight_g) > 0);
       assert.ok(row.measured_yield_pct === 'not-comparable' || Number(row.measured_yield_pct) > 0);
       assert.equal(row.owner_approved, 'yes', row.code + ': owner approval missing');
       assert.match(row.owner_approval_date, /^\\d{4}-\\d{2}-\\d{2}$/);
