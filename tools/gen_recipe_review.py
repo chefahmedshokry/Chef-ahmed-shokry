@@ -122,7 +122,7 @@ def validate_log_row(row):
     from datetime import date
     for key in ('test_date', 'owner_approval_date'):
         value = row[key].strip()
-        if not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', value):
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
             raise ValueError(f"{row.get('code')}: {key} must be YYYY-MM-DD")
         try:
             date.fromisoformat(value)
@@ -166,9 +166,15 @@ def validate_log_row(row):
 
     if row.get('temperature_required') == 'review-required':
         raise ValueError(f"{row.get('code')}: resolve the recipe-specific temperature decision before kitchen-tested status")
+    try:
+        if float(row.get('times_min', '')) <= 0 or not __import__('math').isfinite(float(row.get('times_min', ''))):
+            raise ValueError()
+    except (TypeError, ValueError):
+        raise ValueError(f"{row.get('code')}: times_min must be positive")
     if row.get('temperature_required') == 'yes':
         try:
-            if float(row.get('temperature_C', '')) < -273.15:
+            temperature = float(row.get('temperature_C', ''))
+            if not __import__('math').isfinite(temperature) or temperature < -273.15:
                 raise ValueError()
         except (TypeError, ValueError):
             raise ValueError(f"{row.get('code')}: temperature_C must be a valid numeric reading")
