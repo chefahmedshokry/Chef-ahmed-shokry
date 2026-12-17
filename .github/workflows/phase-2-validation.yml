@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - phase-2
+      - review/kitchen-test-protocol-v2
 
 permissions:
   contents: read
@@ -17,7 +18,7 @@ jobs:
       - name: Check out phase-2
         uses: actions/checkout@v4
         with:
-          ref: phase-2
+          ref: ${{ github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -41,7 +42,7 @@ jobs:
         run: python tools/build.py
 
       - name: Run unit and content tests
-        run: node --test tests/numbers.test.js tests/content.test.js tests/search.test.js
+        run: node --test tests/numbers.test.js tests/content.test.js tests/search.test.js tests/recipes.test.js tests/terminology.test.js
 
       - name: Run browser regression tests
         run: |
