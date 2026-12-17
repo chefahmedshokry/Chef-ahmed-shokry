@@ -143,6 +143,71 @@ Do not call the platform production-ready until all gates pass:
 7. Pilot in one outlet across all shifts, followed by documented QA sign-off.
 8. Rollout approval by property leadership and applicable competent authority where required.
 
+
+## 10. Recall execution, traceability and mass-balance acceptance
+
+A traceability screen that records a supplier lot and a current location is not, by itself, a complete recall system. Production acceptance must demonstrate both backward and forward traceability across receiving, storage, preparation, recipe/batch use, transfers, service/dispatch and final disposition.
+
+Minimum production entities:
+- lot_movements(id, property_id, lot_id, from_location_id, to_location_id, movement_type, quantity, unit, occurred_at_server, actor_id, source_record_id)
+- lot_transformations(id, property_id, input_lot_id, output_batch_id, recipe_revision_id, input_quantity, output_quantity, yield_unit, produced_at, station_id)
+- batch_allocations(id, output_batch_id, destination_outlet_id, destination_service_or_dispatch_id, quantity, allocated_at, status)
+- recall_exercises(id, property_id, exercise_code, scenario, initiated_at, coordinator_id, target_lot_id, target_scope, status, closed_at, closure_approved_by)
+- recall_responses(id, exercise_id, destination_id, quantity_dispatched, quantity_located, quantity_held, quantity_recovered, quantity_served_or_unrecoverable, response_at, evidence_bundle_id, verified_by)
+
+Mandatory controls:
+1. Every receipt lot has a unique internal lot identity linked to supplier, supplier lot, delivery, receipt decision and evidence.
+2. Lot splits, merges, repacking, preparation and recipe use preserve parent-child lineage; never replace the supplier lot with an untraceable free-text batch.
+3. Transfers and issues record source, destination, quantity, unit, time and responsible actor.
+4. A mock recall must enumerate every affected outlet, storage location, preparation batch and service/dispatch destination within the selected scope.
+5. Reconcile received/produced quantity against remaining stock, transferred, used, served/dispatched, wasted, returned, destroyed and recovered quantities using compatible units and documented conversions.
+6. The system must show unresolved quantity variance; it must not silently force a 100% balance or classify unknown quantity as recovered.
+7. Record time to identify affected lots, time to notify destinations, response acknowledgements, recovery evidence and final QA approval.
+8. Exercise closure requires independent review of scope completeness, quantity reconciliation, uncontactable destinations, outstanding holds and lessons/actions.
+9. During a live recall, distinguish exercise mode from live incident mode; live incident escalation, competent-authority notification and public communication follow the property's approved incident plan and applicable law.
+10. Retain immutable snapshots of the lot graph and source records used in each exercise so later edits cannot rewrite the historical exercise result.
+
+Acceptance tests:
+- Trace a supplier lot forward through two outlets, one preparation batch and multiple service destinations.
+- Trace a finished/prepared batch backward to every contributing ingredient lot.
+- Reject duplicate or missing movement identifiers and incompatible quantity units.
+- Detect an unexplained mass-balance variance and prevent exercise closure.
+- Demonstrate quarantine/hold status propagation to every affected location and prevent release without authorised disposition.
+- Export a timestamped recall report with source references, destination acknowledgements, quantities, evidence and independent approval.
+
+## 11. Electronic approvals, role matrix and audit acceptance
+
+The production authorization model must be enforced by the API and database, not by hiding browser controls.
+
+- Every user has an individual identity; shared role accounts are prohibited for record creation, review and approval.
+- Permissions are scoped by organisation, property, outlet, station and record type. Deny by default.
+- Role changes, delegation, temporary cover and emergency access require reason, scope, start/end time and append-only audit events.
+- Review and approval are separate actions. A submitted record is immutable; a correction is a linked amendment with reason and independent review.
+- E-signature captures authenticated actor, intent (review/approve/reject/release), record/version hash, server timestamp, authentication strength and policy version.
+- Re-authentication or MFA is required for high-impact actions such as CCP deviation disposition, product release, recall closure, controlled-plan approval and permission elevation.
+- Signature records must be invalidated for reliance if the signed record version changes; the original signature and signed version remain preserved.
+- Delegation cannot silently transfer accountability; the actual acting user and delegated authority are both recorded.
+- Break-glass access is time-limited, reason-coded, alerted to QA/security and reviewed after the event.
+
+Minimum authorization matrix:
+- Operator: create drafts and submit assigned monitoring; view permitted station records; no approval of own critical deviation or release.
+- Supervisor: review routine shift records and assign actions; cannot rewrite submitted readings or independently approve own actions.
+- QA/Food Safety: review CCP/OPRP, investigate deviations, authorize disposition within delegated limits and verify corrective-action effectiveness.
+- Executive Chef: operational oversight and assignment; no authority to bypass QA hold controls unless explicitly named in the approved delegation matrix.
+- Engineering: equipment/calibration/work-order records; no food-safety release authority by default.
+- Auditor: read-only access to scoped records, evidence, amendments, signatures and audit events.
+- Property administrator: manage configuration and memberships; cannot erase records, signatures or audit events.
+- Security administrator: identity/platform security administration; does not inherit food-safety approval authority.
+
+Mandatory authorization tests:
+1. Cross-tenant and cross-property reads/writes are denied even when identifiers are guessed or changed.
+2. An operator cannot approve their own critical deviation, product release or recall closure.
+3. An engineering user cannot release food product solely by virtue of equipment permissions.
+4. An expired or revoked membership cannot submit, approve, export or retrieve protected evidence.
+5. A signature cannot be replayed against another record, version, property or action.
+6. A reviewer cannot approve a version different from the version whose hash was presented for signature.
+7. Every denied high-impact action creates a security/audit event without leaking another tenant's data.
+
 ## 12. Backup import, provenance and trust boundaries
 
 A backup file is an untrusted data source, not proof that the source user performed or approved an action.
