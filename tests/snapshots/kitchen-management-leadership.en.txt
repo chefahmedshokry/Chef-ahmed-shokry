@@ -135,6 +135,8 @@ Skills matrix
 Skills matrix levels
 1 — learning; 2 — works with support; 3 — works alone to standard; 4 — can teach.
 Training record (minimum fields): employee, topic, date, trainer, standard used, result, next review date. Food safety, allergen and equipment-safety training should be recorded and repeated at planned intervals.
+Person in charge and hand-washing training (FDA Food Code 2026)
+§2-101.11 requires a person in charge (PIC) to be present during all operating hours, and §2-102.12 requires the PIC to be a certified food protection manager who passed a test from an accredited program (certain minimal-risk operations are exempt). Which rule binds your kitchen depends on your jurisdiction; confirm it with the local authority. For hand washing, §2-301.12 requires at least 20 seconds in total at a hand-washing sink: rinse under warm running water, apply soap, scrub 10 to 15 seconds including nails and between fingers, rinse thoroughly and dry. Make this a signed-off competency in every new employee’s training unit.
 Common mistakes
 Showing once and assuming it is learned.
 Training with no record.
@@ -227,6 +229,19 @@ Handover log
 Stock, items cooling (with start time and temperature), equipment faults, guest issues, unfinished prep, orders due.
 Meetings need an agenda, decisions, owners and dates. Planning runs daily (prep), weekly (rota, orders), monthly (cost, training) and yearly (budget, menu cycle, maintenance, audits).
 Handover for items in cooling: write the start time and temperature so the next shift can check against FDA Food Code §3-501.14 (57°C to 21°C within 2 hours, then to 5°C within 6 hours in total).
+Employee health reporting (FDA Food Code 2026 §2-201.11 and §2-201.12)
+The code requires food employees to report to the person in charge: vomiting, diarrhea, jaundice, sore throat with fever, or an infected open lesion on the hands or arms that is not properly covered; and a diagnosis of norovirus, hepatitis A, Shigella, STEC or non-typhoidal Salmonella (typhoid fever is also listed). Exposure to a confirmed outbreak or implicated food is reportable too.
+Situation
+Action by the person in charge
+Vomiting or diarrhea (cause not non-infectious)
+Exclude from the establishment
+Jaundice, hepatitis A or typhoid fever
+Exclude
+Sore throat with fever
+Restrict; exclude if serving a highly susceptible population
+Uncovered infected wound or boil
+Restrict
+Return-to-work conditions are set by the regulator, so record each case and follow the local rule.
 Common mistakes
 Verbal-only handover.
 Briefings that skip allergies and 86’d items.
