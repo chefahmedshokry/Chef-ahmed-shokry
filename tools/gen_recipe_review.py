@@ -88,5 +88,13 @@ All {n} recipes need one. None has been kitchen-tested. Record each trial as: da
         pre = r['code'].split('-')[0]
         t += f"| {pr} | {r['code']} | {r['en']} | {MEASURE.get(pre, 'Raw and cooked weight, core temperature, time')} |\n"
     open(os.path.join(root, 'recipes-needing-kitchen-test.md'), 'w').write(t)
+
+    import csv
+    cols = ['code','recipe','priority','status','test_date','tester','raw_weight_g','finished_weight_g','measured_yield_pct','core_temp_C','times_min','changes_made','result_notes']
+    with open(os.path.join(root, 'kitchen-test-log.csv'), 'w', newline='', encoding='utf-8') as fh:
+        w = csv.writer(fh); w.writerow(cols)
+        for r in sorted(rows, key=lambda r: r['code']):
+            pr = 1 if (r['code'] in HIGH or r['code'][:3] in HIGH_PREFIX) else 2
+            w.writerow([r['code'], r['en'], pr, 'not-tested'] + [''] * (len(cols) - 4))
     print(n, sum(1 for r in rows if r['code'] in HIGH or r['code'][:3] in HIGH_PREFIX))
 main()
