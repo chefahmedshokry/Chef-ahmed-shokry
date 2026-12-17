@@ -63,6 +63,8 @@ expectValidation('rejects cooling log without start and end readings', {...baseR
 expectValidation('rejects water test without lab evidence', {...baseRecord, type:'Water / ice quality', area:'Ice machine'}, false);
 expectValidation('rejects mock recall without lot and disposition', {...baseRecord, type:'Traceability / mock recall'}, false);
 expectValidation('rejects internal audit without action owner and due date', {...baseRecord, type:'Internal audit / verification'}, false);
+assert.ok(html.includes('Clear filters / مسح عوامل التصفية'), 'register action must clear filters, not delete records');
+assert.ok(html.includes('Filters cleared; records were retained.'), 'filter reset must preserve all HACCP records');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 if (scripts.length !== 1) throw new Error('Expected exactly one inline application script');
 new vm.Script(scripts[0][1], {filename:'haccp-records.inline.js'});
