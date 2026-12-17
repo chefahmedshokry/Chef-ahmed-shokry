@@ -99,7 +99,7 @@ ch('safety', 'Cooling, storage, reheating and HACCP', 'التبريد والتخ
     ('Record time and temperature at start, at the first limit and at the final limit.','سجّل الوقت والحرارة عند البداية وعند الحد الأول وعند الحد النهائي.'),
     ('Corrective action: if a limit is missed, follow the HACCP plan (normally discard) and record the cause.','الإجراء التصحيحي: إذا تجاوزت الحد فاتبع خطة الهاسب (الإتلاف عادة) وسجّل السبب.')),
  H('Shelf life','مدة الصلاحية'),
- P('A cautious kitchen recommendation is up to 3 days at 5°C or below (fish and shellfish stock: 1–2 days) and frozen at −18°C for up to 3 months for quality. This is a recommendation, not a legal allowance: use the shorter of your validated shelf life and local rules. For reference, the FDA Food Code limits date-marked ready-to-eat food held at 5°C to 7 days; that is a ceiling in its scope, not a quality target.',
+ P('Cool stocks rapidly, label each batch and keep at ≤5°C or frozen at ≤−18°C. This recipe does not establish a shelf life. Use only the operation's documented, validated shelf life and applicable local requirements. FDA Food Code 2026 date-marking limits apply only to the foods and conditions within §3-501.17; they are not a universal stock shelf life.',
    'التوصية المطبخية المتحفظة: حتى 3 أيام عند 5°م أو أقل (مرق السمك والقشريات: يوم إلى يومين)، ومجمدًا عند −18°م حتى 3 أشهر حفاظًا على الجودة. هذه توصية وليست إذنًا قانونيًا؛ خذ الأقصر من صلاحيتك المتحقق منها والقواعد المحلية. وللمرجعية، يحدد قانون FDA للأغذية الجاهزة المؤرخة المحفوظة عند 5°م حدًا أقصى 7 أيام ضمن نطاقه، وهو سقف وليس هدف جودة.'),
  H('Allergens','مسببات الحساسية'),
  P('Fish and crustacean stocks are major allergens. Celery is a declarable allergen in the EU and UK. Egg whites used in consommé must be declared even though the raft is removed. Keep separate, labelled equipment or a validated cleaning step, and never substitute a fish stock into another dish without telling service.',
@@ -159,7 +159,7 @@ SACHET = [I('Parsley stems','سيقان بقدونس',30,'g','Washed','مغسو�
 EQ_STOCK = ('Stockpot, skimmer, ladle, chinois, muslin, probe, scale, cooling containers','قدر مرق ومصفاة رغوة ومغرفة ومصفاة مخروطية وشاش ومسبار وميزان وأوعية تبريد')
 MISE = ('Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and labels.','زن جميع المكونات واربط كيس الأعشاب وجهّز المصفاة وحمام الثلج أو المبرد الصدمي والملصقات.')
 CCP = ('CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.','نقطة تحكم حرجة: برّد وفق حدي المرحلتين في خطة الهاسب وسجّل. أعد التسخين للحرارة المعتمدة قبل الحفظ الساخن.')
-STORE = ('Cool rapidly; label; up to 3 days at ≤5°C or 3 months at −18°C (kitchen recommendation; local rules prevail).','برّد سريعًا وضع الملصق؛ حتى 3 أيام عند 5°م أو أقل أو 3 أشهر عند −18°م (توصية مطبخية والقواعد المحلية هي المرجع).')
+STORE = ('Cool rapidly; label; up to 3 days at ≤5°C or 3 months at −18°C (kitchen recommendation; local rules prevail).','برّد المرق سريعًا، وضع بطاقة الدفعة، واحفظه عند 5°م أو أقل أو مجمدًا عند −18°م أو أقل. لا تحدد هذه الوصفة مدة صلاحية. تستخدم فقط مدة صلاحية موثقة ومتحققًا منها للمنشأة مع الالتزام بالمتطلبات المحلية.')
 PLATE = ('Base preparation; not plated on its own.','تحضير أساسي لا يقدم منفردًا.')
 
 RECIPES = [
