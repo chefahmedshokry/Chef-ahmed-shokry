@@ -109,6 +109,10 @@ def validate_log_row(row):
     if row.get('status') != 'kitchen-tested':
         return
 
+    import math
+    import re
+    from datetime import date
+
     required = [
         'test_date', 'tester', 'yield_basis', 'measured_yield_pct',
         'times_min', 'changes_made', 'result_notes',
@@ -118,8 +122,6 @@ def validate_log_row(row):
         if not (row.get(key) or '').strip():
             raise ValueError(f"{row.get('code')}: kitchen-tested row missing {key}")
 
-    import re
-    from datetime import date
     for key in ('test_date', 'owner_approval_date'):
         value = row[key].strip()
         if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
@@ -134,30 +136,30 @@ def validate_log_row(row):
 
     basis = row.get('yield_basis', '').strip().lower()
     yield_value = row.get('measured_yield_pct', '').strip().lower()
+
+    def positive_number(key):
+        try:
+            value = float(row.get(key, ''))
+        except (TypeError, ValueError):
+            value = float('nan')
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"{row.get('code')}: {key} must be a finite positive number")
+        return value
+
     if basis == 'mass':
-        for key in ('input_mass_g', 'finished_weight_g'):
-            try:
-                if float(row.get(key, '')) <= 0:
-                    raise ValueError()
-            except (TypeError, ValueError):
-                raise ValueError(f"{row.get('code')}: {key} must be positive for mass yield")
-        try:
-            if float(yield_value) <= 0:
-                raise ValueError()
-        except ValueError:
-            raise ValueError(f"{row.get('code')}: measured_yield_pct must be positive for mass yield")
+        input_value = positive_number('input_mass_g')
+        finished_value = positive_number('finished_weight_g')
+        measured = positive_number('measured_yield_pct')
+        expected = finished_value / input_value * 100
+        if not math.isclose(measured, expected, rel_tol=0.001, abs_tol=0.15):
+            raise ValueError(f"{row.get('code')}: measured mass yield does not match recorded input and finished weights")
     elif basis == 'volume':
-        for key in ('input_volume_ml', 'finished_volume_ml'):
-            try:
-                if float(row.get(key, '')) <= 0:
-                    raise ValueError()
-            except (TypeError, ValueError):
-                raise ValueError(f"{row.get('code')}: {key} must be positive for volume yield")
-        try:
-            if float(yield_value) <= 0:
-                raise ValueError()
-        except ValueError:
-            raise ValueError(f"{row.get('code')}: measured_yield_pct must be positive for volume yield")
+        input_value = positive_number('input_volume_ml')
+        finished_value = positive_number('finished_volume_ml')
+        measured = positive_number('measured_yield_pct')
+        expected = finished_value / input_value * 100
+        if not math.isclose(measured, expected, rel_tol=0.001, abs_tol=0.15):
+            raise ValueError(f"{row.get('code')}: measured volume yield does not match recorded input and finished volumes")
     elif basis == 'not-comparable':
         if yield_value != 'not-comparable':
             raise ValueError(f"{row.get('code')}: not-comparable yield basis requires not-comparable result")
@@ -167,19 +169,24 @@ def validate_log_row(row):
     if row.get('temperature_required') == 'review-required':
         raise ValueError(f"{row.get('code')}: resolve the recipe-specific temperature decision before kitchen-tested status")
     try:
-        if float(row.get('times_min', '')) <= 0 or not __import__('math').isfinite(float(row.get('times_min', ''))):
+        times = float(row.get('times_min', ''))
+        if not math.isfinite(times) or times <= 0:
             raise ValueError()
     except (TypeError, ValueError):
-        raise ValueError(f"{row.get('code')}: times_min must be positive")
+        raise ValueError(f"{row.get('code')}: times_min must be a finite positive number")
+
     if row.get('temperature_required') == 'yes':
         try:
             temperature = float(row.get('temperature_C', ''))
-            if not __import__('math').isfinite(temperature) or temperature < -273.15:
+            if not math.isfinite(temperature) or temperature < -273.15:
                 raise ValueError()
         except (TypeError, ValueError):
             raise ValueError(f"{row.get('code')}: temperature_C must be a valid numeric reading")
         if not (row.get('temperature_method') or '').strip():
             raise ValueError(f"{row.get('code')}: temperature_method is required with temperature_C")
+    elif row.get('temperature_required') == 'no':
+        if (row.get('temperature_C') or '').strip() or (row.get('temperature_method') or '').strip():
+            raise ValueError(f"{row.get('code')}: temperature data supplied although temperature_required is no")
 
 def main():
     rows = load()
