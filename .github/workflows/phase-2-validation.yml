@@ -9,6 +9,7 @@ on:
       - content/p13b-sources-stocks-grains
       - fix/p13a-recipe-audit-clean
       - fix/career-job-directory-after-p13a
+      - feat/haccp-records-center
 
 permissions:
   contents: read
