@@ -173,24 +173,24 @@ garde-manger-cold-kitchen.html#gm-002 | GM-002 · Mayonnaise with Pasteurised Eg
 garde-manger-cold-kitchen.html#gm-003 | GM-003 · Cucumber-Labneh Canapés | GM-003 · كانابيه اللبنة والخيار | 193cff75aaeed52b | 47b64eba72e3eab9
 garde-manger-cold-kitchen.html#gm-004 | GM-004 · Chicken and Herb Terrine | GM-004 · تيرين الدجاج والأعشاب | f6796784f3e0f3be | 48db35c80f0e6938
 garde-manger-cold-kitchen.html#gm-005 | GM-005 · Quick Pickled Vegetables | GM-005 · مخلل خضار سريع | 9e58cf6733a4b694 | ec9155ccd5e9e8b9
-bakery-bread-science.html#flour | Flour types, wheat structure and gluten | أنواع الدقيق وتركيب القمح والجلوتين | c40831461f2a9a4f | 3f0e21169564bf79
+bakery-bread-science.html#flour | Flour types, wheat structure and gluten | أنواع الدقيق وتركيب القمح والجلوتين | c2b7713ae298ccb6 | 0c0abe5a68fd025b
 bakery-bread-science.html#percentages | Baker’s percentage, hydration and dough temperature | النسبة الخبازية والترطيب وحرارة العجين | a11040708217ec52 | 068a7c46ca710e20
 bakery-bread-science.html#fermentation | Yeast, preferments, sourdough and fermentation | الخميرة والعجائن المبدئية والعجين الحامض والتخمر | fe23971326ad3fa7 | cb9e0d02165876a4
 bakery-bread-science.html#process | Mixing, kneading, folding, shaping and scoring | الخلط والعجن والطي والتشكيل والتشريط | 59868f479b3cdf30 | 4a9d6e4cce1cb850
 bakery-bread-science.html#baking | Baking: temperature, steam, crust and crumb | الخبز: الحرارة والبخار والقشرة واللب | 46e727b6d60e67d7 | 8f58fb458e05d871
-bakery-bread-science.html#enriched-flat | Enriched doughs, flatbreads and artisan breads | العجائن الغنية والخبز المسطح والحرفي | afaf0942447aef79 | 40f3544f7d24108c
+bakery-bread-science.html#enriched-flat | Enriched doughs, flatbreads and artisan breads | العجائن الغنية والخبز المسطح والحرفي | ab8d4dcee45d1701 | 7b72e992e4e862ba
 bakery-bread-science.html#troubleshooting | Quality standards and troubleshooting | معايير الجودة ومعالجة العيوب | 1c654cc257126915 | 437e48f7339c5039
 bakery-bread-science.html#bky-001 | BKY-001 · Lean Crusty Bread (poolish) | BKY-001 · خبز مقرمش بالبوليش | 07136c396138f8a8 | 0f8b972c5c18e411
 bakery-bread-science.html#bky-002 | BKY-002 · Egyptian Baladi Bread | BKY-002 · العيش البلدي المصري | c7fa7550d39e6b00 | 341f91b8d5834888
 bakery-bread-science.html#bky-003 | BKY-003 · Brioche | BKY-003 · بريوش | f9e91a6f9014954d | 8043efa68c73fd52
 pastry-desserts-chocolate.html#functionality | Pastry fundamentals and ingredient functionality | أساسيات الحلواني ووظائف المكونات | fd331b64efc4a49b | 3bea03ecc4dcfa31
 pastry-desserts-chocolate.html#sugar | Sugar science and sugar work | علم السكر والعمل بالسكر | 227129ece3d25eda | 407098588176fd3b
-pastry-desserts-chocolate.html#gels-eggs | Eggs, dairy, gelatin, pectin and starch | البيض والألبان والجيلاتين والبكتين والنشا | 9d28f33417d1a2f1 | 0bddabd63cebf8e1
+pastry-desserts-chocolate.html#gels-eggs | Eggs, dairy, gelatin, pectin and starch | البيض والألبان والجيلاتين والبكتين والنشا | 78117d6611f05baa | 0abcb6b2c58282ec
 pastry-desserts-chocolate.html#creams | Custards, crèmes, mousses and ganache | الكاسترد والكريمات والموس والجاناش | f85736c805b55e81 | 8a702e081b5db495
 pastry-desserts-chocolate.html#cakes-doughs | Cakes, choux, shortcrust, puff pastry and croissants | الكيك وعجينة الشو والعجائن القصيرة والمورقة والكرواسون | 2aef5c1ff075a423 | 440372063ea3a031
 pastry-desserts-chocolate.html#frozen | Ice creams, sorbets and frozen desserts | الآيس كريم والسوربيه والحلويات المجمدة | 803fb86f31f8d91d | f3d988c4a591961f
 pastry-desserts-chocolate.html#chocolate | Chocolate tempering and crystallisation | تقسية الشوكولاتة وتبلورها | d242372446c78309 | 222ee6c55484661d
-pastry-desserts-chocolate.html#plating-storage | Dessert plating, storage, shelf life and troubleshooting | تقديم الحلوى والتخزين ومعالجة العيوب | fa77074f1df6fe53 | 4cbcb2c6c244e6a9
+pastry-desserts-chocolate.html#plating-storage | Dessert plating, storage, shelf life and troubleshooting | تقديم الحلوى والتخزين ومعالجة العيوب | 30e39bda3c8f9cb3 | a27d73ec57761eb2
 pastry-desserts-chocolate.html#pdc-001 | PDC-001 · Pastry Cream | PDC-001 · كريم باتسيير | 60bc7003ee06f722 | 2bb874c64984892a
 pastry-desserts-chocolate.html#pdc-002 | PDC-002 · Dark Chocolate Mousse | PDC-002 · موس الشوكولاتة الداكنة | 1011c1548682d837 | 9b678e22cb97354f
 pastry-desserts-chocolate.html#pdc-003 | PDC-003 · Choux Pastry | PDC-003 · عجينة الشو | fbead0d6e9c0e13a | 1b3535bd73a3b892

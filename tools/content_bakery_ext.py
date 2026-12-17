@@ -1,6 +1,6 @@
 """P6a expansion of Section 10 (Bakery & Bread Science). Additive. Food-safety values are FDA Food Code 2026
 (§3-401.11, 3-501.14, 3-501.16, 3-501.17, 3-302.13). Baking ranges are labelled culinary practice."""
-from lib import P, TABLE, UL
+from lib import P, TABLE, UL, H
 from content_safety_ext import objectives, mistakes, advice
 
 OBJ, EXT = {}, {}
@@ -45,6 +45,25 @@ EXT['troubleshooting'] = (P('Write each standard as a measurable item: weight to
   mistakes(('Changing flour, hydration and time at once.', 'تغيير الدقيق والترطيب والزمن معًا.'), ('Not recording the batch that worked.', 'عدم تسجيل الدفعة الناجحة.')) +
   advice('photograph and weigh a reference loaf each day; it is the fastest training tool.', 'صوّر ووزن رغيفًا مرجعيًا كل يوم؛ فهو أسرع أداة تدريب.'))
 
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT.get(slug, '')
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('flour',
+  H('Raw flour is a raw food (FDA guidance)', 'الدقيق النيئ غذاء نيئ (إرشاد FDA)') +
+  P('The FDA states that flour is a raw food: the grain is grown outdoors, can carry harmful bacteria such as Salmonella and pathogenic E. coli, and milling does not kill them. Never taste raw flour, dough or batter. Only cooking makes flour products safe, and the FDA advises against heat-treating flour at home because that may not kill all bacteria. Flour spreads easily, so keep it and raw eggs apart from ready-to-eat food, and wash hands, bowls, pans, boards and benches with warm soapy water after use.',
+    'تذكر FDA أن الدقيق غذاء نيئ: فالحبوب تُزرع في العراء وقد تحمل بكتيريا ضارة مثل السالمونيلا وإشريكية قولونية ممرضة، ولا يقتلها الطحن. لا تتذوق الدقيق أو العجين أو الخليط النيئ أبدًا. الطهي وحده يجعل منتجات الدقيق آمنة، وتنصح FDA بعدم المعالجة الحرارية للدقيق في المنزل لأنها قد لا تقتل كل البكتيريا. ولأن الدقيق ينتشر بسهولة فأبعده وأبعد البيض النيئ عن الأغذية الجاهزة للأكل، واغسل الأيدي والأوعية والصواني والألواح والأسطح بماء دافئ وصابون بعد الاستعمال.') +
+  UL(('Do not use raw-flour products such as cake mix in ready-to-eat items (milkshakes, or raw cookie dough in ice cream).', 'لا تستعمل منتجات الدقيق النيئ مثل خليط الكيك في أطعمة جاهزة للأكل (ميلك شيك أو عجين كوكيز نيئ في الآيس كريم).'),
+     ('Refrigerate dough as the package directs, with the refrigerator at 5°C (40°F) or below, checked with a thermometer.', 'برّد العجين كما تحدد العبوة ببراد عند 5°م (40°ف) أو أقل مع التحقق بمقياس حرارة.'),
+     ('Discard recalled flour.', 'أتلف الدقيق المسحوب من السوق.')))
+
+_ins('enriched-flat',
+  H('The nine major allergens (FDA)', 'مسببات الحساسية الرئيسة التسعة (FDA)') +
+  P('The FDA lists nine major food allergens: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame. Sesame became the ninth on 1 January 2023, which matters in bakery because of seeded breads, buns and flatbreads. Baking does not remove an allergen, so declare each one present in a product.',
+    'تحدد FDA تسعة مسببات رئيسة للحساسية: الحليب والبيض والسمك والقشريات والمكسرات الشجرية والفول السوداني والقمح وفول الصويا والسمسم. وأصبح السمسم التاسع في 1 يناير 2023، وهذا مهم في المخبز بسبب الخبز والبيتزا والفطائر المرشوشة بالسمسم. والخبز لا يزيل المسبب، فأعلن عن كل مسبب موجود في المنتج.'))
+
 EXTRA_QUIZ = [
  (('Hydration of 1,000 g flour and 700 g water:', 'ترطيب 1,000 جم دقيق و700 جم ماء:'), ('70%', '70%'), [('30%', '30%'), ('143%', '143%'), ('7%', '7%')], ('Water ÷ flour × 100.', 'الماء ÷ الدقيق × 100.')),
  (('A well-developed dough passes the:', 'العجين المتطور جيدًا ينجح في اختبار:'), ('Windowpane test', 'الغشاء الرقيق'), [('Float test only', 'الطفو فقط'), ('Colour test', 'اللون'), ('Smell test only', 'الرائحة فقط')], ('A thin translucent membrane.', 'غشاء رقيق شفاف.')),
@@ -55,4 +74,6 @@ EXTRA_QUIZ = [
  (('A dough weighs 1,724 g; you need 3,000 g. Factor is about:', 'عجين وزنه 1,724 جم والمطلوب 3,000 جم. المعامل نحو:'), ('1.74', '1.74'), [('0.57', '0.57'), ('2.5', '2.5'), ('1.0', '1.0')], ('3,000 ÷ 1,724.', '3,000 ÷ 1,724.')),
  (('Which should be declared on bakery labels?', 'ما الذي يجب الإعلان عنه على ملصقات المخبز؟'), ('Gluten, milk, egg, sesame, nuts, soy', 'الجلوتين والحليب والبيض والسمسم والمكسرات والصويا'), [('Only the date', 'التاريخ فقط'), ('Only the price', 'السعر فقط'), ('Nothing if baked', 'لا شيء بعد الخبز')], ('Baking does not remove allergens.', 'الخبز لا يزيل مسببات الحساسية.')),
 ]
-EXTRA_REFS = [('U.S. FDA. <i>Food Code 2026</i> (§§3-501.16, 3-501.17, 3-501.19).', 'https://www.fda.gov/media/194741/download?attachment')]
+EXTRA_REFS = [('U.S. FDA. <i>Handling Flour Safely: What You Need to Know</i> (content current 5 March 2024).', 'https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know'),
+ ('U.S. FDA. <i>FASTER Act: Sesame Is the Ninth Major Food Allergen</i>.', 'https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen'),
+ ('U.S. FDA. <i>Food Code 2026</i> (§§3-501.16, 3-501.17, 3-501.19).', 'https://www.fda.gov/media/194741/download?attachment')]

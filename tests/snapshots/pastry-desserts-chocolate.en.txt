@@ -83,6 +83,8 @@ Starch: cornstarch custards must boil briefly to thicken fully.
 Fresh pineapple, kiwi and papaya enzymes stop gelatin setting; cook them first.
 Use pasteurised egg wherever it is not cooked through.
 Eggs: cook egg-based preparations to at least 63°C for 15 seconds (FDA Food Code §3-401.11), or use pasteurised eggs or egg products for recipes that call for raw or undercooked egg, such as mousse, tiramisu and meringue buttercream (§3-302.13). Keep shell eggs at 7°C or below on receipt and refrigerated (§3-202.11).
+Egg rules for desserts (FDA Food Code 2026)
+§3-302.13 requires pasteurised eggs or egg products in place of raw eggs in foods such as meringue, eggnog and ice cream, as well as mayonnaise and Caesar dressing, unless the food is cooked under §3-401.11(A)(1) or (2) or covered by §3-401.11(D). So a mousse, an Italian-style meringue buttercream or an uncooked tiramisu cream made in advance should use pasteurised egg. Eggs not served immediately need 68°C for 17 seconds (or 63°C for 3 minutes, 66°C for 1 minute, 70°C instantly) under §3-401.11(A)(2).
 Common mistakes
 Boiling gelatin, weakening its set.
 Adding raw pineapple, kiwi or papaya to gelatin, which stops it setting.
@@ -209,6 +211,8 @@ Soggy tart base
 Under-baked, wet filling
 Blind bake; seal
 Cream, custard and mousse desserts are held cold at 5°C or below (§3-501.16(A)(2)). If served at room temperature, apply time as a public health control: a written procedure, marked start time and discard after 4 hours at the latest (§3-501.19). Declare gluten, milk, egg, nuts, sesame and soy; shared equipment can cause cross-contact.
+Allergen declaration on desserts (FDA)
+Desserts commonly contain milk, eggs, wheat, soybeans (lecithin), tree nuts, peanuts and sesame, all among the nine FDA major allergens. Write the allergens on the recipe card and the menu, and use separate tools for nut-containing items; baking or freezing does not remove an allergen.
 Common mistakes
 Garnishing too early so it wilts or bleeds.
 Undeclared nut garnishes.
@@ -594,6 +598,7 @@ Gisslen, W. Professional Baking. Wiley.
 Friberg, B. The Professional Pastry Chef. Wiley.
 McGee, H. (2004). On Food and Cooking. Scribner.
 U.S. FDA. Food Code 2026. https://www.fda.gov/media/194741/download?attachment
+U.S. FDA. FASTER Act: Sesame Is the Ninth Major Food Allergen. https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
 KNOWLEDGE. CRAFT. INNOVATION.
@@ -734,6 +739,7 @@ library.html
 #assessment
 #references
 https://www.fda.gov/media/194741/download?attachment
+https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen
 #main
 --- anchors
 langBtn

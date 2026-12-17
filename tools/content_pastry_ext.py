@@ -1,7 +1,7 @@
 """P6b expansion of Section 11 (Pastry, Desserts & Chocolate). Additive. Safety values: FDA Food Code 2026
 (§3-401.11 eggs 63C/15 s, §3-302.13 pasteurised egg, §3-501.14 cooling, §3-501.16, §3-501.17, §3-501.19).
 Sugar, custard and chocolate temperatures are standard culinary practice; follow the maker's curve."""
-from lib import P, TABLE
+from lib import P, TABLE, H, UL
 from content_safety_ext import objectives, mistakes, advice
 
 OBJ, EXT = {}, {}
@@ -44,6 +44,22 @@ EXT['plating-storage'] = (P('Cream, custard and mousse desserts are held cold at
   mistakes(('Garnishing too early so it wilts or bleeds.', 'التزيين مبكرًا فيذبل أو يسيل.'), ('Undeclared nut garnishes.', 'زينة مكسرات غير معلنة.')) +
   advice('plate a reference photo and a weight card for every dessert so every cook can reproduce it.', 'ثبّت صورة مرجعية وبطاقة أوزان لكل حلوى ليتمكن كل طباخ من تكرارها.'))
 
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT.get(slug, '')
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('gels-eggs',
+  H('Egg rules for desserts (FDA Food Code 2026)', 'قواعد البيض في الحلويات (قانون FDA 2026)') +
+  P('§3-302.13 requires pasteurised eggs or egg products in place of raw eggs in foods such as meringue, eggnog and ice cream, as well as mayonnaise and Caesar dressing, unless the food is cooked under §3-401.11(A)(1) or (2) or covered by §3-401.11(D). So a mousse, an Italian-style meringue buttercream or an uncooked tiramisu cream made in advance should use pasteurised egg. Eggs not served immediately need 68°C for 17 seconds (or 63°C for 3 minutes, 66°C for 1 minute, 70°C instantly) under §3-401.11(A)(2).',
+    'يشترط البند 3-302.13 بيضًا مبسترًا أو منتجات بيض بدل البيض النيئ في أطعمة مثل الميرنغ وإيج نوج والآيس كريم، وكذلك المايونيز وتتبيلة سيزر، ما لم يُطهَ الغذاء وفق 3-401.11(A)(1) أو (2) أو يشمله 3-401.11(D). فالموس أو كريمة الزبدة بالميرنغ الإيطالي أو كريمة التيراميسو غير المطهوة المحضّرة مسبقًا تستعمل بيضًا مبسترًا. والبيض غير المقدم فورًا يحتاج 68°م لمدة 17 ثانية (أو 63°م 3 دقائق أو 66°م دقيقة أو 70°م فورًا) وفق 3-401.11(A)(2).'))
+
+_ins('plating-storage',
+  H('Allergen declaration on desserts (FDA)', 'الإعلان عن المسببات في الحلويات (FDA)') +
+  P('Desserts commonly contain milk, eggs, wheat, soybeans (lecithin), tree nuts, peanuts and sesame, all among the nine FDA major allergens. Write the allergens on the recipe card and the menu, and use separate tools for nut-containing items; baking or freezing does not remove an allergen.',
+    'تحتوي الحلويات عادة حليبًا وبيضًا وقمحًا وصويا (الليسيثين) ومكسرات شجرية وفول سوداني وسمسمًا، وكلها ضمن مسببات FDA الرئيسة التسعة. اكتب المسببات على بطاقة الوصفة والقائمة، واستعمل أدوات منفصلة للأصناف المحتوية على مكسرات؛ فلا الخبز ولا التجميد يزيلان المسبب.'))
+
 EXTRA_QUIZ = [
  (('Eggs in a raw-egg dessert such as mousse should be:', 'البيض في حلوى بيض نيء مثل الموس يجب أن يكون:'), ('Pasteurised', 'مبسترًا'), [('Any fresh shell egg', 'أي بيض قشر طازج'), ('Frozen', 'مجمدًا'), ('Hard-boiled', 'مسلوقًا')], ('FDA §3-302.13.', 'البند 3-302.13.')),
  (('Custards must cool from 57°C to 21°C within:', 'يجب تبريد الكاسترد من 57°م إلى 21°م خلال:'), ('2 hours', 'ساعتين'), [('30 minutes', '30 دقيقة'), ('4 hours', '4 ساعات'), ('8 hours', '8 ساعات')], ('Then 5°C within 6 hours total.', 'ثم 5°م خلال 6 ساعات إجمالًا.')),
@@ -54,4 +70,4 @@ EXTRA_QUIZ = [
  (('Gelatin is best:', 'الجيلاتين الأفضل:'), ('Bloomed in cold water and melted gently', 'ينقع في ماء بارد ويذوب برفق'), [('Boiled hard', 'يغلى بشدة'), ('Added dry to hot cream', 'يضاف جافًا إلى كريمة ساخنة'), ('Frozen before use', 'يجمد قبل الاستخدام')], ('Boiling weakens the set.', 'الغلي يضعف التماسك.')),
  (('Choux pastry is dried on the stove to:', 'يجفف عجين الشو على النار من أجل:'), ('Cook the starch and remove excess moisture', 'طهي النشا وإزالة الرطوبة الزائدة'), [('Add yeast', 'إضافة الخميرة'), ('Cool it quickly', 'تبريده بسرعة'), ('Brown it', 'تحميره')], ('A film forms on the pan.', 'يتكون غشاء في القدر.')),
 ]
-EXTRA_REFS = []
+EXTRA_REFS = [('U.S. FDA. <i>FASTER Act: Sesame Is the Ninth Major Food Allergen</i>.', 'https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen')]
