@@ -78,7 +78,7 @@ ch('troubleshooting', 'Quality standards and troubleshooting', 'معايير ا�
   [('Raw at bone','نيء عند العظم'),('Very hot oven, frozen core','فرن شديد أو قلب مجمد'),('Thaw fully; moderate heat','ذوّب تمامًا واعتدل في الحرارة')],
   [('Burnt marinade','تتبيلة محترقة'),('Sugar on high heat','سكر على حرارة عالية'),('Wipe off; glaze late','امسحها وادهن متأخرًا')]]))
 
-CCP_P = ('CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.','نقطة حرجة: قس أسمك جزء وسجل، وبرّد وأعد التسخين (74°م) ضمن حدود الهاسب.')
+CCP_P = ('CCP: probe the thickest part and record the cooking process. Cool under the approved two-stage limits. When reheating cooked TCS food for hot holding, reheat all parts to 74°C for 15 seconds within 2 hours; follow the applicable local code and HACCP plan.','نقطة تحكم: قس أسمك جزء وسجل عملية الطهي. برّد وفق حدود التبريد المعتمدة على مرحلتين. عند إعادة تسخين غذاء مطهو من نوع TCS للحفظ الساخن، أعد تسخين جميع أجزائه إلى 74°م لمدة 15 ثانية خلال ساعتين، مع اتباع القانون المحلي وخطة الهاسب.')
 MSTORE = ('Cool rapidly and date-mark: USDA consumer guidance 3–4 days; FDA Food Code allows up to 7 days at ≤5°C for ready-to-eat TCS food (Day 1 = preparation); follow your HACCP plan.','برّد سريعًا وعلّم التاريخ: إرشاد USDA للمستهلك 3–4 أيام؛ ويسمح قانون FDA حتى 7 أيام عند 5°م أو أقل للغذاء الجاهز TCS (اليوم الأول = التحضير)؛ واتبع خطة الهاسب.')
 RECIPES = [
  R('MPG-001','Brined Roast Chicken','دجاج محمر منقوع ملحيًا',('Roast','تحمير'),2400,300,30,75,
