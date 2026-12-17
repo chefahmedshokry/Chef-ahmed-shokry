@@ -53,7 +53,7 @@ jobs:
           node tests/links.e2e.js
           node tests/stage2.e2e.js
 
-      # Snapshot baselines have been reviewed and refreshed; this check is blocking.
+      # Keep bilingual baselines in exact generated reference order; this check is blocking.
       - name: Compare content snapshots
         run: node tests/snapshot.js
 
