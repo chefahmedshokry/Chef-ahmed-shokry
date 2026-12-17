@@ -1,84 +1,84 @@
-code,recipe,priority,status,test_date,tester,raw_weight_g,finished_weight_g,measured_yield_pct,core_temp_C,times_min,changes_made,result_notes
-BKY-001,Lean Crusty Bread (poolish),1,not-tested,,,,,,,,,
-BKY-002,Egyptian Baladi Bread,1,not-tested,,,,,,,,,
-BKY-003,Brioche,1,not-tested,,,,,,,,,
-CUI-001,Koshari,2,not-tested,,,,,,,,,
-CUI-002,Hummus bi Tahina,2,not-tested,,,,,,,,,
-CUI-003,Tabbouleh,2,not-tested,,,,,,,,,
-CUI-004,Muhammara,2,not-tested,,,,,,,,,
-CUI-005,Musakhan,2,not-tested,,,,,,,,,
-CUI-006,Mansaf,2,not-tested,,,,,,,,,
-CUI-007,Chicken Machboos,2,not-tested,,,,,,,,,
-CUI-008,Chicken Tagine with Preserved Lemon and Olives,2,not-tested,,,,,,,,,
-CUI-009,Lablabi,2,not-tested,,,,,,,,,
-CUI-010,Tonnarelli Cacio e Pepe,2,not-tested,,,,,,,,,
-CUI-011,Gratin Dauphinois,2,not-tested,,,,,,,,,
-CUI-012,Andalusian Gazpacho,1,not-tested,,,,,,,,,
-CUI-013,Fasolada,2,not-tested,,,,,,,,,
-CUI-014,İmam Bayıldı,2,not-tested,,,,,,,,,
-CUI-015,Tarka Dal,2,not-tested,,,,,,,,,
-CUI-016,Oyakodon (alcohol-free),2,not-tested,,,,,,,,,
-CUI-017,Mapo Tofu with Beef,2,not-tested,,,,,,,,,
-CUI-018,Som Tam,1,not-tested,,,,,,,,,
-CUI-019,Salsa Verde Cocida,2,not-tested,,,,,,,,,
-CUI-020,Skillet Cornbread,2,not-tested,,,,,,,,,
-FND-001,Roasted Seasonal Vegetables (dry heat),2,not-tested,,,,,,,,,
-FND-002,Poached Chicken Breast (moist heat),2,not-tested,,,,,,,,,
-FND-003,Braised Beef (combination method),2,not-tested,,,,,,,,,
-FSH-001,Crisp-skin Sea Bass with Lemon Butter,2,not-tested,,,,,,,,,
-FSH-002,Gently Poached Salmon,2,not-tested,,,,,,,,,
-FSH-003,Egyptian Sayadeya,2,not-tested,,,,,,,,,
-FSH-004,Fried Calamari,1,not-tested,,,,,,,,,
-FSH-005,Steamed Mussels with Herbs (alcohol-free),2,not-tested,,,,,,,,,
-GM-001,Classic Vinaigrette,2,not-tested,,,,,,,,,
-GM-002,Mayonnaise with Pasteurised Egg,1,not-tested,,,,,,,,,
-GM-003,Cucumber-Labneh Canapés,2,not-tested,,,,,,,,,
-GM-004,Chicken and Herb Terrine,1,not-tested,,,,,,,,,
-GM-005,Quick Pickled Vegetables,2,not-tested,,,,,,,,,
-MOD-001,Mango Fluid Gel,1,not-tested,,,,,,,,,
-MOD-002,Reverse Yoghurt Spheres,1,not-tested,,,,,,,,,
-MOD-003,Parmesan Espuma,1,not-tested,,,,,,,,,
-MPG-001,Brined Roast Chicken,1,not-tested,,,,,,,,,
-MPG-002,Seared Beef Tenderloin with Pan Jus,2,not-tested,,,,,,,,,
-MPG-003,Braised Beef Short Ribs,2,not-tested,,,,,,,,,
-MPG-004,Egyptian-style Grilled Kofta,2,not-tested,,,,,,,,,
-MPG-005,Crisp-skin Duck Breast with Orange,1,not-tested,,,,,,,,,
-PDC-001,Pastry Cream,1,not-tested,,,,,,,,,
-PDC-002,Dark Chocolate Mousse,1,not-tested,,,,,,,,,
-PDC-003,Choux Pastry,1,not-tested,,,,,,,,,
-PDC-004,Om Ali,1,not-tested,,,,,,,,,
-RPG-001,Egyptian Rice with Vermicelli,1,not-tested,,,,,,,,,
-RPG-002,Basmati Pilaf,1,not-tested,,,,,,,,,
-RPG-003,Mushroom Risotto (alcohol-free),2,not-tested,,,,,,,,,
-RPG-004,Fresh Egg Pasta,2,not-tested,,,,,,,,,
-RPG-005,Tabbouleh,1,not-tested,,,,,,,,,
-SAU-001,Béchamel,2,not-tested,,,,,,,,,
-SAU-002,Chicken Velouté,2,not-tested,,,,,,,,,
-SAU-003,Espagnole,2,not-tested,,,,,,,,,
-SAU-004,Classic Tomato Sauce,2,not-tested,,,,,,,,,
-SAU-005,Hollandaise,1,not-tested,,,,,,,,,
-SAU-006,Béarnaise,2,not-tested,,,,,,,,,
-SAU-007,Mayonnaise,2,not-tested,,,,,,,,,
-SAU-008,Beurre Blanc (alcohol-free),2,not-tested,,,,,,,,,
-SAU-009,Gastrique,2,not-tested,,,,,,,,,
-SAU-010,Jus Lié,2,not-tested,,,,,,,,,
-SAU-011,Pan Gravy,2,not-tested,,,,,,,,,
-SOU-001,Cream of Mushroom (velouté method),2,not-tested,,,,,,,,,
-SOU-002,Egyptian-style Lentil Soup,2,not-tested,,,,,,,,,
-SOU-003,Roasted Pumpkin Purée Soup,2,not-tested,,,,,,,,,
-SOU-004,Shrimp Bisque,2,not-tested,,,,,,,,,
-SOU-005,Seafood Chowder,2,not-tested,,,,,,,,,
-SOU-006,Onion Soup Gratinée (alcohol-free),2,not-tested,,,,,,,,,
-SOU-007,Egyptian Molokhia,2,not-tested,,,,,,,,,
-STK-001,White Chicken Stock,2,not-tested,,,,,,,,,
-STK-002,White Veal Stock,2,not-tested,,,,,,,,,
-STK-003,Brown Beef or Veal Stock,2,not-tested,,,,,,,,,
-STK-004,Fish Fumet,1,not-tested,,,,,,,,,
-STK-005,Vegetable Stock,2,not-tested,,,,,,,,,
-STK-006,Shellfish Stock,2,not-tested,,,,,,,,,
-STK-007,Chicken Broth (to serve),2,not-tested,,,,,,,,,
-STK-008,Classic Beef Consommé,1,not-tested,,,,,,,,,
-VEG-001,Glazed Carrots,2,not-tested,,,,,,,,,
-VEG-002,Roasted Eggplant with Tahini,2,not-tested,,,,,,,,,
-VEG-003,Egyptian Ta’ameya (fava falafel),1,not-tested,,,,,,,,,
-VEG-004,Lentil and Mushroom Ragout,2,not-tested,,,,,,,,,
+code,recipe,priority,status,test_date,tester,raw_weight_g,finished_weight_g,measured_yield_pct,core_temp_C,times_min,changes_made,result_notes,core_temp_required
+BKY-001,Lean Crusty Bread (poolish),1,not-tested,,,,,,,,,,no
+BKY-002,Egyptian Baladi Bread,1,not-tested,,,,,,,,,,no
+BKY-003,Brioche,1,not-tested,,,,,,,,,,no
+CUI-001,Koshari,2,not-tested,,,,,,,,,,no
+CUI-002,Hummus bi Tahina,2,not-tested,,,,,,,,,,no
+CUI-003,Tabbouleh,2,not-tested,,,,,,,,,,no
+CUI-004,Muhammara,2,not-tested,,,,,,,,,,no
+CUI-005,Musakhan,2,not-tested,,,,,,,,,,yes
+CUI-006,Mansaf,2,not-tested,,,,,,,,,,yes
+CUI-007,Chicken Machboos,2,not-tested,,,,,,,,,,yes
+CUI-008,Chicken Tagine with Preserved Lemon and Olives,2,not-tested,,,,,,,,,,yes
+CUI-009,Lablabi,2,not-tested,,,,,,,,,,yes
+CUI-010,Tonnarelli Cacio e Pepe,2,not-tested,,,,,,,,,,no
+CUI-011,Gratin Dauphinois,2,not-tested,,,,,,,,,,no
+CUI-012,Andalusian Gazpacho,1,not-tested,,,,,,,,,,no
+CUI-013,Fasolada,2,not-tested,,,,,,,,,,no
+CUI-014,İmam Bayıldı,2,not-tested,,,,,,,,,,no
+CUI-015,Tarka Dal,2,not-tested,,,,,,,,,,no
+CUI-016,Oyakodon (alcohol-free),2,not-tested,,,,,,,,,,yes
+CUI-017,Mapo Tofu with Beef,2,not-tested,,,,,,,,,,yes
+CUI-018,Som Tam,1,not-tested,,,,,,,,,,no
+CUI-019,Salsa Verde Cocida,2,not-tested,,,,,,,,,,no
+CUI-020,Skillet Cornbread,2,not-tested,,,,,,,,,,no
+FND-001,Roasted Seasonal Vegetables (dry heat),2,not-tested,,,,,,,,,,no
+FND-002,Poached Chicken Breast (moist heat),2,not-tested,,,,,,,,,,yes
+FND-003,Braised Beef (combination method),2,not-tested,,,,,,,,,,yes
+FSH-001,Crisp-skin Sea Bass with Lemon Butter,2,not-tested,,,,,,,,,,yes
+FSH-002,Gently Poached Salmon,2,not-tested,,,,,,,,,,yes
+FSH-003,Egyptian Sayadeya,2,not-tested,,,,,,,,,,yes
+FSH-004,Fried Calamari,1,not-tested,,,,,,,,,,yes
+FSH-005,Steamed Mussels with Herbs (alcohol-free),2,not-tested,,,,,,,,,,yes
+GM-001,Classic Vinaigrette,2,not-tested,,,,,,,,,,no
+GM-002,Mayonnaise with Pasteurised Egg,1,not-tested,,,,,,,,,,no
+GM-003,Cucumber-Labneh Canapés,2,not-tested,,,,,,,,,,no
+GM-004,Chicken and Herb Terrine,1,not-tested,,,,,,,,,,yes
+GM-005,Quick Pickled Vegetables,2,not-tested,,,,,,,,,,no
+MOD-001,Mango Fluid Gel,1,not-tested,,,,,,,,,,no
+MOD-002,Reverse Yoghurt Spheres,1,not-tested,,,,,,,,,,no
+MOD-003,Parmesan Espuma,1,not-tested,,,,,,,,,,no
+MPG-001,Brined Roast Chicken,1,not-tested,,,,,,,,,,yes
+MPG-002,Seared Beef Tenderloin with Pan Jus,2,not-tested,,,,,,,,,,yes
+MPG-003,Braised Beef Short Ribs,2,not-tested,,,,,,,,,,yes
+MPG-004,Egyptian-style Grilled Kofta,2,not-tested,,,,,,,,,,yes
+MPG-005,Crisp-skin Duck Breast with Orange,1,not-tested,,,,,,,,,,yes
+PDC-001,Pastry Cream,1,not-tested,,,,,,,,,,yes
+PDC-002,Dark Chocolate Mousse,1,not-tested,,,,,,,,,,yes
+PDC-003,Choux Pastry,1,not-tested,,,,,,,,,,no
+PDC-004,Om Ali,1,not-tested,,,,,,,,,,yes
+RPG-001,Egyptian Rice with Vermicelli,1,not-tested,,,,,,,,,,no
+RPG-002,Basmati Pilaf,1,not-tested,,,,,,,,,,no
+RPG-003,Mushroom Risotto (alcohol-free),2,not-tested,,,,,,,,,,no
+RPG-004,Fresh Egg Pasta,2,not-tested,,,,,,,,,,no
+RPG-005,Tabbouleh,1,not-tested,,,,,,,,,,no
+SAU-001,Béchamel,2,not-tested,,,,,,,,,,no
+SAU-002,Chicken Velouté,2,not-tested,,,,,,,,,,no
+SAU-003,Espagnole,2,not-tested,,,,,,,,,,no
+SAU-004,Classic Tomato Sauce,2,not-tested,,,,,,,,,,no
+SAU-005,Hollandaise,1,not-tested,,,,,,,,,,no
+SAU-006,Béarnaise,2,not-tested,,,,,,,,,,no
+SAU-007,Mayonnaise,2,not-tested,,,,,,,,,,no
+SAU-008,Beurre Blanc (alcohol-free),2,not-tested,,,,,,,,,,no
+SAU-009,Gastrique,2,not-tested,,,,,,,,,,no
+SAU-010,Jus Lié,2,not-tested,,,,,,,,,,no
+SAU-011,Pan Gravy,2,not-tested,,,,,,,,,,no
+SOU-001,Cream of Mushroom (velouté method),2,not-tested,,,,,,,,,,no
+SOU-002,Egyptian-style Lentil Soup,2,not-tested,,,,,,,,,,no
+SOU-003,Roasted Pumpkin Purée Soup,2,not-tested,,,,,,,,,,no
+SOU-004,Shrimp Bisque,2,not-tested,,,,,,,,,,no
+SOU-005,Seafood Chowder,2,not-tested,,,,,,,,,,no
+SOU-006,Onion Soup Gratinée (alcohol-free),2,not-tested,,,,,,,,,,no
+SOU-007,Egyptian Molokhia,2,not-tested,,,,,,,,,,no
+STK-001,White Chicken Stock,2,not-tested,,,,,,,,,,no
+STK-002,White Veal Stock,2,not-tested,,,,,,,,,,no
+STK-003,Brown Beef or Veal Stock,2,not-tested,,,,,,,,,,no
+STK-004,Fish Fumet,1,not-tested,,,,,,,,,,no
+STK-005,Vegetable Stock,2,not-tested,,,,,,,,,,no
+STK-006,Shellfish Stock,2,not-tested,,,,,,,,,,no
+STK-007,Chicken Broth (to serve),2,not-tested,,,,,,,,,,no
+STK-008,Classic Beef Consommé,1,not-tested,,,,,,,,,,no
+VEG-001,Glazed Carrots,2,not-tested,,,,,,,,,,no
+VEG-002,Roasted Eggplant with Tahini,2,not-tested,,,,,,,,,,no
+VEG-003,Egyptian Ta’ameya (fava falafel),1,not-tested,,,,,,,,,,no
+VEG-004,Lentil and Mushroom Ragout,2,not-tested,,,,,,,,,,no
