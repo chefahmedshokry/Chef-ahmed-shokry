@@ -192,7 +192,10 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 SAU-001
 Béchamel
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-001
 CategoryMother sauce
 Portions16
@@ -200,7 +203,7 @@ Portion size60 ml
 Preparation10 min
 Cooking30 min
 Total, excluding cooling40 min
-Expected yield: 1000 ml
+Expected yield (estimate, not weighed): 1000 ml
 Scale factor
 Ingredient
 Quantity
@@ -264,7 +267,10 @@ Cover the surface.
 Print this recipe
 SAU-002
 Chicken Velouté
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-002
 CategoryMother sauce
 Portions16
@@ -272,7 +278,7 @@ Portion size60 ml
 Preparation10 min
 Cooking40 min
 Total, excluding cooling50 min
-Expected yield: 1000 ml
+Expected yield (estimate, not weighed): 1000 ml
 Scale factor
 Ingredient
 Quantity
@@ -328,7 +334,10 @@ Stock quality decides.
 Print this recipe
 SAU-003
 Espagnole
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-003
 CategoryMother sauce
 Portions16
@@ -336,7 +345,7 @@ Portion size60 ml
 Preparation20 min
 Cooking2 h 00 min
 Total, excluding cooling2 h 20 min
-Expected yield: 1000 ml
+Expected yield (estimate, not weighed): 1000 ml
 Scale factor
 Ingredient
 Quantity
@@ -400,7 +409,10 @@ Basis for demi-glace.
 Print this recipe
 SAU-004
 Classic Tomato Sauce
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-004
 CategoryMother sauce
 Portions12
@@ -408,7 +420,7 @@ Portion size100 ml
 Preparation15 min
 Cooking45 min
 Total, excluding cooling1 h 00 min
-Expected yield: 1200 ml
+Expected yield (estimate, not weighed): 1200 ml
 Scale factor
 Ingredient
 Quantity
@@ -476,7 +488,10 @@ Taste the tomatoes first.
 Print this recipe
 SAU-005
 Hollandaise
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-005
 CategoryEmulsion
 Portions10
@@ -484,7 +499,7 @@ Portion size50 ml
 Preparation15 min
 Cooking10 min
 Total, excluding cooling25 min
-Expected yield: 500 ml
+Expected yield (estimate, not weighed): 500 ml
 Scale factor
 Ingredient
 Quantity
@@ -544,7 +559,10 @@ Never top up an old batch.
 Print this recipe
 SAU-006
 Béarnaise
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-006
 CategoryEmulsion
 Portions10
@@ -552,7 +570,7 @@ Portion size50 ml
 Preparation20 min
 Cooking15 min
 Total, excluding cooling35 min
-Expected yield: 500 ml
+Expected yield (estimate, not weighed): 500 ml
 Scale factor
 Ingredient
 Quantity
@@ -620,7 +638,10 @@ Classic with grilled beef.
 Print this recipe
 SAU-007
 Mayonnaise
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-007
 CategoryCold emulsion
 Portions20
@@ -628,7 +649,7 @@ Portion size30 ml
 Preparation15 min
 Cooking0 min
 Total, excluding cooling15 min
-Expected yield: 600 ml
+Expected yield (estimate, not weighed): 600 ml
 Scale factor
 Ingredient
 Quantity
@@ -688,7 +709,10 @@ Never use raw shell eggs for service.
 Print this recipe
 SAU-008
 Beurre Blanc (alcohol-free)
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-008
 CategoryEmulsion
 Portions10
@@ -696,7 +720,7 @@ Portion size40 ml
 Preparation10 min
 Cooking15 min
 Total, excluding cooling25 min
-Expected yield: 400 ml
+Expected yield (estimate, not weighed): 400 ml
 Scale factor
 Ingredient
 Quantity
@@ -756,7 +780,10 @@ A spoon of cream adds stability.
 Print this recipe
 SAU-009
 Gastrique
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-009
 CategorySweet-sour reduction
 Portions16
@@ -764,7 +791,7 @@ Portion size15 ml
 Preparation5 min
 Cooking20 min
 Total, excluding cooling25 min
-Expected yield: 250 ml
+Expected yield (estimate, not weighed): 250 ml
 Scale factor
 Ingredient
 Quantity
@@ -815,7 +842,10 @@ Add in drops to sauces.
 Print this recipe
 SAU-010
 Jus Lié
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-010
 CategoryJus
 Portions10
@@ -823,7 +853,7 @@ Portion size60 ml
 Preparation20 min
 Cooking2 h 00 min
 Total, excluding cooling2 h 20 min
-Expected yield: 600 ml
+Expected yield (estimate, not weighed): 600 ml
 Scale factor
 Ingredient
 Quantity
@@ -883,7 +913,10 @@ Season at the end.
 Print this recipe
 SAU-011
 Pan Gravy
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSAU-011
 CategoryGravy
 Portions12
@@ -891,7 +924,7 @@ Portion size75 ml
 Preparation10 min
 Cooking25 min
 Total, excluding cooling35 min
-Expected yield: 900 ml
+Expected yield (estimate, not weighed): 900 ml
 Scale factor
 Ingredient
 Quantity

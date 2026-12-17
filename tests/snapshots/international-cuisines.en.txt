@@ -942,7 +942,10 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 CUI-001
 Koshari
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-001
 CategoryInternational cuisine
 Portions10
@@ -950,7 +953,7 @@ Portion size300 g
 Preparation40 min
 Cooking1 h 15 min
 Total, excluding cooling1 h 55 min
-Expected yield: 3000 g
+Expected yield (estimate, not weighed): 3000 g
 Scale factor
 Ingredient
 Quantity
@@ -1036,7 +1039,10 @@ Naturally plant-based when the oil is vegetable.
 Print this recipe
 CUI-002
 Hummus bi Tahina
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-002
 CategoryInternational cuisine
 Portions12
@@ -1044,7 +1050,7 @@ Portion size80 g
 Preparation20 min
 Cooking1 h 30 min
 Total, excluding cooling1 h 50 min
-Expected yield: 1000 g
+Expected yield (estimate, not weighed): 1000 g
 Scale factor
 Ingredient
 Quantity
@@ -1117,7 +1123,10 @@ Skins soften with bicarbonate; peeling is optional.
 Print this recipe
 CUI-003
 Tabbouleh
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-003
 CategoryInternational cuisine
 Portions8
@@ -1125,7 +1134,7 @@ Portion size125 g
 Preparation45 min
 Cooking0 min
 Total, excluding cooling45 min
-Expected yield: 1000 g
+Expected yield (estimate, not weighed): 1000 g
 Scale factor
 Ingredient
 Quantity
@@ -1197,7 +1206,10 @@ Parsley is the main ingredient.
 Print this recipe
 CUI-004
 Muhammara
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-004
 CategoryInternational cuisine
 Portions13
@@ -1205,7 +1217,7 @@ Portion size60 g
 Preparation20 min
 Cooking30 min
 Total, excluding cooling50 min
-Expected yield: 800 g
+Expected yield (estimate, not weighed): 800 g
 Scale factor
 Ingredient
 Quantity
@@ -1277,7 +1289,10 @@ Flavour improves after some hours.
 Print this recipe
 CUI-005
 Musakhan
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-005
 CategoryInternational cuisine
 Portions6
@@ -1285,7 +1300,7 @@ Portion size400 g
 Preparation30 min
 Cooking1 h 00 min
 Total, excluding cooling1 h 30 min
-Expected yield: 2400 g
+Expected yield (estimate, not weighed): 2400 g
 Scale factor
 Ingredient
 Quantity
@@ -1353,7 +1368,10 @@ Traditionally eaten by hand and shared.
 Print this recipe
 CUI-006
 Mansaf
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-006
 CategoryInternational cuisine
 Portions8
@@ -1361,7 +1379,7 @@ Portion size450 g
 Preparation40 min
 Cooking3 h 00 min
 Total, excluding cooling3 h 40 min
-Expected yield: 3600 g
+Expected yield (estimate, not weighed): 3600 g
 Scale factor
 Ingredient
 Quantity
@@ -1434,7 +1452,10 @@ Serve extra sauce hot at the table.
 Print this recipe
 CUI-007
 Chicken Machboos
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-007
 CategoryInternational cuisine
 Portions6
@@ -1442,7 +1463,7 @@ Portion size500 g
 Preparation30 min
 Cooking1 h 15 min
 Total, excluding cooling1 h 45 min
-Expected yield: 3000 g
+Expected yield (estimate, not weighed): 3000 g
 Scale factor
 Ingredient
 Quantity
@@ -1523,7 +1544,10 @@ Serve with daqoos (tomato-chilli sauce).
 Print this recipe
 CUI-008
 Chicken Tagine with Preserved Lemon and Olives
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-008
 CategoryInternational cuisine
 Portions6
@@ -1531,7 +1555,7 @@ Portion size350 g
 Preparation30 min
 Cooking1 h 10 min
 Total, excluding cooling1 h 40 min
-Expected yield: 2100 g
+Expected yield (estimate, not weighed): 2100 g
 Scale factor
 Ingredient
 Quantity
@@ -1607,7 +1631,10 @@ Serve with bread.
 Print this recipe
 CUI-009
 Lablabi
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-009
 CategoryInternational cuisine
 Portions6
@@ -1615,7 +1642,7 @@ Portion size400 g
 Preparation20 min
 Cooking1 h 30 min
 Total, excluding cooling1 h 50 min
-Expected yield: 2400 g
+Expected yield (estimate, not weighed): 2400 g
 Scale factor
 Ingredient
 Quantity
@@ -1700,7 +1727,10 @@ Guests traditionally mix at the table.
 Print this recipe
 CUI-010
 Tonnarelli Cacio e Pepe
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-010
 CategoryInternational cuisine
 Portions4
@@ -1708,7 +1738,7 @@ Portion size250 g
 Preparation10 min
 Cooking15 min
 Total, excluding cooling25 min
-Expected yield: 1000 g
+Expected yield (estimate, not weighed): 1000 g
 Scale factor
 Ingredient
 Quantity
@@ -1768,7 +1798,10 @@ Check rennet source: traditional Pecorino uses animal rennet.
 Print this recipe
 CUI-011
 Gratin Dauphinois
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-011
 CategoryInternational cuisine
 Portions10
@@ -1776,7 +1809,7 @@ Portion size150 g
 Preparation30 min
 Cooking1 h 30 min
 Total, excluding cooling2 h 00 min
-Expected yield: 1500 g
+Expected yield (estimate, not weighed): 1500 g
 Scale factor
 Ingredient
 Quantity
@@ -1844,7 +1877,10 @@ The classic Dauphinois has no cheese.
 Print this recipe
 CUI-012
 Andalusian Gazpacho
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-012
 CategoryInternational cuisine
 Portions7
@@ -1852,7 +1888,7 @@ Portion size200 g
 Preparation25 min
 Cooking0 min
 Total, excluding cooling25 min
-Expected yield: 1500 g
+Expected yield (estimate, not weighed): 1500 g
 Scale factor
 Ingredient
 Quantity
@@ -1928,7 +1964,10 @@ Vinegar labelled “sherry” is derived from wine; use another vinegar for stri
 Print this recipe
 CUI-013
 Fasolada
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-013
 CategoryInternational cuisine
 Portions8
@@ -1936,7 +1975,7 @@ Portion size300 g
 Preparation20 min
 Cooking1 h 40 min
 Total, excluding cooling2 h 00 min
-Expected yield: 2500 g
+Expected yield (estimate, not weighed): 2500 g
 Scale factor
 Ingredient
 Quantity
@@ -2012,7 +2051,10 @@ Improves the next day if chilled correctly.
 Print this recipe
 CUI-014
 İmam Bayıldı
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-014
 CategoryInternational cuisine
 Portions6
@@ -2020,7 +2062,7 @@ Portion size300 g
 Preparation30 min
 Cooking1 h 15 min
 Total, excluding cooling1 h 45 min
-Expected yield: 1800 g
+Expected yield (estimate, not weighed): 1800 g
 Scale factor
 Ingredient
 Quantity
@@ -2097,7 +2139,10 @@ Better the day after.
 Print this recipe
 CUI-015
 Tarka Dal
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-015
 CategoryInternational cuisine
 Portions8
@@ -2105,7 +2150,7 @@ Portion size250 g
 Preparation15 min
 Cooking1 h 00 min
 Total, excluding cooling1 h 15 min
-Expected yield: 2000 g
+Expected yield (estimate, not weighed): 2000 g
 Scale factor
 Ingredient
 Quantity
@@ -2189,7 +2234,10 @@ Thickens on standing: adjust with boiling water.
 Print this recipe
 CUI-016
 Oyakodon (alcohol-free)
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-016
 CategoryInternational cuisine
 Portions4
@@ -2197,7 +2245,7 @@ Portion size400 g
 Preparation20 min
 Cooking20 min
 Total, excluding cooling40 min
-Expected yield: 1600 g
+Expected yield (estimate, not weighed): 1600 g
 Scale factor
 Ingredient
 Quantity
@@ -2273,7 +2321,10 @@ Cook one or two portions per pan.
 Print this recipe
 CUI-017
 Mapo Tofu with Beef
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-017
 CategoryInternational cuisine
 Portions4
@@ -2281,7 +2332,7 @@ Portion size300 g
 Preparation20 min
 Cooking20 min
 Total, excluding cooling40 min
-Expected yield: 1200 g
+Expected yield (estimate, not weighed): 1200 g
 Scale factor
 Ingredient
 Quantity
@@ -2366,7 +2417,10 @@ Check the paste label for alcohol and wheat.
 Print this recipe
 CUI-018
 Som Tam
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-018
 CategoryInternational cuisine
 Portions4
@@ -2374,7 +2428,7 @@ Portion size200 g
 Preparation25 min
 Cooking0 min
 Total, excluding cooling25 min
-Expected yield: 800 g
+Expected yield (estimate, not weighed): 800 g
 Scale factor
 Ingredient
 Quantity
@@ -2454,7 +2508,10 @@ Adjust chilli to the guest.
 Print this recipe
 CUI-019
 Salsa Verde Cocida
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-019
 CategoryInternational cuisine
 Portions16
@@ -2462,7 +2519,7 @@ Portion size50 g
 Preparation10 min
 Cooking20 min
 Total, excluding cooling30 min
-Expected yield: 800 g
+Expected yield (estimate, not weighed): 800 g
 Scale factor
 Ingredient
 Quantity
@@ -2534,7 +2591,10 @@ Also the base for chilaquiles.
 Print this recipe
 CUI-020
 Skillet Cornbread
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeCUI-020
 CategoryInternational cuisine
 Portions10
@@ -2542,7 +2602,7 @@ Portion size90 g
 Preparation15 min
 Cooking25 min
 Total, excluding cooling40 min
-Expected yield: 900 g
+Expected yield (estimate, not weighed): 900 g
 Scale factor
 Ingredient
 Quantity

@@ -297,7 +297,10 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 FSH-001
 Crisp-skin Sea Bass with Lemon Butter
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeFSH-001
 CategoryPan-fry
 Portions8
@@ -305,7 +308,7 @@ Portion size160 g
 Preparation20 min
 Cooking12 min
 Total, excluding cooling32 min
-Expected yield: 1280 g
+Expected yield (estimate, not weighed): 1280 g
 Scale factor
 Ingredient
 Quantity
@@ -373,7 +376,10 @@ Weights are raw.
 Print this recipe
 FSH-002
 Gently Poached Salmon
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeFSH-002
 CategoryPoach
 Portions8
@@ -381,7 +387,7 @@ Portion size160 g
 Preparation20 min
 Cooking15 min
 Total, excluding cooling35 min
-Expected yield: 1280 g
+Expected yield (estimate, not weighed): 1280 g
 Scale factor
 Ingredient
 Quantity
@@ -457,7 +463,10 @@ For cold service chill rapidly and keep at ≤5°C.
 Print this recipe
 FSH-003
 Egyptian Sayadeya
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeFSH-003
 CategoryBake
 Portions8
@@ -465,7 +474,7 @@ Portion size400 g
 Preparation40 min
 Cooking1 h 00 min
 Total, excluding cooling1 h 40 min
-Expected yield: 3200 g
+Expected yield (estimate, not weighed): 3200 g
 Scale factor
 Ingredient
 Quantity
@@ -546,7 +555,10 @@ Rice absorption varies; adjust liquid by test. Cooked rice must not sit warm.
 Print this recipe
 FSH-004
 Fried Calamari
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeFSH-004
 CategoryDeep-fry
 Portions8
@@ -554,7 +566,7 @@ Portion size100 g
 Preparation25 min
 Cooking10 min
 Total, excluding cooling35 min
-Expected yield: 800 g
+Expected yield (estimate, not weighed): 800 g
 Scale factor
 Ingredient
 Quantity
@@ -618,7 +630,10 @@ Fryer spitting: dry well, use a basket, keep water away.
 Print this recipe
 FSH-005
 Steamed Mussels with Herbs (alcohol-free)
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeFSH-005
 CategorySteam
 Portions4
@@ -626,7 +641,7 @@ Portion size500 g
 Preparation25 min
 Cooking10 min
 Total, excluding cooling35 min
-Expected yield: 2000 g
+Expected yield (estimate, not weighed): 2000 g
 Scale factor
 Ingredient
 Quantity

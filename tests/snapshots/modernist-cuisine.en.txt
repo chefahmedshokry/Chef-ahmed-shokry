@@ -139,7 +139,10 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 MOD-001
 Mango Fluid Gel
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeMOD-001
 CategoryFluid gel
 Portions16
@@ -147,7 +150,7 @@ Portion size30 g
 Preparation20 min
 Cooking5 min
 Total, excluding cooling25 min
-Expected yield: 480 g
+Expected yield (estimate, not weighed): 480 g
 Scale factor
 Ingredient
 Quantity
@@ -207,7 +210,10 @@ About 0.66% agar.
 Print this recipe
 MOD-002
 Reverse Yoghurt Spheres
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeMOD-002
 CategorySpherification
 Portions10
@@ -215,7 +221,7 @@ Portion size30 g
 Preparation30 min
 Cooking0 min
 Total, excluding cooling30 min
-Expected yield: 300 g
+Expected yield (estimate, not weighed): 300 g
 Scale factor
 Ingredient
 Quantity
@@ -271,7 +277,10 @@ Bath ingredients are not all consumed; yield is about 10 spheres.
 Print this recipe
 MOD-003
 Parmesan Espuma
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeMOD-003
 CategoryEspuma
 Portions12
@@ -279,7 +288,7 @@ Portion size40 g
 Preparation20 min
 Cooking10 min
 Total, excluding cooling30 min
-Expected yield: 500 g
+Expected yield (estimate, not weighed): 500 g
 Scale factor
 Ingredient
 Quantity

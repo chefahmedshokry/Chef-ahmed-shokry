@@ -196,7 +196,10 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 RPG-001
 Egyptian Rice with Vermicelli
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeRPG-001
 CategoryAbsorption
 Portions10
@@ -204,7 +207,7 @@ Portion size190 g
 Preparation20 min
 Cooking30 min
 Total, excluding cooling50 min
-Expected yield: 1900 g
+Expected yield (estimate, not weighed): 1900 g
 Scale factor
 Ingredient
 Quantity
@@ -264,7 +267,10 @@ Water varies with rice age. Inputs total about 1,970 g, so the yield is set belo
 Print this recipe
 RPG-002
 Basmati Pilaf
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeRPG-002
 CategoryPilaf
 Portions10
@@ -272,7 +278,7 @@ Portion size130 g
 Preparation35 min
 Cooking25 min
 Total, excluding cooling1 h 00 min
-Expected yield: 1300 g
+Expected yield (estimate, not weighed): 1300 g
 Scale factor
 Ingredient
 Quantity
@@ -336,7 +342,10 @@ Soaking changes the water needed. Inputs total about 1,400 g, so the yield is se
 Print this recipe
 RPG-003
 Mushroom Risotto (alcohol-free)
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeRPG-003
 CategoryRisotto
 Portions5
@@ -344,7 +353,7 @@ Portion size320 g
 Preparation20 min
 Cooking30 min
 Total, excluding cooling50 min
-Expected yield: 1600 g
+Expected yield (estimate, not weighed): 1600 g
 Scale factor
 Ingredient
 Quantity
@@ -416,7 +425,10 @@ Cook to order; par-cooking needs rapid cooling.
 Print this recipe
 RPG-004
 Fresh Egg Pasta
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeRPG-004
 CategoryDough
 Portions7
@@ -424,7 +436,7 @@ Portion size108 g
 Preparation1 h 00 min
 Cooking4 min
 Total, excluding cooling1 h 04 min
-Expected yield: 860 g
+Expected yield (estimate, not weighed): 860 g
 Scale factor
 Ingredient
 Quantity
@@ -485,7 +497,10 @@ Yield is raw dough. Keep raw egg pasta chilled, use within 1 day.
 Print this recipe
 RPG-005
 Tabbouleh
-Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeRPG-005
 CategoryGrain salad
 Portions8
@@ -493,7 +508,7 @@ Portion size150 g
 Preparation35 min
 Cooking0 min
 Total, excluding cooling35 min
-Expected yield: 1200 g
+Expected yield (estimate, not weighed): 1200 g
 Scale factor
 Ingredient
 Quantity
