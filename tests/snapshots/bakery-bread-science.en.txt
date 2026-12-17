@@ -46,6 +46,11 @@ Wholemeal
 Hearty breads; absorbs more
 Labels and grading systems differ (Egyptian extraction grades, Italian 00, French T55). Read the specification.
 Protein percentage indicates potential, not quality: gluten also depends on hydration, mixing and rest. Store flour sealed, dry and away from strong odours, and rotate by date (FIFO).
+Raw flour is a raw food (FDA guidance)
+The FDA states that flour is a raw food: the grain is grown outdoors, can carry harmful bacteria such as Salmonella and pathogenic E. coli, and milling does not kill them. Never taste raw flour, dough or batter. Only cooking makes flour products safe, and the FDA advises against heat-treating flour at home because that may not kill all bacteria. Flour spreads easily, so keep it and raw eggs apart from ready-to-eat food, and wash hands, bowls, pans, boards and benches with warm soapy water after use.
+Do not use raw-flour products such as cake mix in ready-to-eat items (milkshakes, or raw cookie dough in ice cream).
+Refrigerate dough as the package directs, with the refrigerator at 5°C (40°F) or below, checked with a thermometer.
+Discard recalled flour.
 Common mistakes
 Using cake flour for a strong bread dough.
 Swapping flours one-for-one without adjusting water.
@@ -134,6 +139,8 @@ Artisan: long fermentation, little yeast, hearth baking.
 Safety and storage
 Declare gluten, milk, egg, sesame, nuts and soy. Control flour dust (respiratory sensitiser). Raw flour and dough are not ready to eat. Store bread covered at room temperature for the day; freeze for longer. Cream or meat fillings need refrigeration.
 Fillings and toppings with eggs, dairy, meat or cream are time and temperature controlled: hold cold at 5°C or below and hot at 57°C or above (FDA Food Code §3-501.16). Eggs used in an egg wash for products sold raw-dough are not a ready-to-eat risk once baked, but wash hands and surfaces after handling. Date prepared ready-to-eat fillings held refrigerated with Day 1 as the preparation day, maximum 7 days (§3-501.17).
+The nine major allergens (FDA)
+The FDA lists nine major food allergens: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame. Sesame became the ninth on 1 January 2023, which matters in bakery because of seeded breads, buns and flatbreads. Baking does not remove an allergen, so declare each one present in a product.
 Common mistakes
 Leaving cream-filled products at room temperature during display.
 Unlabelled allergens (gluten, milk, egg, sesame, nuts, soy).
@@ -472,6 +479,8 @@ References
 Hamelman, J. Bread: A Baker’s Book of Techniques and Recipes. Wiley.
 Gisslen, W. Professional Baking. Wiley.
 McGee, H. (2004). On Food and Cooking. Scribner.
+U.S. FDA. Handling Flour Safely: What You Need to Know (content current 5 March 2024). https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know
+U.S. FDA. FASTER Act: Sesame Is the Ninth Major Food Allergen. https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen
 U.S. FDA. Food Code 2026 (§§3-501.16, 3-501.17, 3-501.19). https://www.fda.gov/media/194741/download?attachment
 Books without a link are cited by title and publisher. Practice guidance should be validated in your kitchen. Online references accessed December 2026.
 CHEF AHMED SHOKRY
@@ -596,6 +605,8 @@ library.html
 #recipes
 #assessment
 #references
+https://www.fda.gov/food/buy-store-serve-safe-food/handling-flour-safely-what-you-need-know
+https://www.fda.gov/food/food-allergies/faster-act-sesame-ninth-major-food-allergen
 https://www.fda.gov/media/194741/download?attachment
 #main
 --- anchors
