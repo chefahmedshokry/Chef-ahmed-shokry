@@ -1,6 +1,6 @@
 # Recipes that need a kitchen test
 
-All 83 recipes need one. None has been kitchen-tested. Record each trial as: date, tester, raw weight, finished weight, core temperatures, times, changes made. Only after that may a recipe be described as kitchen-tested.
+All 83 recipes need one. None has been kitchen-tested. Record each trial with the required fields in `docs/kitchen-test-log.csv`: test date; tester name and role; raw ingredient/product weight (define exclusions such as soak, poaching or cooking liquid); finished edible weight; measured yield; applicable core temperature and time; actual process times and temperatures; changes made; and result notes. Mark a field N/A only when it genuinely does not apply, with a brief reason. Never invent a core temperature for a cold/uncooked dish, or treat taste as a pH measurement. Only a completed, traceable record can support a kitchen-tested status.
 
 **Priority 1 (test first):** recipes corrected in this review and recipes whose result depends on precise ratios or doses (breads, pastry, modernist, emulsions, terrine, brine, duck).
 **Priority 2:** all others.
@@ -31,62 +31,62 @@ All 83 recipes need one. None has been kitchen-tested. Record each trial as: dat
 | 1 | STK-004 | Fish Fumet | Water and bones/trim separately, extraction time/temperature, strained yield, reduction time/temperature, final yield and cooling log |
 | 1 | STK-008 | Classic Beef Consommé | Water and solids separately, clarification ingredients, extraction time/temperature, strained yield, reduction time/temperature, final yield and cooling log |
 | 1 | VEG-003 | Egyptian Ta’ameya (fava falafel) | Raw weight, cooked weight, oil absorption, texture |
-| 2 | CUI-001 | Koshari | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-002 | Hummus bi Tahina | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-003 | Tabbouleh | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-004 | Muhammara | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-005 | Musakhan | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-006 | Mansaf | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-007 | Chicken Machboos | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-008 | Chicken Tagine with Preserved Lemon and Olives | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-009 | Lablabi | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-010 | Tonnarelli Cacio e Pepe | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-011 | Gratin Dauphinois | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-013 | Fasolada | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-014 | İmam Bayıldı | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-015 | Tarka Dal | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-016 | Oyakodon (alcohol-free) | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-017 | Mapo Tofu with Beef | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-019 | Salsa Verde Cocida | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | CUI-020 | Skillet Cornbread | Raw weight, cooked weight, core temperature, seasoning, portion count |
-| 2 | FND-001 | Roasted Seasonal Vegetables (dry heat) | Raw weight, cooked weight, core temperature, time |
-| 2 | FND-002 | Poached Chicken Breast (moist heat) | Raw weight, cooked weight, core temperature, time |
-| 2 | FND-003 | Braised Beef (combination method) | Raw weight, cooked weight, core temperature, time |
-| 2 | FSH-001 | Crisp-skin Sea Bass with Lemon Butter | Raw weight, cooked weight, core temperature at removal, time |
-| 2 | FSH-002 | Gently Poached Salmon | Raw weight, cooked weight, core temperature at removal, time |
-| 2 | FSH-003 | Egyptian Sayadeya | Raw weight, cooked weight, core temperature at removal, time |
-| 2 | FSH-005 | Steamed Mussels with Herbs (alcohol-free) | Raw weight, cooked weight, core temperature at removal, time |
-| 2 | GM-001 | Classic Vinaigrette | Final weight, pH or acid taste, holding time at ≤5°C |
-| 2 | GM-003 | Cucumber-Labneh Canapés | Final weight, pH or acid taste, holding time at ≤5°C |
-| 2 | GM-005 | Quick Pickled Vegetables | Final weight, pH or acid taste, holding time at ≤5°C |
-| 2 | MPG-002 | Seared Beef Tenderloin with Pan Jus | Raw weight, cooked weight, core temperature, salt level after brining |
-| 2 | MPG-003 | Braised Beef Short Ribs | Raw weight, cooked weight, core temperature, salt level after brining |
-| 2 | MPG-004 | Egyptian-style Grilled Kofta | Raw weight, cooked weight, core temperature, salt level after brining |
-| 2 | RPG-003 | Mushroom Risotto (alcohol-free) | Raw weight, cooked weight (yield %), water absorbed, holding and cooling times |
-| 2 | RPG-004 | Fresh Egg Pasta | Raw weight, cooked weight (yield %), water absorbed, holding and cooling times |
-| 2 | SAU-001 | Béchamel | Final volume after reduction, viscosity, seasoning, holding temperature and time |
-| 2 | SAU-002 | Chicken Velouté | Final volume after reduction, viscosity, seasoning, holding temperature and time |
-| 2 | SAU-003 | Espagnole | Final volume after reduction, viscosity, seasoning, holding temperature and time |
-| 2 | SAU-004 | Classic Tomato Sauce | Final volume after reduction, viscosity, seasoning, holding temperature and time |
-| 2 | SAU-006 | Béarnaise | Final volume after reduction, viscosity, seasoning, holding temperature and time |
-| 2 | SAU-007 | Mayonnaise | Final volume after reduction, viscosity, seasoning, holding temperature and time |
-| 2 | SAU-008 | Beurre Blanc (alcohol-free) | Final volume after reduction, viscosity, seasoning, holding temperature and time |
-| 2 | SAU-009 | Gastrique | Final volume after reduction, viscosity, seasoning, holding temperature and time |
-| 2 | SAU-010 | Jus Lié | Final volume after reduction, viscosity, seasoning, holding temperature and time |
-| 2 | SAU-011 | Pan Gravy | Final volume after reduction, viscosity, seasoning, holding temperature and time |
-| 2 | SOU-001 | Cream of Mushroom (velouté method) | Final volume, thickener weight used, seasoning, cooling log |
-| 2 | SOU-002 | Egyptian-style Lentil Soup | Final volume, thickener weight used, seasoning, cooling log |
-| 2 | SOU-003 | Roasted Pumpkin Purée Soup | Final volume, thickener weight used, seasoning, cooling log |
-| 2 | SOU-004 | Shrimp Bisque | Final volume, thickener weight used, seasoning, cooling log |
-| 2 | SOU-005 | Seafood Chowder | Final volume, thickener weight used, seasoning, cooling log |
-| 2 | SOU-006 | Onion Soup Gratinée (alcohol-free) | Final volume, thickener weight used, seasoning, cooling log |
-| 2 | SOU-007 | Egyptian Molokhia | Final volume, thickener weight used, seasoning, cooling log |
-| 2 | STK-001 | White Chicken Stock | Water and bones in, strained yield, reduction %, cooling log |
-| 2 | STK-002 | White Veal Stock | Water and bones in, strained yield, reduction %, cooling log |
-| 2 | STK-003 | Brown Beef or Veal Stock | Water and bones in, strained yield, reduction %, cooling log |
-| 2 | STK-005 | Vegetable Stock | Water and bones in, strained yield, reduction %, cooling log |
-| 2 | STK-006 | Shellfish Stock | Water and bones in, strained yield, reduction %, cooling log |
-| 2 | STK-007 | Chicken Broth (to serve) | Water and bones in, strained yield, reduction %, cooling log |
-| 2 | VEG-001 | Glazed Carrots | Raw weight, cooked weight, oil absorption, texture |
-| 2 | VEG-002 | Roasted Eggplant with Tahini | Raw weight, cooked weight, oil absorption, texture |
-| 2 | VEG-004 | Lentil and Mushroom Ragout | Raw weight, cooked weight, oil absorption, texture |
+| 2 | CUI-001 | Koshari | Weigh each component separately before and after cooking; record drained weights and any discarded liquid/oil separately. Weigh the assembled koshari as served, portion count and portion weight; record applicable hot-holding/cooling data. Core temperature applies only to cooked components where relevant. |
+| 2 | CUI-002 | Hummus bi Tahina | Record chickpea dry weight, soak water separately, drained weight, tahini and other ingredients, finished hummus weight, portion weight and texture. Record cooking time/temperature for chickpeas and cooling/holding conditions for finished hummus; no finished-dish core temperature is required. |
+| 2 | CUI-003 | Tabbouleh | Cold uncooked salad: weigh drained bulgur and vegetables separately, soaking liquid separately, finished salad and portions; record seasoning, product temperature and refrigerated holding. Cooked core temperature and cooked weight are N/A. |
+| 2 | CUI-004 | Muhammara | Record pepper/walnut/breadcrumb weights, drained weights and any roasting/baking loss separately; weigh finished muhammara and portions. Record actual cooking conditions only for ingredients cooked in the recipe; finished cold-dip holding temperature/time. No finished-dish core temperature. |
+| 2 | CUI-005 | Musakhan | Record chicken, bread and onion components separately before/after cooking; record chicken's applicable validated core temperature/time, assembled finished weight, portion count and hot-holding/cooling data. |
+| 2 | CUI-006 | Mansaf | Record meat, rice and jameed/yoghurt sauce separately; distinguish bone-in and edible meat weights, cooking liquid and drained weights. Record applicable meat core temperature/time, finished assembled weight, portions and cooling/holding data. |
+| 2 | CUI-007 | Chicken Machboos | Record chicken and rice separately before/after cooking, stock/liquid added and remaining, chicken core temperature/time, final assembled weight, portion count and hot-holding/cooling data. |
+| 2 | CUI-008 | Chicken Tagine with Preserved Lemon and Olives | Record chicken and vegetables separately, marinade/liquid separately, chicken core temperature/time, finished edible weight, portion count and cooling/holding data. |
+| 2 | CUI-009 | Lablabi | Record chickpeas dry, soaked and drained weights separately; record cooking liquid, finished bowl weight, portion count and service temperature. If egg is included, record its preparation and applicable safe handling; do not treat an optional soft egg as automatically validated. |
+| 2 | CUI-010 | Tonnarelli Cacio e Pepe | Record dry pasta weight, cooking water separately, drained/cooked pasta weight, cheese and pepper weights, actual pasta water incorporated, finished sauce/pasta weight, portion weight and service time/temperature. Core temperature is N/A; document the actual water-to-pasta method used. |
+| 2 | CUI-011 | Gratin Dauphinois | Record potato weight, cream/milk and other liquids separately, assembled weight, baking dish dimensions/depth, oven setting and actual bake time; record centre doneness/temperature as a process observation, finished weight, portions and cooling/holding conditions. |
+| 2 | CUI-013 | Fasolada | Record dry beans, soak water and drained beans separately; cooking liquid and evaporation; finished soup weight, portion count, texture and hot-holding/cooling data. Record bean cooking time and conditions; no finished-soup core temperature unless a specific safety step requires it. |
+| 2 | CUI-014 | İmam Bayıldı | Record aubergine and filling weights separately, oil used/remaining, baked finished weight, portion count, oven setting/time and product texture; record cooling/holding conditions. |
+| 2 | CUI-015 | Tarka Dal | Record dry lentils, rinsing liquid, water/stock added and any remaining liquid separately; finished dal weight, portion weight, cooking time, texture and hot-holding/cooling data. |
+| 2 | CUI-016 | Oyakodon (alcohol-free) | Record rice, broth and toppings separately; chicken and egg weights, actual cooking times and applicable core temperatures for poultry; finished bowl weight, portion count and service temperature. Treat egg safety separately from guest-preferred doneness. |
+| 2 | CUI-017 | Mapo Tofu with Beef | Record beef, tofu and sauce ingredients separately; finished weight, portion count, actual cooking times and applicable beef handling/cooking data; note tofu type and texture. Record hot-holding/cooling conditions. |
+| 2 | CUI-019 | Salsa Verde Cocida | If cooked as named, record raw ingredient weights, cooking time/temperature, finished sauce weight, evaporation/reduction and portion size; if served cold, record product temperature and refrigerated holding. Do not apply core-temperature fields unless a relevant cooked animal ingredient is present. |
+| 2 | CUI-020 | Skillet Cornbread | Record dry and liquid ingredients separately, batter weight, pan dimensions, oven setting and actual bake time; finished cooled cornbread weight, bake loss, centre texture and portion weight. Core temperature is not a substitute for a doneness/texture assessment. |
+| 2 | FND-001 | Roasted Seasonal Vegetables (dry heat) | Record each vegetable's raw and trimmed weight separately, oil/seasoning, tray load and cut size; oven setting, actual time, finished weight, portion weight and texture. No core temperature for vegetables; record hot-holding/cooling if applicable. |
+| 2 | FND-002 | Poached Chicken Breast (moist heat) | Record chicken raw weight, poaching liquid separately, finished drained chicken weight and yield; actual poaching temperature/time and validated poultry core temperature/time, followed by cooling/holding data. Do not include poaching liquid in chicken yield. |
+| 2 | FND-003 | Braised Beef (combination method) | Record beef raw weight (bone-in/out specified), braising liquid separately, finished edible meat weight and sauce weight; actual braising time/temperature, tenderness, portion size and cooling/holding data. Distinguish tenderness endpoint from food-safety controls. |
+| 2 | FSH-001 | Crisp-skin Sea Bass with Lemon Butter | Record fish species, fillet thickness and raw weight, cooked weight, pan/oven conditions, actual cooking time and the applicable validated core-temperature/time or approved process; record portion weight and service temperature. |
+| 2 | FSH-002 | Gently Poached Salmon | Record salmon species/thickness and raw weight, poaching-liquid temperature separately, cooked drained weight, actual time and applicable validated core-temperature/time; record portion weight and service temperature. |
+| 2 | FSH-003 | Egyptian Sayadeya | Record fish and rice separately, fish species/thickness, raw/cooked fish weights, rice dry/cooked weights, liquid added/remaining, applicable fish cooking endpoint, finished portion weight and holding conditions. |
+| 2 | FSH-005 | Steamed Mussels with Herbs (alcohol-free) | Record mussel species/source and incoming condition, batch weight, steaming liquid separately, actual steam time/process and validated discard criteria for unopened or damaged shellfish according to applicable authority; finished edible yield and service temperature. Do not use shell opening alone as proof of safety. |
+| 2 | GM-001 | Classic Vinaigrette | Cold emulsion: record oil, acid and other ingredient weights, finished weight, emulsion stability and sensory balance. Record calibrated pH only if actually measured with a calibrated meter; taste is not pH. Document preparation date and refrigerated holding conditions under an approved time limit. |
+| 2 | GM-003 | Cucumber-Labneh Canapés | Cold ready-to-eat canapé: record each component and finished weight, portion count, product temperature and refrigerated holding time/temperature. pH only if measured with a calibrated meter; taste is not pH. Include hygiene and cross-contamination observations. |
+| 2 | GM-005 | Quick Pickled Vegetables | Record vegetable weights, brine ingredients/concentration and fill weights, container size, preparation and refrigeration temperatures. Do not assign a shelf life from a single kitchen trial; use a validated recipe/process and applicable food-safety authority. pH only if measured with a calibrated meter. |
+| 2 | MPG-002 | Seared Beef Tenderloin with Pan Jus | Record beef cut, thickness and raw/cooked weights, pan conditions, actual time and validated temperature/time process appropriate to the service and local code; record jus separately, portion weight and resting time. Remove the brining field unless the recipe actually includes brining. |
+| 2 | MPG-003 | Braised Beef Short Ribs | Record short-rib raw weight and whether bone-in, cooked edible meat weight, bone weight and sauce/braising liquid separately; actual braise time/temperature, tenderness, portion yield and cooling data. Brining/salt-after-brining is N/A unless explicitly in the recipe. |
+| 2 | MPG-004 | Egyptian-style Grilled Kofta | Record kofta mix ingredient weights, formed portion weights, cooked weights, grill temperature/time and applicable validated core temperature/time; record batch and portion yield. Remove brining/salt-after-brining unless the recipe explicitly includes a brine. |
+| 2 | RPG-003 | Mushroom Risotto (alcohol-free) | Record dry rice weight, stock added and remaining separately, additions during cooking, finished risotto weight, portion weight, actual cooking time, texture at service and hot-holding/cooling data. Do not call all liquid 'water absorbed' when stock is used. |
+| 2 | RPG-004 | Fresh Egg Pasta | Record flour and egg weights, dough weight, resting time, sheet thickness/cutter size, fresh pasta weight, cooking-water quantity and drained cooked yield; record cooking time and portion weight. Cooling/holding only if the pasta is prepared ahead. |
+| 2 | SAU-001 | Béchamel | Record ingredient weights and milk added; finished sauce weight and volume at a defined temperature, roux-to-liquid ratio, cooking time, viscosity and holding temperature/time. Do not assume a reduction step unless the recipe specifies one. |
+| 2 | SAU-002 | Chicken Velouté | Record stock added, roux and other ingredients, finished sauce weight/volume at a defined temperature, cooking time, viscosity and holding temperature/time. Record reduction only if explicitly performed in the recipe. |
+| 2 | SAU-003 | Espagnole | Record stock, espagnole and other ingredients separately; finished sauce weight/volume at a defined temperature, actual reduction time, viscosity and holding temperature/time. |
+| 2 | SAU-004 | Classic Tomato Sauce | Record tomato and other ingredients, finished sauce weight/volume at a defined temperature, actual simmer/reduction time, evaporation, viscosity and holding temperature/time. |
+| 2 | SAU-006 | Béarnaise | Record reduction ingredients and starting/final weights or volumes, reduction time, yolk/butter weights, emulsion stability and actual holding temperature/time. Do not use a generic reduction instruction if the recipe has no reduction step. |
+| 2 | SAU-007 | Mayonnaise | Mayonnaise: record oil and aqueous phase weights, egg type/pasteurisation status, finished emulsion weight, stability, preparation time and refrigerated holding conditions. No reduction or final-volume-after-reduction measurement applies; pH only if measured. |
+| 2 | SAU-008 | Beurre Blanc (alcohol-free) | Beurre blanc: record shallot/acid/liquid starting weights and volume, reduction endpoint if specified, butter incorporated, finished sauce weight/volume at defined temperature, emulsion stability and service/holding conditions. Do not assume alcohol if recipe is alcohol-free. |
+| 2 | SAU-009 | Gastrique | Gastrique: record sugar, acid and liquid weights, starting/final weights or volumes, actual reduction time/temperature, colour and consistency. Record holding conditions appropriate to the finished recipe. |
+| 2 | SAU-010 | Jus Lié | Jus lié: record stock and thickener weights, any reduction start/end weights, finished sauce weight/volume at defined temperature, viscosity and holding temperature/time. |
+| 2 | SAU-011 | Pan Gravy | Pan gravy: record pan liquid/stock and thickener weights, finished weight/volume at defined temperature, actual cooking time, viscosity and holding temperature/time. Reduction only if the recipe specifies it. |
+| 2 | SOU-001 | Cream of Mushroom (velouté method) | Record mushrooms and vegetables raw weights, stock and cream added, flour weight, finished soup weight/volume at a defined temperature, actual simmer time, texture and cooling log. Distinguish the measured yield from the stated target. |
+| 2 | SOU-002 | Egyptian-style Lentil Soup | Record lentils dry/rinsed weight, water/stock added and remaining, finished soup weight/volume, actual cooking time, portion weight and cooling log. Lemon added at service should be recorded separately. |
+| 2 | SOU-003 | Roasted Pumpkin Purée Soup | Record peeled pumpkin weight, roast loss, stock and coconut milk/cream separately, finished soup weight/volume, roast and simmer times/temperatures, texture and cooling log. |
+| 2 | SOU-004 | Shrimp Bisque | Record shellfish stock, shrimp and rice separately; shrimp raw/cooked weights, actual cooking endpoint/time, finished bisque weight/volume, cream added and cooling log. Do not use soup yield to infer shrimp yield. |
+| 2 | SOU-005 | Seafood Chowder | Record fish and shrimp separately, potato and liquid weights, seafood species/thickness, actual cooking endpoint/time, finished chowder weight/volume and cooling log. Record each seafood component's applicable safe cooking process. |
+| 2 | SOU-006 | Onion Soup Gratinée (alcohol-free) | Record onion raw and cooked weights, stock added, bread and cheese separately, assembled portion weight, onion cooking time, final bake/grill time and service temperature. Finished bowl core temperature is not a substitute for component/process records. |
+| 2 | SOU-007 | Egyptian Molokhia | Record molokhia, broth, garlic and ghee separately; finished soup weight/volume, actual heating time/temperature, portion weight and hot-holding/cooling data. Do not assume a core-temperature measurement is meaningful for the finished soup. |
+| 2 | STK-001 | White Chicken Stock | Record bones/carcasses and vegetables separately, measured water added, blanching water excluded, simmer time/temperature, strained yield, fat removed, cooling curve and final storage. Record any reduction separately from base-stock yield. |
+| 2 | STK-002 | White Veal Stock | Record bones and measured water separately, blanching water excluded, mirepoix/sachet additions, simmer time/temperature, strained yield, cooling curve and final storage; note whether bones remained covered. |
+| 2 | STK-003 | Brown Beef or Veal Stock | Record dry bone weight, roast loss, measured water, tray deglaze liquid, mirepoix and tomato paste separately; simmer/reduction time, strained yield, cooling curve and final storage. |
+| 2 | STK-005 | Vegetable Stock | Record vegetables by group, oil and measured water separately; actual simmer/infusion time, strained yield, cooling curve and final storage. No bone weight applies. |
+| 2 | STK-006 | Shellfish Stock | Record shell type/weight, vegetables, oil and measured water separately; actual roast/sear and simmer times, strained yield, cooling curve and final storage. |
+| 2 | STK-007 | Chicken Broth (to serve) | Record whole chicken/cuts and water separately, vegetable additions, chicken removal time and applicable validated poultry core temperature/time, strained broth yield, cooling curve and final storage. Record cooked chicken meat yield separately from broth. |
+| 2 | VEG-001 | Glazed Carrots | Record trimmed carrot weight, water/butter/sugar separately, finished glazed carrot weight, actual cooking/reduction time, glaze consistency and portion weight. No core temperature is required. |
+| 2 | VEG-002 | Roasted Eggplant with Tahini | Record aubergine raw weight and size, oil used, roasted flesh weight, tahini sauce separately, finished dish weight and portion size; oven setting/time and cooling/holding conditions. |
+| 2 | VEG-004 | Lentil and Mushroom Ragout | Record dry lentil weight, soak/rinse liquid if used, stock added and remaining, mushrooms raw/cooked weights, finished ragout weight, actual simmer time, portion weight and cooling/holding data. |
