@@ -41,6 +41,7 @@ const checks = [
   ['shift handover requires assigned action owner', html.includes("required=required.concat(['shift','service','station','action','actionOwner','follow'])")],
   ['version 2 backup format', html.includes('version:2') && html.includes('haccpRecords.v2')],
   ['imported records are explicitly flagged for verification', html.includes('importedUnverified=true') && html.includes('Imported — verification required / مستورد — يتطلب التحقق')],
+  ['unverified imported records cannot receive local review acknowledgement', html.includes("if(r.importedUnverified){msg('Imported record cannot be locally acknowledged before source verification.")],
   ['import cannot preserve a prior local review as trusted approval', html.includes("r.state='pending';r.reviewedAt='';r.verified=''") && html.includes('importedOriginalState')],
   ['backup import rejects duplicate record identifiers', html.includes('seenIds.has(r.id)||seenRecordIds.has(r.recordId)')],
   ['CAPA record requires root cause, owner, due date and effectiveness evidence', html.includes("if(hasAny(['corrective action / non-conformance']))required=required.concat(['area','parameter','action','root','prevent','actionOwner','actionDue','effectiveness','follow','evidence'])")],
