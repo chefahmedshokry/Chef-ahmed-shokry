@@ -47,7 +47,7 @@ test('all recipe pages expose one bilingual paper-review and not-tested status p
 test('kitchen log schema, evidence requirements and current counts are valid', () => {
   const rows = parseCsv(fs.readFileSync(path.join(root, 'docs/kitchen-test-log.csv'), 'utf8'));
   assert.equal(rows.length, 83);
-  const cols = ['code','recipe','priority','status','temperature_required','test_date','tester','yield_basis','input_mass_g','input_volume_ml','finished_weight_g','measured_yield_pct','temperature_C','temperature_method','times_min','changes_made','result_notes'];
+  const cols = ['code','recipe','priority','status','temperature_required','test_date','tester','yield_basis','input_mass_g','input_volume_ml','finished_weight_g','finished_volume_ml','measured_yield_pct','temperature_C','temperature_method','times_min','changes_made','result_notes','owner_approved','owner_approval_date','owner_approval_by'];
   for (const col of cols) assert.ok(Object.hasOwn(rows[0], col), 'missing column ' + col);
   const codes = new Set();
   let p1 = 0, p2 = 0, tested = 0;
@@ -60,18 +60,23 @@ test('kitchen log schema, evidence requirements and current counts are valid', (
     assert.ok(['not-tested','kitchen-tested'].includes(row.status), row.code + ': invalid status');
     if (row.status === 'kitchen-tested') {
       tested++;
-      for (const key of ['test_date','tester','yield_basis','finished_weight_g','measured_yield_pct','times_min','changes_made','result_notes'])
+      for (const key of ['test_date','tester','yield_basis','measured_yield_pct','times_min','changes_made','result_notes','owner_approved','owner_approval_date','owner_approval_by'])
         assert.ok(row[key].trim(), row.code + ': missing ' + key);
       assert.match(row.test_date, /^\d{4}-\d{2}-\d{2}$/);
       assert.ok(Number.isFinite(Date.parse(row.test_date)), row.code + ': invalid date');
       assert.ok(Number(row.finished_weight_g) > 0);
       assert.ok(row.measured_yield_pct === 'not-comparable' || Number(row.measured_yield_pct) > 0);
+      assert.equal(row.owner_approved, 'yes', row.code + ': owner approval missing');
+      assert.match(row.owner_approval_date, /^\\d{4}-\\d{2}-\\d{2}$/);
+      assert.ok(row.owner_approval_by.trim());
+      if (row.yield_basis === 'mass') assert.ok(Number(row.input_mass_g) > 0 && Number(row.finished_weight_g) > 0);
+      if (row.yield_basis === 'volume') assert.ok(Number(row.input_volume_ml) > 0 && Number(row.finished_volume_ml) > 0);
       if (row.temperature_required === 'yes') {
         assert.ok(row.temperature_C.trim(), row.code + ': missing temperature');
         assert.ok(row.temperature_method.trim(), row.code + ': missing temperature method');
       }
     } else {
-      for (const key of ['test_date','tester','yield_basis','input_mass_g','input_volume_ml','finished_weight_g','measured_yield_pct','temperature_C','temperature_method','times_min','changes_made','result_notes'])
+      for (const key of ['test_date','tester','yield_basis','input_mass_g','input_volume_ml','finished_weight_g','finished_volume_ml','measured_yield_pct','temperature_C','temperature_method','times_min','changes_made','result_notes','owner_approved','owner_approval_date','owner_approval_by'])
         assert.equal(row[key], '', row.code + ': not-tested row contains trial evidence');
     }
   }
