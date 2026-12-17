@@ -41,7 +41,9 @@ const checks = [
   ['version 2 backup format', html.includes('version:2') && html.includes('haccpRecords.v2')],
   ['imported records are explicitly flagged for verification', html.includes('importedUnverified=true') && html.includes('Imported — verification required / مستورد — يتطلب التحقق')],
   ['import cannot preserve a prior local review as trusted approval', html.includes("r.state='pending';r.reviewedAt='';r.verified=''") && html.includes('importedOriginalState')],
-  ['backup import rejects duplicate record identifiers', html.includes('seenIds.has(r.id)||seenRecordIds.has(r.recordId)')]
+  ['backup import rejects duplicate record identifiers', html.includes('seenIds.has(r.id)||seenRecordIds.has(r.recordId)')],
+  ['CAPA record requires root cause, owner, due date and effectiveness evidence', html.includes("if(hasAny(['corrective action / non-conformance']))required=required.concat(['area','parameter','action','root','prevent','actionOwner','actionDue','effectiveness','follow','evidence'])")],
+  ['deviation requires authorised disposition and product hold traceability', html.includes("required=required.concat(['action','root','authority','actionOwner','actionDue','follow','evidence'])") && html.includes("required=required.concat(['hold'])")]
 ];
 for (const [name, ok] of checks) {
   if (!ok) throw new Error('FAIL: ' + name);
