@@ -46,14 +46,6 @@ MEASURE = {
  'CUI':'Ingredient mass by unit, finished mass, portion count and core temperature only where relevant.',
 }
 # Explicit review flags; these are operational prompts, not a substitute for recipe-level hazard analysis.
-PROCESS_TEMP_REQUIRED = {
- 'FSH-001','FSH-002','FSH-003','FSH-004','FSH-005',
- 'MPG-001','MPG-002','MPG-003','MPG-004','MPG-005',
- 'FND-002','FND-003','GM-004',
- 'CUI-005','CUI-006','CUI-007','CUI-008','CUI-009','CUI-016','CUI-017',
- 
-}
-
 def load():
     rows = []
     for f in sorted(glob.glob(os.path.join(os.path.dirname(__file__), 'content_*.py'))):
@@ -172,6 +164,8 @@ def validate_log_row(row):
     else:
         raise ValueError(f"{row.get('code')}: yield_basis must be mass, volume or not-comparable")
 
+    if row.get('temperature_required') == 'review-required':
+        raise ValueError(f"{row.get('code')}: resolve the recipe-specific temperature decision before kitchen-tested status")
     if row.get('temperature_required') == 'yes':
         try:
             if float(row.get('temperature_C', '')) < -273.15:
@@ -201,13 +195,13 @@ def main():
         row = existing.get(code, {})
         row.update({'code':code, 'recipe':r['en'], 'priority':str(priority(code))})
         row.setdefault('status', 'not-tested')
-        row.setdefault('temperature_required', 'yes' if code in PROCESS_TEMP_REQUIRED else 'no')
+        row.setdefault('temperature_required', 'review-required')
         for key in columns:
             row.setdefault(key, '')
         if row['status'] not in ('not-tested','kitchen-tested'):
             raise ValueError(f'{code}: invalid status {row["status"]!r}')
-        if row['temperature_required'] not in ('yes','no'):
-            raise ValueError(f'{code}: temperature_required must be yes/no')
+        if row['temperature_required'] not in ('yes','no','review-required'):
+            raise ValueError(f'{code}: temperature_required must be yes/no/review-required')
         validate_log_row(row)
         log_rows[code] = row
     tested_count = sum(row['status'] == 'kitchen-tested' for row in log_rows.values())
