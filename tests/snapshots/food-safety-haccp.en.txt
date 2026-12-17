@@ -287,7 +287,7 @@ Not a regulation: educational guidance
 Codex General Principles of Food Hygiene (CXC 1-1969)
 International principles: good hygiene practice plus HACCP
 The official FAO/WHO CXC 1-1969 text was reviewed. The 2023 publication reproduces the 2022 revision (cover and publication details). Sections 5 and 7 describe science-based preventive food-safety systems, prerequisite programmes and GHPs, hazard awareness, and the circumstances in which HACCP controls are needed. Section 5 states that essential control measures should be scientifically validated and that their application should be monitored, with corrective actions, verification and documentation as appropriate. Sections 16–19 cover HACCP introduction, principles, application guidance and implementation; Annex IV provides tools for determining CCPs. The document is a general framework, not a universal schedule of cooking/cooling temperatures; operators must select controls based on the product, process, hazards and competent-authority requirements.
-Not confirmed. The Codex text itself was not read
+Codex is an international reference, not automatically Egyptian law; local legal adoption and enforceable limits must be confirmed with the competent Egyptian authority.
 Egypt: Law No. 1 of 2017 and the NFSA
 National law and regulator
 NFSA site: law approved 2 January 2017, published in the Official Gazette 10 January 2017. UNEP LEAP summary (19 articles): the authority sets mandatory criteria based on international standards, inspects, licenses and runs recall. The site lists registration for tourist establishments, commercial chains and mobile food carts. No kitchen temperature or time requirement was read
