@@ -77,3 +77,8 @@ A bilingual, browser-only job application tracker is available at `job-tracker.h
 - Optional local saving uses browser `localStorage`; no account, network request, server upload or paid API is required.
 - Records are kept on the current browser/device only. Export a backup before clearing browser data or moving to another device.
 - Do not store passwords, passport details or other sensitive identity documents in this tool.
+
+
+## Chef Job Opportunities
+
+The bilingual job-opportunities directory is available at `job-opportunities.html`. It links to employer career portals and job-search platforms; it is not a live vacancy feed. Users must verify each vacancy on the employer's official website.
