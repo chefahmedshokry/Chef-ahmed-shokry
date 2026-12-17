@@ -59,10 +59,12 @@ test('CSV schema, recipe count, statuses and trial evidence are consistent', () 
     if (row.priority === '1') p1++; else p2++;
     assert.ok(['yes','no'].includes(row.core_temp_required), row.code + ': core_temp_required must be yes/no');
     assert.ok(['not-tested','kitchen-tested'].includes(row.status), row.code + ': invalid status');
+    assert.ok(['yes','no'].includes(row.core_temp_required), row.code + ': core_temp_required must be yes/no');
     if (row.status === 'kitchen-tested') {
       tested++;
       for (const key of ['test_date','tester','raw_weight_g','finished_weight_g','measured_yield_pct','times_min','changes_made','result_notes'])
         assert.ok(row[key].trim(), row.code + ': missing ' + key);
+      if (row.core_temp_required === 'yes') assert.ok(row.core_temp_C.trim(), row.code + ': core temperature required');
       assert.match(row.test_date, /^\d{4}-\d{2}-\d{2}$/);
       for (const key of ['raw_weight_g','finished_weight_g','measured_yield_pct'])
         assert.ok(Number.isFinite(Number(row[key])) && Number(row[key]) > 0, row.code + ': invalid ' + key);
