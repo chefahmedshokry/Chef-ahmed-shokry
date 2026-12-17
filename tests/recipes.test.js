@@ -41,9 +41,9 @@ function parseCsv(text) {
   assert.ok(rows.length > 0, 'CSV is empty');
   const headers = rows.shift();
   assert.ok(headers.every(h => h.trim()), 'CSV contains a blank header');
-  assert.equal(new Set(headers).size, headers.length, 'CSV contains duplicate headers');
+  assert.strictEqual(new Set(headers).size, headers.length, 'CSV contains duplicate headers');
   return rows.filter(r => r.some(v => v !== '')).map((values, index) => {
-    assert.equal(values.length, headers.length, 'CSV row ' + (index + 2) + ' has the wrong number of fields');
+    assert.strictEqual(values.length, headers.length, 'CSV row ' + (index + 2) + ' has the wrong number of fields');
     return Object.fromEntries(headers.map((h, i) => [h, values[i]]));
   });
 }
