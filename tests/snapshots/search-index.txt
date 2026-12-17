@@ -82,10 +82,10 @@ cooking-fundamentals-advanced.html#fnd-002 | FND-002 · Poached Chicken Breast (
 cooking-fundamentals-advanced.html#fnd-003 | FND-003 · Braised Beef (combination method) | FND-003 · لحم بقري مسبك (طريقة مركبة) | be5a005571a4cd3a | 821ae79da39ca9b4
 sauces-advanced.html#mothers | Mother sauces and their derivatives | الصلصات الأم ومشتقاتها | d8e977fb3082f9f7 | f526259a1549cfff
 sauces-advanced.html#thickeners | Roux, slurry, liaison and other thickeners | الرو والمحلول النشوي واللييزون والمكثفات | 61ff7f4441b88d12 | 8f2c6bb260e60b16
-sauces-advanced.html#emulsions | Emulsified sauces: hollandaise, béarnaise, mayonnaise and beurre blanc | الصلصات المستحلبة: الهولنديز والبيارنيز والمايونيز وبير بلان | 94b89d2edec6e063 | 76a0cf5fe510c9b0
+sauces-advanced.html#emulsions | Emulsified sauces: hollandaise, béarnaise, mayonnaise and beurre blanc | الصلصات المستحلبة: الهولنديز والبيارنيز والمايونيز وبير بلان | 28bcb124815f32f7 | a3ab6eea8b159f8e
 sauces-advanced.html#gastrique-jus-gravy | Gastrique, jus and gravies | الجاستريك والجوس والجريفي | fcc6e1d981e341d8 | 862418b5ea011905
 sauces-advanced.html#modern | Modern sauces, foams and gels | الصلصات الحديثة والرغاوي والهلام | c6f6ebc81424e071 | 4ba8ca968c957a91
-sauces-advanced.html#production | Troubleshooting, production and holding | المشكلات والإنتاج والحفظ | a51e2635305b0af2 | 4b5a8492e7dfafa0
+sauces-advanced.html#production | Troubleshooting, production and holding | المشكلات والإنتاج والحفظ | 664f9a859d2614cf | 867ca796acf4e393
 sauces-advanced.html#sau-001 | SAU-001 · Béchamel | SAU-001 · بشاميل | 42a4f4a8b88b271d | 5624abe5c3e3f8a5
 sauces-advanced.html#sau-002 | SAU-002 · Chicken Velouté | SAU-002 · فيلوتيه الدجاج | 88ef32f316abef7d | f9274a32391769d1
 sauces-advanced.html#sau-003 | SAU-003 · Espagnole | SAU-003 · إسبانيول | c234b27598c7d856 | 7bd5f2f7c066f0a6
