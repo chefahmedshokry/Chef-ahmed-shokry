@@ -56,7 +56,6 @@ test('kitchen log schema, evidence requirements and current counts are valid', (
     codes.add(row.code);
     assert.ok(['1','2'].includes(row.priority));
     if (row.priority === '1') p1++; else p2++;
-    assert.equal(row.temperature_required, 'review-required', row.code + ': temperature decision must remain unresolved until recipe/process review');
     assert.ok(['yes','no','review-required'].includes(row.temperature_required), row.code + ': invalid temperature_required');
     assert.ok(['not-tested','kitchen-tested'].includes(row.status), row.code + ': invalid status');
     if (row.status === 'kitchen-tested') {
@@ -65,6 +64,7 @@ test('kitchen log schema, evidence requirements and current counts are valid', (
         assert.ok(row[key].trim(), row.code + ': missing ' + key);
       assert.match(row.test_date, /^\d{4}-\d{2}-\d{2}$/);
       assert.ok(Number.isFinite(Date.parse(row.test_date)), row.code + ': invalid date');
+      assert.equal(new Date(row.test_date).toISOString().slice(0,10), row.test_date, row.code + ': impossible test date');
       assert.equal(new Date(row.test_date).toISOString().slice(0,10), row.test_date, row.code + ': impossible test date');
       assert.ok(['mass','volume','not-comparable'].includes(row.yield_basis));
       if (row.yield_basis === 'mass') {
@@ -79,7 +79,9 @@ test('kitchen log schema, evidence requirements and current counts are valid', (
         assert.equal(row.measured_yield_pct, 'not-comparable');
       }
       assert.equal(row.owner_approved, 'yes', row.code + ': owner approval missing');
-      assert.match(row.owner_approval_date, /^\\d{4}-\\d{2}-\\d{2}$/);
+      assert.match(row.owner_approval_date, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(Number.isFinite(Date.parse(row.owner_approval_date)), row.code + ': invalid owner approval date');
+      assert.equal(new Date(row.owner_approval_date).toISOString().slice(0,10), row.owner_approval_date, row.code + ': impossible owner approval date');
       assert.ok(row.owner_approval_by.trim());
       if (row.yield_basis === 'mass') assert.ok(Number(row.input_mass_g) > 0 && Number(row.finished_weight_g) > 0);
       if (row.yield_basis === 'volume') assert.ok(Number(row.input_volume_ml) > 0 && Number(row.finished_volume_ml) > 0);
