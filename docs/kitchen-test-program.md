@@ -21,6 +21,6 @@ Required for every completed trial: `test_date` (ISO YYYY-MM-DD), `tester` (name
 
 ## After a trial
 
-A second cook should repeat priority-1 trials before measured figures are treated as reproducible. Update recipe quantities and yields only in a separate reviewed change, retain the prior estimate in the record, and request owner approval before changing a recipe status.
+A second cook should repeat priority-1 trials before measured figures are treated as reproducible. Update recipe quantities and yields only in a separate reviewed change, move the prior estimate from `estimated_yield` into `previous_estimates` (with the date and reason) in the log, and request owner approval before changing a recipe status.
 
 **Limit:** this program does not itself validate shelf life, commercial preservation, reduced-oxygen packaging, curing, sous-vide schedules or regulatory compliance. Those require a process-specific hazard analysis and competent validation.

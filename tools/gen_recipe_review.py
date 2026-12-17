@@ -235,7 +235,8 @@ def main():
     columns = ['code','recipe','priority','status','temperature_required','test_date','tester',
                'yield_basis','input_mass_g','input_volume_ml','finished_weight_g','finished_volume_ml',
                'measured_yield_pct','temperature_C','temperature_method','times_min',
-               'changes_made','result_notes','owner_approved','owner_approval_date','owner_approval_by']
+               'changes_made','result_notes','owner_approved','owner_approval_date','owner_approval_by',
+               'estimated_yield','previous_estimates']
     log_rows = {}
     for r in rows:
         code = r['code']
@@ -245,6 +246,10 @@ def main():
         row.setdefault('temperature_required', 'review-required')
         for key in columns:
             row.setdefault(key, '')
+        # Record the current paper estimate once, so a later recipe update (separate PR)
+        # can move the old figure to previous_estimates instead of losing it. Never overwritten.
+        if not row['estimated_yield'].strip():
+            row['estimated_yield'] = f"{float(r['yld']):g} {str(r.get('unit') or '').strip()}".strip()
         if row['status'] not in ('not-tested','kitchen-tested'):
             raise ValueError(f'{code}: invalid status {row["status"]!r}')
         if row['temperature_required'] not in ('yes','no','review-required'):
