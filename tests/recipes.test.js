@@ -3,8 +3,27 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { parse } = require('csv-parse/sync');
 const root = path.resolve(__dirname, '..');
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (quoted) {
+      if (ch === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else field += ch;
+    } else if (ch === '"' && field === '') quoted = true;
+    else if (ch === ',') { row.push(field); field = ''; }
+    else if (ch === '\n') { row.push(field.replace(/\r$/, '')); rows.push(row); row = []; field = ''; }
+    else field += ch;
+  }
+  if (field.length || row.length) { row.push(field.replace(/\r$/, '')); rows.push(row); }
+  const headers = rows.shift();
+  return rows.filter(r => r.some(v => v !== '')).map(values =>
+    Object.fromEntries(headers.map((h, i) => [h, values[i] ?? ''])));
+}
 
 test('all structured recipe pages expose honest status in both languages', () => {
   const pages = fs.readdirSync(root).filter(f => f.endsWith('.html'));
@@ -25,9 +44,9 @@ test('all structured recipe pages expose honest status in both languages', () =>
   assert.equal(recipeCount, 83, 'expected 83 structured recipes');
 });
 
-test('CSV schema, recipe count, statuses and test evidence are internally consistent', () => {
+test('CSV schema, recipe count, statuses and trial evidence are consistent', () => {
   const csvText = fs.readFileSync(path.join(root, 'docs/kitchen-test-log.csv'), 'utf8');
-  const rows = parse(csvText, { columns: true, skip_empty_lines: true, bom: true });
+  const rows = parseCsv(csvText);
   assert.equal(rows.length, 83);
   const requiredColumns = ['code','recipe','priority','status','core_temp_required','test_date','tester','raw_weight_g','finished_weight_g','measured_yield_pct','core_temp_C','times_min','changes_made','result_notes'];
   for (const col of requiredColumns) assert.ok(Object.hasOwn(rows[0], col), 'missing column ' + col);
@@ -49,8 +68,8 @@ test('CSV schema, recipe count, statuses and test evidence are internally consis
         assert.ok(Number.isFinite(Number(row[key])) && Number(row[key]) > 0, row.code + ': invalid ' + key);
       if (row.core_temp_required === 'yes') assert.ok(row.core_temp_C.trim(), row.code + ': core temperature required');
     } else {
-      assert.ok(!row.test_date && !row.tester && !row.raw_weight_g && !row.finished_weight_g && !row.measured_yield_pct && !row.core_temp_C && !row.times_min && !row.changes_made && !row.result_notes,
-        row.code + ': not-tested row must not contain trial evidence');
+      for (const key of ['test_date','tester','raw_weight_g','finished_weight_g','measured_yield_pct','core_temp_C','times_min','changes_made','result_notes'])
+        assert.equal(row[key], '', row.code + ': not-tested row must not contain trial evidence');
     }
   }
   assert.equal(p1, 24);
