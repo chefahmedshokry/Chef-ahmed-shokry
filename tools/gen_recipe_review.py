@@ -90,9 +90,14 @@ def load_existing_log(path, recipes):
                 if not code or code in existing:
                     raise ValueError(f'Blank or duplicate recipe code in kitchen log: {code!r}')
                 if 'temperature_required' not in row:
-                    row['temperature_required'] = row.get('core_temp_required', 'no')
+                    legacy_temperature = (row.get('core_temp_required') or '').strip().lower()
+                    row['temperature_required'] = legacy_temperature if legacy_temperature in ('yes', 'no') else 'review-required'
                 if 'temperature_C' not in row:
                     row['temperature_C'] = row.get('core_temp_C', '')
+                # Drop legacy column names after migrating their values so the
+                # current DictWriter schema remains deterministic.
+                row.pop('core_temp_required', None)
+                row.pop('core_temp_C', None)
                 row.setdefault('temperature_method', '')
                 row.setdefault('yield_basis', '')
                 row.setdefault('input_mass_g', '')
@@ -130,6 +135,8 @@ def validate_log_row(row):
             date.fromisoformat(value)
         except ValueError:
             raise ValueError(f"{row.get('code')}: invalid {key}")
+    if date.fromisoformat(row['owner_approval_date']) < date.fromisoformat(row['test_date']):
+        raise ValueError(f"{row.get('code')}: owner approval date cannot precede the kitchen trial")
 
     if row.get('owner_approved', '').strip().lower() != 'yes':
         raise ValueError(f"{row.get('code')}: owner approval is required before kitchen-tested status")
@@ -166,8 +173,11 @@ def validate_log_row(row):
     else:
         raise ValueError(f"{row.get('code')}: yield_basis must be mass, volume or not-comparable")
 
-    if row.get('temperature_required') == 'review-required':
+    temperature_required = (row.get('temperature_required') or '').strip().lower()
+    if temperature_required == 'review-required':
         raise ValueError(f"{row.get('code')}: resolve the recipe-specific temperature decision before kitchen-tested status")
+    if temperature_required not in ('yes', 'no'):
+        raise ValueError(f"{row.get('code')}: temperature_required must be explicitly yes or no before kitchen-tested status")
     try:
         times = float(row.get('times_min', ''))
         if not math.isfinite(times) or times <= 0:
@@ -175,7 +185,7 @@ def validate_log_row(row):
     except (TypeError, ValueError):
         raise ValueError(f"{row.get('code')}: times_min must be a finite positive number")
 
-    if row.get('temperature_required') == 'yes':
+    if temperature_required == 'yes':
         try:
             temperature = float(row.get('temperature_C', ''))
             if not math.isfinite(temperature) or temperature < -273.15:
@@ -184,7 +194,7 @@ def validate_log_row(row):
             raise ValueError(f"{row.get('code')}: temperature_C must be a valid numeric reading")
         if not (row.get('temperature_method') or '').strip():
             raise ValueError(f"{row.get('code')}: temperature_method is required with temperature_C")
-    elif row.get('temperature_required') == 'no':
+    elif temperature_required == 'no':
         if (row.get('temperature_C') or '').strip() or (row.get('temperature_method') or '').strip():
             raise ValueError(f"{row.get('code')}: temperature data supplied although temperature_required is no")
 
