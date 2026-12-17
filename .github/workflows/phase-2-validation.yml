@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - phase-2
+      - content/p13b-sources-stocks-grains
 
 permissions:
   contents: read
@@ -17,7 +18,7 @@ jobs:
       - name: Check out phase-2
         uses: actions/checkout@v4
         with:
-          ref: phase-2
+          ref: ${{ github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
