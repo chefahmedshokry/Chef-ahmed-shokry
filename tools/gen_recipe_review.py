@@ -12,7 +12,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(__file__))
-TESTED = {}  # code -> complete, owner-approved real trial record; never auto-populated.
+
 FIX = {
     'BKY-002':'Yield estimate corrected on paper; actual bake loss and finished weight still require a trial.',
     'PDC-003':'Yield estimate corrected on paper; egg quantity used and finished weight still require a trial.',
@@ -88,6 +88,62 @@ def comparable_yield(recipe):
 def priority(code):
     return 1 if code in HIGH or code.split('-')[0] in HIGH_PREFIX else 2
 
+def load_existing_log(path, recipes):
+    """Preserve existing trial evidence; generation must never reset the log."""
+    existing = {}
+    if os.path.exists(path):
+        with open(path, newline='', encoding='utf-8-sig') as f:
+            for row in csv.DictReader(f):
+                code = (row.get('code') or '').strip()
+                if not code or code in existing:
+                    raise ValueError(f'Blank or duplicate recipe code in kitchen log: {code!r}')
+                if 'temperature_required' not in row:
+                    row['temperature_required'] = row.get('core_temp_required', 'no')
+                if 'temperature_C' not in row:
+                    row['temperature_C'] = row.get('core_temp_C', '')
+                row.setdefault('temperature_method', '')
+                row.setdefault('yield_basis', '')
+                row.setdefault('input_mass_g', '')
+                row.setdefault('input_volume_ml', '')
+                existing[code] = row
+    expected = {r['code'] for r in recipes}
+    unknown = set(existing) - expected
+    if unknown:
+        raise ValueError('Unknown recipe codes in kitchen log: ' + ', '.join(sorted(unknown)))
+    return existing
+
+def validate_log_row(row):
+    if row.get('status') != 'kitchen-tested':
+        return
+    required = ['test_date','tester','yield_basis','finished_weight_g','measured_yield_pct',
+                'times_min','changes_made','result_notes']
+    for key in required:
+        if not (row.get(key) or '').strip():
+            raise ValueError(f"{row.get('code')}: kitchen-tested row missing {key}")
+    import re
+    from datetime import date
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', row['test_date'].strip()):
+        raise ValueError(f"{row.get('code')}: test_date must be YYYY-MM-DD")
+    try:
+        date.fromisoformat(row['test_date'].strip())
+    except ValueError:
+        raise ValueError(f"{row.get('code')}: invalid calendar date")
+    try:
+        if float(row['finished_weight_g']) <= 0:
+            raise ValueError()
+    except ValueError:
+        raise ValueError(f"{row.get('code')}: finished_weight_g must be positive")
+    yield_value = row['measured_yield_pct'].strip().lower()
+    if yield_value != 'not-comparable':
+        try:
+            if float(yield_value) <= 0:
+                raise ValueError()
+        except ValueError:
+            raise ValueError(f"{row.get('code')}: measured_yield_pct must be positive or not-comparable")
+    if row.get('temperature_required') == 'yes':
+        if not (row.get('temperature_C') or '').strip() or not (row.get('temperature_method') or '').strip():
+            raise ValueError(f"{row.get('code')}: temperature_C and temperature_method are required")
+
 def main():
     rows = load()
     codes = [r['code'] for r in rows]
@@ -96,6 +152,28 @@ def main():
     n = len(rows)
     root = os.path.join(os.path.dirname(__file__), '..', 'docs')
     os.makedirs(root, exist_ok=True)
+    log_path = os.path.join(root, 'kitchen-test-log.csv')
+    existing = load_existing_log(log_path, rows)
+    columns = ['code','recipe','priority','status','temperature_required','test_date','tester',
+               'yield_basis','input_mass_g','input_volume_ml','finished_weight_g',
+               'measured_yield_pct','temperature_C','temperature_method','times_min',
+               'changes_made','result_notes']
+    log_rows = {}
+    for r in rows:
+        code = r['code']
+        row = existing.get(code, {})
+        row.update({'code':code, 'recipe':r['en'], 'priority':str(priority(code))})
+        row.setdefault('status', 'not-tested')
+        row.setdefault('temperature_required', 'yes' if code in CORE_TEMP_REQUIRED else 'no')
+        for key in columns:
+            row.setdefault(key, '')
+        if row['status'] not in ('not-tested','kitchen-tested'):
+            raise ValueError(f'{code}: invalid status {row["status"]!r}')
+        if row['temperature_required'] not in ('yes','no'):
+            raise ValueError(f'{code}: temperature_required must be yes/no')
+        validate_log_row(row)
+        log_rows[code] = row
+    tested_count = sum(row['status'] == 'kitchen-tested' for row in log_rows.values())
 
     review = f'''# Recipe review register — December 2026 (P13a)
 
@@ -105,13 +183,13 @@ Scope: {n} structured recipes loaded from `tools/content_*.py`. This register re
 
 - **Listed for paper review:** recipe was included in the register. This label alone does not claim that every technical detail was independently verified.
 - **Kitchen-tested:** a real trial was performed, all required measurements were recorded in `docs/kitchen-test-log.csv`, and the owner approved the status change.
-- **Not tested:** no qualifying kitchen trial is recorded. Current qualifying count: **{len(TESTED)} of {n}**.
+- **Not tested:** no qualifying trial is recorded. Current qualifying count: **{tested_count} of {n}**.
 
 Ingredient quantities, yields, preparation/cooking times, temperatures and culinary ratios remain estimates unless independently sourced or measured. A paper arithmetic check cannot establish a safe process.
 
 ## Calculation method and limitations
 
-Input quantities are grouped by their declared units. **No conversion between ml, g, pieces, eggs, bunches or other units is assumed.** A yield percentage is shown only when every ingredient quantity and the stated output use the same declared unit. Even then, it is a paper comparison, not a measured yield. Mixed-unit recipes are marked "not comparable".
+Input quantities are grouped by their declared units. No conversion between ml, g, pieces, eggs, bunches or other units is assumed. A yield percentage is shown only when every ingredient quantity and the stated output use the same declared unit. Even then, it is a paper comparison, not a measured yield. Mixed-unit recipes are marked "not comparable".
 
 FDA Food Code references are US model-code references, not Egyptian law. Each establishment must follow applicable Egyptian requirements and its approved food-safety/HACCP plan. Temperature/time controls must be checked against the exact food category and process before use.
 
@@ -119,38 +197,36 @@ FDA Food Code references are US model-code references, not Egyptian law. Each es
 |---|---|---|---|---|---|---|
 '''
     for r in rows:
-        review += f'| {r["code"]} | {r["en"]} | {input_summary(r)} | {r["yld"]:g} {r.get("unit","")} | {comparable_yield(r)} | listed for paper review; not kitchen-tested | {FIX.get(r["code"], "No recipe-specific correction recorded; trial and source verification still required.")} |\n'
+        status = log_rows[r['code']]['status']
+        review += f'| {r["code"]} | {r["en"]} | {input_summary(r)} | {r["yld"]:g} {r.get("unit","")} | {comparable_yield(r)} | {status} | {FIX.get(r["code"], "No recipe-specific correction recorded; trial and source verification still required.")} |\\n'
     with open(os.path.join(root, 'recipe-review-2026-12.md'), 'w', encoding='utf-8') as f:
         f.write(review)
 
     ordered = sorted(rows, key=lambda r: (priority(r['code']), r['code']))
     needs = f'''# Recipes requiring a kitchen trial
 
-All {n} listed recipes remain **not kitchen-tested** until a real trial is completed and approved. Priority is a scheduling aid, not a safety ranking.
+All {n - tested_count} recipes remain **not kitchen-tested**. Priority is a scheduling aid, not a safety ranking.
 
-For each trial, record the actual input and finished-product mass, the yield calculation, times, changes, observations and any process-specific measurements. Do not record a cooked weight or core temperature for a recipe that is served raw/cold and has no cooking step. For cold/ready-to-eat foods, record product temperature, preparation time, cold-holding conditions and any validated pH measurement where relevant. Sensory acidity is not a pH measurement.
+Record ingredient mass and volume separately, finished-product mass, yield basis and exclusions, times, changes, observations and process-specific measurements. Do not add ml, g and piece counts into one total. A measured yield percentage is allowed only when numerator and denominator are compatible; otherwise enter `not-comparable`. Cold/raw foods must not be assigned cooked weights or cooking core temperatures when no cooking step exists. Sensory acidity is not a pH measurement.
 
 | Priority | Code | Recipe | Trial measurements |
 |---|---|---|---|
 '''
     for r in ordered:
-        code = r['code']
-        prefix = code.split('-')[0]
+        prefix = r['code'].split('-')[0]
         measure = MEASURE.get(prefix, 'Ingredient quantities by unit, finished mass or volume, times and process-specific observations.')
-        if code in {'CUI-012','CUI-018','RPG-005'}:
-            measure = 'Cold/raw preparation: ingredient mass by unit, finished mass, portion count, product temperature and cold-holding record; no cooked weight or cooking core temperature.'
-        needs += f'| {priority(code)} | {code} | {r["en"]} | {measure} |\n'
+        if r['code'] in {'CUI-012','CUI-018','RPG-005'}:
+            measure = 'Cold/raw preparation: ingredient mass and volume separately, finished mass, portion count, product temperature and cold-holding record; no cooked weight or cooking core temperature.'
+        needs += f'| {priority(r["code"])} | {r["code"]} | {r["en"]} | {measure} |\\n'
     with open(os.path.join(root, 'recipes-needing-kitchen-test.md'), 'w', encoding='utf-8') as f:
         f.write(needs)
 
-    columns = ['code','recipe','priority','status','core_temp_required','test_date','tester','raw_weight_g','finished_weight_g','measured_yield_pct','core_temp_C','times_min','changes_made','result_notes']
-    with open(os.path.join(root, 'kitchen-test-log.csv'), 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f)
-        writer.writerow(columns)
-        for r in sorted(rows, key=lambda x: x['code']):
-            writer.writerow([r['code'],r['en'],priority(r['code']),'not-tested',
-                             'yes' if r['code'] in CORE_TEMP_REQUIRED else 'no'] + [''] * (len(columns)-5))
-    print(f'{n} recipes; {sum(priority(r["code"]) == 1 for r in rows)} priority 1; {sum(priority(r["code"]) == 2 for r in rows)} priority 2; {len(TESTED)} kitchen-tested')
+    with open(log_path, 'w', newline='', encoding='utf-8') as f:
+        writer = csv.DictWriter(f, fieldnames=columns, extrasaction='ignore')
+        writer.writeheader()
+        for code in sorted(log_rows):
+            writer.writerow(log_rows[code])
+    print(f'{n} recipes; {sum(priority(r["code"]) == 1 for r in rows)} priority 1; {sum(priority(r["code"]) == 2 for r in rows)} priority 2; {tested_count} kitchen-tested')
 
 if __name__ == '__main__':
     main()
