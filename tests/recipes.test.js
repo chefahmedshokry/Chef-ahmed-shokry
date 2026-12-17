@@ -77,7 +77,7 @@ test('all recipe pages expose one bilingual paper-review and not-tested status p
 test('kitchen log schema, evidence requirements and current counts are valid', () => {
   const rows = parseCsv(fs.readFileSync(path.join(root, 'docs/kitchen-test-log.csv'), 'utf8'));
   assert.equal(rows.length, 83);
-  const cols = ['code','recipe','priority','status','temperature_required','test_date','tester','yield_basis','input_mass_g','input_volume_ml','finished_weight_g','finished_volume_ml','measured_yield_pct','temperature_C','temperature_method','times_min','changes_made','result_notes','owner_approved','owner_approval_date','owner_approval_by'];
+  const cols = ['code','recipe','priority','status','temperature_required','test_date','tester','yield_basis','input_mass_g','input_volume_ml','finished_weight_g','finished_volume_ml','measured_yield_pct','temperature_C','temperature_method','times_min','changes_made','result_notes','owner_approved','owner_approval_date','owner_approval_by','estimated_yield','previous_estimates'];
   for (const col of cols) assert.ok(Object.hasOwn(rows[0], col), 'missing column ' + col);
   const codes = new Set();
   let p1 = 0, p2 = 0, tested = 0;
