@@ -187,6 +187,11 @@ def validate_log_row(row):
         if not math.isclose(measured, expected, rel_tol=0.001, abs_tol=0.15):
             raise ValueError(f"{row.get('code')}: measured volume yield does not match recorded input and finished volumes")
     elif basis == 'not-comparable':
+        if any((row.get(key) or '').strip() for key in (
+            'input_mass_g', 'input_volume_ml',
+            'finished_weight_g', 'finished_volume_ml',
+        )):
+            raise ValueError(f"{row.get('code')}: input and finished measurement fields must be empty when yield is not-comparable")
         if yield_value != 'not-comparable':
             raise ValueError(f"{row.get('code')}: not-comparable yield basis requires not-comparable result")
     else:
