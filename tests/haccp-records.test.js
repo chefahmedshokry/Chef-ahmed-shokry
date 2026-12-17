@@ -81,6 +81,10 @@ expectValidation('rejects deviation with held product but no hold location', {..
 assert.ok(html.includes('Clear filters / مسح عوامل التصفية'), 'register action must clear filters, not delete records');
 assert.ok(html.includes('Filters cleared; records were retained.'), 'filter reset must preserve all HACCP records');
 assert.ok(html.includes('Previously saved local data is retained'), 'pausing device saving must not silently erase saved records');
+assert.ok(html.includes("amend.dataset.action='amend'"), 'record table must expose linked correction action');
+assert.ok(html.includes("if(amendingRecordId){r.amendmentOf=amendingRecordId;amendingRecordId=''}"), 'submitting a correction must append a new record linked to original');
+assert.ok(html.includes("if(action==='amend')"), 'linked correction action must be handled');
+assert.ok(html.includes('the original remains unchanged'), 'correction flow must preserve original record');
 const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 if (scripts.length !== 1) throw new Error('Expected exactly one inline application script');
 new vm.Script(scripts[0][1], {filename:'haccp-records.inline.js'});
