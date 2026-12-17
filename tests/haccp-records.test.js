@@ -11,7 +11,15 @@ const checks = [
   ['local saving is opt-in', html.includes('haccpRecords.v1') && html.includes('hLocal')],
   ['CSV and JSON backup/import', html.includes('hCsv') && html.includes('hJson') && html.includes('hImport')],
   ['print support', html.includes('window.print()')],
-  ['legal and site-specific caveat', html.includes('not a certified HACCP plan') && html.includes('does not set universal critical limits')]
+  ['legal and site-specific caveat', html.includes('not a certified HACCP plan') && html.includes('does not set universal critical limits')],
+  ['hotel and fine-dining operational metadata', html.includes('hOutlet') && html.includes('hStation') && html.includes('hShift') && html.includes('hService')],
+  ['traceability and process references', html.includes('hSupplier') && html.includes('hLot') && html.includes('hEquipment') && html.includes('hCCP')],
+  ['product hold and disposition', html.includes('hDisposition') && html.includes('hRoot') && html.includes('hPrevent')],
+  ['follow-up and evidence capture', html.includes('hFollow') && html.includes('hEvidence')],
+  ['accessible page landmarks and skip link', html.includes('href="#haccpMain"') && html.includes('<main id="haccpMain"') && html.includes('role="banner"')],
+  ['canonical and social metadata', html.includes('rel="canonical"') && html.includes('property="og:title"')],
+  ['Arabic title and direction switching', html.includes('document.documentElement.dir=lang===\'ar\'?\'rtl\':\'ltr\'') && html.includes('سجلات الهاسب | الشيف أحمد شكري')],
+  ['file input accessible label', html.includes('aria-label="Backup JSON file / ملف النسخة الاحتياطية"')]
 ];
 for (const [name, ok] of checks) {
   if (!ok) throw new Error('FAIL: ' + name);
