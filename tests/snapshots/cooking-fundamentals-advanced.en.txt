@@ -247,6 +247,10 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 FND-001
 Roasted Seasonal Vegetables (dry heat)
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeFND-001
 CategoryDry heat
 Portions8
@@ -254,7 +258,7 @@ Portion size125 g
 Preparation20 min
 Cooking35 min
 Total, excluding cooling55 min
-Expected yield: 1000 g
+Expected yield (estimate, not weighed): 1000 g
 Scale factor
 Ingredient
 Quantity
@@ -314,6 +318,10 @@ Group by cooking time.
 Print this recipe
 FND-002
 Poached Chicken Breast (moist heat)
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeFND-002
 CategoryMoist heat
 Portions4
@@ -321,7 +329,7 @@ Portion size150 g
 Preparation10 min
 Cooking25 min
 Total, excluding cooling35 min
-Expected yield: 600 g
+Expected yield (estimate, not weighed): 600 g
 Scale factor
 Ingredient
 Quantity
@@ -381,6 +389,10 @@ Probe every batch.
 Print this recipe
 FND-003
 Braised Beef (combination method)
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeFND-003
 CategoryCombination
 Portions8
@@ -388,7 +400,7 @@ Portion size150 g
 Preparation30 min
 Cooking3 h 00 min
 Total, excluding cooling3 h 30 min
-Expected yield: 1200 g
+Expected yield (estimate, not weighed): 1200 g
 Scale factor
 Ingredient
 Quantity

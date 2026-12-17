@@ -202,6 +202,10 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 SOU-001
 Cream of Mushroom (velouté method)
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSOU-001
 CategoryVelouté
 Portions12
@@ -209,7 +213,7 @@ Portion size200 ml
 Preparation25 min
 Cooking45 min
 Total, excluding cooling1 h 10 min
-Expected yield: 2400 ml
+Expected yield (estimate, not weighed): 2400 ml
 Scale factor
 Ingredient
 Quantity
@@ -266,7 +270,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Gentle simmer
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Smooth, coats spoon
 Appearance
@@ -286,6 +290,10 @@ Keep a few sautéed slices for garnish.
 Print this recipe
 SOU-002
 Egyptian-style Lentil Soup
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSOU-002
 CategoryPurée
 Portions10
@@ -293,7 +301,7 @@ Portion size250 ml
 Preparation15 min
 Cooking45 min
 Total, excluding cooling1 h 00 min
-Expected yield: 2500 ml
+Expected yield (estimate, not weighed): 2500 ml
 Scale factor
 Ingredient
 Quantity
@@ -354,7 +362,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Gentle simmer
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Creamy, pourable
 Appearance
@@ -374,6 +382,10 @@ Use oil for a vegan version.
 Print this recipe
 SOU-003
 Roasted Pumpkin Purée Soup
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSOU-003
 CategoryPurée
 Portions12
@@ -381,7 +393,7 @@ Portion size200 ml
 Preparation20 min
 Cooking1 h 00 min
 Total, excluding cooling1 h 20 min
-Expected yield: 2400 ml
+Expected yield (estimate, not weighed): 2400 ml
 Scale factor
 Ingredient
 Quantity
@@ -429,7 +441,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 200°C; gentle simmer
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Velvety
 Appearance
@@ -449,6 +461,10 @@ Sweetness varies; correct with acid.
 Print this recipe
 SOU-004
 Shrimp Bisque
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSOU-004
 CategoryBisque
 Portions10
@@ -456,7 +472,7 @@ Portion size200 ml
 Preparation30 min
 Cooking50 min
 Total, excluding cooling1 h 20 min
-Expected yield: 2000 ml
+Expected yield (estimate, not weighed): 2000 ml
 Scale factor
 Ingredient
 Quantity
@@ -517,7 +533,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Gentle simmer; shrimp fully cooked, 63°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Rich, smooth
 Appearance
@@ -537,6 +553,10 @@ Alcohol-free by design.
 Print this recipe
 SOU-005
 Seafood Chowder
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSOU-005
 CategoryChowder
 Portions10
@@ -544,7 +564,7 @@ Portion size250 ml
 Preparation30 min
 Cooking40 min
 Total, excluding cooling1 h 10 min
-Expected yield: 2500 ml
+Expected yield (estimate, not weighed): 2500 ml
 Scale factor
 Ingredient
 Quantity
@@ -609,7 +629,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Below boiling after dairy; seafood 63°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Creamy with defined pieces
 Appearance
@@ -629,6 +649,10 @@ For batch holding, add cooked seafood per batch.
 Print this recipe
 SOU-006
 Onion Soup Gratinée (alcohol-free)
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSOU-006
 CategoryRegional
 Portions8
@@ -636,7 +660,7 @@ Portion size300 ml
 Preparation25 min
 Cooking1 h 40 min
 Total, excluding cooling2 h 05 min
-Expected yield: 2400 ml
+Expected yield (estimate, not weighed): 2400 ml
 Scale factor
 Ingredient
 Quantity
@@ -688,7 +712,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Medium-low for onions; grill high
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Brothy with soft onion
 Appearance
@@ -708,6 +732,10 @@ Warn guests that the bowl is very hot.
 Print this recipe
 SOU-007
 Egyptian Molokhia
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSOU-007
 CategoryRegional
 Portions8
@@ -715,7 +743,7 @@ Portion size250 ml
 Preparation30 min
 Cooking20 min
 Total, excluding cooling50 min
-Expected yield: 2000 ml
+Expected yield (estimate, not weighed): 2000 ml
 Scale factor
 Ingredient
 Quantity
@@ -759,7 +787,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Gentle simmer
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Silky; leaves stay suspended
 Appearance

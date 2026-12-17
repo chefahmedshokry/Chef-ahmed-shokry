@@ -152,6 +152,10 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 GM-001
 Classic Vinaigrette
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeGM-001
 CategoryDressing
 Portions40
@@ -159,7 +163,7 @@ Portion size20 ml
 Preparation10 min
 Cooking0 min
 Total, excluding cooling10 min
-Expected yield: 800 ml
+Expected yield (estimate, not weighed): 800 ml
 Scale factor
 Ingredient
 Quantity
@@ -218,6 +222,10 @@ Chef's notes
 Print this recipe
 GM-002
 Mayonnaise with Pasteurised Egg
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeGM-002
 CategoryEmulsion
 Portions33
@@ -225,7 +233,7 @@ Portion size30 g
 Preparation15 min
 Cooking0 min
 Total, excluding cooling15 min
-Expected yield: 1000 g
+Expected yield (estimate, not weighed): 1000 g
 Scale factor
 Ingredient
 Quantity
@@ -288,6 +296,10 @@ About 33 portions of 30 g.
 Print this recipe
 GM-003
 Cucumber-Labneh Canapés
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeGM-003
 CategoryCanapé
 Portions40
@@ -295,7 +307,7 @@ Portion size18 g
 Preparation30 min
 Cooking0 min
 Total, excluding cooling30 min
-Expected yield: 720 g
+Expected yield (estimate, not weighed): 720 g
 Scale factor
 Ingredient
 Quantity
@@ -354,6 +366,10 @@ Chef's notes
 Print this recipe
 GM-004
 Chicken and Herb Terrine
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeGM-004
 CategoryTerrine
 Portions12
@@ -361,7 +377,7 @@ Portion size90 g
 Preparation45 min
 Cooking1 h 15 min
 Total, excluding cooling2 h 00 min
-Expected yield: 1100 g
+Expected yield (estimate, not weighed): 1100 g
 Scale factor
 Ingredient
 Quantity
@@ -414,7 +430,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 150°C bath; core 74°C
 Critical control points
-CCP: core 74°C; two-stage cooling; record.
+core 74°C; two-stage cooling; record.
 Texture
 Firm, moist, slices clean
 Appearance
@@ -434,6 +450,10 @@ Cooled 57→21°C in 2 h, 5°C within 6 h.
 Print this recipe
 GM-005
 Quick Pickled Vegetables
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeGM-005
 CategoryPickle
 Portions30
@@ -441,7 +461,7 @@ Portion size50 g
 Preparation25 min
 Cooking10 min
 Total, excluding cooling35 min
-Expected yield: 1500 g
+Expected yield (estimate, not weighed): 1500 g
 Scale factor
 Ingredient
 Quantity

@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - phase-2
+      - content/p13a-recipe-labels
 
 permissions:
   contents: read
@@ -14,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Check out phase-2
+      - name: Check out tested commit
         uses: actions/checkout@v4
         with:
-          ref: phase-2
+          ref: ${{ github.sha }}
 
       - name: Set up Python
         uses: actions/setup-python@v5

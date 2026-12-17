@@ -29,6 +29,9 @@ EQ_GENERAL = ('Scale, measuring jug, probe thermometer, knives and boards, pans 
 MISE_GENERAL = ('Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.','اقرأ الوصفة، وزن كل المكونات، وجهّز العناصر وعنونها، ورتب المعدات قبل الطهي.')
 
 # ---------- Section 03 ----------
+def _noccp(c):
+    return tuple(x.removeprefix('CCP: ').removeprefix('نقطة حرجة: ') for x in c)
+
 def recipe_html(r):
     u = r.get('unit', 'ml'); ul = ('g','جم') if u == 'g' else ('ml','مل')
     store = r.get('store', S.STORE); plate = r.get('plate', S.PLATE)
@@ -48,12 +51,12 @@ def recipe_html(r):
     stock = r['code'].startswith('STK')
     equip = r.get('equip', S.EQ_STOCK if stock else EQ_GENERAL); mise = S.MISE if stock else MISE_GENERAL
     spec = (row('Equipment','المعدات', equip) + row('Mise en place','التحضير المسبق', mise) + row('Temperatures','درجات الحرارة', r['temp'])
-            + row('Critical control points','نقاط التحكم الحرجة', r.get('ccp', S.CCP)) + row('Texture','القوام', r['tex']) + row('Appearance','المظهر', r['app'])
+            + row('Critical control points','نقاط التحكم الحرجة', _noccp(r.get('ccp', S.CCP))) + row('Texture','القوام', r['tex']) + row('Appearance','المظهر', r['app'])
             + row('Flavour profile','النكهة', r['flav']) + row('Plating','التقديم', plate) + row('Storage','التخزين', store)
             + row('Allergens','مسببات الحساسية', r['allergens']) + row('Common mistakes','الأخطاء الشائعة', r['mistakes']) + row("Chef's notes",'ملاحظات الشيف', r['notes']))
     return f'''<article class="recipe" id="{r['code'].lower()}" data-yield="{r['yld']}">
-<span class="tag">{r['code']}</span><h2>{t(r['en'], r['ar'])}</h2><div class="facts">{facts}</div>
-<p><b>{t('Expected yield','العائد المتوقع')}:</b> <span class="yield">{r['yld']}</span> {t(*ul)}</p>
+<span class="tag">{r['code']}</span><h2>{t(r['en'], r['ar'])}</h2><div class="callout recipe-status"><b>{t('Recipe status','حالة الوصفة')}</b><ul><li>{t('Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.','المراجعة: مراجعة ورقية فقط (ديسمبر 2026): الحساب وترتيب الطريقة وحدود سلامة الغذاء قورنت بقانون FDA 2026.')}</li><li>{t('Kitchen test: none recorded. This recipe has not been cooked and weighed.','الاختبار المطبخي: لا يوجد اختبار مسجل. لم تُطهَ هذه الوصفة وتُوزن فعليًا.')}</li><li>{t('Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.','الكميات والأوقات والحرارات: تقديرات من الممارسة المعتادة، غير مختبرة وغير موثقة بمصدر. جرّب دفعة صغيرة وسجّل العائد الفعلي وعدّل قبل إدراجها في القائمة.')}</li></ul></div><div class="facts">{facts}</div>
+<p><b>{t('Expected yield (estimate, not weighed)','العائد المتوقع (تقدير، لم يُوزن)')}:</b> <span class="yield">{r['yld']}</span> {t(*ul)}</p>
 <label class="noprint">{t('Scale factor','معامل التوسيع')} <input class="scale" type="text" inputmode="decimal" data-num autocomplete="off" value="1"></label> <span class="scalewarn" role="alert"></span>
 <div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>
 <p>{t('Ingredients priced','مكونات مسعّرة')}: <span class="priced"></span> · {t('Total cost','إجمالي التكلفة')}: <b class="total">—</b> · {t('Cost per kg','تكلفة الكيلو') if u == 'g' else t('Cost per litre','تكلفة اللتر')}: <b class="perlitre">—</b></p>

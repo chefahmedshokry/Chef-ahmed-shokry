@@ -196,14 +196,18 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 RPG-001
 Egyptian Rice with Vermicelli
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeRPG-001
 CategoryAbsorption
 Portions10
-Portion size200 g
+Portion size190 g
 Preparation20 min
 Cooking30 min
 Total, excluding cooling50 min
-Expected yield: 2000 g
+Expected yield (estimate, not weighed): 1900 g
 Scale factor
 Ingredient
 Quantity
@@ -243,7 +247,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Boil, then very low
 Critical control points
-CCP: hold ≥57°C or cool 57→21°C in 2 h and to 5°C within 6 h; record.
+hold ≥57°C or cool 57→21°C in 2 h and to 5°C within 6 h; record.
 Texture
 Tender, lightly clinging
 Appearance
@@ -251,7 +255,7 @@ White with golden strands
 Flavour profile
 Buttery, nutty
 Plating
-200 g.
+190 g.
 Storage
 Serve or cool at once; up to 1 day at ≤5°C (kitchen recommendation).
 Allergens
@@ -259,18 +263,22 @@ Milk, gluten
 Common mistakes
 Burnt vermicelli; lifting the lid.
 Chef's notes
-Water varies with rice age.
+Water varies with rice age. Inputs total about 1,970 g, so the yield is set below that for steam loss (about 1,900 g, an estimate): weigh a real batch.
 Print this recipe
 RPG-002
 Basmati Pilaf
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeRPG-002
 CategoryPilaf
 Portions10
-Portion size150 g
+Portion size130 g
 Preparation35 min
 Cooking25 min
 Total, excluding cooling1 h 00 min
-Expected yield: 1500 g
+Expected yield (estimate, not weighed): 1300 g
 Scale factor
 Ingredient
 Quantity
@@ -314,7 +322,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 170°C
 Critical control points
-CCP: hold ≥57°C or cool 57→21°C in 2 h and to 5°C within 6 h; record.
+hold ≥57°C or cool 57→21°C in 2 h and to 5°C within 6 h; record.
 Texture
 Long separate grains
 Appearance
@@ -322,7 +330,7 @@ Ivory
 Flavour profile
 Aromatic
 Plating
-150 g.
+130 g.
 Storage
 Serve or cool at once; up to 1 day at ≤5°C (kitchen recommendation).
 Allergens
@@ -330,10 +338,14 @@ Milk, celery
 Common mistakes
 Stirring during cooking.
 Chef's notes
-Soaking changes the water needed.
+Soaking changes the water needed. Inputs total about 1,400 g, so the yield is set below that for steam loss (about 1,300 g, an estimate): weigh a real batch.
 Print this recipe
 RPG-003
 Mushroom Risotto (alcohol-free)
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeRPG-003
 CategoryRisotto
 Portions5
@@ -341,7 +353,7 @@ Portion size320 g
 Preparation20 min
 Cooking30 min
 Total, excluding cooling50 min
-Expected yield: 1600 g
+Expected yield (estimate, not weighed): 1600 g
 Scale factor
 Ingredient
 Quantity
@@ -393,7 +405,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Gentle simmer
 Critical control points
-CCP: hold ≥57°C or cool 57→21°C in 2 h and to 5°C within 6 h; record.
+hold ≥57°C or cool 57→21°C in 2 h and to 5°C within 6 h; record.
 Texture
 Creamy, flowing, al dente
 Appearance
@@ -413,6 +425,10 @@ Cook to order; par-cooking needs rapid cooling.
 Print this recipe
 RPG-004
 Fresh Egg Pasta
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeRPG-004
 CategoryDough
 Portions7
@@ -420,7 +436,7 @@ Portion size108 g
 Preparation1 h 00 min
 Cooking4 min
 Total, excluding cooling1 h 04 min
-Expected yield: 860 g
+Expected yield (estimate, not weighed): 860 g
 Scale factor
 Ingredient
 Quantity
@@ -461,7 +477,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Boiling water
 Critical control points
-CCP: hold ≥57°C or cool 57→21°C in 2 h and to 5°C within 6 h; record.
+hold ≥57°C or cool 57→21°C in 2 h and to 5°C within 6 h; record.
 Texture
 Silky with bite
 Appearance
@@ -481,6 +497,10 @@ Yield is raw dough. Keep raw egg pasta chilled, use within 1 day.
 Print this recipe
 RPG-005
 Tabbouleh
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeRPG-005
 CategoryGrain salad
 Portions8
@@ -488,7 +508,7 @@ Portion size150 g
 Preparation35 min
 Cooking0 min
 Total, excluding cooling35 min
-Expected yield: 1200 g
+Expected yield (estimate, not weighed): 1200 g
 Scale factor
 Ingredient
 Quantity
@@ -539,7 +559,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Cold, ≤5°C
 Critical control points
-CCP: hold ≥57°C or cool 57→21°C in 2 h and to 5°C within 6 h; record.
+No cooking step: wash the herbs, tomatoes and onion thoroughly in potable water before cutting (FDA Food Code §3-302.15); keep the cut salad at 5°C or below, dress close to service and discard what has been out of temperature control too long. Soften the bulgur cold, in juice, not in warm water left standing.
 Texture
 Fresh, loose
 Appearance

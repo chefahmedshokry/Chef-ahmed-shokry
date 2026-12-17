@@ -294,6 +294,10 @@ Standardized recipes
 Quantities are net of trimming. Yields are estimates until you test them on your own equipment. Price fields are not saved.
 STK-001
 White Chicken Stock
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSTK-001
 CategoryWhite stock
 Portions8
@@ -301,7 +305,7 @@ Portion size1000 ml
 Preparation30 min
 Cooking4 h 00 min
 Total, excluding cooling4 h 30 min
-Expected yield: 8000 ml
+Expected yield (estimate, not weighed): 8000 ml
 Scale factor
 Ingredient
 Quantity
@@ -362,7 +366,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light body; soft gel when cold
 Appearance
@@ -382,6 +386,10 @@ Feet add gelatin. For brown chicken stock, roast the raw carcasses at 210–220�
 Print this recipe
 STK-002
 White Veal Stock
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSTK-002
 CategoryWhite stock
 Portions7
@@ -389,7 +397,7 @@ Portion size1000 ml
 Preparation40 min
 Cooking7 h 00 min
 Total, excluding cooling7 h 40 min
-Expected yield: 7500 ml
+Expected yield (estimate, not weighed): 7500 ml
 Scale factor
 Ingredient
 Quantity
@@ -446,7 +454,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Rich body; gels well
 Appearance
@@ -466,6 +474,10 @@ A neutral base that lets sauce flavours lead. Bones may be used again for remoui
 Print this recipe
 STK-003
 Brown Beef or Veal Stock
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSTK-003
 CategoryBrown stock
 Portions7
@@ -473,7 +485,7 @@ Portion size1000 ml
 Preparation45 min
 Cooking9 h 00 min
 Total, excluding cooling9 h 45 min
-Expected yield: 7000 ml
+Expected yield (estimate, not weighed): 7000 ml
 Scale factor
 Ingredient
 Quantity
@@ -539,7 +551,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Oven 220°C; simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Full body
 Appearance
@@ -559,6 +571,10 @@ For veal jus, use veal bones only and include browned trim near the end.
 Print this recipe
 STK-004
 Fish Fumet
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSTK-004
 CategoryFish stock
 Portions8
@@ -566,7 +582,7 @@ Portion size500 ml
 Preparation30 min
 Cooking35 min
 Total, excluding cooling1 h 05 min
-Expected yield: 4000 ml
+Expected yield (estimate, not weighed): 4000 ml
 Scale factor
 Ingredient
 Quantity
@@ -631,7 +647,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light, slightly gelatinous
 Appearance
@@ -647,10 +663,14 @@ Fish, milk, celery
 Common mistakes
 Using oily fish; boiling; cooking for hours.
 Chef's notes
-Make close to use. Store 1–2 days at ≤5°C, not 3. Replace butter with oil for a dairy-free version.
+Make close to use. Store 1–2 days at ≤5°C. Replace butter with oil for a dairy-free version.
 Print this recipe
 STK-005
 Vegetable Stock
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSTK-005
 CategoryVegetable stock
 Portions8
@@ -658,7 +678,7 @@ Portion size500 ml
 Preparation25 min
 Cooking50 min
 Total, excluding cooling1 h 15 min
-Expected yield: 4000 ml
+Expected yield (estimate, not weighed): 4000 ml
 Scale factor
 Ingredient
 Quantity
@@ -734,7 +754,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light; no gelatin
 Appearance
@@ -754,6 +774,10 @@ Suitable for vegan menus. Dried mushroom or kombu add depth; validate iodine-sen
 Print this recipe
 STK-006
 Shellfish Stock
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSTK-006
 CategoryShellfish stock
 Portions6
@@ -761,7 +785,7 @@ Portion size500 ml
 Preparation30 min
 Cooking1 h 00 min
 Total, excluding cooling1 h 30 min
-Expected yield: 3000 ml
+Expected yield (estimate, not weighed): 3000 ml
 Scale factor
 Ingredient
 Quantity
@@ -834,7 +858,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light to medium
 Appearance
@@ -854,6 +878,10 @@ This is the base for bisque. Keep equipment segregated or validated-clean.
 Print this recipe
 STK-007
 Chicken Broth (to serve)
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSTK-007
 CategoryBroth
 Portions20
@@ -861,7 +889,7 @@ Portion size200 ml
 Preparation30 min
 Cooking2 h 30 min
 Total, excluding cooling3 h 00 min
-Expected yield: 4000 ml
+Expected yield (estimate, not weighed): 4000 ml
 Scale factor
 Ingredient
 Quantity
@@ -922,7 +950,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C; chicken core per local code (FDA: 74°C)
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light, silky
 Appearance
@@ -942,6 +970,10 @@ Yields 20 portions of 200 ml. Plate with a separately cooked garnish to keep the
 Print this recipe
 STK-008
 Classic Beef Consommé
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeSTK-008
 CategoryConsommé
 Portions20
@@ -949,7 +981,7 @@ Portion size150 ml
 Preparation45 min
 Cooking1 h 45 min
 Total, excluding cooling2 h 30 min
-Expected yield: 3000 ml
+Expected yield (estimate, not weighed): 3000 ml
 Scale factor
 Ingredient
 Quantity
@@ -1014,7 +1046,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Very gentle simmer, about 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light yet full
 Appearance

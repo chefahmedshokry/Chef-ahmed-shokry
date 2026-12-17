@@ -411,6 +411,10 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 MPG-001
 Brined Roast Chicken
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeMPG-001
 CategoryRoast
 Portions8
@@ -418,7 +422,7 @@ Portion size300 g
 Preparation30 min
 Cooking1 h 15 min
 Total, excluding cooling1 h 45 min
-Expected yield: 2400 g
+Expected yield (estimate, not weighed): 2400 g
 Scale factor
 Ingredient
 Quantity
@@ -467,7 +471,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 200°C; core 74°C
 Critical control points
-CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
 Texture
 Juicy, tender
 Appearance
@@ -483,10 +487,14 @@ Milk
 Common mistakes
 Stuffing raw cavity; skipping drying.
 Chef's notes
-8 portions of a quarter bird; bone-in weight.
+8 portions of a quarter bird; bone-in weight. The brine strength (5%, 150 g salt in 3 L) and the 2–4 h time are culinary practice and were not checked against an official source: test a small batch for saltiness before menu use. The 74°C core limit is the FDA Food Code §3-401.11(A)(3) figure.
 Print this recipe
 MPG-002
 Seared Beef Tenderloin with Pan Jus
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeMPG-002
 CategoryPan-sear
 Portions8
@@ -494,7 +502,7 @@ Portion size200 g
 Preparation20 min
 Cooking30 min
 Total, excluding cooling50 min
-Expected yield: 1600 g
+Expected yield (estimate, not weighed): 1600 g
 Scale factor
 Ingredient
 Quantity
@@ -546,7 +554,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Sear high; oven 180°C; core per doneness and law
 Critical control points
-CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
 Texture
 Tender
 Appearance
@@ -566,6 +574,10 @@ Yield is raw portion weight; cooked weight is lower.
 Print this recipe
 MPG-003
 Braised Beef Short Ribs
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeMPG-003
 CategoryBraise
 Portions10
@@ -573,7 +585,7 @@ Portion size180 g
 Preparation40 min
 Cooking4 h 00 min
 Total, excluding cooling4 h 40 min
-Expected yield: 1800 g
+Expected yield (estimate, not weighed): 1800 g
 Scale factor
 Ingredient
 Quantity
@@ -630,7 +642,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 155°C, covered
 Critical control points
-CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
 Texture
 Yields to a fork
 Appearance
@@ -650,6 +662,10 @@ Better reheated the next day after safe cooling. Test your yield.
 Print this recipe
 MPG-004
 Egyptian-style Grilled Kofta
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeMPG-004
 CategoryGrill
 Portions8
@@ -657,7 +673,7 @@ Portion size150 g
 Preparation30 min
 Cooking15 min
 Total, excluding cooling45 min
-Expected yield: 1200 g
+Expected yield (estimate, not weighed): 1200 g
 Scale factor
 Ingredient
 Quantity
@@ -705,7 +721,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Core 71°C
 Critical control points
-CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
 Texture
 Juicy, cohesive
 Appearance
@@ -725,6 +741,10 @@ Cooked yield is lower than raw; record it.
 Print this recipe
 MPG-005
 Crisp-skin Duck Breast with Orange
+Recipe status
+Review: paper review only (December 2026): arithmetic, method order and food-safety limits checked against the FDA Food Code 2026.
+Kitchen test: none recorded. This recipe has not been cooked and weighed.
+Quantities, times and temperatures: estimates from standard practice, not tested and not source-verified. Trial a small batch, record the real yield and adjust before menu use.
 Recipe codeMPG-005
 CategoryPan-roast
 Portions8
@@ -732,7 +752,7 @@ Portion size180 g
 Preparation20 min
 Cooking30 min
 Total, excluding cooling50 min
-Expected yield: 1440 g
+Expected yield (estimate, not weighed): 1440 g
 Scale factor
 Ingredient
 Quantity
@@ -780,7 +800,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 180°C; core 74°C (poultry reference)
 Critical control points
-CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
 Texture
 Crisp skin, tender
 Appearance
