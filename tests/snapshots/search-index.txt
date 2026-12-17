@@ -98,7 +98,7 @@ sauces-advanced.html#sau-009 | SAU-009 · Gastrique | SAU-009 · جاستريك 
 sauces-advanced.html#sau-010 | SAU-010 · Jus Lié | SAU-010 · جوس ليه | 01c11278af705ba3 | 4b15bb8d1c098435
 sauces-advanced.html#sau-011 | SAU-011 · Pan Gravy | SAU-011 · جريفي | 7b9e440b747a6cb5 | b9fd849ff3517ff5
 soups-veloutes.html#classification | Classification of soups | تصنيف الشوربات | 41391efbe3bfea4d | b48c7f459fdba150
-soups-veloutes.html#bases | Bases, thickening and ingredient functionality | الأساسات والتكثيف ووظائف المكونات | 87faff832856504a | 6586ba465d2bd8cf
+soups-veloutes.html#bases | Bases, thickening and ingredient functionality | الأساسات والتكثيف ووظائف المكونات | dbf3a667d97df43d | c7c7184a272057f6
 soups-veloutes.html#technique | Master method, texture and body | الطريقة الرئيسية والقوام | af65f54d61620b07 | c5e67cfaa02767a0
 soups-veloutes.html#balance | Flavour balancing and garnishing | موازنة النكهة والتزيين | 8f176adec3f8df12 | f0090b4404464032
 soups-veloutes.html#regional | Regional and international soups | شوربات إقليمية وعالمية | c89109cf6fd66716 | e75bce1cc42cde5a
