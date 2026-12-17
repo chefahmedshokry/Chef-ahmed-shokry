@@ -217,6 +217,31 @@ EXT['production'] = (
     mistakes(('Cooling in a deep pot.', 'التبريد في قدر عميق.'), ('Reheating egg emulsions after chilling.', 'إعادة تسخين مستحلبات البيض بعد التبريد.')) +
     advice('write the hold-or-discard time on every sauce container at the moment of filling.', 'اكتب وقت الحفظ أو الإتلاف على كل وعاء صلصة لحظة تعبئته.'))
 
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT.get(slug, '')
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('emulsions',
+  H('Raw-egg sauces: what the FDA Food Code 2026 says', 'صلصات البيض النيئ: ما يقوله قانون FDA 2026') +
+  P('§3-302.13 requires pasteurised eggs or egg products instead of raw eggs in foods such as Caesar salad, hollandaise or béarnaise sauce, mayonnaise, meringue, eggnog and ice cream. The exceptions are foods cooked under §3-401.11(A)(1) or (2) or covered by §3-401.11(D). For eggs broken and prepared to a customer’s order for immediate service, §3-401.11(A)(1) requires 63°C (145°F) for 15 seconds. A sauce made in advance and held does not fit that immediate-service exception, so use pasteurised egg for it.',
+    'يشترط البند 3-302.13 بيضًا مبسترًا أو منتجات بيض بدل البيض النيئ في أطعمة مثل سلطة سيزر والهولنديز والبيرنيز والمايونيز والميرنغ وإيج نوج والآيس كريم. والاستثناءات هي الأطعمة المطهوة وفق 3-401.11(A)(1) أو (2) أو المشمولة بـ 3-401.11(D). أما البيض المكسور والمحضّر لطلب الزبون للتقديم الفوري فيشترط 3-401.11(A)(1) له 63°م (145°ف) لمدة 15 ثانية. والصلصة المحضّرة مسبقًا والمحفوظة لا تدخل في استثناء التقديم الفوري، فتُستخدم لها بيضة مبسترة.') +
+  H('Worked scenario: hollandaise for a brunch service', 'سيناريو تطبيقي: هولنديز لخدمة برانش') +
+  UL(('Prepare from pasteurised egg yolk, in small batches, close to service.', 'حضّر من صفار بيض مبستر في دفعات صغيرة قرب الخدمة.'),
+     ('Hold at 57°C or above, or use a written time control of up to 4 hours with the time marked on the container.', 'احفظ عند 57°م أو أكثر أو استخدم ضبطًا زمنيًا مكتوبًا حتى 4 ساعات مع تعليم الوقت على الوعاء.'),
+     ('Discard at the end of the time; do not chill and reheat an egg emulsion.', 'أتلف عند انتهاء المدة؛ ولا تبرّد مستحلب البيض ثم تعيد تسخينه.')))
+
+_ins('production',
+  H('Cooling methods and date marking (FDA Food Code 2026)', 'طرق التبريد ووسم التاريخ (قانون FDA 2026)') +
+  P('§3-501.15 allows the cooling limits in §3-501.14 to be met by shallow pans, smaller or thinner portions, rapid-cooling equipment, stirring in an ice-water bath, heat-transfer containers, adding ice as an ingredient, or a depth of no more than 2 inches (5 cm). Containers in cooling equipment must be arranged for heat transfer and loosely covered, or uncovered if protected. For date marking, §3-501.17(A) requires a date or day on refrigerated ready-to-eat TCS food prepared on site and held more than 24 hours, with a maximum of 7 days at 5°C (41°F) or below; the day of preparation is Day 1. §3-501.18 requires discarding food that exceeds the limit, has no date, or carries a date beyond the limit.',
+    'يسمح البند 3-501.15 بتحقيق حدود التبريد في 3-501.14 بأوعية ضحلة أو أجزاء أصغر وأرق أو معدات تبريد سريع أو التحريك في حمام ماء وثلج أو حاويات نقل الحرارة أو إضافة الثلج مكونًا أو بعمق لا يتجاوز 5 سم (بوصتان). ويجب ترتيب الأوعية داخل أجهزة التبريد لتسهيل انتقال الحرارة وتغطيتها بإحكام غير تام، أو تركها مكشوفة إن كانت محمية. وفي وسم التاريخ يشترط 3-501.17(A) تاريخًا أو يومًا على الأغذية الجاهزة للأكل المبردة الخاضعة للتحكم بالزمن والحرارة المحضّرة في المكان والمحفوظة أكثر من 24 ساعة، بحد أقصى 7 أيام عند 5°م (41°ف) أو أقل، ويُعدّ يوم التحضير هو اليوم الأول. ويشترط 3-501.18 إتلاف الغذاء الذي تجاوز الحد أو بلا تاريخ أو بتاريخ يتجاوز الحد.') +
+  TABLE([('Scenario', 'السيناريو'), ('Action', 'الإجراء')], [
+    [('Velouté in a deep stockpot', 'فيلوتيه في قدر مرق عميق'), ('Divide into shallow pans (≤5 cm), stir in an ice-water bath, record times', 'قسّمه إلى أوعية ضحلة (≤5 سم) وحرّكه في حمام ثلج وسجّل الأوقات')],
+    [('Béchamel made Monday, found Tuesday week', 'بشاميل محضّر الاثنين ووُجد في الثلاثاء التالي'), ('Day 1 = Monday, so Day 7 = Sunday; discard', 'الاثنين هو اليوم 1 فاليوم 7 هو الأحد؛ يُتلف')],
+    [('Unlabelled container of demi-glace', 'وعاء ديمي جلاس بلا ملصق'), ('Discard: no date means it cannot be shown to be within the limit', 'يُتلف: غياب التاريخ يعني تعذر إثبات أنه ضمن الحد')],
+  ]))
+
 EXTRA_QUIZ = [
  (('Which sauce is a classic mother sauce?', 'أي صلصة من الصلصات الأم الكلاسيكية؟'),
   ('Béchamel', 'بشاميل'), [('Chimichurri', 'تشيمي تشوري'), ('Gastrique', 'جاستريك'), ('Pesto', 'بيستو')], ('Béchamel, velouté, espagnole, tomate, hollandaise.', 'بشاميل وفيلوتيه وإسبانيول وتوماتي وهولنديز.')),

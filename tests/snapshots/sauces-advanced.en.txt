@@ -108,6 +108,12 @@ Serve at gentle warmth, never boil. To hold: 57°C or above, or follow a written
 Whisk into a little warm cream or reduction
 Warm egg-butter sauces sit near the danger zone. Use pasteurised yolk, make small batches, hold at 57°C or above (FDA Food Code 2026 §3-501.16(A)(1)) or under a written time control of no more than 4 hours (§3-501.19), as your HACCP plan and local rules allow, and discard leftovers.
 The FDA Food Code (§3-302.13, §3-801.11) requires pasteurised eggs or egg products in raw-egg sauces such as hollandaise, béarnaise, mayonnaise and Caesar dressing unless they are cooked as the code specifies; highly susceptible populations have a stricter rule.
+Raw-egg sauces: what the FDA Food Code 2026 says
+§3-302.13 requires pasteurised eggs or egg products instead of raw eggs in foods such as Caesar salad, hollandaise or béarnaise sauce, mayonnaise, meringue, eggnog and ice cream. The exceptions are foods cooked under §3-401.11(A)(1) or (2) or covered by §3-401.11(D). For eggs broken and prepared to a customer’s order for immediate service, §3-401.11(A)(1) requires 63°C (145°F) for 15 seconds. A sauce made in advance and held does not fit that immediate-service exception, so use pasteurised egg for it.
+Worked scenario: hollandaise for a brunch service
+Prepare from pasteurised egg yolk, in small batches, close to service.
+Hold at 57°C or above, or use a written time control of up to 4 hours with the time marked on the container.
+Discard at the end of the time; do not chill and reheat an egg emulsion.
 Common mistakes
 Adding butter or oil too quickly.
 Holding at a “warm” temperature below 57°C without a time control.
@@ -168,6 +174,16 @@ Reheating
 74°C for 15 s, within 2 h from 5°C (§3-403.11)
 Time as a control
 Written procedure, up to 4 h, marked and discarded (§3-501.19)
+Cooling methods and date marking (FDA Food Code 2026)
+§3-501.15 allows the cooling limits in §3-501.14 to be met by shallow pans, smaller or thinner portions, rapid-cooling equipment, stirring in an ice-water bath, heat-transfer containers, adding ice as an ingredient, or a depth of no more than 2 inches (5 cm). Containers in cooling equipment must be arranged for heat transfer and loosely covered, or uncovered if protected. For date marking, §3-501.17(A) requires a date or day on refrigerated ready-to-eat TCS food prepared on site and held more than 24 hours, with a maximum of 7 days at 5°C (41°F) or below; the day of preparation is Day 1. §3-501.18 requires discarding food that exceeds the limit, has no date, or carries a date beyond the limit.
+Scenario
+Action
+Velouté in a deep stockpot
+Divide into shallow pans (≤5 cm), stir in an ice-water bath, record times
+Béchamel made Monday, found Tuesday week
+Day 1 = Monday, so Day 7 = Sunday; discard
+Unlabelled container of demi-glace
+Discard: no date means it cannot be shown to be within the limit
 Common mistakes
 Cooling in a deep pot.
 Reheating egg emulsions after chilling.
