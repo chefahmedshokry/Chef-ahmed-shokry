@@ -38,7 +38,7 @@ ch('safety-yield', 'Safety, holding, yield and portion control', 'السلامة
  TABLE([('Fault','العيب'),('Cause','السبب'),('Correction','التصحيح')], [
   [('Mushy rice','أرز معجن'),('Too much water, stirring','ماء زائد أو تقليب'),('Reduce water; do not stir','قلل الماء ولا تقلب')],[('Hard centre','قلب صلب'),('Too little water or heat loss','ماء قليل أو فقد بخار'),('Add a little hot water, cover','أضف قليل ماء ساخن وغطِّ')],[('Gummy risotto','ريزوتو صمغي'),('Overcooked, too thick','إفراط وزيادة كثافة'),('Loosen with stock; serve at once','خفف بالمرق وقدم فورًا')],[('Sticky pasta','مكرونة ملتصقة'),('Little water, no stirring','ماء قليل دون تقليب'),('More water; stir early','زد الماء وقلب مبكرًا')]]))
 
-GSTORE = ('Serve or cool at once; up to 1 day at ≤5°C (kitchen recommendation).','قدم أو برد فورًا؛ حتى يوم عند 5°م أو أقل (توصية مطبخية).')
+GSTORE = ('Serve promptly or cool rapidly and refrigerate at ≤5°C. This recipe does not establish a validated shelf life; follow the operation-approved date-marking plan.','يقدم سريعًا أو يبرد بسرعة ويحفظ عند 5°م أو أقل. لا تحدد هذه الوصفة مدة صلاحية متحققًا منها؛ اتبع خطة التأريخ المعتمدة للمنشأة.')
 GCCP = ('CCP: hold ≥57°C or cool from 57°C to 21°C within 2 h, then to ≤5°C within a total of 6 h from 57°C; record.','نقطة حرجة: حفظ 57°م أو أعلى أو تبريد من 57°م إلى 21°م خلال ساعتين، ثم إلى 5°م أو أقل خلال مدة إجمالية لا تتجاوز 6 ساعات من 57°م مع التسجيل.')
 def G(code,en,ar,cat,yld,portion,prep,cook,ing,method,temp,tex,app,flav,al,mist,note,plate,ccp=None):
     return R(code,en,ar,cat,yld,portion,prep,cook,ing,method,temp,tex,app,flav,al,mist,note,plate,unit='g',ccp=ccp or GCCP,store=GSTORE)
