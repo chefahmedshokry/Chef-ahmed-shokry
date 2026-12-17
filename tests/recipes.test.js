@@ -65,7 +65,6 @@ test('kitchen log schema, evidence requirements and current counts are valid', (
       assert.match(row.test_date, /^\d{4}-\d{2}-\d{2}$/);
       assert.ok(Number.isFinite(Date.parse(row.test_date)), row.code + ': invalid date');
       assert.equal(new Date(row.test_date).toISOString().slice(0,10), row.test_date, row.code + ': impossible test date');
-      assert.equal(new Date(row.test_date).toISOString().slice(0,10), row.test_date, row.code + ': impossible test date');
       assert.ok(['mass','volume','not-comparable'].includes(row.yield_basis));
       if (row.yield_basis === 'mass') {
         assert.ok(Number.isFinite(Number(row.input_mass_g)) && Number(row.input_mass_g) > 0);
@@ -105,4 +104,7 @@ test('generator refuses to claim kitchen testing from incomplete evidence', () =
   assert.match(source, /validate_log_row/);
   assert.match(source, /temperature_method/);
   assert.match(source, /Unknown recipe codes/);
+  assert.match(source, /owner approval is required before kitchen-tested status/);
+  assert.match(source, /measured mass yield does not match/);
+  assert.match(source, /measured volume yield does not match/);
 });
