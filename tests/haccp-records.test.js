@@ -19,7 +19,15 @@ const checks = [
   ['accessible page landmarks and skip link', html.includes('href="#haccpMain"') && html.includes('<main id="haccpMain"') && html.includes('role="banner"')],
   ['canonical and social metadata', html.includes('rel="canonical"') && html.includes('property="og:title"')],
   ['Arabic title and direction switching', html.includes('document.documentElement.dir=lang===\'ar\'?\'rtl\':\'ltr\'') && html.includes('سجلات الهاسب | الشيف أحمد شكري')],
-  ['file input accessible label', html.includes('aria-label="Backup JSON file / ملف النسخة الاحتياطية"')]
+  ['file input accessible label', html.includes('aria-label="Backup JSON file / ملف النسخة الاحتياطية"')],
+  ['record ID and creation timestamp', html.includes('recordId') && html.includes('createdAt') && html.includes('HACCP-')],
+  ['review workflow is explicitly local', html.includes('Reviewed locally') && html.includes('not an authenticated signature')],
+  ['void retains record with reason', html.includes('voidReason') && html.includes('Record voided with reason and retained') && !html.includes("rows=rows.filter")],
+  ['search and workflow filtering', html.includes('hSearch') && html.includes('hStateFilter')],
+  ['deviation requires action and root cause', html.includes('!r.action||!r.root')],
+  ['CSV formula injection mitigation', html.includes('replace(/^[=+@-]/')],
+  ['backup import size and row limits', html.includes('f.size>5*1024*1024') && html.includes('d.rows.length>10000')],
+  ['version 2 backup format', html.includes('version:2') && html.includes('haccpRecords.v2')]
 ];
 for (const [name, ok] of checks) {
   if (!ok) throw new Error('FAIL: ' + name);
