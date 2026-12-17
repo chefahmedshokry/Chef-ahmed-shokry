@@ -111,8 +111,23 @@ def load_existing_log(path, recipes):
 
 def validate_log_row(row):
     """Validate evidence according to its declared measurement basis."""
-    if row.get('status') != 'kitchen-tested':
+    if row.get('status') == 'not-tested':
+        evidence_fields = (
+            'test_date', 'tester', 'yield_basis', 'input_mass_g',
+            'input_volume_ml', 'finished_weight_g', 'finished_volume_ml',
+            'measured_yield_pct', 'temperature_C', 'temperature_method',
+            'times_min', 'changes_made', 'result_notes', 'owner_approved',
+            'owner_approval_date', 'owner_approval_by',
+        )
+        populated = [key for key in evidence_fields if (row.get(key) or '').strip()]
+        if populated:
+            raise ValueError(
+                f"{row.get('code')}: not-tested row contains trial evidence: "
+                + ', '.join(populated)
+            )
         return
+    if row.get('status') != 'kitchen-tested':
+        raise ValueError(f"{row.get('code')}: invalid status {row.get('status')!r}")
 
     import math
     import re
@@ -154,6 +169,8 @@ def validate_log_row(row):
         return value
 
     if basis == 'mass':
+        if (row.get('input_volume_ml') or '').strip() or (row.get('finished_volume_ml') or '').strip():
+            raise ValueError(f"{row.get('code')}: volume fields must be empty when yield_basis is mass")
         input_value = positive_number('input_mass_g')
         finished_value = positive_number('finished_weight_g')
         measured = positive_number('measured_yield_pct')
@@ -161,6 +178,8 @@ def validate_log_row(row):
         if not math.isclose(measured, expected, rel_tol=0.001, abs_tol=0.15):
             raise ValueError(f"{row.get('code')}: measured mass yield does not match recorded input and finished weights")
     elif basis == 'volume':
+        if (row.get('input_mass_g') or '').strip() or (row.get('finished_weight_g') or '').strip():
+            raise ValueError(f"{row.get('code')}: mass fields must be empty when yield_basis is volume")
         input_value = positive_number('input_volume_ml')
         finished_value = positive_number('finished_volume_ml')
         measured = positive_number('measured_yield_pct')
