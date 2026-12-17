@@ -1,7 +1,7 @@
 """P7a expansion of Section 16 (Kitchen Management & Leadership). Additive. Management frameworks are
 professional practice, not regulation; legal matters (hours, discipline, dismissal) must be confirmed with HR/a lawyer.
 Food-safety references: FDA Food Code 2026 §3-501.14 (cooling), §3-501.16 (holding)."""
-from lib import P, TABLE, UL
+from lib import P, TABLE, UL, H
 from ext_kit import add, build_quiz
 
 OBJ, EXT = {}, {}
@@ -45,6 +45,30 @@ A('luxury', [('Describe consistency and anticipation as luxury standards.', 'و�
          'تحقق دائمًا من متطلبات العلامة أو نظام التصنيف في وثيقتها الحالية المنشورة؛ فهذه المادة لا تذكرها من الذاكرة.'),
   miss=[('Promising what the kitchen cannot deliver.', 'وعد الضيف بما لا يستطيع المطبخ تقديمه.'), ('Handling allergy information casually.', 'التعامل مع معلومات الحساسية بلا اهتمام.')],
   rec=('write every guest allergy on the ticket and confirm it back at the pass.', 'اكتب كل حساسية للضيف على التذكرة وأكدها عند المنفذ.'))
+
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT.get(slug, '')
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('training',
+  H('Person in charge and hand-washing training (FDA Food Code 2026)', 'المسؤول المناوب وتدريب غسل اليدين (قانون FDA 2026)') +
+  P('§2-101.11 requires a person in charge (PIC) to be present during all operating hours, and §2-102.12 requires the PIC to be a certified food protection manager who passed a test from an accredited program (certain minimal-risk operations are exempt). Which rule binds your kitchen depends on your jurisdiction; confirm it with the local authority. For hand washing, §2-301.12 requires at least 20 seconds in total at a hand-washing sink: rinse under warm running water, apply soap, scrub 10 to 15 seconds including nails and between fingers, rinse thoroughly and dry. Make this a signed-off competency in every new employee’s training unit.',
+    'يشترط البند 2-101.11 وجود مسؤول مناوب (PIC) في كل ساعات التشغيل، ويشترط 2-102.12 أن يكون المسؤول المناوب مديرًا معتمدًا لحماية الغذاء اجتاز اختبارًا من برنامج معتمد (مع استثناء بعض المنشآت قليلة الخطورة). والقاعدة الملزمة لمطبخك تعتمد على الاختصاص القضائي، فتأكد منها لدى الجهة المحلية. وفي غسل اليدين يشترط 2-301.12 عشرين ثانية على الأقل إجمالًا عند حوض غسل اليدين: اشطف بماء دافئ جارٍ، وضع الصابون، وافرك 10 إلى 15 ثانية بما فيها الأظافر وما بين الأصابع، واشطف جيدًا وجفف. اجعل هذا كفاءة موقّعة في وحدة تدريب كل موظف جديد.'))
+
+_ins('briefings',
+  H('Employee health reporting (FDA Food Code 2026 §2-201.11 and §2-201.12)', 'إبلاغ الموظفين عن حالتهم الصحية (قانون FDA 2026 البندان 2-201.11 و2-201.12)') +
+  P('The code requires food employees to report to the person in charge: vomiting, diarrhea, jaundice, sore throat with fever, or an infected open lesion on the hands or arms that is not properly covered; and a diagnosis of norovirus, hepatitis A, Shigella, STEC or non-typhoidal Salmonella (typhoid fever is also listed). Exposure to a confirmed outbreak or implicated food is reportable too.',
+    'يشترط القانون أن يبلّغ العاملون في الغذاء المسؤول المناوب عن: القيء أو الإسهال أو اليرقان أو التهاب الحلق مع الحمى أو جرح مفتوح ملتهب في اليدين أو الذراعين غير مغطى جيدًا؛ وعن تشخيص النوروفيروس أو التهاب الكبد A أو الشيغيلا أو STEC أو السالمونيلا غير التيفية (وتُذكر الحمى التيفية كذلك). ويُبلَّغ كذلك عن التعرض لتفشٍّ مؤكد أو لغذاء مشتبه به.') +
+  TABLE([('Situation', 'الموقف'), ('Action by the person in charge', 'إجراء المسؤول المناوب')], [
+    [('Vomiting or diarrhea (cause not non-infectious)', 'قيء أو إسهال (السبب ليس غير معدٍ)'), ('Exclude from the establishment', 'الاستبعاد من المنشأة')],
+    [('Jaundice, hepatitis A or typhoid fever', 'يرقان أو التهاب الكبد A أو حمى تيفية'), ('Exclude', 'الاستبعاد')],
+    [('Sore throat with fever', 'التهاب حلق مع حمى'), ('Restrict; exclude if serving a highly susceptible population', 'التقييد؛ والاستبعاد إن كانت المنشأة تخدم فئة شديدة التأثر')],
+    [('Uncovered infected wound or boil', 'جرح أو دمّل ملتهب غير مغطى'), ('Restrict', 'التقييد')],
+  ]) +
+  P('Return-to-work conditions are set by the regulator, so record each case and follow the local rule.',
+    'شروط العودة للعمل تحددها الجهة الرقابية، فسجّل كل حالة والتزم بالقاعدة المحلية.'))
 
 EXTRA_QUIZ = [
  (('Food cost 90,000, labour 75,000, sales 250,000. Prime cost %:', 'تكلفة غذاء 90,000 وعمالة 75,000 ومبيعات 250,000. التكلفة الأساسية %:'), ('66%', '66%'), [('36%', '36%'), ('30%', '30%'), ('120%', '120%')], ('(90,000 + 75,000) ÷ 250,000.', '(90,000 + 75,000) ÷ 250,000.')),

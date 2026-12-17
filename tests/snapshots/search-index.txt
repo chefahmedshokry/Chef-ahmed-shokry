@@ -248,11 +248,11 @@ international-cuisines.html#cui-020 | CUI-020 · Skillet Cornbread | CUI-020 · 
 kitchen-management-leadership.html#brigade | Brigade and hierarchy | البريجاد والتسلسل الوظيفي | 993c7ff81e90439f | 3c130f98b0da14b2
 kitchen-management-leadership.html#leadership | Leadership, communication and delegation | القيادة والتواصل والتفويض | 26eb0a5f0c950e21 | 0ce260297dfa9dc6
 kitchen-management-leadership.html#recruitment | Recruitment, interviewing and probation | الاستقطاب والمقابلات وفترة الاختبار | 79e0290051200953 | 5ab2459532829584
-kitchen-management-leadership.html#training | Training and staff development | التدريب وتطوير العاملين | 96f4c463b94a4abb | a296124eac29c57c
+kitchen-management-leadership.html#training | Training and staff development | التدريب وتطوير العاملين | c9f3d8adaa3f910f | 484aa099593dbcae
 kitchen-management-leadership.html#performance | Performance, motivation and discipline | الأداء والتحفيز والانضباط | 3563f6586614ade9 | 97c5431706042263
 kitchen-management-leadership.html#conflict | Conflict, wellbeing and respect at work | النزاعات وسلامة العاملين والاحترام | c0516128951ce2d1 | 05fdd95f5d680372
 kitchen-management-leadership.html#scheduling | Scheduling and labour cost | الجدولة وتكلفة العمالة | f5ff295524daaf2c | 00eadfbbf03c6112
-kitchen-management-leadership.html#briefings | Briefings, handover, meetings and planning | الاجتماعات القصيرة والتسليم والتخطيط | c5a870b30d7c42ce | 09575f01295f728e
+kitchen-management-leadership.html#briefings | Briefings, handover, meetings and planning | الاجتماعات القصيرة والتسليم والتخطيط | 76ce560cdd881d0e | ebd683e5d49d1e61
 kitchen-management-leadership.html#luxury | Luxury hotel standards | معايير الفنادق الفاخرة | 86b7dc8dfc175e3a | 2b18ca8b6a1499f7
 production-quality-systems.html#planning | Daily production planning, production sheets and prep lists | تخطيط الإنتاج اليومي وأوراق الإنتاج وقوائم التحضير | 022ad4ea1821f352 | 9a8ca63b2a0f8bbe
 production-quality-systems.html#par-batch | Par stock, batch cooking and central production | المخزون القياسي والطهي على دفعات والمطبخ المركزي | 208a08f717b2ac87 | 7b594a6c8f2902ad
