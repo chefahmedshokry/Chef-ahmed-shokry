@@ -224,5 +224,5 @@ REFS += [
  ('Dunlop, F. (2012). <i>Every Grain of Rice</i>. Bloomsbury.', None),
  ('Thompson, D. (2002). <i>Thai Food</i>. Ten Speed Press.', None),
  ('Kennedy, D. (2000). <i>The Essential Cuisines of Mexico</i>. Clarkson Potter.', None),
- ('U.S. FDA. <i>Food Code 2022</i> (cooking, cooling and holding limits).', 'https://www.fda.gov/media/164194/download'),
+ ('U.S. FDA. <i>Food Code 2026</i> (cooking, cooling and holding limits).', 'https://www.fda.gov/media/194741/download?attachment'),
 ]
