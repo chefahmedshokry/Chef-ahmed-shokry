@@ -33,6 +33,16 @@ Never compare yields from trials that used different weight boundaries.
 7. Record sensory results separately: appearance, colour, texture, flavour, portion count, and any defects. Sensory approval does not establish microbiological safety or shelf life.
 8. A second cook independently repeats priority 1 recipes before their ratios and yields are treated as reproducible. Record the second cook as a separate trial, not as an amendment to the first.
 
+## Food-safety and shelf-life limits
+
+- A kitchen trial evaluates repeatability and culinary quality; it does not by itself validate a critical control point, microbiological safety, cooling procedure, or shelf life.
+- Use the current applicable local food code and an approved food-safety plan for cooking, cooling, reheating, hot holding and cold holding. Where a recipe gives a different or incomplete limit, flag it for review; do not silently choose a new limit during a culinary trial.
+- Record cooling as a time-temperature curve with start temperature, intermediate checkpoints, final temperature and total elapsed time. State clearly whether elapsed limits are cumulative.
+- For raw or ready-to-eat cold foods, record product temperature, preparation hygiene, cross-contamination controls and holding conditions. Do not invent a cooking core temperature.
+- For thin foods or small pieces where a probe cannot give a valid representative core reading, document that limitation and use a validated process appropriate to the product and jurisdiction. Do not create false precision.
+- Do not assign a shelf life to pickles, sauces, emulsions, stocks or other prepared foods from sensory assessment or one trial. Shelf-life claims require an appropriate validated process and, where necessary, qualified food-safety/microbiological assessment.
+- Record allergen information from the actual ingredients and supplier specifications. Do not infer allergen absence from a recipe name or a substitution suggestion.
+
 ## Recipe-specific measurement notes
 
 - **Cold/no-cook dishes** (including gazpacho and Som Tam): record raw ingredient weight, finished drained/served weight, portion count, seasoning and product/service temperature. A cooked core temperature is not applicable.
