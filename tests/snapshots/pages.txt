@@ -5,6 +5,7 @@ fish-seafood.html
 food-safety-haccp.html
 garde-manger-cold-kitchen.html
 glossary-documentation-assessment.html
+haccp-records.html
 index.html
 international-cuisines.html
 kitchen-management-leadership.html

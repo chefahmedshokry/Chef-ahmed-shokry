@@ -21,7 +21,7 @@ function extract({ lang, selector }) {
       if (c.nodeType === 3) { if (owner !== block) { flush(); block = owner; } line += c.textContent; continue; }
       if (c.nodeType !== 1 || skip(c)) continue;
       for (const a of ['placeholder', 'aria-label', 'alt', 'title']) if (c.getAttribute(a)) attrs.push(a + ': ' + c.getAttribute(a));
-      if (c.matches('input,textarea')) attrs.push('value: ' + (c.id || c.name || c.type) + ' = ' + c.value);
+      if (c.matches('input,textarea')) attrs.push('value: ' + (c.id || c.name || c.type) + ' = ' + (['date','time','datetime-local'].includes(c.type) ? '<current-now>' : c.value)); // defaults to the clock: must not be snapshotted
       if (c.getAttribute('href')) links.push(c.getAttribute('href'));
       if (c.getAttribute('src')) links.push(c.getAttribute('src'));
       if (c.id) ids.push(c.id);

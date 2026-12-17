@@ -1,0 +1,320 @@
+=== head
+HACCP Records | Chef Ahmed Shokry
+Bilingual HACCP records and logbook for hotel kitchens and fine dining operations.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsChef ProfileCV BuilderCalculatorsSearch
+العربية
+Home / Food Safety / HACCP Records
+SECTION 14 · OPERATIONAL TOOLKIT
+HACCP Records & Logbook
+Bilingual operational forms to record monitoring, deviations, corrective actions and verification in professional kitchens.
+Hotel / fine-dining scope: This is an advanced bilingual template and pilot tool. Formal hotel-wide deployment requires a controlled backend with named user accounts, role permissions, trusted server timestamps, immutable audit trail, electronic-signature controls, backups, retention policy, outlet-specific approved limits and local authority validation. Browser-only local storage is not suitable as the sole official record system for a five-star property.
+نطاق الفنادق والفاين داينينج: هذا نموذج متقدم وأداة تجريبية. التشغيل الرسمي على مستوى الفندق يتطلب خادمًا آمنًا وحسابات مستخدمين وصلاحيات وتوقيتًا موثوقًا وسجل تدقيق غير قابل للعبث وضوابط توقيع إلكتروني ونسخًا احتياطية وسياسة احتفاظ وحدودًا معتمدة لكل منفذ ومراجعة وفق الجهة المحلية.
+Important: This logbook is a record-keeping aid, not a certified HACCP plan or legal approval. Your site HACCP team must set approved limits, monitoring frequency, corrective actions, verification and retention rules. Enter actual observations only; never invent readings or signatures.
+Add a record
+Record type
+Receiving & supplier approval / استلام واعتماد الموردين
+Chiller / freezer / cold room / الثلاجات والمجمدات وغرف التبريد
+Cooking / core temperature / الطهي ودرجة الحرارة الداخلية
+Cooling / blast chilling / التبريد ومبرد الصدمات
+Reheating / إعادة التسخين
+Hot / cold holding & buffet / الحفظ الساخن والبارد والبوفيه
+Sous-vide / cook-chill / ROP / سو فيد / كوك-تشيل / التعبئة منخفضة الأكسجين
+RTE date marking & shelf life / تأريخ الأغذية الجاهزة والصلاحية
+Food preparation / thawing / التحضير وفك التجميد
+Raw fish / sushi / shellfish / الأسماك النيئة والسوشي والمحار
+Allergen matrix / guest allergy order / مصفوفة الحساسية وطلب الضيف
+Cleaning / disinfection / CIP / التنظيف والتطهير والتنظيف المكاني
+Sanitiser concentration / contact time / تركيز المطهر وزمن التلامس
+Personal hygiene / illness reporting / النظافة الشخصية والإبلاغ عن المرض
+Handwashing / hygiene inspection / غسل اليدين والتفتيش الصحي
+Pest control / مكافحة الآفات
+Probe / scale / equipment calibration / معايرة المسبار والميزان والمعدات
+Water / ice quality / جودة المياه والثلج
+Waste / used oil management / إدارة النفايات والزيوت المستعملة
+Glass / brittle plastic inspection / فحص الزجاج والبلاستيك الهش
+Maintenance / breakdown / الصيانة والأعطال
+Environmental swab / microbiology / المسحات البيئية والفحوص الميكروبية
+Food sample / retention / عينات الطعام والاحتفاظ بها
+Traceability / mock recall / التتبع والاستدعاء التجريبي
+Food complaint / suspected illness / شكوى غذائية / اشتباه مرض
+Training / competency / التدريب والكفاءة
+Internal audit / verification / التدقيق الداخلي والتحقق
+CCP validation / HACCP review / اعتماد CCP ومراجعة الهاسب
+Corrective action / non-conformance / إجراء تصحيحي / عدم مطابقة
+Shift handover / service checklist / تسليم الوردية وقائمة فحص الخدمة
+Other / أخرى / أخرى
+Date
+Time
+Area / equipment / supplier
+Food / item / batch
+Actual reading / observation
+Site-approved limit
+Result
+Compliant / مطابق
+Deviation / انحراف
+Observation / ملاحظة
+Recorded by
+Verified by
+Outlet / الفندق أو المطعم · المنفذ
+Kitchen / station / المطبخ والمحطة
+Shift / الوردية
+AM / صباحي
+PM / مسائي
+Night / ليلي
+Event / Banquet / مناسبات
+Other / أخرى
+Service period / فترة الخدمة
+Breakfast / إفطار
+Lunch / غداء
+Dinner / عشاء
+Room service / خدمة الغرف
+Buffet / بوفيه
+Banquet / حفلات
+Production / تحضير
+Supplier / المورد
+Lot / batch / رقم التشغيلة
+Country / origin / بلد المنشأ
+Equipment ID / رقم المعدة
+CCP / OPRP / SOP reference
+Monitoring method / طريقة القياس
+Sample size / عدد العينات
+Unit / الوحدة
+°C
+°F
+ppm
+pH
+Minutes / دقائق
+Visual / بصري
+Other / أخرى
+Product disposition / التصرف في المنتج
+Not applicable / لا ينطبق
+Released / إفراج
+Held / Quarantined / محجوز
+Reworked under approval / إعادة معالجة بموافقة
+Discarded / إتلاف
+Returned to supplier / إرجاع للمورد
+Pending QA decision / بانتظار الجودة
+Root cause / السبب الجذري
+Prevent recurrence / منع التكرار
+Follow-up due / موعد المتابعة
+Supervisor / QA approval
+Evidence reference / مرجع الدليل
+Parameter / نقطة المراقبة
+Measurement time / وقت القياس
+Start reading / قراءة البداية
+End / final reading / القراءة النهائية
+Instrument ID / رقم جهاز القياس
+Calibration due / موعد المعايرة
+Affected quantity / الكمية المتأثرة
+Hold location / موقع الحجز
+Disposition authorised by / اعتماد التصرف بواسطة
+Corrective action owner / مسؤول الإجراء
+Corrective action due / موعد تنفيذ الإجراء
+Effectiveness check / التحقق من الفاعلية
+Chemical / product / المادة الكيميائية
+Concentration / التركيز
+Contact time / زمن التلامس
+Recipe / menu version / إصدار الوصفة أو القائمة
+Declared allergen / مسبب الحساسية المعلن
+Guest ticket reference / مرجع طلب الضيف
+Delivery / invoice reference / مرجع التوريد أو الفاتورة
+Use-by / expiry / تاريخ الانتهاء
+Prepared / opened at / تاريخ التحضير أو الفتح
+Discard by / تاريخ الإتلاف المحدد
+Transport temperature / حرارة النقل
+Laboratory report reference / مرجع تقرير المختبر
+Corrective action (required for deviations)
+Notes / follow-up / evidence reference
+Save record
+Clear form
+Records register
+Opt in to save records on this device only
+Records stay in this browser session unless local saving is enabled. Local review/void actions are not authenticated approvals and browser data is editable, not immutable or audit-proof. This prototype must not be used as the official hotel record repository.
+Export CSV / تصدير CSV
+Backup JSON / نسخة احتياطية
+Import JSON / استيراد
+Backup file / ملف النسخة الاحتياطية
+Print / طباعة
+Clear filters / مسح عوامل التصفية
+Search records / البحث في السجلات
+Workflow status / حالة السجل
+All statuses / كل الحالات
+Pending review / بانتظار المراجعة
+Reviewed locally / تمت المراجعة محليًا
+Voided / ملغى مع الاحتفاظ به
+Total: 0 · Pending: 0 · Reviewed locally: 0 · Voided: 0
+Record ID
+رقم السجل
+Date/time
+التاريخ والوقت
+Type
+النوع
+Outlet / station
+المنفذ / المحطة
+Item / batch
+الصنف / التشغيلة
+Reading / limit
+القراءة / الحد
+Result / disposition
+النتيجة / التصرف
+Workflow
+حالة المراجعة
+Action / evidence
+الإجراء / الدليل
+Manage
+إدارة
+No matching records / لا توجد سجلات مطابقة
+Reference framework: Codex General Principles of Food Hygiene (CXC 1-1969) and your applicable local food code and approved HACCP plan. This tool does not set universal critical limits.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Educational reference. Not an accreditation or a legal code; follow local law and your approved HACCP plan.
+↑
+--- attributes
+aria-label: Main
+aria-label: Breadcrumb
+value: hDate = <current-now>
+value: hTime = <current-now>
+value: hArea = 
+value: hItem = 
+value: hReading = 
+value: hLimit = 
+value: hBy = 
+value: hVerified = 
+placeholder: Main kitchen / مطبخ رئيسي
+value: hOutlet = 
+placeholder: Garde manger, pastry, butcher, hot line...
+value: hStation = 
+value: hSupplier = 
+value: hLot = 
+value: hOrigin = 
+value: hEquipment = 
+placeholder: CCP-02 / SOP-FS-014
+value: hCCP = 
+placeholder: Sanitised probe / visual / test strip
+value: hMethod = 
+value: hSample = 
+value: hRoot = 
+value: hPrevent = 
+value: hFollow = <current-now>
+value: hSupervisor = 
+placeholder: Invoice, shellfish tag, lab report, photo ID, work order...
+value: hEvidence = 
+value: hParameter = 
+value: hCheckTime = <current-now>
+value: hStart = 
+value: hEnd = 
+value: hInstrument = 
+value: hCalDue = <current-now>
+value: hQty = 
+value: hHold = 
+value: hAuthority = 
+value: hActionOwner = 
+value: hActionDue = <current-now>
+value: hEffectiveness = 
+value: hChemical = 
+value: hConcentration = 
+value: hContact = 
+value: hRecipe = 
+value: hAllergen = 
+value: hTicket = 
+value: hDelivery = 
+value: hExpiry = <current-now>
+value: hPrepared = <current-now>
+value: hDiscard = <current-now>
+value: hTransport = 
+value: hLab = 
+value: hAction = 
+value: hNotes = 
+value: hLocal = on
+aria-label: Backup JSON file / ملف النسخة الاحتياطية
+value: hFile = 
+placeholder: Record ID, outlet, batch, equipment...
+value: hSearch = 
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+profile.html
+career-center/index.html
+tools.html
+search.html
+index.html
+food-safety-haccp.html
+#main
+--- anchors
+haccpLang
+main
+haccpForm
+hType
+hDate
+hTime
+hArea
+hItem
+hReading
+hLimit
+hResult
+hBy
+hVerified
+hOutlet
+hStation
+hShift
+hService
+hSupplier
+hLot
+hOrigin
+hEquipment
+hCCP
+hMethod
+hSample
+hUnit
+hDisposition
+hRoot
+hPrevent
+hFollow
+hSupervisor
+hEvidence
+hParameter
+hCheckTime
+hStart
+hEnd
+hInstrument
+hCalDue
+hQty
+hHold
+hAuthority
+hActionOwner
+hActionDue
+hEffectiveness
+hChemical
+hConcentration
+hContact
+hRecipe
+hAllergen
+hTicket
+hDelivery
+hExpiry
+hPrepared
+hDiscard
+hTransport
+hLab
+hAction
+hNotes
+hStatus
+hLocal
+hCsv
+hJson
+hImport
+hFile
+hPrint
+hClear
+hSearch
+hStateFilter
+hSummary
+haccpTable
+hRows
