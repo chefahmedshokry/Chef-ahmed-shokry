@@ -38,7 +38,9 @@ const checks = [
   ['internal audits require owner and due date', html.includes("required=required.concat(['area','parameter','result','evidence','action','actionOwner','actionDue'])")],
   ['CCP validation requires approved authority and evidence', html.includes("required=required.concat(['ccp','parameter','limit','method','authority','evidence','follow'])")],
   ['shift handover requires assigned action owner', html.includes("required=required.concat(['shift','service','station','action','actionOwner','follow'])")],
-  ['version 2 backup format', html.includes('version:2') && html.includes('haccpRecords.v2')]
+  ['version 2 backup format', html.includes('version:2') && html.includes('haccpRecords.v2')],
+  ['imported records are explicitly flagged for verification', html.includes('importedUnverified=true') && html.includes('Imported — verification required / مستورد — يتطلب التحقق')],
+  ['import cannot preserve a prior local review as trusted approval', html.includes("r.state='pending';r.reviewedAt='';r.verified=''") && html.includes('importedOriginalState')]
 ];
 for (const [name, ok] of checks) {
   if (!ok) throw new Error('FAIL: ' + name);
