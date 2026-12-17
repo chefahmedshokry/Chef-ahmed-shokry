@@ -8,6 +8,7 @@ on:
       - content/p13a-recipe-labels
       - content/p13b-sources-stocks-grains
       - fix/p13a-recipe-audit-clean
+      - fix/career-job-directory-after-p13a
 
 permissions:
   contents: read
