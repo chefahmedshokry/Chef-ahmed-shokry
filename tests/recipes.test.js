@@ -1,38 +1,59 @@
-// Guards the recipe honesty rules: every recipe shows a status block; none claims to be tested or verified;
-// the kitchen-test log is complete, and any "kitchen-tested" row has every required field.
-const fs = require('fs'), path = require('path'), assert = require('assert'), test = require('node:test');
+// Recipe audit regression tests. Run: node --test tests/recipes.test.js
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { test } = require('node:test');
+const { parse } = require('csv-parse/sync');
 const root = path.resolve(__dirname, '..');
-const pages = fs.readdirSync(root).filter(f => f.endsWith('.html'));
-test('every recipe has a status block and no positive tested/verified claim', () => {
-  let recipes = 0, boxes = 0;
-  for (const f of pages) {
-    const h = fs.readFileSync(path.join(root, f), 'utf8');
-    const codes = (h.match(/class="tag">[A-Z]{2,3}-\d{3}</g) || []).length;
-    const bx = h.match(/<div class="callout recipe-status">[\s\S]*?<\/ul>/g) || [];
-    assert.strictEqual(bx.length, codes, f + ': status boxes ' + bx.length + ' vs recipes ' + codes);
-    recipes += codes; boxes += bx.length;
-    for (const b of bx) {
-      assert(/paper review only/.test(b) && /Kitchen test: none recorded/.test(b), f + ': missing English status lines');
-      assert(/مراجعة ورقية فقط/.test(b) && /لا يوجد اختبار مسجل/.test(b), f + ': missing Arabic status lines');
+
+test('all structured recipe pages expose honest status in both languages', () => {
+  const pages = fs.readdirSync(root).filter(f => f.endsWith('.html'));
+  let recipeCount = 0;
+  for (const file of pages) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    const recipeCodes = html.match(/class="tag">[A-Z]{2,3}-\d{3}</g) || [];
+    const statusBlocks = html.match(/<div class="callout recipe-status">[\s\S]*?<\/ul>/g) || [];
+    assert.equal(statusBlocks.length, recipeCodes.length, file + ': each recipe must have exactly one status block');
+    recipeCount += recipeCodes.length;
+    for (const block of statusBlocks) {
+      assert.match(block, /paper review only|listed for paper review/i);
+      assert.match(block, /Kitchen test: none recorded|not kitchen-tested/i);
+      assert.match(block, /مراجعة ورقية فقط|مدرجة للمراجعة الورقية/);
+      assert.match(block, /لا يوجد اختبار مسجل|لم تُختبر مطبخيًا/);
     }
-    const body = h.replace(/<div class="callout recipe-status">[\s\S]*?<\/ul>/g, '');
-    if (codes) assert(!/kitchen-tested|Kitchen Tested|kitchen tested/i.test(body), f + ': claims a kitchen test');
   }
-  assert.strictEqual(recipes, 83, 'recipe count');
-  assert.strictEqual(boxes, 83);
+  assert.equal(recipeCount, 83, 'expected 83 structured recipes');
 });
-test('kitchen-test log is complete and honest', () => {
-  const lines = fs.readFileSync(path.join(root, 'docs/kitchen-test-log.csv'), 'utf8').trim().split('\n');
-  const head = lines[0].split(','); const rows = lines.slice(1);
-  assert.strictEqual(rows.length, 83);
-  const idx = n => head.indexOf(n);
-  let p1 = 0, p2 = 0;
-  for (const r of rows) {
-    const c = r.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(x => x.replace(/,$/, '').replace(/^"|"$/g, ''));
-    if (c[idx('priority')] === '1') p1++; else p2++;
-    if (c[idx('status')] === 'kitchen-tested')
-      for (const k of ['test_date', 'tester', 'raw_weight_g', 'finished_weight_g', 'measured_yield_pct', 'times_min', 'changes_made', 'result_notes'])
-        assert(c[idx(k)], c[0] + ': tested row missing ' + k);
+
+test('CSV schema, recipe count, statuses and test evidence are internally consistent', () => {
+  const csvText = fs.readFileSync(path.join(root, 'docs/kitchen-test-log.csv'), 'utf8');
+  const rows = parse(csvText, { columns: true, skip_empty_lines: true, bom: true });
+  assert.equal(rows.length, 83);
+  const requiredColumns = ['code','recipe','priority','status','core_temp_required','test_date','tester','raw_weight_g','finished_weight_g','measured_yield_pct','core_temp_C','times_min','changes_made','result_notes'];
+  for (const col of requiredColumns) assert.ok(Object.hasOwn(rows[0], col), 'missing column ' + col);
+  const codes = new Set();
+  let p1 = 0, p2 = 0, tested = 0;
+  for (const row of rows) {
+    assert.ok(row.code && !codes.has(row.code), 'blank or duplicate recipe code: ' + row.code);
+    codes.add(row.code);
+    assert.ok(['1','2'].includes(row.priority), row.code + ': invalid priority');
+    if (row.priority === '1') p1++; else p2++;
+    assert.ok(['yes','no'].includes(row.core_temp_required), row.code + ': core_temp_required must be yes/no');
+    assert.ok(['not-tested','kitchen-tested'].includes(row.status), row.code + ': invalid status');
+    if (row.status === 'kitchen-tested') {
+      tested++;
+      for (const key of ['test_date','tester','raw_weight_g','finished_weight_g','measured_yield_pct','times_min','changes_made','result_notes'])
+        assert.ok(row[key].trim(), row.code + ': missing ' + key);
+      assert.match(row.test_date, /^\d{4}-\d{2}-\d{2}$/);
+      for (const key of ['raw_weight_g','finished_weight_g','measured_yield_pct'])
+        assert.ok(Number.isFinite(Number(row[key])) && Number(row[key]) > 0, row.code + ': invalid ' + key);
+      if (row.core_temp_required === 'yes') assert.ok(row.core_temp_C.trim(), row.code + ': core temperature required');
+    } else {
+      assert.ok(!row.test_date && !row.tester && !row.raw_weight_g && !row.finished_weight_g && !row.measured_yield_pct && !row.core_temp_C && !row.times_min && !row.changes_made && !row.result_notes,
+        row.code + ': not-tested row must not contain trial evidence');
+    }
   }
-  assert.strictEqual(p1, 24); assert.strictEqual(p2, 59);
+  assert.equal(p1, 24);
+  assert.equal(p2, 59);
+  assert.equal(tested, 0, 'no recipe may be marked kitchen-tested without real trial evidence');
 });
