@@ -1,6 +1,6 @@
 """P9b expansion of Section 08 (Rice, Pasta & Grains). Additive. FDA Food Code 2026: §3-501.14, §3-501.16,
 §3-403.11, §3-501.17. Water ratios, portions and yields are culinary practice and must be tested."""
-from lib import P, TABLE
+from lib import P, TABLE, H, UL
 from ext_kit import add
 
 OBJ, EXT = {}, {}
@@ -31,6 +31,27 @@ A('safety-yield', [('Hold, cool and reheat rice and pasta safely.', 'حفظ ال
   miss=[('Holding rice warm below 57°C for hours.', 'حفظ الأرز دافئًا دون 57°م لساعات.'), ('Cooling rice in a deep container.', 'تبريد الأرز في وعاء عميق.'), ('Assuming reheating makes old rice safe.', 'افتراض أن إعادة التسخين تجعل الأرز القديم آمنًا.')],
   rec=('cook rice in batches sized to demand and spread the excess in thin layers to cool.', 'اطهُ الأرز على دفعات بحجم الطلب ووزّع الفائض في طبقات رقيقة ليبرد.'))
 
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT.get(slug, '')
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('safety-yield',
+  H('Bacillus cereus and cooked rice (FDA Bad Bug Book)', 'العصيّة الشمعية والأرز المطهو (كتاب FDA للجراثيم الضارة)') +
+  P('<i>Source: FDA, Bad Bug Book, 2nd ed. (2012), Bacillus cereus chapter (scientific reference); FDA Food Code 2026 §3-501.14 (US model code). US sources: not an Egyptian requirement. Accessed 17 December 2026.</i>', '<i>المصدر: FDA كتاب الجراثيم الضارة، الطبعة الثانية (2012)، فصل العصيّة الشمعية (مرجع علمي)؛ وقانون FDA 2026 البند 3-501.14 (قانون نموذجي أمريكي). مصادر أمريكية: ليست اشتراطًا مصريًا. تاريخ الاطلاع: 17 ديسمبر 2026.</i>') +
+  P('The FDA describes two illnesses from Bacillus cereus. The emetic (vomiting) type is caused by the toxin cereulide and is linked mainly to rice products, and also to potato, pasta and cheese; onset is 0.5 to 6 hours. The diarrhoeal type comes from a large protein toxin, with onset of 6 to 15 hours. Cereulide is described as heat-resistant (stable after 121°C for 30 minutes), so cooking may kill the bacteria but may not disable the toxin. Because the toxin may survive cooking, reheating may not rescue rice that has been left warm (an inference from the heat-stability statement): cool it fast and keep it cold.',
+    'تصف FDA مرضين تسببهما العصيّة الشمعية. النوع التقيّؤي سببه سم السيريوليد ويرتبط أساسًا بمنتجات الأرز، وكذلك البطاطس والمعكرونة والجبن، ويبدأ بعد 0.5 إلى 6 ساعات. والنوع الإسهالي سببه سم بروتيني كبير ويبدأ بعد 6 إلى 15 ساعة. ويوصف السيريوليد بأنه مقاوم للحرارة (ثابت بعد 121°م لمدة 30 دقيقة)، فقد يقتل الطهي البكتيريا دون أن يعطّل السم. ولأن السم قد ينجو من الطهي فقد لا تنقذ إعادة التسخين أرزًا تُرك دافئًا (استنتاج من وصف ثبات السم للحرارة): برّده بسرعة واحفظه باردًا.') +
+  UL(('Cool cooked rice and pasta in shallow trays at once (FDA Food Code §3-501.14: 57→21°C in 2 h, then to 5°C within 6 h in total).', 'برّد الأرز والمعكرونة المطهوين في صواني ضحلة فورًا (البند 3-501.14: من 57 إلى 21°م خلال ساعتين ثم إلى 5°م خلال 6 ساعات إجمالًا).'),
+     ('Keep cooked rice refrigerated; the Bad Bug Book gives 4°C (40°F) or lower, and notes that a related species can grow at refrigerator temperatures, so refrigeration is not enough on its own.', 'احفظ الأرز المطهو مبردًا؛ ويذكر الكتاب 4°م (40°ف) أو أقل، ويشير إلى أن نوعًا قريبًا يستطيع النمو عند حرارة الثلاجة، فالتبريد وحده لا يكفي.'),
+     ('Professional recommendation: do not hold cooked rice at room temperature for later service.', 'توصية مهنية: لا تحفظ الأرز المطهو في درجة حرارة الغرفة للتقديم لاحقًا.')))
+
+_ins('grains',
+  H('“Gluten-free” is a regulated claim (FDA)', '«خالٍ من الغلوتين» ادعاء منظَّم (FDA)') +
+  P('<i>Source: FDA, Gluten and Food Labeling (fda.gov). Kind: a US labelling rule; not an Egyptian requirement. Accessed 17 December 2026.</i>', '<i>المصدر: FDA، صفحة الغلوتين وبطاقات الأغذية (fda.gov). النوع: قاعدة وسم أمريكية؛ ليست اشتراطًا مصريًا. تاريخ الاطلاع: 17 ديسمبر 2026.</i>') +
+  P('Gluten is a protein in wheat, barley, rye and their crossbreeds such as triticale. Under the FDA rule issued in 2013 (applied since 2014), a food labelled “gluten-free”, “no gluten”, “free of gluten” or “without gluten” must contain less than 20 parts per million of gluten. Professional recommendation (not from the FDA page): a kitchen that shares a fryer, board or water with wheat cannot promise that standard; say “prepared in a kitchen that handles wheat” and let the guest decide.',
+    'الغلوتين بروتين في القمح والشعير والجاودار وهجائنها مثل التريتيكال. وبحسب قاعدة FDA الصادرة عام 2013 (مطبقة منذ 2014) يجب أن يحتوي الغذاء المكتوب عليه «خالٍ من الغلوتين» أو «بلا غلوتين» أقل من 20 جزءًا في المليون من الغلوتين. توصية مهنية (ليست من صفحة FDA): المطبخ الذي يشارك القمح في القلاية أو اللوح أو الماء لا يستطيع ضمان هذا المعيار؛ فقل «محضّر في مطبخ يتعامل مع القمح» واترك القرار للضيف.'))
+
 EXTRA_QUIZ = [
  (('120 portions at 85 g dry rice need:', '120 حصة بمعدل 85 جم أرز جاف تحتاج:'), ('10.2 kg dry rice', '10.2 كجم أرز جاف'), [('1.02 kg', '1.02 كجم'), ('102 kg', '102 كجم'), ('25.5 kg', '25.5 كجم')], ('120 × 85 g.', '120 × 85 جم.')),
  (('Reheating rice makes it safe from toxin?', 'هل تجعل إعادة التسخين الأرز آمنًا من السم؟'), ('No, the toxin is heat-stable', 'لا، فالسم ثابت للحرارة'), [('Yes, always', 'نعم دائمًا'), ('Yes, if microwaved', 'نعم إن سُخّن بالميكروويف'), ('Yes, if salted', 'نعم إن مُلِّح')], ('B. cereus toxin survives reheating.', 'سم B. cereus يبقى بعد التسخين.')),
@@ -41,4 +62,6 @@ EXTRA_QUIZ = [
  (('A coeliac guest needs:', 'الضيف المصاب بالداء الزلاقي يحتاج:'), ('Gluten-free supply and dedicated equipment', 'توريدًا خاليًا من الجلوتين ومعدات مخصصة'), [('Smaller portions of wheat', 'حصصًا أصغر من القمح'), ('Reheated pasta', 'مكرونة معاد تسخينها'), ('Nothing special', 'لا شيء خاص')], ('Cross-contact matters.', 'التلوث المتبادل مهم.')),
  (('Fresh egg pasta waiting for cooking is kept at:', 'تحفظ المكرونة الطازجة بالبيض قبل الطهي عند:'), ('5°C or below', '5°م أو أقل'), [('25°C', '25°م'), ('35°C', '35°م'), ('Any cool corner', 'أي ركن بارد')], ('Egg-containing food.', 'طعام يحتوي بيضًا.')),
 ]
-EXTRA_REFS = [('U.S. FDA. <i>Food Code 2026</i> (§§3-403.11, 3-501.14, 3-501.17).', 'https://www.fda.gov/media/194741/download?attachment')]
+EXTRA_REFS = [('U.S. FDA. <i>Bad Bug Book</i>, 2nd edition (2012): Bacillus cereus and Clostridium perfringens chapters. Accessed 17 December 2026.', 'https://www.fda.gov/files/food/published/Bad-Bug-Book-2nd-Edition-(PDF).pdf'),
+ ('U.S. FDA. <i>Gluten and Food Labeling</i>. Accessed 17 December 2026.', 'https://www.fda.gov/food/nutrition-education-resources-materials/gluten-and-food-labeling'),
+ ('U.S. FDA. <i>Food Code 2026</i> (§§3-403.11, 3-501.14, 3-501.17).', 'https://www.fda.gov/media/194741/download?attachment')]

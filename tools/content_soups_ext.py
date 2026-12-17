@@ -1,6 +1,6 @@
 """P8b expansion of Section 03 (Soups & Veloutés). Additive. FDA Food Code 2026: §3-501.14, §3-403.11, §3-501.16,
 §3-501.17, §3-302.13. Thickener rates and portion sizes are starting points (culinary practice)."""
-from lib import P, TABLE
+from lib import P, TABLE, H, UL
 from ext_kit import add
 
 OBJ, EXT = {}, {}
@@ -36,6 +36,21 @@ A('faults', [('Diagnose lumpy, thin, thick, curdled and scorched soup.', 'تشخ
   miss=[('Scraping scorched soup from the pot bottom into the batch.', 'كشط الشوربة المحترقة من قاع القدر إلى الدفعة.'), ('Reboiling dairy soups to fix texture.', 'إعادة غلي الشوربات اللبنية لإصلاح القوام.')],
   rec=('record each fault and its cause on the shift log; repeated faults point to a recipe or equipment problem.', 'سجّل كل عيب وسببه في سجل الوردية؛ فتكرار العيوب يدل على مشكلة في الوصفة أو المعدات.'))
 
+_MARK = H('Common mistakes', 'الأخطاء الشائعة')
+def _ins(slug, block):
+    cur = EXT.get(slug, '')
+    k = cur.find(_MARK)
+    EXT[slug] = (cur[:k] + block + cur[k:]) if k >= 0 else cur + block
+
+_ins('production',
+  H('Cooling, reheating and freezing soup (USDA FSIS)', 'تبريد الشوربة وإعادة تسخينها وتجميدها (USDA FSIS)') +
+  P('<i>Source: USDA FSIS, Leftovers and Food Safety (US consumer guidance; not an Egyptian requirement). Accessed 17 December 2026.</i>', '<i>المصدر: USDA FSIS، صفحة المتبقيات وسلامة الغذاء (إرشاد استهلاكي أمريكي؛ ليس اشتراطًا مصريًا). تاريخ الاطلاع: 17 ديسمبر 2026.</i>') +
+  UL(('Divide a large pot of soup into shallow containers so it reaches 4°C (40°F) quickly; hot food may go straight into the refrigerator or into an ice or cold-water bath first.', 'قسّم قدر الشوربة الكبير إلى أوعية ضحلة ليصل إلى 4°م (40°ف) بسرعة؛ ويجوز وضع الطعام الساخن مباشرة في الثلاجة أو في حمام ثلج أو ماء بارد أولًا.'),
+     ('Reheat soups and sauces to a rolling boil and at least 74°C (165°F), checked with a thermometer; cover while reheating.', 'أعد تسخين الشوربات والصلصات حتى الغليان القوي و74°م (165°ف) على الأقل بمقياس حرارة، وغطِّها أثناء التسخين.'),
+     ('Frozen soup can be reheated without thawing. Thawed soup is used within 3 to 4 days or refrozen; if it was thawed in cold water or the microwave it must be heated to 165°F before refreezing.', 'يمكن إعادة تسخين الشوربة المجمدة دون إذابة. وتُستعمل الشوربة المذابة خلال 3 إلى 4 أيام أو تُعاد إلى التجميد؛ وإن أُذيبت في ماء بارد أو ميكروويف فيجب تسخينها إلى 74°م (165°ف) قبل إعادة التجميد.')) +
+  P('These are FSIS consumer figures. For date marking in a regulated kitchen use FDA Food Code §3-501.17 or your local rule.',
+    'هذه أرقام FSIS الاستهلاكية. أما وسم التاريخ في مطبخ خاضع للرقابة فاستعمل البند 3-501.17 من كود FDA أو القاعدة المحلية.'))
+
 EXTRA_QUIZ = [
  (('150 covers × 220 ml. Litres needed (before margin):', '150 غطاءً × 220 مل. اللترات المطلوبة (قبل الهامش):'), ('33 L', '33 لترًا'), [('3.3 L', '3.3 لتر'), ('330 L', '330 لترًا'), ('22 L', '22 لترًا')], ('150 × 0.22.', '150 × 0.22.')),
  (('Hot-held soup should be at:', 'الشوربة المحفوظة ساخنة يجب أن تكون عند:'), ('57°C or above', '57°م أو أكثر'), [('40°C', '40°م'), ('30°C', '30°م'), ('Room temperature', 'حرارة الغرفة')], ('FDA §3-501.16.', 'البند 3-501.16.')),
@@ -45,4 +60,5 @@ EXTRA_QUIZ = [
  (('A bisque must be declared for:', 'يجب الإعلان في البيسك عن:'), ('Shellfish (and usually milk and wheat)', 'القشريات (وغالبًا الحليب والقمح)'), [('Nothing', 'لا شيء'), ('Only salt', 'الملح فقط'), ('Only colour', 'اللون فقط')], ('Major allergens.', 'مسببات الحساسية الرئيسية.')),
  (('10 L velouté at 40 g flour per litre needs:', '10 لترات فيلوتيه بمعدل 40 جم دقيق للتر تحتاج:'), ('400 g flour', '400 جم دقيق'), [('40 g', '40 جم'), ('4 kg', '4 كجم'), ('1 kg', '1 كجم')], ('10 × 40.', '10 × 40.')),
 ]
-EXTRA_REFS = [('U.S. FDA. <i>Food Code 2026</i> (§§3-302.13, 3-403.11, 3-501.14, 3-501.16, 3-501.17).', 'https://www.fda.gov/media/194741/download?attachment')]
+EXTRA_REFS = [('U.S. Department of Agriculture, FSIS. <i>Leftovers and Food Safety</i>. Accessed 17 December 2026.', 'https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/leftovers-and-food-safety'),
+ ('U.S. FDA. <i>Food Code 2026</i> (§§3-302.13, 3-403.11, 3-501.14, 3-501.16, 3-501.17).', 'https://www.fda.gov/media/194741/download?attachment')]
