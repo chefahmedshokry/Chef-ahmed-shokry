@@ -41,3 +41,8 @@
 - Egypt, Law No. 1 of 2017 establishing NFSA, Official Gazette: https://faolex.fao.org/docs/pdf/egy165614EN.pdf
 - Egypt, Prime Minister Resolution No. 412 of 2019, Executive Regulation, Official Gazette: https://faolex.fao.org/docs/pdf/egy190534.pdf
 - FDA Food Code 2026: https://www.fda.gov/media/194741/download?attachment
+
+## سجل التحقق التقني — 17 ديسمبر 2026
+- التشغيل `50117469235` على commit `72ac45f...` اكتمل بالفشل في `node tests/snapshot.js` فقط؛ اختلف ملف `food-safety-haccp.en.txt` لأن التشغيل سبق commit الذي حدّث Snapshot الإنجليزي. جميع الاختبارات السابقة للمقارنة، ومنها browser regression، اجتازت دون إخفاق.
+- تم تحديث Snapshot الإنجليزي في commit `5ae3c96...`، ثم توثيق أن التشغيل السابق لا يغطي هذا الرأس. يلزم تشغيل كامل على رأس PR الحالي واجتياز `Compare content snapshots` قبل اعتبار PR45 جاهزًا.
+- نجاح الاختبارات التقنية لا يعني اكتمال المراجعة العلمية أو التحقق من جميع القرارات الفنية المصرية.
