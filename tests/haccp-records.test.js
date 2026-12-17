@@ -44,7 +44,7 @@ for (const [name, ok] of checks) {
   console.log('PASS: ' + name);
 }
 const validatorStart = html.indexOf('function validateRecord(r){');
-const validatorEnd = html.indexOf("\\n$('haccpForm')", validatorStart);
+const validatorEnd = html.indexOf("\n$('haccpForm')", validatorStart);
 if (validatorStart < 0 || validatorEnd < 0) throw new Error('Could not isolate record validator');
 const validatorSource = html.slice(validatorStart, validatorEnd);
 const validationContext = { msg: () => {}, fieldId: k => k, $: () => ({ focus: () => {} }) };
