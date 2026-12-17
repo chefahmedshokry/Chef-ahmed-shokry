@@ -152,6 +152,7 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 GM-001
 Classic Vinaigrette
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeGM-001
 CategoryDressing
 Portions40
@@ -218,6 +219,7 @@ Chef's notes
 Print this recipe
 GM-002
 Mayonnaise with Pasteurised Egg
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeGM-002
 CategoryEmulsion
 Portions33
@@ -288,6 +290,7 @@ About 33 portions of 30 g.
 Print this recipe
 GM-003
 Cucumber-Labneh Canapés
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeGM-003
 CategoryCanapé
 Portions40
@@ -354,6 +357,7 @@ Chef's notes
 Print this recipe
 GM-004
 Chicken and Herb Terrine
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeGM-004
 CategoryTerrine
 Portions12
@@ -414,7 +418,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 150°C bath; core 74°C
 Critical control points
-CCP: core 74°C; two-stage cooling; record.
+core 74°C; two-stage cooling; record.
 Texture
 Firm, moist, slices clean
 Appearance
@@ -434,6 +438,7 @@ Cooled 57→21°C in 2 h, 5°C within 6 h.
 Print this recipe
 GM-005
 Quick Pickled Vegetables
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeGM-005
 CategoryPickle
 Portions30

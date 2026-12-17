@@ -176,6 +176,7 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 BKY-001
 Lean Crusty Bread (poolish)
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeBKY-001
 CategoryLean bread
 Portions3
@@ -252,14 +253,15 @@ About 70% hydration. Yield is after bake loss, approximate.
 Print this recipe
 BKY-002
 Egyptian Baladi Bread
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeBKY-002
 CategoryFlatbread
 Portions12
-Portion size80 g
+Portion size105 g
 Preparation30 min
 Cooking8 min
 Total, excluding cooling38 min
-Expected yield: 960 g
+Expected yield: 1280 g
 Scale factor
 Ingredient
 Quantity
@@ -316,10 +318,11 @@ Gluten
 Common mistakes
 Cool oven: no puff.
 Chef's notes
-Traditional ovens are far hotter.
+Traditional ovens are far hotter. Dough weighs 1,422 g before baking (about 75% hydration; the bran for dusting is not counted). Yield assumes roughly 10% bake loss, an estimate: weigh a real batch and correct it.
 Print this recipe
 BKY-003
 Brioche
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeBKY-003
 CategoryEnriched
 Portions20

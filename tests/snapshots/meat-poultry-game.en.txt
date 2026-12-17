@@ -411,6 +411,7 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 MPG-001
 Brined Roast Chicken
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeMPG-001
 CategoryRoast
 Portions8
@@ -467,7 +468,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 200°C; core 74°C
 Critical control points
-CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
 Texture
 Juicy, tender
 Appearance
@@ -483,10 +484,11 @@ Milk
 Common mistakes
 Stuffing raw cavity; skipping drying.
 Chef's notes
-8 portions of a quarter bird; bone-in weight.
+8 portions of a quarter bird; bone-in weight. The brine strength (5%, 150 g salt in 3 L) and the 2–4 h time are culinary practice and were not checked against an official source: test a small batch for saltiness before menu use. The 74°C core limit is the FDA Food Code §3-401.11(A)(3) figure.
 Print this recipe
 MPG-002
 Seared Beef Tenderloin with Pan Jus
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeMPG-002
 CategoryPan-sear
 Portions8
@@ -546,7 +548,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Sear high; oven 180°C; core per doneness and law
 Critical control points
-CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
 Texture
 Tender
 Appearance
@@ -566,6 +568,7 @@ Yield is raw portion weight; cooked weight is lower.
 Print this recipe
 MPG-003
 Braised Beef Short Ribs
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeMPG-003
 CategoryBraise
 Portions10
@@ -630,7 +633,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 155°C, covered
 Critical control points
-CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
 Texture
 Yields to a fork
 Appearance
@@ -650,6 +653,7 @@ Better reheated the next day after safe cooling. Test your yield.
 Print this recipe
 MPG-004
 Egyptian-style Grilled Kofta
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeMPG-004
 CategoryGrill
 Portions8
@@ -705,7 +709,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Core 71°C
 Critical control points
-CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
 Texture
 Juicy, cohesive
 Appearance
@@ -725,6 +729,7 @@ Cooked yield is lower than raw; record it.
 Print this recipe
 MPG-005
 Crisp-skin Duck Breast with Orange
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeMPG-005
 CategoryPan-roast
 Portions8
@@ -780,7 +785,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 180°C; core 74°C (poultry reference)
 Critical control points
-CCP: probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
+probe the thickest part; record. Cool and reheat (74°C) within HACCP limits.
 Texture
 Crisp skin, tender
 Appearance

@@ -210,6 +210,7 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 VEG-001
 Glazed Carrots
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeVEG-001
 CategoryGlaze
 Portions8
@@ -280,6 +281,7 @@ Use oil for vegan.
 Print this recipe
 VEG-002
 Roasted Eggplant with Tahini
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeVEG-002
 CategoryRoast
 Portions8
@@ -359,6 +361,7 @@ Vegan. Add tahini at service.
 Print this recipe
 VEG-003
 Egyptian Ta’ameya (fava falafel)
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeVEG-003
 CategoryFry
 Portions10
@@ -411,7 +414,7 @@ Sesame
 —
 Ingredients priced: 0 / 9 · Total cost: — · Cost per kg: —
 Method
-Drain beans; grind with herbs and aromatics to a fine moist paste.
+Soak the split fava beans in plenty of cold water, refrigerated, for about 8–12 hours (a practice range, not a regulation), then drain well. Grind with herbs and aromatics to a fine moist paste.
 Chill the paste.
 Add seasoning and soda just before frying; shape; coat with sesame.
 Fry at 175°C until deep golden and cooked through.
@@ -442,6 +445,7 @@ Soda added only to the portion being fried.
 Print this recipe
 VEG-004
 Lentil and Mushroom Ragout
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeVEG-004
 CategoryBraise
 Portions8

@@ -942,6 +942,7 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 CUI-001
 Koshari
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-001
 CategoryInternational cuisine
 Portions10
@@ -1035,6 +1036,7 @@ Naturally plant-based when the oil is vegetable.
 Print this recipe
 CUI-002
 Hummus bi Tahina
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-002
 CategoryInternational cuisine
 Portions12
@@ -1115,6 +1117,7 @@ Skins soften with bicarbonate; peeling is optional.
 Print this recipe
 CUI-003
 Tabbouleh
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-003
 CategoryInternational cuisine
 Portions8
@@ -1194,6 +1197,7 @@ Parsley is the main ingredient.
 Print this recipe
 CUI-004
 Muhammara
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-004
 CategoryInternational cuisine
 Portions13
@@ -1273,6 +1277,7 @@ Flavour improves after some hours.
 Print this recipe
 CUI-005
 Musakhan
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-005
 CategoryInternational cuisine
 Portions6
@@ -1348,6 +1353,7 @@ Traditionally eaten by hand and shared.
 Print this recipe
 CUI-006
 Mansaf
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-006
 CategoryInternational cuisine
 Portions8
@@ -1428,6 +1434,7 @@ Serve extra sauce hot at the table.
 Print this recipe
 CUI-007
 Chicken Machboos
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-007
 CategoryInternational cuisine
 Portions6
@@ -1516,6 +1523,7 @@ Serve with daqoos (tomato-chilli sauce).
 Print this recipe
 CUI-008
 Chicken Tagine with Preserved Lemon and Olives
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-008
 CategoryInternational cuisine
 Portions6
@@ -1599,6 +1607,7 @@ Serve with bread.
 Print this recipe
 CUI-009
 Lablabi
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-009
 CategoryInternational cuisine
 Portions6
@@ -1691,6 +1700,7 @@ Guests traditionally mix at the table.
 Print this recipe
 CUI-010
 Tonnarelli Cacio e Pepe
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-010
 CategoryInternational cuisine
 Portions4
@@ -1758,6 +1768,7 @@ Check rennet source: traditional Pecorino uses animal rennet.
 Print this recipe
 CUI-011
 Gratin Dauphinois
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-011
 CategoryInternational cuisine
 Portions10
@@ -1833,6 +1844,7 @@ The classic Dauphinois has no cheese.
 Print this recipe
 CUI-012
 Andalusian Gazpacho
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-012
 CategoryInternational cuisine
 Portions7
@@ -1885,7 +1897,7 @@ Salt
 —
 Ingredients priced: 0 / 9 · Total cost: — · Cost per kg: —
 Method
-Wash and sanitise produce.
+Wash produce thoroughly in potable water.
 Blend everything except oil until very smooth.
 Stream in oil to emulsify; pass.
 Chill to ≤5°C; adjust vinegar and salt cold.
@@ -1916,6 +1928,7 @@ Vinegar labelled “sherry” is derived from wine; use another vinegar for stri
 Print this recipe
 CUI-013
 Fasolada
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-013
 CategoryInternational cuisine
 Portions8
@@ -1999,6 +2012,7 @@ Improves the next day if chilled correctly.
 Print this recipe
 CUI-014
 İmam Bayıldı
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-014
 CategoryInternational cuisine
 Portions6
@@ -2083,6 +2097,7 @@ Better the day after.
 Print this recipe
 CUI-015
 Tarka Dal
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-015
 CategoryInternational cuisine
 Portions8
@@ -2174,6 +2189,7 @@ Thickens on standing: adjust with boiling water.
 Print this recipe
 CUI-016
 Oyakodon (alcohol-free)
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-016
 CategoryInternational cuisine
 Portions4
@@ -2257,6 +2273,7 @@ Cook one or two portions per pan.
 Print this recipe
 CUI-017
 Mapo Tofu with Beef
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-017
 CategoryInternational cuisine
 Portions4
@@ -2349,6 +2366,7 @@ Check the paste label for alcohol and wheat.
 Print this recipe
 CUI-018
 Som Tam
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-018
 CategoryInternational cuisine
 Portions4
@@ -2405,7 +2423,7 @@ Dried shrimp
 —
 Ingredients priced: 0 / 10 · Total cost: — · Cost per kg: —
 Method
-Wash, sanitise and shred produce; keep cold.
+Wash produce thoroughly in potable water, then shred; keep cold.
 Pound garlic and chilli, then sugar.
 Add beans and tomatoes; bruise lightly.
 Add liquids, papaya, shrimp and peanuts; toss and serve.
@@ -2436,6 +2454,7 @@ Adjust chilli to the guest.
 Print this recipe
 CUI-019
 Salsa Verde Cocida
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-019
 CategoryInternational cuisine
 Portions16
@@ -2515,6 +2534,7 @@ Also the base for chilaquiles.
 Print this recipe
 CUI-020
 Skillet Cornbread
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeCUI-020
 CategoryInternational cuisine
 Portions10

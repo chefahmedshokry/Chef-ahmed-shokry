@@ -247,6 +247,7 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 FND-001
 Roasted Seasonal Vegetables (dry heat)
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeFND-001
 CategoryDry heat
 Portions8
@@ -314,6 +315,7 @@ Group by cooking time.
 Print this recipe
 FND-002
 Poached Chicken Breast (moist heat)
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeFND-002
 CategoryMoist heat
 Portions4
@@ -381,6 +383,7 @@ Probe every batch.
 Print this recipe
 FND-003
 Braised Beef (combination method)
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeFND-003
 CategoryCombination
 Portions8

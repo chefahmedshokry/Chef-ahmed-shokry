@@ -29,6 +29,9 @@ EQ_GENERAL = ('Scale, measuring jug, probe thermometer, knives and boards, pans 
 MISE_GENERAL = ('Read the recipe, weigh every ingredient, prepare and label components, and set up the equipment before cooking.','اقرأ الوصفة، وزن كل المكونات، وجهّز العناصر وعنونها، ورتب المعدات قبل الطهي.')
 
 # ---------- Section 03 ----------
+def _noccp(c):
+    return tuple(x.removeprefix('CCP: ').removeprefix('نقطة حرجة: ') for x in c)
+
 def recipe_html(r):
     u = r.get('unit', 'ml'); ul = ('g','جم') if u == 'g' else ('ml','مل')
     store = r.get('store', S.STORE); plate = r.get('plate', S.PLATE)
@@ -48,11 +51,11 @@ def recipe_html(r):
     stock = r['code'].startswith('STK')
     equip = r.get('equip', S.EQ_STOCK if stock else EQ_GENERAL); mise = S.MISE if stock else MISE_GENERAL
     spec = (row('Equipment','المعدات', equip) + row('Mise en place','التحضير المسبق', mise) + row('Temperatures','درجات الحرارة', r['temp'])
-            + row('Critical control points','نقاط التحكم الحرجة', r.get('ccp', S.CCP)) + row('Texture','القوام', r['tex']) + row('Appearance','المظهر', r['app'])
+            + row('Critical control points','نقاط التحكم الحرجة', _noccp(r.get('ccp', S.CCP))) + row('Texture','القوام', r['tex']) + row('Appearance','المظهر', r['app'])
             + row('Flavour profile','النكهة', r['flav']) + row('Plating','التقديم', plate) + row('Storage','التخزين', store)
             + row('Allergens','مسببات الحساسية', r['allergens']) + row('Common mistakes','الأخطاء الشائعة', r['mistakes']) + row("Chef's notes",'ملاحظات الشيف', r['notes']))
     return f'''<article class="recipe" id="{r['code'].lower()}" data-yield="{r['yld']}">
-<span class="tag">{r['code']}</span><h2>{t(r['en'], r['ar'])}</h2><div class="facts">{facts}</div>
+<span class="tag">{r['code']}</span><h2>{t(r['en'], r['ar'])}</h2><div class="callout recipe-status"><b>{t('Status: not physically kitchen-tested.','الحالة: لم تُختبر عمليًا في المطبخ.')}</b> {t('This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.','روجعت هذه الوصفة نظريًا في ديسمبر 2026 من حيث الحساب وترتيب الطريقة وحدود سلامة الغذاء (قانون FDA 2026)؛ ولم تُطهَ وتُوزن فعليًا. الكميات والأوقات والحرارات الطهوية ممارسة معتادة وليست موثقة بمصدر. جرّب دفعة صغيرة وسجّل العائد الفعلي وعدّل قبل إدراجها في القائمة.')}</div><div class="facts">{facts}</div>
 <p><b>{t('Expected yield','العائد المتوقع')}:</b> <span class="yield">{r['yld']}</span> {t(*ul)}</p>
 <label class="noprint">{t('Scale factor','معامل التوسيع')} <input class="scale" type="text" inputmode="decimal" data-num autocomplete="off" value="1"></label> <span class="scalewarn" role="alert"></span>
 <div class="scroll"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>

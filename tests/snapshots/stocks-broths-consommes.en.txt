@@ -294,6 +294,7 @@ Standardized recipes
 Quantities are net of trimming. Yields are estimates until you test them on your own equipment. Price fields are not saved.
 STK-001
 White Chicken Stock
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSTK-001
 CategoryWhite stock
 Portions8
@@ -362,7 +363,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light body; soft gel when cold
 Appearance
@@ -382,6 +383,7 @@ Feet add gelatin. For brown chicken stock, roast the raw carcasses at 210–220�
 Print this recipe
 STK-002
 White Veal Stock
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSTK-002
 CategoryWhite stock
 Portions7
@@ -446,7 +448,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Rich body; gels well
 Appearance
@@ -466,6 +468,7 @@ A neutral base that lets sauce flavours lead. Bones may be used again for remoui
 Print this recipe
 STK-003
 Brown Beef or Veal Stock
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSTK-003
 CategoryBrown stock
 Portions7
@@ -539,7 +542,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Oven 220°C; simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Full body
 Appearance
@@ -559,6 +562,7 @@ For veal jus, use veal bones only and include browned trim near the end.
 Print this recipe
 STK-004
 Fish Fumet
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSTK-004
 CategoryFish stock
 Portions8
@@ -631,7 +635,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light, slightly gelatinous
 Appearance
@@ -647,10 +651,11 @@ Fish, milk, celery
 Common mistakes
 Using oily fish; boiling; cooking for hours.
 Chef's notes
-Make close to use. Store 1–2 days at ≤5°C, not 3. Replace butter with oil for a dairy-free version.
+Make close to use. Store 1–2 days at ≤5°C. Replace butter with oil for a dairy-free version.
 Print this recipe
 STK-005
 Vegetable Stock
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSTK-005
 CategoryVegetable stock
 Portions8
@@ -734,7 +739,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light; no gelatin
 Appearance
@@ -754,6 +759,7 @@ Suitable for vegan menus. Dried mushroom or kombu add depth; validate iodine-sen
 Print this recipe
 STK-006
 Shellfish Stock
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSTK-006
 CategoryShellfish stock
 Portions6
@@ -834,7 +840,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light to medium
 Appearance
@@ -854,6 +860,7 @@ This is the base for bisque. Keep equipment segregated or validated-clean.
 Print this recipe
 STK-007
 Chicken Broth (to serve)
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSTK-007
 CategoryBroth
 Portions20
@@ -922,7 +929,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Simmer 85–95°C; chicken core per local code (FDA: 74°C)
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light, silky
 Appearance
@@ -942,6 +949,7 @@ Yields 20 portions of 200 ml. Plate with a separately cooked garnish to keep the
 Print this recipe
 STK-008
 Classic Beef Consommé
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSTK-008
 CategoryConsommé
 Portions20
@@ -1014,7 +1022,7 @@ Weigh everything, tie the sachet, set up chinois, ice bath or blast chiller and 
 Temperatures
 Very gentle simmer, about 85–95°C
 Critical control points
-CCP: cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
+cool by the two-stage limits of your HACCP plan; record. Reheat to the approved temperature before hot holding.
 Texture
 Light yet full
 Appearance

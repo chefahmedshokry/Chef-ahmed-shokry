@@ -192,6 +192,7 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 SAU-001
 Béchamel
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-001
 CategoryMother sauce
 Portions16
@@ -263,6 +264,7 @@ Cover the surface.
 Print this recipe
 SAU-002
 Chicken Velouté
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-002
 CategoryMother sauce
 Portions16
@@ -326,6 +328,7 @@ Stock quality decides.
 Print this recipe
 SAU-003
 Espagnole
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-003
 CategoryMother sauce
 Portions16
@@ -397,6 +400,7 @@ Basis for demi-glace.
 Print this recipe
 SAU-004
 Classic Tomato Sauce
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-004
 CategoryMother sauce
 Portions12
@@ -472,6 +476,7 @@ Taste the tomatoes first.
 Print this recipe
 SAU-005
 Hollandaise
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-005
 CategoryEmulsion
 Portions10
@@ -539,6 +544,7 @@ Never top up an old batch.
 Print this recipe
 SAU-006
 Béarnaise
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-006
 CategoryEmulsion
 Portions10
@@ -614,6 +620,7 @@ Classic with grilled beef.
 Print this recipe
 SAU-007
 Mayonnaise
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-007
 CategoryCold emulsion
 Portions20
@@ -681,6 +688,7 @@ Never use raw shell eggs for service.
 Print this recipe
 SAU-008
 Beurre Blanc (alcohol-free)
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-008
 CategoryEmulsion
 Portions10
@@ -748,6 +756,7 @@ A spoon of cream adds stability.
 Print this recipe
 SAU-009
 Gastrique
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-009
 CategorySweet-sour reduction
 Portions16
@@ -806,6 +815,7 @@ Add in drops to sauces.
 Print this recipe
 SAU-010
 Jus Lié
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-010
 CategoryJus
 Portions10
@@ -873,6 +883,7 @@ Season at the end.
 Print this recipe
 SAU-011
 Pan Gravy
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeSAU-011
 CategoryGravy
 Portions12

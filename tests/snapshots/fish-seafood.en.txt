@@ -297,6 +297,7 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 FSH-001
 Crisp-skin Sea Bass with Lemon Butter
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeFSH-001
 CategoryPan-fry
 Portions8
@@ -352,7 +353,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Medium-high pan; core 63°C
 Critical control points
-CCP: core 63°C for 15 s or your legal limit; record. Chill raw fish on ice.
+core 63°C for 15 s or your legal limit; record. Chill raw fish on ice.
 Texture
 Moist flakes, crisp skin
 Appearance
@@ -372,6 +373,7 @@ Weights are raw.
 Print this recipe
 FSH-002
 Gently Poached Salmon
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeFSH-002
 CategoryPoach
 Portions8
@@ -435,7 +437,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Liquid 70–85°C; core 63°C
 Critical control points
-CCP: core 63°C for 15 s or your legal limit; record. Chill raw fish on ice.
+core 63°C for 15 s or your legal limit; record. Chill raw fish on ice.
 Texture
 Silky, moist
 Appearance
@@ -455,6 +457,7 @@ For cold service chill rapidly and keep at ≤5°C.
 Print this recipe
 FSH-003
 Egyptian Sayadeya
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeFSH-003
 CategoryBake
 Portions8
@@ -523,7 +526,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oven 180°C; core 63°C
 Critical control points
-CCP: core 63°C for 15 s or your legal limit; record. Chill raw fish on ice.
+core 63°C for 15 s or your legal limit; record. Chill raw fish on ice.
 Texture
 Separate tender grains
 Appearance
@@ -543,6 +546,7 @@ Rice absorption varies; adjust liquid by test. Cooked rice must not sit warm.
 Print this recipe
 FSH-004
 Fried Calamari
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeFSH-004
 CategoryDeep-fry
 Portions8
@@ -594,7 +598,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Oil 180°C
 Critical control points
-Cook until opaque throughout; monitor oil temperature.
+Cook until opaque throughout, with the core at 63°C for 15 s (FDA Food Code §3-401.11(A)(1)); check oil temperature and record it.
 Texture
 Tender, crisp
 Appearance
@@ -614,6 +618,7 @@ Fryer spitting: dry well, use a basket, keep water away.
 Print this recipe
 FSH-005
 Steamed Mussels with Herbs (alcohol-free)
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeFSH-005
 CategorySteam
 Portions4

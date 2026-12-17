@@ -221,6 +221,7 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 PDC-001
 Pastry Cream
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codePDC-001
 CategoryCream
 Portions20
@@ -272,7 +273,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Full boil
 Critical control points
-CCP: cook or use pasteurised egg; chill rapidly to ≤5°C.
+Cook the egg or use pasteurised egg. Chill in a shallow tray: 57→21°C within 2 h and to 5°C within 6 h in total (FDA Food Code §3-501.14); keep at 5°C or below.
 Texture
 Thick, smooth
 Appearance
@@ -292,6 +293,7 @@ About 20 portions of 60 g.
 Print this recipe
 PDC-002
 Dark Chocolate Mousse
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codePDC-002
 CategoryMousse
 Portions10
@@ -344,7 +346,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 Ganache ~40°C; set ≤5°C
 Critical control points
-CCP: cook or use pasteurised egg; chill rapidly to ≤5°C.
+Cook the egg or use pasteurised egg. Chill in a shallow tray: 57→21°C within 2 h and to 5°C within 6 h in total (FDA Food Code §3-501.14); keep at 5°C or below.
 Texture
 Airy, smooth
 Appearance
@@ -364,14 +366,15 @@ No gelatin.
 Print this recipe
 PDC-003
 Choux Pastry
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codePDC-003
 CategoryDough
-Portions30
+Portions46
 Portion size30 g
 Preparation25 min
 Cooking35 min
 Total, excluding cooling1 h 00 min
-Expected yield: 900 g
+Expected yield: 1400 g
 Scale factor
 Ingredient
 Quantity
@@ -435,10 +438,11 @@ Gluten, egg, milk
 Common mistakes
 Adding all eggs blindly.
 Chef's notes
-Egg amount depends on flour. Yield is raw paste; 30 pieces.
+Egg amount depends on flour: add eggs until the paste forms a V-ribbon, and keep back any you do not need. Ingredients total about 1,500 g; yield is raw paste after boiling loss (about 1,400 g, an estimate, about 46 pieces of 30 g).
 Print this recipe
 PDC-004
 Om Ali
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codePDC-004
 CategoryBaked dessert
 Portions10
@@ -494,7 +498,7 @@ Read the recipe, weigh every ingredient, prepare and label components, and set u
 Temperatures
 220°C; centre ≥74°C
 Critical control points
-CCP: cook or use pasteurised egg; chill rapidly to ≤5°C.
+Cook the egg or use pasteurised egg. Chill in a shallow tray: 57→21°C within 2 h and to 5°C within 6 h in total (FDA Food Code §3-501.14); keep at 5°C or below.
 Texture
 Soft, creamy, crisp top
 Appearance

@@ -139,6 +139,7 @@ Standardized recipes
 Yields and times are estimates until tested in your kitchen. Price fields are not saved.
 MOD-001
 Mango Fluid Gel
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeMOD-001
 CategoryFluid gel
 Portions16
@@ -206,6 +207,7 @@ About 0.66% agar.
 Print this recipe
 MOD-002
 Reverse Yoghurt Spheres
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeMOD-002
 CategorySpherification
 Portions10
@@ -269,6 +271,7 @@ Bath ingredients are not all consumed; yield is about 10 spheres.
 Print this recipe
 MOD-003
 Parmesan Espuma
+Status: not physically kitchen-tested. This recipe was reviewed on paper in December 2026 for arithmetic, method order and food-safety limits (FDA Food Code 2026); it has not been cooked and weighed. Culinary quantities, times and temperatures are standard practice, not source-verified. Trial a small batch, record the real yield and adjust before putting it on a menu.
 Recipe codeMOD-003
 CategoryEspuma
 Portions12
@@ -303,7 +306,7 @@ Ingredients priced: 0 / 4 · Total cost: — · Cost per kg: —
 Method
 Warm cream and milk; melt in cheese without boiling.
 Blend; pass through fine chinois.
-Fill a 0.5 L siphon to its limit; charge per maker.
+Fill the siphon only to the maker’s fill line (never past it); charge per maker.
 Hold warm (≥57°C) or chilled; shake and dispense.
 Equipment
 Scale, measuring jug, probe thermometer, knives and boards, pans or trays suited to the method
