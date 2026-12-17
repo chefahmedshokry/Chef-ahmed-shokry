@@ -30,6 +30,7 @@ const checks = [
   ['record-type specific mandatory field validation', html.includes('function validateRecord(r)') && html.includes("required=required.concat(['item','reading','unit','limit','equipment','instrument','parameter','method','checkTime'])")],
   ['cooling records require start and final readings', html.includes("required=required.concat(['start','end'])")],
   ['allergen orders require menu, allergen, ticket and control action', html.includes("required=required.concat(['recipe','allergen','ticket','action','method'])")],
+  ['local calendar date avoids UTC day-shift', html.includes('function localDate()') && html.includes("getFullYear()") && html.includes("getMonth()+1") && html.includes("getDate()")],
   ['version 2 backup format', html.includes('version:2') && html.includes('haccpRecords.v2')]
 ];
 for (const [name, ok] of checks) {
