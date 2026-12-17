@@ -113,37 +113,73 @@ def load_existing_log(path, recipes):
     return existing
 
 def validate_log_row(row):
+    """Validate evidence according to its declared measurement basis."""
     if row.get('status') != 'kitchen-tested':
         return
-    required = ['test_date','tester','yield_basis','measured_yield_pct','times_min','changes_made','result_notes','owner_approved','owner_approval_date','owner_approval_by']
+
+    required = [
+        'test_date', 'tester', 'yield_basis', 'measured_yield_pct',
+        'times_min', 'changes_made', 'result_notes',
+        'owner_approved', 'owner_approval_date', 'owner_approval_by',
+    ]
     for key in required:
         if not (row.get(key) or '').strip():
             raise ValueError(f"{row.get('code')}: kitchen-tested row missing {key}")
+
     import re
     from datetime import date
-    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', row['test_date'].strip()):
-        raise ValueError(f"{row.get('code')}: test_date must be YYYY-MM-DD")
-    try:
-        date.fromisoformat(row['test_date'].strip())
-    except ValueError:
-        raise ValueError(f"{row.get('code')}: invalid calendar date")
-    try:
-        if float(row['finished_weight_g']) <= 0:
-            raise ValueError()
-    except ValueError:
-        raise ValueError(f"{row.get('code')}: finished_weight_g must be positive")
-    yield_value = row['measured_yield_pct'].strip().lower()
-    if yield_value != 'not-comparable':
+    for key in ('test_date', 'owner_approval_date'):
+        value = row[key].strip()
+        if not re.fullmatch(r'\\d{4}-\\d{2}-\\d{2}', value):
+            raise ValueError(f"{row.get('code')}: {key} must be YYYY-MM-DD")
+        try:
+            date.fromisoformat(value)
+        except ValueError:
+            raise ValueError(f"{row.get('code')}: invalid {key}")
+
+    if row.get('owner_approved', '').strip().lower() != 'yes':
+        raise ValueError(f"{row.get('code')}: owner approval is required before kitchen-tested status")
+
+    basis = row.get('yield_basis', '').strip().lower()
+    yield_value = row.get('measured_yield_pct', '').strip().lower()
+    if basis == 'mass':
+        for key in ('input_mass_g', 'finished_weight_g'):
+            try:
+                if float(row.get(key, '')) <= 0:
+                    raise ValueError()
+            except (TypeError, ValueError):
+                raise ValueError(f"{row.get('code')}: {key} must be positive for mass yield")
         try:
             if float(yield_value) <= 0:
                 raise ValueError()
         except ValueError:
-            raise ValueError(f"{row.get('code')}: measured_yield_pct must be positive or not-comparable")
-    if row.get('owner_approved') != 'yes':
-        raise ValueError(f"{row.get('code')}: owner approval is required before kitchen-tested status")
+            raise ValueError(f"{row.get('code')}: measured_yield_pct must be positive for mass yield")
+    elif basis == 'volume':
+        for key in ('input_volume_ml', 'finished_volume_ml'):
+            try:
+                if float(row.get(key, '')) <= 0:
+                    raise ValueError()
+            except (TypeError, ValueError):
+                raise ValueError(f"{row.get('code')}: {key} must be positive for volume yield")
+        try:
+            if float(yield_value) <= 0:
+                raise ValueError()
+        except ValueError:
+            raise ValueError(f"{row.get('code')}: measured_yield_pct must be positive for volume yield")
+    elif basis == 'not-comparable':
+        if yield_value != 'not-comparable':
+            raise ValueError(f"{row.get('code')}: not-comparable yield basis requires not-comparable result")
+    else:
+        raise ValueError(f"{row.get('code')}: yield_basis must be mass, volume or not-comparable")
+
     if row.get('temperature_required') == 'yes':
-        if not (row.get('temperature_C') or '').strip() or not (row.get('temperature_method') or '').strip():
-            raise ValueError(f"{row.get('code')}: temperature_C and temperature_method are required")
+        try:
+            if float(row.get('temperature_C', '')) < -273.15:
+                raise ValueError()
+        except (TypeError, ValueError):
+            raise ValueError(f"{row.get('code')}: temperature_C must be a valid numeric reading")
+        if not (row.get('temperature_method') or '').strip():
+            raise ValueError(f"{row.get('code')}: temperature_method is required with temperature_C")
 
 def main():
     rows = load()
