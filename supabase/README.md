@@ -11,9 +11,9 @@
    ```sql
    update public.profiles set active = true, full_name = 'Chef Ahmed Shokry'
    where id = (select id from auth.users where email = 'YOUR-EMAIL');
-   insert into public.owners (user_id) select id from auth.users where email = 'YOUR-EMAIL';
+   -- Your existing public.admin_roles row already grants the owner role; do not create another owner registry.
    ```
-   (If the update is refused by the activation guard, run the three statements as one script from the SQL editor, which runs as the project owner.) Then enrol your authenticator app on first sign-in.
+   (Run this only after the HACCP schema has been installed and confirm the profile row exists.) Then enrol your authenticator app and verify the session reaches AAL2.
 6. Send me **only** two public values from Project Settings → API: the **Project URL** and the **anon (publishable) key**. The `service_role` / secret key must never be sent, committed or put in the site.
 
 ## What I will do after step 6 (not done yet)
@@ -35,7 +35,7 @@
 The branch `haccp-security-hardening` contains reviewed edits to migrations 02–04 and a new migration 06. It narrows HACCP function/table privilege changes, blocks direct API execution of internal trigger/version/sequence routines, and adds a per-record version-chain verifier. It also includes a regression test for API-role privileges and preservation of the existing knowledge-library grants.
 
 **Important unresolved integration checks before production:**
-- Reconcile the HACCP `public.owners` table with the existing `public.admin_roles` owner model. Do not insert a second owner identity or assume the two models are interchangeable.
+- HACCP uses the existing `public.admin_roles` row as its sole owner identity source; owner-only operations additionally require an AAL2 session. No separate `public.owners` table is created.
 - Verify actual grants and RLS policies on `knowledge_articles`, `knowledge_categories`, and `admin_roles` in the existing Supabase project. Migration 06 restores the expected API grants after the earlier broad revoke, but the policies remain the row-level security boundary.
 - Confirm whether TOTP enrolment and AAL2 are actually active for the owner account; enabling MFA in project settings alone does not prove the current session has AAL2.
 - Check migration history before applying anything. If migration 02 or later has already run, edits to those historical files will not be replayed by Supabase; use the new follow-up migration only after validating the live schema.
