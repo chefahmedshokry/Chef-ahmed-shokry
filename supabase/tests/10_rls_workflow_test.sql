@@ -49,7 +49,7 @@ begin
     (E1, 'e1@x', '{}'), (E2, 'e2@x', '{}'), (X, 'x@x', '{}'), (Z, 'z@x', '{}');
   perform t.ok((select count(*) from public.profiles) = 8 and (select count(*) from public.profiles where active) = 0,
     'new auth users get an INACTIVE profile automatically');
-  insert into public.owners (user_id) values (O);
+  insert into public.admin_roles (user_id, role) values (O, 'owner');
   perform t.as_user(O, 'aal2');
   insert into public.properties (name, country_code) values ('Hotel One', 'EG') returning id into P1;
   insert into public.properties (name, country_code) values ('Hotel Two', 'AE') returning id into P2;
@@ -69,7 +69,7 @@ begin
 
   -- ---------- roles cannot escalate
   perform t.as_user(E1);
-  perform t.ok(t.fails('insert into public.owners (user_id) values (''' || E1 || ''')'), 'employee cannot make themselves owner');
+  perform t.ok(t.fails('insert into public.admin_roles (user_id, role) values (''' || E1 || ''',''owner'')'), 'employee cannot make themselves owner');
   perform t.ok(t.fails('insert into public.memberships (user_id, property_id, role) values (''' || E1 || ''',''' || P1 || ''',''admin'')'),
     'employee cannot grant themselves a role');
   perform t.ok(t.fails('update public.profiles set active = false where id = ''' || E1 || ''''), 'employee cannot deactivate/activate accounts');
@@ -257,7 +257,7 @@ begin
   perform t.ok(t.n('select 1 from public.content_drafts') = 0, 'administrator cannot read content drafts');
   reset role;
   perform t.as_user(E1);
-  perform t.ok(t.n('select 1 from public.owners') = 0 and t.n('select 1 from public.site_settings') = 0, 'employee cannot see owner table or settings');
+  perform t.ok(t.n('select 1 from public.admin_roles') = 0 and t.n('select 1 from public.site_settings') = 0, 'employee cannot see another user''s owner role or settings');
   reset role;
 
   -- ---------- audit trail
