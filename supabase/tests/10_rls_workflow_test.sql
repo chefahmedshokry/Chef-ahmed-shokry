@@ -155,6 +155,14 @@ begin
   perform t.ok((select count(*) from public.haccp_record_versions where record_id = r1) = 2
     and (select prev_hash from public.haccp_record_versions where record_id = r1 and version = 2) = (select hash from public.haccp_record_versions where record_id = r1 and version = 1),
     'version history is hash chained');
+  perform t.as_user(E1);
+  perform t.ok(t.fails('select public.verify_record_version_chain(''' || r1 || ''')', '42501'),
+    'employee cannot inspect a record-version integrity chain');
+  reset role;
+  perform t.as_user(O, 'aal2');
+  perform t.ok(public.verify_record_version_chain(r1) is null,
+    'owner verifies the complete record-version hash chain');
+  reset role;
   perform t.as_user(E2);
   perform t.ok(t.fails('select public.amend_record(''' || r1 || ''', ''{"date":"' || d || '","station":"s","by":"b"}'', ''not mine'')', '42501'), 'another employee cannot amend my record');
   reset role;
