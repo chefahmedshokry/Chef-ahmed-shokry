@@ -27,6 +27,7 @@ language sql stable security definer set search_path = '' as $$
     from public.memberships m
     join public.profiles p on p.id = m.user_id
     where m.user_id = auth.uid() and m.property_id = p_property
+      and m.outlet_id is null
       and m.active and p.active and m.role = any (p_roles)
       and (m.role in ('employee', 'supervisor') or public.aal2())
   )
@@ -106,7 +107,9 @@ create policy properties_read on public.properties for select to authenticated u
 create policy properties_write on public.properties for insert to authenticated with check (public.is_owner());
 create policy properties_update on public.properties for update to authenticated using (public.is_owner()) with check (public.is_owner());
 
-create policy outlets_read on public.outlets for select to authenticated using (public.is_member(property_id));
+create policy outlets_read on public.outlets for select to authenticated
+  using (public.is_owner() or public.has_role_for_outlet(property_id, id,
+    array['employee', 'supervisor', 'food_safety_manager', 'admin']::public.app_role[]));
 create policy outlets_insert on public.outlets for insert to authenticated
   with check (public.is_owner() or public.has_role(property_id, array['admin']::public.app_role[]));
 create policy outlets_update on public.outlets for update to authenticated
@@ -142,7 +145,7 @@ create policy record_types_update on public.record_types for update to authentic
 -- records: employees see their own; supervisors, FSM and admins see the property; owner sees all.
 create policy records_read on public.haccp_records for select to authenticated
   using (created_by = auth.uid()
-         or public.has_role(property_id, array['supervisor', 'food_safety_manager', 'admin']::public.app_role[])
+         or public.has_role_for_outlet(property_id, outlet_id, array['supervisor', 'food_safety_manager', 'admin']::public.app_role[])
          or public.is_owner());
 create policy records_insert on public.haccp_records for insert to authenticated
   with check (created_by = auth.uid() and status = 'submitted'
@@ -157,12 +160,14 @@ create policy reviews_read on public.record_reviews for select to authenticated
 
 -- corrective actions: insert by supervisor/FSM; changes only through advance_corrective_action (04)
 create policy ca_read on public.corrective_actions for select to authenticated
-  using (owner_user = auth.uid() or created_by = auth.uid()
-         or public.has_role(property_id, array['supervisor', 'food_safety_manager', 'admin']::public.app_role[])
-         or public.is_owner());
+  using (owner_user = auth.uid() or created_by = auth.uid() or public.is_owner()
+         or exists (select 1 from public.haccp_records r where r.id = corrective_actions.record_id
+           and public.has_role_for_outlet(r.property_id, r.outlet_id, array['supervisor', 'food_safety_manager', 'admin']::public.app_role[])));
 create policy ca_insert on public.corrective_actions for insert to authenticated
   with check (created_by = auth.uid() and status = 'open'
-              and public.has_role(property_id, array['supervisor', 'food_safety_manager']::public.app_role[]));
+              and exists (select 1 from public.haccp_records r where r.id = corrective_actions.record_id
+                and r.property_id = corrective_actions.property_id
+                and public.has_role_for_outlet(r.property_id, r.outlet_id, array['supervisor', 'food_safety_manager']::public.app_role[])));
 
 -- owner administration
 create policy settings_all_read on public.site_settings for select to authenticated using (public.is_owner());
