@@ -111,8 +111,16 @@ begin
   perform set_config('app.workflow', 'off', true);
 end $$;
 
-grant execute on function public.amend_record(uuid, jsonb, text), public.review_record(uuid, public.review_decision, text),
-  public.void_record(uuid, text), public.advance_corrective_action(uuid, public.action_status, text) to authenticated;
+revoke all on function public._can_see_property_admin(uuid),
+  public.amend_record(uuid, jsonb, text),
+  public.review_record(uuid, public.review_decision, text),
+  public.void_record(uuid, text),
+  public.advance_corrective_action(uuid, public.action_status, text)
+  from public, anon, authenticated;
+grant execute on function public.amend_record(uuid, jsonb, text),
+  public.review_record(uuid, public.review_decision, text),
+  public.void_record(uuid, text),
+  public.advance_corrective_action(uuid, public.action_status, text) to authenticated;
 
 -- ---------------------------------------------------------------- dashboard views (respect the caller's RLS)
 create view public.v_record_day_summary with (security_invoker = true) as
