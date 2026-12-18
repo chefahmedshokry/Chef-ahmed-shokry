@@ -58,15 +58,15 @@ Deviation / انحراف
 Observation / ملاحظة
 اسم مسجل البيانات
 تمت المراجعة بواسطة
-Outlet / الفندق أو المطعم · المنفذ
-Kitchen / station / المطبخ والمحطة
-Shift / الوردية
+المنفذ / الفندق أو المطعم
+المطبخ / المحطة
+الوردية
 AM / صباحي
 PM / مسائي
 Night / ليلي
 Event / Banquet / مناسبات
 Other / أخرى
-Service period / فترة الخدمة
+فترة الخدمة
 Breakfast / إفطار
 Lunch / غداء
 Dinner / عشاء
@@ -74,14 +74,14 @@ Room service / خدمة الغرف
 Buffet / بوفيه
 Banquet / حفلات
 Production / تحضير
-Supplier / المورد
-Lot / batch / رقم التشغيلة
-Country / origin / بلد المنشأ
-Equipment ID / رقم المعدة
-CCP / OPRP / SOP reference
-Monitoring method / طريقة القياس
-Sample size / عدد العينات
-Unit / الوحدة
+المورد
+رقم التشغيلة
+بلد المنشأ
+رقم المعدة
+مرجع نقطة التحكم / الإجراء التشغيلي
+طريقة المراقبة والقياس
+عدد العينات
+وحدة القياس
 °C
 °F
 ppm
@@ -89,7 +89,7 @@ pH
 Minutes / دقائق
 Visual / بصري
 Other / أخرى
-Product disposition / التصرف في المنتج
+التصرف في المنتج
 Not applicable / لا ينطبق
 Released / إفراج
 Held / Quarantined / محجوز
@@ -97,35 +97,35 @@ Reworked under approval / إعادة معالجة بموافقة
 Discarded / إتلاف
 Returned to supplier / إرجاع للمورد
 Pending QA decision / بانتظار الجودة
-Root cause / السبب الجذري
-Prevent recurrence / منع التكرار
-Follow-up due / موعد المتابعة
-Supervisor / QA approval
-Evidence reference / مرجع الدليل
-Parameter / نقطة المراقبة
-Measurement time / وقت القياس
-Start reading / قراءة البداية
-End / final reading / القراءة النهائية
-Instrument ID / رقم جهاز القياس
-Calibration due / موعد المعايرة
-Affected quantity / الكمية المتأثرة
-Hold location / موقع الحجز
-Disposition authorised by / اعتماد التصرف بواسطة
-Corrective action owner / مسؤول الإجراء
-Corrective action due / موعد تنفيذ الإجراء
-Effectiveness check / التحقق من الفاعلية
-Chemical / product / المادة الكيميائية
-Concentration / التركيز
-Contact time / زمن التلامس
-Recipe / menu version / إصدار الوصفة أو القائمة
-Declared allergen / مسبب الحساسية المعلن
-Guest ticket reference / مرجع طلب الضيف
-Delivery / invoice reference / مرجع التوريد أو الفاتورة
-Use-by / expiry / تاريخ الانتهاء
-Prepared / opened at / تاريخ التحضير أو الفتح
-Discard by / تاريخ الإتلاف المحدد
-Transport temperature / حرارة النقل
-Laboratory report reference / مرجع تقرير المختبر
+السبب الجذري
+إجراء منع التكرار
+موعد المتابعة
+اعتماد المشرف / ضمان الجودة
+مرجع الدليل والمرفقات
+عنصر / معيار المراقبة
+وقت القياس
+قراءة البداية
+قراءة النهاية / القراءة النهائية
+رقم جهاز القياس
+موعد المعايرة
+الكمية المتأثرة
+موقع حجز المنتج
+اعتماد التصرف بواسطة
+مسؤول الإجراء التصحيحي
+الموعد النهائي للإجراء التصحيحي
+التحقق من الفاعلية
+المادة الكيميائية / المنتج
+التركيز
+زمن التلامس
+إصدار الوصفة / القائمة
+مسبب الحساسية المُعلن
+مرجع طلب الضيف
+مرجع التوريد / الفاتورة
+تاريخ انتهاء الصلاحية
+تاريخ التحضير / الفتح
+تاريخ الإتلاف المحدد
+درجة حرارة النقل
+مرجع تقرير المختبر
 الإجراء التصحيحي (إلزامي عند الانحراف)
 ملاحظات / متابعة / مرجع الدليل
 حفظ السجل
@@ -136,11 +136,11 @@ Laboratory report reference / مرجع تقرير المختبر
 Export CSV / تصدير CSV
 Backup JSON / نسخة احتياطية
 Import JSON / استيراد
-Backup file / ملف النسخة الاحتياطية
+ملف النسخة الاحتياطية
 Print / طباعة
 Clear filters / مسح عوامل التصفية
-Search records / البحث في السجلات
-Workflow status / حالة السجل
+البحث في السجلات
+حالة سير العمل
 All statuses / كل الحالات
 Pending review / بانتظار المراجعة
 Reviewed locally / تمت المراجعة محليًا
