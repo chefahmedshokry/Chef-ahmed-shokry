@@ -81,10 +81,14 @@ create policy memberships_update on public.memberships for update to authenticat
 drop policy if exists records_read on public.haccp_records;
 create policy records_read on public.haccp_records for select to authenticated
   using (
-    created_by = auth.uid()
+    public.is_owner()
+    or (
+      created_by = auth.uid()
+      and public.has_role_for_outlet(property_id, outlet_id,
+        array['employee', 'supervisor', 'food_safety_manager', 'admin']::public.app_role[])
+    )
     or public.has_role_for_outlet(property_id, outlet_id,
          array['supervisor', 'food_safety_manager', 'admin']::public.app_role[])
-    or public.is_owner()
   );
 
 drop policy if exists ca_read on public.corrective_actions;
