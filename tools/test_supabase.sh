@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Runs the Supabase migrations and RLS tests against a throw-away local PostgreSQL (15+).
+# Needs the postgres server binaries and a user that may run them (root is not allowed by postgres).
+# Usage: tools/test_supabase.sh   (as root it re-runs itself as the "postgres" OS user)
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+BIN="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)"
+if [ "$(id -u)" = 0 ]; then
+  W=/tmp/pg-test-$$; mkdir -p "$W"; chown postgres "$W"; chmod -R a+rX "$ROOT/supabase"
+  exec su postgres -s /bin/bash -c "WORK=$W '$ROOT/tools/test_supabase.sh'"
+fi
+W="${WORK:-$(mktemp -d)}"
+"$BIN/initdb" -D "$W/data" -A trust >/dev/null
+"$BIN/pg_ctl" -D "$W/data" -o "-p 5599 -k $W" -l "$W/log" -w start >/dev/null
+trap '"$BIN/pg_ctl" -D "$W/data" -m immediate stop >/dev/null 2>&1 || true' EXIT
+P="psql -h $W -p 5599 -d postgres -v ON_ERROR_STOP=1 -q"
+$P -f "$ROOT/supabase/tests/00_stub_supabase.sql"
+for f in "$ROOT"/supabase/migrations/*.sql; do echo "migration: $(basename "$f")"; $P -f "$f"; done
+$P -f "$ROOT/supabase/tests/10_rls_workflow_test.sql" 2>&1 | grep -E "PASS|FAIL|ERROR|ALL CHECKS" | sed 's/^psql:[^ ]* //; s/^NOTICE: *//'
