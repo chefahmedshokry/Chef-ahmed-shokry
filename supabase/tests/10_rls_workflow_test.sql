@@ -340,6 +340,12 @@ begin
   reset role;
 
   perform t.as_user(scoped_sup);
+  raise notice 'SCOPE DEBUG user=%, record=%, record_creator=%, record_outlet=%, assigned_outlet=%, role_check=%',
+    auth.uid(), record_o2,
+    (select created_by from public.haccp_records where id = record_o2),
+    (select outlet_id from public.haccp_records where id = record_o2), o1,
+    public.has_role_for_outlet(p, o2, array['supervisor']::public.app_role[]);
+  raise notice 'SCOPE DEBUG visible record ids=%', (select coalesce(string_agg(id::text, ','), 'none') from public.haccp_records);
   perform t.ok(t.n('select 1 from public.outlets') = 1,
     'outlet-scoped supervisor sees only the assigned outlet');
   perform t.ok(t.n('select 1 from public.haccp_records') = 0,
