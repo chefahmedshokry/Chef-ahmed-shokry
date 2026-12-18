@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#28382e">
+  <title>Owner Dashboard | Chef Ahmed Shokry</title>
+  <link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./dashboard.html">AS <span>CHEF AHMED SHOKRY<small>PRIVATE ADMINISTRATION · لوحة الإدارة الخاصة</small></span></a>
+    <div class="top-actions"><span id="identity" class="identity">Verifying owner session…</span><button id="signout" class="quiet" type="button">Sign out · خروج</button></div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">OWNER CONSOLE / لوحة المالك</p>
+      <h1>Platform overview <span>نظرة عامة على المنصة</span></h1>
+      <p class="lead">A private control centre for the culinary knowledge library and Chef Ahmed Shokry brand. مركز خاص لإدارة مكتبة المعرفة والعلامة المهنية.</p>
+      <div id="session-status" class="notice" role="status" aria-live="polite">Checking owner permissions and MFA assurance…</div>
+    </section>
+    <section class="metrics" aria-label="Knowledge library metrics">
+      <article class="metric"><div class="metric-label">Knowledge articles <span>المقالات المعرفية</span></div><strong id="article-count">—</strong><p id="article-state">Checking database…</p></article>
+      <article class="metric"><div class="metric-label">Knowledge categories <span>تصنيفات المكتبة</span></div><strong id="category-count">—</strong><p id="category-state">Checking database…</p></article>
+      <article class="metric"><div class="metric-label">Owner security <span>أمان حساب المالك</span></div><strong id="security-state">—</strong><p id="security-detail">AAL2 and owner role required</p></article>
+    </section>
+    <section class="section">
+      <div class="section-heading"><div><p class="eyebrow">WORKSPACES / مساحات العمل</p><h2>Platform areas <span>أقسام المنصة</span></h2></div></div>
+      <div class="workspace-grid">
+        <article class="workspace"><span class="workspace-tag">CONNECTED · READ ONLY</span><h3>Knowledge library <span>مكتبة المعرفة</span></h3><p>Database connection and live record counts are available. Article editing and publishing are deliberately not enabled in this first dashboard increment.</p><a href="../library.html">Open public library ↗</a></article>
+        <article class="workspace"><span class="workspace-tag pending">NEXT PHASE</span><h3>Content management <span>إدارة المحتوى</span></h3><p>Draft editing, bilingual review, version history and controlled publishing are not yet connected. Publishing remains a reviewed GitHub change.</p></article>
+        <article class="workspace"><span class="workspace-tag">PUBLIC WORKSPACE</span><h3>Chef Career Center <span>مركز المسار المهني للطهاة</span></h3><p>CV, cover-letter, interview preparation and job-tracking tools for chefs.</p><a href="../career-center/index.html">Open Career Center ↗</a></article>
+        <article class="workspace"><span class="workspace-tag pending">NOT CONNECTED</span><h3>HACCP operations <span>عمليات سلامة الغذاء</span></h3><p>The HACCP backend migrations have not been applied to the live Supabase project. This dashboard does not expose HACCP actions.</p></article>
+        <article class="workspace"><span class="workspace-tag">PUBLIC PROFILE</span><h3>Professional brand <span>الهوية المهنية</span></h3><p>Review the public Chef Ahmed Shokry professional profile.</p><a href="../profile.html">Open professional profile ↗</a></article>
+        <article class="workspace"><span class="workspace-tag pending">NEXT PHASE</span><h3>Audit & settings <span>سجل المراجعة والإعدادات</span></h3><p>Administrative audit views, site settings and staff-role management require a separate verified schema and policy review.</p></article>
+      </div>
+    </section>
+    <footer><span>CHEF AHMED SHOKRY · KNOWLEDGE · CRAFT · INNOVATION</span><button id="refresh" type="button" class="refresh">Refresh status · تحديث الحالة</button></footer>
+  </main>
+  <script type="module">
+    import {getClient,requireOwnerAal2} from "./shared.js";
+    const $ = id => document.getElementById(id);
+    const client = getClient();
+    const setMetric = (countId,stateId,result,label) => {
+      if(result.status === "fulfilled" && !result.value.error) {
+        $(countId).textContent = String(result.value.count ?? 0);
+        $(stateId).textContent = "Connected · متصل";
+      } else {
+        $(countId).textContent = "—";
+        const error = result.status === "rejected" ? result.reason : result.value.error;
+        $(stateId).textContent = "Unavailable · غير متاح";
+        $(stateId).title = error?.message || label;
+      }
+    };
+    async function loadOverview() {
+      $("refresh").disabled = true;
+      $("session-status").textContent = "Verifying owner permissions and MFA assurance…";
+      try {
+        const user = await requireOwnerAal2(client);
+        $("identity").textContent = user.email + " · Owner";
+        $("security-state").textContent = "VERIFIED";
+        $("security-detail").textContent = "Owner role + AAL2 session · تم التحقق";
+        $("session-status").textContent = "Secure owner session confirmed. This overview performs read-only database checks. تم تأكيد جلسة المالك الآمنة.";
+        const results = await Promise.allSettled([
+          client.from("knowledge_articles").select("*",{count:"exact",head:true}),
+          client.from("knowledge_categories").select("*",{count:"exact",head:true})
+        ]);
+        setMetric("article-count","article-state",results[0],"knowledge_articles");
+        setMetric("category-count","category-state",results[1],"knowledge_categories");
+      } catch(error) {
+        $("session-status").textContent = error?.message || "Owner verification failed.";
+        $("security-state").textContent = "BLOCKED";
+        $("security-detail").textContent = "No dashboard data loaded · لم يتم تحميل البيانات";
+        $("article-state").textContent = "Not checked";
+        $("category-state").textContent = "Not checked";
+      } finally {
+        $("refresh").disabled = false;
+      }
+    }
+    $("refresh").addEventListener("click",loadOverview);
+    $("signout").addEventListener("click",async()=>{await client.auth.signOut();location.assign("./login.html");});
+    await loadOverview();
+  </script>
+</body>
+</html>
