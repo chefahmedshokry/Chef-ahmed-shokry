@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Owner Sign In | Chef Ahmed Shokry</title><link rel="stylesheet" href="./auth.css"></head>
+<body><main class="shell"><div class="brand">CHEF AHMED SHOKRY<small>PRIVATE OWNER ACCESS · دخول المالك</small></div><section class="panel"><h1>Owner sign in</h1><p>Private access to the culinary platform administration. Public registration is disabled.</p><form id="loginForm"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button id="submit" type="submit">Sign in securely</button></form><div id="status" class="status hidden" role="status" aria-live="polite"></div><div class="links"><a href="../index.html">Back to website</a><a href="./setup-mfa.html">Set up authenticator</a></div></section></main>
+<script type="module">
+const form=document.querySelector("#loginForm");
+const status=document.querySelector("#status");
+const button=document.querySelector("#submit");
+let authModule;
+form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!form.reportValidity()) return;
+  button.disabled=true;
+  button.textContent="Connecting securely…";
+  try {
+    if(!authModule) authModule=await import("./shared.js");
+    const supabase=authModule.getClient();
+    const {error}=await supabase.auth.signInWithPassword({
+      email:document.querySelector("#email").value.trim(),
+      password:document.querySelector("#password").value
+    });
+    if(error) throw error;
+    const {data:aal,error:aalError}=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if(aalError) throw aalError;
+    if(aal.nextLevel==="aal2"&&aal.currentLevel!=="aal2") location.assign("./verify-mfa.html");
+    else if(aal.currentLevel==="aal2") location.assign("./owner.html");
+    else location.assign("./setup-mfa.html");
+  } catch(error) {
+    const message=error?.message||String(error)||"Sign-in failed.";
+    status.textContent=message.includes("Failed to fetch")||message.includes("fetch")
+      ?"Could not connect to the authentication service. Check your connection and try again."
+      :message;
+    status.classList.remove("hidden");
+    status.classList.add("error");
+  } finally {
+    button.disabled=false;
+    button.textContent="Sign in securely";
+  }
+});
+</script></body></html>
