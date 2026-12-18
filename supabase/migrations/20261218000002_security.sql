@@ -58,10 +58,16 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 -- ---------------------------------------------------------------- privileges
--- Supabase grants broad default privileges; remove them, then grant only what RLS may further narrow.
-revoke all on all tables in schema public from anon, authenticated;
-revoke all on all sequences in schema public from anon, authenticated;
-revoke execute on all functions in schema public from public, anon;
+-- Restrict only HACCP objects. Do not revoke privileges from unrelated public tables,
+-- including the existing knowledge library and admin_roles.
+revoke all on table public.properties, public.outlets, public.profiles, public.memberships,
+  public.owners, public.record_types, public.haccp_records, public.haccp_record_versions,
+  public.record_reviews, public.corrective_actions, public.site_settings, public.content_drafts,
+  public.audit_log from anon, authenticated;
+revoke all on sequence public.record_no_seq from anon, authenticated;
+revoke execute on function public.aal2(), public.is_owner(),
+  public.has_role(uuid, public.app_role[]), public.has_role_for_outlet(uuid, uuid, public.app_role[]),
+  public.is_member(uuid), public.shares_property(uuid) from public, anon;
 
 grant usage on schema public to authenticated;
 grant select on public.properties, public.outlets, public.profiles, public.memberships, public.owners,
