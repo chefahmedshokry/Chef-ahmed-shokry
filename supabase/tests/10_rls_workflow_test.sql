@@ -258,7 +258,10 @@ begin
   reset role;
   perform t.as_user(F, 'aal2');
   perform t.ok(t.n('select 1 from public.audit_log') > 10 and (select count(*) from public.audit_log where property_id is distinct from P1) = 0, 'FSM reads the audit log of their property only');
-  perform t.ok(public.verify_audit_chain() is null, 'audit hash chain verifies as intact');
+  perform t.ok(t.fails('select public.verify_audit_chain()', '42501'), 'FSM cannot inspect the global audit-chain integrity state');
+  reset role;
+  perform t.as_user(O, 'aal2');
+  perform t.ok(public.verify_audit_chain() is null, 'owner verifies the global audit hash chain as intact');
   reset role;
   perform t.as_user(E1);
   perform t.ok(t.fails('select public.verify_audit_chain()', '42501'), 'employee cannot run audit verification');
