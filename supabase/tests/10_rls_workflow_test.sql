@@ -265,7 +265,7 @@ begin
   perform t.ok(t.n('select 1 from public.audit_log') = 0, 'employee cannot read the audit log');
   reset role;
   perform t.as_user(F, 'aal2');
-  perform t.ok(t.n('select 1 from public.audit_log') > 10 and (select count(*) from public.audit_log where property_id is distinct from P1) = 0, 'FSM reads the audit log of their property only');
+  perform t.ok(t.n('select 1 from public.audit_log') = 0, 'FSM cannot read the global audit log');
   perform t.ok(t.fails('select public.verify_audit_chain()', '42501'), 'FSM cannot inspect the global audit-chain integrity state');
   reset role;
   perform t.as_user(O, 'aal2');
@@ -295,4 +295,56 @@ begin
   end;
   perform t.ok((select count(*) from pg_trigger where tgname = 'audit_log_no_update' and tgenabled = 'O') = 1, 'append-only trigger is enabled again after the tamper experiment');
   raise notice 'ALL CHECKS PASSED';
+end $$;
+
+
+-- Outlet isolation regression: two outlets under one property must remain isolated
+-- for users whose memberships are outlet-scoped.
+do $$
+declare
+  p uuid;
+  o1 uuid;
+  o2 uuid;
+  scoped_sup uuid := '00000000-0000-0000-0000-0000000000b1';
+  scoped_fsm uuid := '00000000-0000-0000-0000-0000000000b2';
+  record_o2 uuid;
+  d text := current_date::text;
+begin
+  select id into p from public.properties where name = 'Hotel One';
+  select id into o1 from public.outlets where property_id = p and name = 'Main kitchen';
+  insert into public.outlets (property_id, name) values (p, 'Pastry kitchen') returning id into o2;
+
+  insert into auth.users (id, email, raw_user_meta_data) values
+    (scoped_sup, 'scoped-supervisor@x', '{}'),
+    (scoped_fsm, 'scoped-fsm@x', '{}');
+  update public.profiles set active = true where id in (scoped_sup, scoped_fsm);
+  insert into public.memberships (user_id, property_id, outlet_id, role) values
+    (scoped_sup, p, o1, 'supervisor'),
+    (scoped_fsm, p, o1, 'food_safety_manager');
+
+  -- Property-wide employee creates a record in the sibling outlet.
+  perform t.as_user('00000000-0000-0000-0000-0000000000a4');
+  insert into public.haccp_records (property_id, outlet_id, record_type, record_date, data)
+  values (p, o2, 'cooking_core_temperature', current_date,
+    jsonb_build_object('date', d, 'station', 'Pastry', 'by', 'E1', 'result', 'Compliant / مطابق', 'reading', '75'))
+  returning id into record_o2;
+  reset role;
+
+  perform t.as_user(scoped_sup);
+  perform t.ok(t.n('select 1 from public.outlets') = 1,
+    'outlet-scoped supervisor sees only the assigned outlet');
+  perform t.ok(t.n('select 1 from public.haccp_records') = 0,
+    'outlet-scoped supervisor cannot read sibling-outlet records');
+  perform t.ok(t.fails('select public.review_record(''' || record_o2 || ''', ''approved'', ''review'')', '42501'),
+    'outlet-scoped supervisor cannot review sibling-outlet records');
+  reset role;
+
+  perform t.as_user(scoped_fsm, 'aal2');
+  perform t.ok(t.n('select 1 from public.haccp_records') = 0,
+    'outlet-scoped FSM cannot read sibling-outlet records');
+  perform t.ok(t.fails('select public.void_record(''' || record_o2 || ''', ''wrong outlet'')', '42501'),
+    'outlet-scoped FSM cannot void sibling-outlet records');
+  perform t.ok(t.fails('select public.verify_record_version_chain(''' || record_o2 || ''')', '42501'),
+    'outlet-scoped FSM cannot verify sibling-outlet record history');
+  reset role;
 end $$;
