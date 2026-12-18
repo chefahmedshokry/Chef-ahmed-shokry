@@ -1,5 +1,5 @@
 -- Security hardening for HACCP. Safe to apply after migrations 01-05.
--- Reasserts the existing knowledge-library API grants; RLS remains the row-level boundary.
+-- Existing knowledge-library privileges are left untouched; RLS remains its row-level boundary.
 
 -- Trigger-only/internal routines must never be callable through the PostgREST API.
 revoke all on function public.forbid_change() from public, anon, authenticated;
@@ -54,11 +54,12 @@ declare
   v_prev text := 'GENESIS';
   v_expected text;
   v_next integer := 1;
+  v_property uuid;
+  v_outlet uuid;
 begin
-  if not public.is_owner() and not public.has_role(
-    (select property_id from public.haccp_records where id = p_record),
-    array['food_safety_manager']::public.app_role[]
-  ) then
+  select property_id, outlet_id into v_property, v_outlet from public.haccp_records where id = p_record;
+  if not found then raise exception 'record not found' using errcode = 'P0002'; end if;
+  if not public.is_owner() and not public.has_role_for_outlet(v_property, v_outlet, array['food_safety_manager']::public.app_role[]) then
     raise exception 'not allowed' using errcode = '42501';
   end if;
 
@@ -85,11 +86,8 @@ end $$;
 revoke all on function public.verify_record_version_chain(uuid) from public, anon, authenticated;
 grant execute on function public.verify_record_version_chain(uuid) to authenticated;
 
--- Preserve the pre-existing public knowledge library after migration 02's former
--- schema-wide revocation. RLS policies remain the row-level authority.
-grant select on public.knowledge_articles, public.knowledge_categories to anon, authenticated;
-grant select, insert, update, delete on public.knowledge_articles, public.knowledge_categories to authenticated;
-grant select on public.admin_roles to authenticated;
+-- Do not issue GRANT/REVOKE statements against the pre-existing knowledge library
+-- or admin_roles. Migration 02 restricts privileges only on HACCP-owned objects.
 
 -- The insert trigger must call the now-private sequence routine. SECURITY DEFINER
 -- keeps that internal call working without exposing next_record_no to API users.
