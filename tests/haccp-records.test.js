@@ -89,3 +89,75 @@ const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 if (scripts.length !== 1) throw new Error('Expected exactly one inline application script');
 new vm.Script(scripts[0][1], {filename:'haccp-records.inline.js'});
 console.log('PASS: inline JavaScript syntax');
+
+// ---- P1: new record types, unit/limit checks, bilingual messages and operational scenarios ----
+const msgs = [];
+const ctx2 = { msg: (en, ar) => msgs.push({ en, ar }), fieldId: k => k, $: () => ({ focus: () => {} }) };
+const validate2 = vm.runInNewContext('(' + validatorSource + ')', ctx2);
+function check(name, record, expected, enPart) {
+  msgs.length = 0;
+  const actual = validate2(record);
+  if (actual !== expected) throw new Error('FAIL: P1 — ' + name + ' (got ' + actual + ', ' + (msgs[0] ? msgs[0].en : 'no message') + ')');
+  if (enPart && !(msgs[0] && msgs[0].en.includes(enPart))) throw new Error('FAIL: P1 — ' + name + ' message was: ' + (msgs[0] && msgs[0].en));
+  console.log('PASS: P1 — ' + name);
+}
+const types = [...html.matchAll(/<select id="hType"[^>]*>([\s\S]*?)<\/select>/g)][0][1].match(/<option value="([^"]+)"/g).map(x => x.slice(15, -1));
+assert.ok(types.length >= 38, 'expected at least 38 record types, got ' + types.length);
+for (const required of ['Daily opening / closing hygiene checklist', 'Dishwasher / ware-washing temperature', 'Stock rotation FIFO / FEFO', 'Cross-contamination prevention checklist', 'Product rejection', 'Supplier evaluation', 'Product withdrawal / recall', 'Cleaning verification']) {
+  assert.ok(types.some(t => t.startsWith(required) && /[\u0600-\u06FF]/.test(t)), 'missing bilingual record type: ' + required);
+}
+// every record type has type-specific mandatory fields (only "Other" is generic) and bilingual messages
+for (const t of types) {
+  msgs.length = 0;
+  const ok = validate2({ ...baseRecord, type: t });
+  if (t.startsWith('Other')) { assert.equal(ok, true, 'Other must only need the common fields'); continue; }
+  assert.equal(ok, false, 'record type must have mandatory fields: ' + t);
+  const ar = msgs[0].ar.replace(/CCP|OPRP|SOP/g, '');
+  assert.ok(!/[A-Za-z]{3,}/.test(ar), 'Arabic validation message contains English labels for ' + t + ': ' + ar);
+  assert.ok(/[\u0600-\u06FF]/.test(ar), 'Arabic validation message missing for ' + t);
+}
+console.log('PASS: P1 — all ' + types.length + ' record types enforce mandatory fields with Arabic-only labels');
+
+const temp = { ...baseRecord, type: 'Cooking / core temperature / x', item: 'Chicken', lot: 'L1', qty: '5 kg', unit: '°C', equipment: 'Oven-1', instrument: 'Probe-1', parameter: 'Core', method: 'Probe', checkTime: '10:00', result: 'Compliant / مطابق', disposition: 'Not applicable / لا ينطبق' };
+check('temperature within limit is accepted', { ...temp, reading: '75', limit: '≥74' }, true);
+check('boundary: reading equal to inclusive limit passes', { ...temp, reading: '74', limit: '≥74' }, true);
+check('boundary: reading equal to strict limit fails', { ...temp, reading: '5', limit: '<5' }, false, 'outside the site-approved limit');
+check('Arabic-Indic digits are read', { ...temp, reading: '٧٥', limit: '>= 74' }, true);
+check('range limit accepts inside', { ...temp, reading: '3', limit: '1-5' }, true);
+check('range limit rejects outside when marked compliant', { ...temp, reading: '7', limit: '1–5' }, false, 'outside the site-approved limit');
+check('non-numeric reading rejected', { ...temp, reading: 'warm', limit: '≥74' }, false, 'must be a number');
+check('reading unit conflicting with selected unit rejected', { ...temp, reading: '165 F', limit: '≥74' }, false, 'does not match');
+check('limit in another unit rejected', { ...temp, reading: '4', limit: '≤41°F' }, false, 'different temperature unit');
+check('physically impossible reading rejected', { ...temp, reading: '900', limit: '≥74' }, false, 'physically possible');
+check('Fahrenheit reading with Fahrenheit limit passes', { ...temp, unit: '°F', reading: '165', limit: '≥165°F' }, true);
+check('free-text limit is not guessed (no automatic judgement)', { ...temp, reading: '60', limit: 'per approved HACCP plan' }, true);
+
+// Scenario 1: failed temperature check -> deviation workflow
+const dev = { ...temp, reading: '60', limit: '≥74' };
+check('failed cooking check marked compliant is blocked', dev, false, 'set Result to Deviation');
+const devFull = { ...dev, result: 'Deviation / انحراف', disposition: 'Discarded / إتلاف', action: 'Continued cooking not possible; batch discarded', root: 'Oven door left open', authority: 'QA Manager', actionOwner: 'Sous chef', actionDue: '2026-12-18T12:00', follow: '2026-12-18T12:00', evidence: 'Probe photo P-12' };
+check('failed cooking check recorded as deviation with full corrective workflow', devFull, true);
+check('deviation without root cause rejected', { ...devFull, root: '' }, false, 'root cause');
+// Scenario 2: rejected delivery
+const rej = { ...baseRecord, type: 'Product rejection / رفض المنتج', supplier: 'Supplier A', item: 'Chicken breast', lot: 'C-7', delivery: 'INV-991', qty: '20 kg', parameter: 'Transport temperature above site limit', disposition: 'Returned to supplier / إرجاع للمورد', authority: 'Receiving manager', evidence: 'Photo + signed return note', result: 'Deviation / انحراف' };
+check('rejected delivery with full traceability is accepted if deviation workflow completed', { ...rej, action: 'Rejected at dock', root: 'Cold chain failure in transit', actionOwner: 'Purchasing', actionDue: '2026-12-19T09:00', follow: '2026-12-19T09:00' }, true);
+check('rejection cannot leave disposition as not applicable', { ...rej, disposition: 'Not applicable / لا ينطبق' }, false);
+// Scenario 3: cooling failure
+const cool = { ...baseRecord, type: 'Cooling / blast chilling / x', item: 'Stock', unit: '°C', equipment: 'Blast chiller', instrument: 'Probe-2', parameter: 'Core', method: 'Probe', checkTime: '14:00', start: '60', end: '10', reading: '10', limit: '≤5', result: 'Compliant / مطابق' };
+check('cooling failure marked compliant is blocked', cool, false, 'set Result to Deviation');
+// Scenario 4: allergen incident
+const all = { ...baseRecord, type: 'Allergen matrix / guest allergy order / x', recipe: 'Menu v12', allergen: 'Sesame', ticket: 'T-884', action: 'Dish remade with clean utensils', method: 'Allergen matrix check', result: 'Compliant / مطابق' };
+check('allergen order requires the control action', { ...all, action: '' }, false);
+check('allergen order with control action accepted', all, true);
+// Scenario 5: recall and corrective action workflow
+const rec = { ...baseRecord, type: 'Product withdrawal / recall / x', item: 'Salmon', lot: 'S-44', supplier: 'Supplier B', qty: '12 kg', area: 'Cold room 2', disposition: 'Held / Quarantined / محجوز', hold: 'Cold room 2 quarantine shelf', authority: 'Food Safety Manager', action: 'Withdrawn from service', actionOwner: 'Chef de cuisine', actionDue: '2026-12-18T18:00', follow: '2026-12-19T09:00', evidence: 'Supplier notice 55' };
+check('product withdrawal with full record is accepted', rec, true);
+check('product withdrawal without authority rejected', { ...rec, authority: '' }, false);
+// New checklist types
+check('opening/closing checklist requires area, shift, item, method and result', { ...baseRecord, type: 'Daily opening / closing hygiene checklist / x' }, false);
+check('opening/closing checklist complete', { ...baseRecord, type: 'Daily opening / closing hygiene checklist / x', area: 'Hot line', shift: 'AM', parameter: 'Handwash station stocked', method: 'Visual', result: 'Compliant / مطابق' }, true);
+check('dishwasher record complete', { ...baseRecord, type: 'Dishwasher / ware-washing temperature / x', equipment: 'DW-1', parameter: 'Final rinse', reading: '82', unit: '°C', limit: 'per manufacturer and site plan', instrument: 'Gauge-3', checkTime: '09:30', method: 'Thermolabel' }, true);
+check('FIFO/FEFO rotation complete', { ...baseRecord, type: 'Stock rotation FIFO / FEFO / x', area: 'Dry store', item: 'Rice', lot: 'R1', expiry: '2027-03-01', method: 'FEFO', result: 'Compliant / مطابق' }, true);
+check('cross-contamination checklist complete', { ...baseRecord, type: 'Cross-contamination prevention checklist / x', area: 'Butchery', parameter: 'Colour-coded boards', method: 'Visual', result: 'Compliant / مطابق' }, true);
+check('supplier evaluation complete', { ...baseRecord, type: 'Supplier evaluation / x', supplier: 'Supplier A', parameter: 'Annual audit score', result: 'Compliant / مطابق', evidence: 'Audit report A-2026', authority: 'QA Manager', follow: '2027-06-01T09:00' }, true);
+check('cleaning verification complete', { ...baseRecord, type: 'Cleaning verification / x', area: 'Slicer', method: 'ATP swab', parameter: 'Surface cleanliness', reading: '45', unit: 'Other / أخرى', limit: 'per site plan', result: 'Compliant / مطابق', evidence: 'Swab ID 17' }, true);
