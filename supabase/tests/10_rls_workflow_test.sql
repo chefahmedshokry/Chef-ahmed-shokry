@@ -308,6 +308,7 @@ declare
   scoped_sup uuid := '00000000-0000-0000-0000-0000000000b1';
   scoped_fsm uuid := '00000000-0000-0000-0000-0000000000b2';
   record_o2 uuid;
+  ca_o2 uuid;
   d text := current_date::text;
 begin
   select id into p from public.properties where name = 'Hotel One';
@@ -330,11 +331,21 @@ begin
   returning id into record_o2;
   reset role;
 
+  perform t.as_user('00000000-0000-0000-0000-0000000000a3');
+  insert into public.corrective_actions (record_id, property_id, description, owner_user, due_at)
+  values (record_o2, p, 'Repair pastry chiller', '00000000-0000-0000-0000-0000000000a4', now() + interval '1 day')
+  returning id into ca_o2;
+  reset role;
+
   perform t.as_user(scoped_sup);
   perform t.ok(t.n('select 1 from public.outlets') = 1,
     'outlet-scoped supervisor sees only the assigned outlet');
   perform t.ok(t.n('select 1 from public.haccp_records') = 0,
     'outlet-scoped supervisor cannot read sibling-outlet records');
+  perform t.ok(t.n('select 1 from public.corrective_actions') = 0,
+    'outlet-scoped supervisor cannot read sibling-outlet corrective actions');
+  perform t.ok(t.fails('select public.advance_corrective_action(''' || ca_o2 || ''', ''in_progress'', '''')', '42501'),
+    'outlet-scoped supervisor cannot advance sibling-outlet corrective actions');
   perform t.ok(t.fails('select public.review_record(''' || record_o2 || ''', ''approved'', ''review'')', '42501'),
     'outlet-scoped supervisor cannot review sibling-outlet records');
   reset role;
@@ -342,6 +353,12 @@ begin
   perform t.as_user(scoped_fsm, 'aal2');
   perform t.ok(t.n('select 1 from public.haccp_records') = 0,
     'outlet-scoped FSM cannot read sibling-outlet records');
+  perform t.ok(t.n('select 1 from public.corrective_actions') = 0,
+    'outlet-scoped FSM cannot read sibling-outlet corrective actions');
+  perform t.ok(t.fails('select public.amend_record(''' || record_o2 || ''', jsonb_build_object(''date'', ''' || d || ''', ''station'', ''Pastry'', ''by'', ''E1'', ''result'', ''Compliant / مطابق'', ''reading'', ''76''), ''wrong outlet amendment'')', '42501'),
+    'outlet-scoped FSM cannot amend sibling-outlet records');
+  perform t.ok(t.fails('select public.advance_corrective_action(''' || ca_o2 || ''', ''in_progress'', '''')', '42501'),
+    'outlet-scoped FSM cannot advance sibling-outlet corrective actions');
   perform t.ok(t.fails('select public.void_record(''' || record_o2 || ''', ''wrong outlet'')', '42501'),
     'outlet-scoped FSM cannot void sibling-outlet records');
   perform t.ok(t.fails('select public.verify_record_version_chain(''' || record_o2 || ''')', '42501'),
