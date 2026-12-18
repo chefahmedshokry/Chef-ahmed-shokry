@@ -318,7 +318,9 @@ begin
   insert into auth.users (id, email, raw_user_meta_data) values
     (scoped_sup, 'scoped-supervisor@x', '{}'),
     (scoped_fsm, 'scoped-fsm@x', '{}');
+  perform t.as_user('00000000-0000-0000-0000-0000000000a0', 'aal2');
   update public.profiles set active = true where id in (scoped_sup, scoped_fsm);
+  reset role;
   insert into public.memberships (user_id, property_id, outlet_id, role) values
     (scoped_sup, p, o1, 'supervisor'),
     (scoped_fsm, p, o1, 'food_safety_manager');
