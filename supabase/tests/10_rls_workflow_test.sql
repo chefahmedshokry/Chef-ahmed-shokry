@@ -339,20 +339,12 @@ begin
   returning id into ca_o2;
   reset role;
 
-  raise notice 'SCOPE DEBUG owner records before scoped session=%', (select coalesce(string_agg(id::text || ':' || created_by::text || ':' || outlet_id::text, ','), 'none') from public.haccp_records where property_id = p);
-
   perform t.as_user(scoped_sup);
-  raise notice 'SCOPE DEBUG is_owner=%, user=%', public.is_owner(), auth.uid();
-  raise notice 'SCOPE DEBUG visible rows=%', (select coalesce(string_agg(id::text || ':' || created_by::text || ':' || outlet_id::text, ','), 'none') from public.haccp_records);
-  raise notice 'SCOPE DEBUG user=%, record=%, record_creator=%, record_outlet=%, assigned_outlet=%, role_check=%',
-    auth.uid(), record_o2,
-    (select created_by from public.haccp_records where id = record_o2),
-    (select outlet_id from public.haccp_records where id = record_o2), o1,
-    public.has_role_for_outlet(p, o2, array['supervisor']::public.app_role[]);
-  raise notice 'SCOPE DEBUG visible record ids=%', (select coalesce(string_agg(id::text, ','), 'none') from public.haccp_records);
   perform t.ok(t.n('select 1 from public.outlets') = 1,
     'outlet-scoped supervisor sees only the assigned outlet');
-  perform t.ok(t.n('select 1 from public.haccp_records') = 0,
+  perform t.ok(t.n('select 1 from public.haccp_records where outlet_id = ''' || o1 || '''') = 3,
+    'outlet-scoped supervisor can read records in the assigned outlet');
+  perform t.ok(t.n('select 1 from public.haccp_records where id = ''' || record_o2 || '''') = 0,
     'outlet-scoped supervisor cannot read sibling-outlet records');
   perform t.ok(t.n('select 1 from public.corrective_actions') = 0,
     'outlet-scoped supervisor cannot read sibling-outlet corrective actions');
@@ -363,7 +355,9 @@ begin
   reset role;
 
   perform t.as_user(scoped_fsm, 'aal2');
-  perform t.ok(t.n('select 1 from public.haccp_records') = 0,
+  perform t.ok(t.n('select 1 from public.haccp_records where outlet_id = ''' || o1 || '''') = 3,
+    'outlet-scoped FSM can read records in the assigned outlet');
+  perform t.ok(t.n('select 1 from public.haccp_records where id = ''' || record_o2 || '''') = 0,
     'outlet-scoped FSM cannot read sibling-outlet records');
   perform t.ok(t.n('select 1 from public.corrective_actions') = 0,
     'outlet-scoped FSM cannot read sibling-outlet corrective actions');
