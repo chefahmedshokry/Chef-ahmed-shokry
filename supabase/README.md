@@ -22,7 +22,7 @@
 - Re-run the database tests against your real project (the local tests cannot prove behaviours that differ on Supabase: the `auth.users` trigger permission, the `aal` claim name, PostgREST role switching).
 
 ## Testing locally
-`tools/test_supabase.sh` starts a throw-away PostgreSQL 15+, applies the migrations and runs `supabase/tests/10_rls_workflow_test.sql` (72 checks). `supabase/tests/00_stub_supabase.sql` is test-only and must never be run on a real project.
+`tools/test_supabase.sh` starts a throw-away PostgreSQL 15+, applies the migrations and runs `supabase/tests/10_rls_workflow_test.sql` (75 checks). `supabase/tests/00_stub_supabase.sql` is test-only and must never be run on a real project.
 
 ## Backups and retention (to be confirmed on your plan)
 - Supabase's backup features depend on the plan. I have not verified what the free plan includes today: check Database → Backups in your dashboard and treat the free plan as a pilot.

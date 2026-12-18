@@ -1,6 +1,6 @@
 # HACCP platform on Supabase: architecture (design + tested schema)
 
-Status: schema, Row Level Security and workflow functions are written and pass 72 behavioural tests on a local PostgreSQL 16 (`tools/test_supabase.sh`). Not connected to a real project. The browser logbook (`haccp-records.html`) still uses browser storage and is unchanged.
+Status: schema, Row Level Security and workflow functions are written and pass 75 behavioural tests on a local PostgreSQL 16 (`tools/test_supabase.sh`). Not connected to a real project. The browser logbook (`haccp-records.html`) still uses browser storage and is unchanged.
 
 ## Principles
 1. The browser is not trusted. The database decides who can read or change what (RLS), and the database computes anything that matters (record number, `created_by`, status, deviation flag, hashes, timestamps).
