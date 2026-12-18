@@ -346,7 +346,9 @@ begin
     'outlet-scoped supervisor can read records in the assigned outlet');
   perform t.ok(t.n('select 1 from public.haccp_records where id = ''' || record_o2 || '''') = 0,
     'outlet-scoped supervisor cannot read sibling-outlet records');
-  perform t.ok(t.n('select 1 from public.corrective_actions') = 0,
+  perform t.ok(t.n('select 1 from public.corrective_actions') = 1,
+    'outlet-scoped supervisor can read the assigned outlet corrective action');
+  perform t.ok(t.n('select 1 from public.corrective_actions where id = ''' || ca_o2 || '''') = 0,
     'outlet-scoped supervisor cannot read sibling-outlet corrective actions');
   perform t.ok(t.fails('select public.advance_corrective_action(''' || ca_o2 || ''', ''in_progress'', '''')', '42501'),
     'outlet-scoped supervisor cannot advance sibling-outlet corrective actions');
@@ -359,7 +361,9 @@ begin
     'outlet-scoped FSM can read records in the assigned outlet');
   perform t.ok(t.n('select 1 from public.haccp_records where id = ''' || record_o2 || '''') = 0,
     'outlet-scoped FSM cannot read sibling-outlet records');
-  perform t.ok(t.n('select 1 from public.corrective_actions') = 0,
+  perform t.ok(t.n('select 1 from public.corrective_actions') = 1,
+    'outlet-scoped FSM can read the assigned outlet corrective action');
+  perform t.ok(t.n('select 1 from public.corrective_actions where id = ''' || ca_o2 || '''') = 0,
     'outlet-scoped FSM cannot read sibling-outlet corrective actions');
   perform t.ok(t.fails('select public.amend_record(''' || record_o2 || ''', jsonb_build_object(''date'', ''' || d || ''', ''station'', ''Pastry'', ''by'', ''E1'', ''result'', ''Compliant / مطابق'', ''reading'', ''76''), ''wrong outlet amendment'')', '42501'),
     'outlet-scoped FSM cannot amend sibling-outlet records');
