@@ -11,12 +11,12 @@ $$;
 -- SECURITY DEFINER is intentional: the helper checks the canonical role registry while
 -- callers remain constrained by the function's boolean result and the AAL2 claim.
 create or replace function public.is_owner() returns boolean
-language sql stable security definer set search_path = '' as $
+language sql stable security definer set search_path = '' as $$
   select public.aal2() and exists (
     select 1 from public.admin_roles ar
     where ar.user_id = auth.uid() and lower(ar.role) = 'owner'
   )
-$;
+$$;
 
 -- Active member of the property with one of the roles. Food Safety Manager and Administrator
 -- additionally require an MFA session (aal2).
