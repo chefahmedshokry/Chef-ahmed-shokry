@@ -73,7 +73,7 @@ end $$;
 do $$
 declare t text;
 begin
-  foreach t in array array['properties', 'outlets', 'profiles', 'memberships', 'owners', 'record_types',
+  foreach t in array array['properties', 'outlets', 'profiles', 'memberships', 'record_types',
     'haccp_records', 'haccp_record_versions', 'record_reviews', 'corrective_actions', 'site_settings', 'content_drafts']
   loop
     execute format('create trigger %I after insert or update or delete on public.%I for each row execute function public.audit_row()',
