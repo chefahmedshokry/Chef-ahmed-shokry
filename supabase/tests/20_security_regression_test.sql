@@ -1,0 +1,78 @@
+-- Security regression checks for HACCP hardening.
+-- Run only in the disposable local Supabase/PostgreSQL test environment after migrations 01-06.
+-- These catalog checks do not replace behavioural RLS/workflow tests in 10_rls_workflow_test.sql.
+\set ON_ERROR_STOP on
+
+create schema if not exists regression;
+create or replace function regression.assert_true(p_ok boolean, p_label text)
+returns void language plpgsql as $$
+begin
+  if p_ok is not true then raise exception 'FAIL: %', p_label; end if;
+  raise notice 'PASS: %', p_label;
+end $$;
+
+do $$
+begin
+  -- Internal SECURITY DEFINER / trigger routines must not be callable by API roles.
+  perform regression.assert_true(not has_function_privilege('anon',
+    'public.append_version(uuid,integer,jsonb,uuid,text)', 'EXECUTE'),
+    'anon cannot execute append_version');
+  perform regression.assert_true(not has_function_privilege('authenticated',
+    'public.append_version(uuid,integer,jsonb,uuid,text)', 'EXECUTE'),
+    'authenticated cannot execute append_version');
+  perform regression.assert_true(not has_function_privilege('anon',
+    'public.next_record_no()', 'EXECUTE'),
+    'anon cannot consume record numbers');
+  perform regression.assert_true(not has_function_privilege('authenticated',
+    'public.next_record_no()', 'EXECUTE'),
+    'authenticated cannot consume record numbers');
+  perform regression.assert_true(not has_function_privilege('anon',
+    'public.records_before_insert()', 'EXECUTE'),
+    'anon cannot invoke insert trigger routine directly');
+  perform regression.assert_true(not has_function_privilege('authenticated',
+    'public.records_before_insert()', 'EXECUTE'),
+    'authenticated cannot invoke insert trigger routine directly');
+  perform regression.assert_true(not has_function_privilege('anon',
+    'public.verify_audit_chain()', 'EXECUTE'),
+    'anon cannot verify global audit chain');
+  perform regression.assert_true(has_function_privilege('authenticated',
+    'public.verify_audit_chain()', 'EXECUTE'),
+    'authenticated may call owner-gated audit verifier');
+  perform regression.assert_true(has_function_privilege('authenticated',
+    'public.verify_record_version_chain(uuid)', 'EXECUTE'),
+    'authenticated may call role-gated record-version verifier');
+
+  -- Workflow API functions are authenticated-only, never PUBLIC/anon.
+  perform regression.assert_true(not has_function_privilege('anon',
+    'public.review_record(uuid,public.review_decision,text)', 'EXECUTE'),
+    'anon cannot invoke review workflow');
+  perform regression.assert_true(has_function_privilege('authenticated',
+    'public.review_record(uuid,public.review_decision,text)', 'EXECUTE'),
+    'authenticated can invoke role-checked review workflow');
+
+  -- The HACCP migration must not remove access grants from the pre-existing knowledge library.
+  perform regression.assert_true(has_table_privilege('anon',
+    'public.knowledge_articles', 'SELECT'),
+    'anon retains published-article SELECT grant (RLS still filters rows)');
+  perform regression.assert_true(has_table_privilege('authenticated',
+    'public.knowledge_articles', 'SELECT'),
+    'authenticated retains article SELECT grant');
+  perform regression.assert_true(has_table_privilege('authenticated',
+    'public.knowledge_articles', 'INSERT,UPDATE,DELETE'),
+    'authenticated retains article mutation grants (RLS still restricts to owner)');
+  perform regression.assert_true(has_table_privilege('authenticated',
+    'public.knowledge_categories', 'SELECT'),
+    'authenticated retains category SELECT grant');
+  perform regression.assert_true(has_table_privilege('authenticated',
+    'public.admin_roles', 'SELECT'),
+    'authenticated retains admin_roles SELECT grant');
+
+  perform regression.assert_true(not has_sequence_privilege('anon',
+    'public.record_no_seq', 'USAGE'),
+    'anon cannot consume HACCP sequence');
+  perform regression.assert_true(not has_sequence_privilege('authenticated',
+    'public.record_no_seq', 'USAGE'),
+    'authenticated cannot consume HACCP sequence');
+end $$;
+
+drop schema regression cascade;
