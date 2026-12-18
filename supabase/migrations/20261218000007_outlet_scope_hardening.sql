@@ -90,7 +90,12 @@ create policy records_read on public.haccp_records for select to authenticated
 drop policy if exists ca_read on public.corrective_actions;
 create policy ca_read on public.corrective_actions for select to authenticated
   using (
-    owner_user = auth.uid() or created_by = auth.uid() or public.is_owner()
+    public.is_owner()
+    or (
+      public.has_role_for_record(record_id,
+        array['employee', 'supervisor', 'food_safety_manager', 'admin']::public.app_role[])
+      and (owner_user = auth.uid() or created_by = auth.uid())
+    )
     or public.has_role_for_record(record_id,
          array['supervisor', 'food_safety_manager', 'admin']::public.app_role[])
   );
