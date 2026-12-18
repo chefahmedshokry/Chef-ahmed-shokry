@@ -219,8 +219,20 @@ begin
   perform t.ok(t.fails('insert into public.corrective_actions (record_id,property_id,description,owner_user,due_at) values (''' || r2 || ''',''' || P1 || ''',''bad owner'',''' || X || ''',now())', '22023'),
     'action owner must belong to the property');
   reset role;
+  perform t.as_user(A, 'aal2');
+  update public.profiles set active = false where id = E1;
+  reset role;
   perform t.as_user(E1);
-  perform t.ok((select count(*) from public.corrective_actions) = 1, 'the action owner can see their action');
+  perform t.ok((select count(*) from public.corrective_actions) = 0,
+    'deactivated action owner cannot read corrective actions');
+  perform t.ok(t.fails('select public.advance_corrective_action(''' || ca || ''', ''in_progress'', '''')', '42501'),
+    'deactivated action owner cannot advance corrective actions');
+  reset role;
+  perform t.as_user(A, 'aal2');
+  update public.profiles set active = true where id = E1;
+  reset role;
+  perform t.as_user(E1);
+  perform t.ok((select count(*) from public.corrective_actions) = 1, 'active action owner can see their action');
   perform public.advance_corrective_action(ca, 'in_progress');
   perform t.ok(t.fails('select public.advance_corrective_action(''' || ca || ''', ''verified'', ''self check done'')', '42501'), 'the action owner cannot verify their own action');
   perform t.ok(t.fails('select public.advance_corrective_action(''' || ca || ''', ''closed'', '''')', '22023'), 'cannot skip the verification step');
