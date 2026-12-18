@@ -223,6 +223,8 @@ begin
   update public.profiles set active = false where id = E1;
   reset role;
   perform t.as_user(E1);
+  perform t.ok((select count(*) from public.haccp_records) = 0,
+    'deactivated record creator cannot read own HACCP records');
   perform t.ok((select count(*) from public.corrective_actions) = 0,
     'deactivated action owner cannot read corrective actions');
   perform t.ok(t.fails('select public.advance_corrective_action(''' || ca || ''', ''in_progress'', '''')', '42501'),
