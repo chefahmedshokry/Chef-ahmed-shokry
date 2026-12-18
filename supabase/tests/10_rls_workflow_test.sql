@@ -339,7 +339,11 @@ begin
   returning id into ca_o2;
   reset role;
 
+  raise notice 'SCOPE DEBUG owner records before scoped session=%', (select coalesce(string_agg(id::text || ':' || created_by::text || ':' || outlet_id::text, ','), 'none') from public.haccp_records where property_id = p);
+
   perform t.as_user(scoped_sup);
+  raise notice 'SCOPE DEBUG is_owner=%, user=%', public.is_owner(), auth.uid();
+  raise notice 'SCOPE DEBUG visible rows=%', (select coalesce(string_agg(id::text || ':' || created_by::text || ':' || outlet_id::text, ','), 'none') from public.haccp_records);
   raise notice 'SCOPE DEBUG user=%, record=%, record_creator=%, record_outlet=%, assigned_outlet=%, role_check=%',
     auth.uid(), record_o2,
     (select created_by from public.haccp_records where id = record_o2),
