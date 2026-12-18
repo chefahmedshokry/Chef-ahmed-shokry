@@ -110,7 +110,8 @@ create policy ca_insert on public.corrective_actions for insert to authenticated
     created_by = auth.uid() and status = 'open'
     and exists (
       select 1 from public.haccp_records r
-      where r.id = record_id and r.property_id = property_id
+      where r.id = corrective_actions.record_id
+        and r.property_id = corrective_actions.property_id
         and public.has_role_for_outlet(r.property_id, r.outlet_id,
              array['supervisor', 'food_safety_manager']::public.app_role[])
     )
