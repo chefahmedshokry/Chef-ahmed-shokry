@@ -6,7 +6,7 @@
 1. Use the existing Supabase project only after backing it up and completing the live-schema reconciliation below. Do **not** create a second project unless you explicitly choose to migrate the whole site.
 2. **Authentication → Providers → Email:** turn **off** "Allow new users to sign up" (accounts are created only by invitation). Turn on "Confirm email".
 3. **Authentication → Multi-factor:** enable TOTP (authenticator app). Owner, Food Safety Manager and Administrator sessions require MFA (`aal2`); the database refuses their actions without it.
-4. **SQL Editor:** do not run the migrations until the review branch is approved and the existing project schema has been reconciled. The reviewed sequence is migrations `01` through `06`; migration `06` is a hardening follow-up, not a substitute for checking which earlier migrations have already been applied. Never rerun an already-applied migration blindly.
+4. **SQL Editor:** do not run the migrations until the review branch is approved and the existing project schema has been reconciled. The reviewed sequence is migrations `01` through `07`; migrations `06` and `07` are security-hardening follow-ups, not a substitute for checking which earlier migrations have already been applied. Never rerun an already-applied migration blindly.
 5. **Create yourself:** Authentication → Users → Add user (your email). Then in the SQL editor run, replacing the email:
    ```sql
    update public.profiles set active = true, full_name = 'Chef Ahmed Shokry'
@@ -22,7 +22,7 @@
 - Re-run the database tests against your real project (the local tests cannot prove behaviours that differ on Supabase: the `auth.users` trigger permission, the `aal` claim name, PostgREST role switching).
 
 ## Testing status
-`supabase/tests/00_stub_supabase.sql` is a disposable test-only Supabase `auth` stand-in and must never be run on a real project. `supabase/tests/10_rls_workflow_test.sql` covers workflow/RLS behaviour; `supabase/tests/20_security_regression_test.sql` checks function and table privileges after migrations 01–06. The full suite was executed by GitHub Actions on commit `c2279a959d03f51386e1dcd7a60b09ebaf1e3e4c` (run `50298251377`) against a disposable PostgreSQL database; both `10_rls_workflow_test.sql` and `20_security_regression_test.sql` passed. This is not a live Supabase/PostgREST/MFA integration test.
+`supabase/tests/00_stub_supabase.sql` is a disposable test-only Supabase `auth` stand-in and must never be run on a real project. `supabase/tests/10_rls_workflow_test.sql` covers workflow/RLS behaviour; `supabase/tests/20_security_regression_test.sql` checks function and table privileges after migrations 01–07. The full suite was executed by GitHub Actions on commit `c2279a959d03f51386e1dcd7a60b09ebaf1e3e4c` (run `50298251377`) against a disposable PostgreSQL database; both `10_rls_workflow_test.sql` and `20_security_regression_test.sql` passed. This is not a live Supabase/PostgREST/MFA integration test.
 
 ## Backups and retention (to be confirmed on your plan)
 - Supabase's backup features depend on the plan. I have not verified what the free plan includes today: check Database → Backups in your dashboard and treat the free plan as a pilot.
@@ -32,7 +32,7 @@
 
 ## Security-hardening review branch
 
-The branch `haccp-security-hardening` contains reviewed edits to migrations 02–04 and a new migration 06. It narrows HACCP function/table privilege changes, blocks direct API execution of internal trigger/version/sequence routines, and adds a per-record version-chain verifier. It also includes a regression test for API-role privileges and preservation of the existing knowledge-library grants.
+The branch `haccp-security-hardening` contains reviewed edits to migrations 02–04 and a new migration 06. It narrows HACCP function/table privilege changes, blocks direct API execution of internal trigger/version/sequence routines, adds a per-record version-chain verifier, and enforces outlet-scoped access including deactivation-aware record and corrective-action visibility. It also includes a regression test for API-role privileges and preservation of the existing knowledge-library grants.
 
 **Important unresolved integration checks before production:**
 - HACCP uses the existing `public.admin_roles` row as its sole owner identity source; owner-only operations additionally require an AAL2 session. No separate `public.owners` table is created.
