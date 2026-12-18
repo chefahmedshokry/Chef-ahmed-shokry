@@ -49,7 +49,7 @@ begin
     (E1, 'e1@x', '{}'), (E2, 'e2@x', '{}'), (X, 'x@x', '{}'), (Z, 'z@x', '{}');
   perform t.ok((select count(*) from public.profiles) = 8 and (select count(*) from public.profiles where active) = 0,
     'new auth users get an INACTIVE profile automatically');
-  insert into public.owners (user_id) values (O);
+  insert into public.admin_roles (user_id, role) values (O, 'owner');
   perform t.as_user(O, 'aal2');
   insert into public.properties (name, country_code) values ('Hotel One', 'EG') returning id into P1;
   insert into public.properties (name, country_code) values ('Hotel Two', 'AE') returning id into P2;
@@ -69,7 +69,7 @@ begin
 
   -- ---------- roles cannot escalate
   perform t.as_user(E1);
-  perform t.ok(t.fails('insert into public.owners (user_id) values (''' || E1 || ''')'), 'employee cannot make themselves owner');
+  perform t.ok(t.fails('insert into public.admin_roles (user_id, role) values (''' || E1 || ''',''owner'')'), 'employee cannot make themselves owner');
   perform t.ok(t.fails('insert into public.memberships (user_id, property_id, role) values (''' || E1 || ''',''' || P1 || ''',''admin'')'),
     'employee cannot grant themselves a role');
   perform t.ok(t.fails('update public.profiles set active = false where id = ''' || E1 || ''''), 'employee cannot deactivate/activate accounts');
@@ -155,6 +155,14 @@ begin
   perform t.ok((select count(*) from public.haccp_record_versions where record_id = r1) = 2
     and (select prev_hash from public.haccp_record_versions where record_id = r1 and version = 2) = (select hash from public.haccp_record_versions where record_id = r1 and version = 1),
     'version history is hash chained');
+  perform t.as_user(E1);
+  perform t.ok(t.fails('select public.verify_record_version_chain(''' || r1 || ''')', '42501'),
+    'employee cannot inspect a record-version integrity chain');
+  reset role;
+  perform t.as_user(O, 'aal2');
+  perform t.ok(public.verify_record_version_chain(r1) is null,
+    'owner verifies the complete record-version hash chain');
+  reset role;
   perform t.as_user(E2);
   perform t.ok(t.fails('select public.amend_record(''' || r1 || ''', ''{"date":"' || d || '","station":"s","by":"b"}'', ''not mine'')', '42501'), 'another employee cannot amend my record');
   reset role;
@@ -211,8 +219,22 @@ begin
   perform t.ok(t.fails('insert into public.corrective_actions (record_id,property_id,description,owner_user,due_at) values (''' || r2 || ''',''' || P1 || ''',''bad owner'',''' || X || ''',now())', '22023'),
     'action owner must belong to the property');
   reset role;
+  perform t.as_user(A, 'aal2');
+  update public.profiles set active = false where id = E1;
+  reset role;
   perform t.as_user(E1);
-  perform t.ok((select count(*) from public.corrective_actions) = 1, 'the action owner can see their action');
+  perform t.ok((select count(*) from public.haccp_records) = 0,
+    'deactivated record creator cannot read own HACCP records');
+  perform t.ok((select count(*) from public.corrective_actions) = 0,
+    'deactivated action owner cannot read corrective actions');
+  perform t.ok(t.fails('select public.advance_corrective_action(''' || ca || ''', ''in_progress'', '''')', '42501'),
+    'deactivated action owner cannot advance corrective actions');
+  reset role;
+  perform t.as_user(A, 'aal2');
+  update public.profiles set active = true where id = E1;
+  reset role;
+  perform t.as_user(E1);
+  perform t.ok((select count(*) from public.corrective_actions) = 1, 'active action owner can see their action');
   perform public.advance_corrective_action(ca, 'in_progress');
   perform t.ok(t.fails('select public.advance_corrective_action(''' || ca || ''', ''verified'', ''self check done'')', '42501'), 'the action owner cannot verify their own action');
   perform t.ok(t.fails('select public.advance_corrective_action(''' || ca || ''', ''closed'', '''')', '22023'), 'cannot skip the verification step');
@@ -249,7 +271,7 @@ begin
   perform t.ok(t.n('select 1 from public.content_drafts') = 0, 'administrator cannot read content drafts');
   reset role;
   perform t.as_user(E1);
-  perform t.ok(t.n('select 1 from public.owners') = 0 and t.n('select 1 from public.site_settings') = 0, 'employee cannot see owner table or settings');
+  perform t.ok(t.n('select 1 from public.admin_roles') = 0 and t.n('select 1 from public.site_settings') = 0, 'employee cannot see another user''s owner role or settings');
   reset role;
 
   -- ---------- audit trail
@@ -257,8 +279,11 @@ begin
   perform t.ok(t.n('select 1 from public.audit_log') = 0, 'employee cannot read the audit log');
   reset role;
   perform t.as_user(F, 'aal2');
-  perform t.ok(t.n('select 1 from public.audit_log') > 10 and (select count(*) from public.audit_log where property_id is distinct from P1) = 0, 'FSM reads the audit log of their property only');
-  perform t.ok(public.verify_audit_chain() is null, 'audit hash chain verifies as intact');
+  perform t.ok(t.n('select 1 from public.audit_log') = 0, 'FSM cannot read the global audit log');
+  perform t.ok(t.fails('select public.verify_audit_chain()', '42501'), 'FSM cannot inspect the global audit-chain integrity state');
+  reset role;
+  perform t.as_user(O, 'aal2');
+  perform t.ok(public.verify_audit_chain() is null, 'owner verifies the global audit hash chain as intact');
   reset role;
   perform t.as_user(E1);
   perform t.ok(t.fails('select public.verify_audit_chain()', '42501'), 'employee cannot run audit verification');
@@ -284,4 +309,83 @@ begin
   end;
   perform t.ok((select count(*) from pg_trigger where tgname = 'audit_log_no_update' and tgenabled = 'O') = 1, 'append-only trigger is enabled again after the tamper experiment');
   raise notice 'ALL CHECKS PASSED';
+end $$;
+
+
+-- Outlet isolation regression: two outlets under one property must remain isolated
+-- for users whose memberships are outlet-scoped.
+do $$
+declare
+  p uuid;
+  o1 uuid;
+  o2 uuid;
+  scoped_sup uuid := '00000000-0000-0000-0000-0000000000b1';
+  scoped_fsm uuid := '00000000-0000-0000-0000-0000000000b2';
+  record_o2 uuid;
+  ca_o2 uuid;
+  d text := current_date::text;
+begin
+  select id into p from public.properties where name = 'Hotel One';
+  select id into o1 from public.outlets where property_id = p and name = 'Main kitchen';
+  insert into public.outlets (property_id, name) values (p, 'Pastry kitchen') returning id into o2;
+
+  insert into auth.users (id, email, raw_user_meta_data) values
+    (scoped_sup, 'scoped-supervisor@x', '{}'),
+    (scoped_fsm, 'scoped-fsm@x', '{}');
+  perform t.as_user('00000000-0000-0000-0000-0000000000a0', 'aal2');
+  update public.profiles set active = true where id in (scoped_sup, scoped_fsm);
+  reset role;
+  insert into public.memberships (user_id, property_id, outlet_id, role) values
+    (scoped_sup, p, o1, 'supervisor'),
+    (scoped_fsm, p, o1, 'food_safety_manager');
+
+  -- Property-wide employee creates a record in the sibling outlet.
+  perform t.as_user('00000000-0000-0000-0000-0000000000a4');
+  insert into public.haccp_records (property_id, outlet_id, record_type, record_date, data)
+  values (p, o2, 'cooking_core_temperature', current_date,
+    jsonb_build_object('date', d, 'station', 'Pastry', 'by', 'E1', 'result', 'Compliant / مطابق', 'reading', '75'))
+  returning id into record_o2;
+  reset role;
+
+  perform t.as_user('00000000-0000-0000-0000-0000000000a3');
+  insert into public.corrective_actions (record_id, property_id, description, owner_user, due_at)
+  values (record_o2, p, 'Repair pastry chiller', '00000000-0000-0000-0000-0000000000a4', now() + interval '1 day')
+  returning id into ca_o2;
+  reset role;
+
+  perform t.as_user(scoped_sup);
+  perform t.ok(t.n('select 1 from public.outlets') = 1,
+    'outlet-scoped supervisor sees only the assigned outlet');
+  perform t.ok(t.n('select 1 from public.haccp_records where outlet_id = ''' || o1 || '''') = 3,
+    'outlet-scoped supervisor can read records in the assigned outlet');
+  perform t.ok(t.n('select 1 from public.haccp_records where id = ''' || record_o2 || '''') = 0,
+    'outlet-scoped supervisor cannot read sibling-outlet records');
+  perform t.ok(t.n('select 1 from public.corrective_actions') = 1,
+    'outlet-scoped supervisor can read the assigned outlet corrective action');
+  perform t.ok(t.n('select 1 from public.corrective_actions where id = ''' || ca_o2 || '''') = 0,
+    'outlet-scoped supervisor cannot read sibling-outlet corrective actions');
+  perform t.ok(t.fails('select public.advance_corrective_action(''' || ca_o2 || ''', ''in_progress'', '''')', '42501'),
+    'outlet-scoped supervisor cannot advance sibling-outlet corrective actions');
+  perform t.ok(t.fails('select public.review_record(''' || record_o2 || ''', ''approved'', ''review'')', '42501'),
+    'outlet-scoped supervisor cannot review sibling-outlet records');
+  reset role;
+
+  perform t.as_user(scoped_fsm, 'aal2');
+  perform t.ok(t.n('select 1 from public.haccp_records where outlet_id = ''' || o1 || '''') = 3,
+    'outlet-scoped FSM can read records in the assigned outlet');
+  perform t.ok(t.n('select 1 from public.haccp_records where id = ''' || record_o2 || '''') = 0,
+    'outlet-scoped FSM cannot read sibling-outlet records');
+  perform t.ok(t.n('select 1 from public.corrective_actions') = 1,
+    'outlet-scoped FSM can read the assigned outlet corrective action');
+  perform t.ok(t.n('select 1 from public.corrective_actions where id = ''' || ca_o2 || '''') = 0,
+    'outlet-scoped FSM cannot read sibling-outlet corrective actions');
+  perform t.ok(t.fails('select public.amend_record(''' || record_o2 || ''', jsonb_build_object(''date'', ''' || d || ''', ''station'', ''Pastry'', ''by'', ''E1'', ''result'', ''Compliant / مطابق'', ''reading'', ''76''), ''wrong outlet amendment'')', '42501'),
+    'outlet-scoped FSM cannot amend sibling-outlet records');
+  perform t.ok(t.fails('select public.advance_corrective_action(''' || ca_o2 || ''', ''in_progress'', '''')', '42501'),
+    'outlet-scoped FSM cannot advance sibling-outlet corrective actions');
+  perform t.ok(t.fails('select public.void_record(''' || record_o2 || ''', ''wrong outlet'')', '42501'),
+    'outlet-scoped FSM cannot void sibling-outlet records');
+  perform t.ok(t.fails('select public.verify_record_version_chain(''' || record_o2 || ''')', '42501'),
+    'outlet-scoped FSM cannot verify sibling-outlet record history');
+  reset role;
 end $$;

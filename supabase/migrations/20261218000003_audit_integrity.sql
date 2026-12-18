@@ -73,7 +73,7 @@ end $$;
 do $$
 declare t text;
 begin
-  foreach t in array array['properties', 'outlets', 'profiles', 'memberships', 'owners', 'record_types',
+  foreach t in array array['properties', 'outlets', 'profiles', 'memberships', 'record_types',
     'haccp_records', 'haccp_record_versions', 'record_reviews', 'corrective_actions', 'site_settings', 'content_drafts']
   loop
     execute format('create trigger %I after insert or update or delete on public.%I for each row execute function public.audit_row()',
@@ -151,8 +151,7 @@ create or replace function public.next_record_no() returns text
 language sql security definer set search_path = '' as $$
   select 'HACCP-' || to_char(now() at time zone 'UTC', 'YYYYMMDD') || '-' || lpad(nextval('public.record_no_seq')::text, 6, '0')
 $$;
-revoke execute on function public.next_record_no() from public, anon;
-grant execute on function public.next_record_no() to authenticated;
+revoke all on function public.next_record_no() from public, anon, authenticated;
 
 create or replace function public.check_record_data(p_data jsonb, p_date date) returns void
 language plpgsql immutable set search_path = '' as $$
@@ -184,7 +183,7 @@ begin
 end $$;
 
 create or replace function public.records_before_insert() returns trigger
-language plpgsql set search_path = '' as $$
+language plpgsql security definer set search_path = '' as $$
 begin
   perform public.check_record_data(new.data, new.record_date);
   if not exists (select 1 from public.outlets o where o.id = new.outlet_id and o.property_id = new.property_id and o.active) then
@@ -214,6 +213,7 @@ begin
   values (p_record, p_version, p_data, p_by, v_at, p_reason, v_prev,
     encode(sha256(convert_to(v_prev || '|' || p_record::text || '|' || p_version::text || '|' || p_data::text || '|' || p_by::text || '|' || extract(epoch from v_at)::text, 'UTF8')), 'hex'));
 end $$;
+revoke all on function public.append_version(uuid, integer, jsonb, uuid, text) from public, anon, authenticated;
 
 create or replace function public.records_after_insert() returns trigger
 language plpgsql security definer set search_path = '' as $$

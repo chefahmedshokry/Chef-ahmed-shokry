@@ -16,4 +16,7 @@ trap '"$BIN/pg_ctl" -D "$W/data" -m immediate stop >/dev/null 2>&1 || true' EXIT
 P="psql -h $W -p 5599 -d postgres -v ON_ERROR_STOP=1 -q"
 $P -f "$ROOT/supabase/tests/00_stub_supabase.sql"
 for f in "$ROOT"/supabase/migrations/*.sql; do echo "migration: $(basename "$f")"; $P -f "$f"; done
-$P -f "$ROOT/supabase/tests/10_rls_workflow_test.sql" 2>&1 | grep -E "PASS|FAIL|ERROR|ALL CHECKS" | sed 's/^psql:[^ ]* //; s/^NOTICE: *//'
+for test_file in "$ROOT/supabase/tests/10_rls_workflow_test.sql" "$ROOT/supabase/tests/20_security_regression_test.sql"; do
+  echo "test: $(basename "$test_file")"
+  $P -f "$test_file" 2>&1 | grep -E "PASS|FAIL|ERROR|ALL CHECKS|SCOPE DEBUG" | sed 's/^psql:[^ ]* //; s/^NOTICE: *//'
+done

@@ -16,7 +16,7 @@ begin
   if not found then raise exception 'record not found' using errcode = 'P0002'; end if;
   if r.status = 'voided' then raise exception 'voided records cannot be amended' using errcode = '42501'; end if;
   if length(trim(coalesce(p_reason, ''))) < 5 then raise exception 'an amendment reason of at least 5 characters is required' using errcode = '22023'; end if;
-  v_fsm := public.has_role(r.property_id, array['food_safety_manager']::public.app_role[]);
+  v_fsm := public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]);
   if r.status = 'approved' then
     if not v_fsm then raise exception 'only a Food Safety Manager can amend an approved record' using errcode = '42501'; end if;
   else
@@ -46,14 +46,14 @@ begin
   select * into r from public.haccp_records where id = p_id for update;
   if not found then raise exception 'record not found' using errcode = 'P0002'; end if;
   if r.status <> 'submitted' then raise exception 'only submitted records can be reviewed (status: %)', r.status using errcode = '22023'; end if;
-  if not public.has_role(r.property_id, array['supervisor', 'food_safety_manager']::public.app_role[]) then
+  if not public.has_role_for_outlet(r.property_id, r.outlet_id, array['supervisor', 'food_safety_manager']::public.app_role[]) then
     raise exception 'only a supervisor or Food Safety Manager can review records' using errcode = '42501';
   end if;
   select v.changed_by into v_last_editor from public.haccp_record_versions v where v.record_id = p_id and v.version = r.current_version;
   if auth.uid() = r.created_by or auth.uid() = v_last_editor then
     raise exception 'you cannot review a record you created or last edited' using errcode = '42501';
   end if;
-  if r.is_deviation and not public.has_role(r.property_id, array['food_safety_manager']::public.app_role[]) then
+  if r.is_deviation and not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
     raise exception 'a deviation must be reviewed by a Food Safety Manager' using errcode = '42501';
   end if;
   insert into public.record_reviews (record_id, version, decision, reviewer, comment)
@@ -70,7 +70,7 @@ declare r public.haccp_records;
 begin
   select * into r from public.haccp_records where id = p_id for update;
   if not found then raise exception 'record not found' using errcode = 'P0002'; end if;
-  if not public.has_role(r.property_id, array['food_safety_manager']::public.app_role[]) then
+  if not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
     raise exception 'only a Food Safety Manager can void a record' using errcode = '42501';
   end if;
   if r.status = 'voided' then raise exception 'record already voided' using errcode = '22023'; end if;
@@ -85,13 +85,16 @@ create or replace function public.advance_corrective_action(p_id uuid, p_to publ
 language plpgsql security definer set search_path = '' as $$
 declare
   c public.corrective_actions;
+  r public.haccp_records;
   v_sup boolean;
   v_fsm boolean;
 begin
   select * into c from public.corrective_actions where id = p_id for update;
   if not found then raise exception 'corrective action not found' using errcode = 'P0002'; end if;
-  v_sup := public.has_role(c.property_id, array['supervisor', 'food_safety_manager']::public.app_role[]);
-  v_fsm := public.has_role(c.property_id, array['food_safety_manager']::public.app_role[]);
+  select * into r from public.haccp_records where id = c.record_id;
+  if not found or r.property_id <> c.property_id then raise exception 'corrective action record/property mismatch' using errcode = '23503'; end if;
+  v_sup := public.has_role_for_outlet(r.property_id, r.outlet_id, array['supervisor', 'food_safety_manager']::public.app_role[]);
+  v_fsm := public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]);
   perform set_config('app.workflow', 'on', true);
   if c.status = 'open' and p_to = 'in_progress' then
     if not (auth.uid() = c.owner_user or v_sup) then raise exception 'not allowed' using errcode = '42501'; end if;
@@ -111,8 +114,16 @@ begin
   perform set_config('app.workflow', 'off', true);
 end $$;
 
-grant execute on function public.amend_record(uuid, jsonb, text), public.review_record(uuid, public.review_decision, text),
-  public.void_record(uuid, text), public.advance_corrective_action(uuid, public.action_status, text) to authenticated;
+revoke all on function public._can_see_property_admin(uuid),
+  public.amend_record(uuid, jsonb, text),
+  public.review_record(uuid, public.review_decision, text),
+  public.void_record(uuid, text),
+  public.advance_corrective_action(uuid, public.action_status, text)
+  from public, anon, authenticated;
+grant execute on function public.amend_record(uuid, jsonb, text),
+  public.review_record(uuid, public.review_decision, text),
+  public.void_record(uuid, text),
+  public.advance_corrective_action(uuid, public.action_status, text) to authenticated;
 
 -- ---------------------------------------------------------------- dashboard views (respect the caller's RLS)
 create view public.v_record_day_summary with (security_invoker = true) as

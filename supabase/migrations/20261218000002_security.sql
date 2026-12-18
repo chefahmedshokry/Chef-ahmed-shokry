@@ -7,10 +7,15 @@ language sql stable security definer set search_path = '' as $$
   select coalesce((auth.jwt() ->> 'aal') = 'aal2', false)
 $$;
 
--- Owner = a row in public.owners AND a session that completed MFA (aal2).
+-- Owner = the existing site admin_roles identity AND a session that completed MFA (aal2).
+-- SECURITY DEFINER is intentional: the helper checks the canonical role registry while
+-- callers remain constrained by the function's boolean result and the AAL2 claim.
 create or replace function public.is_owner() returns boolean
 language sql stable security definer set search_path = '' as $$
-  select public.aal2() and exists (select 1 from public.owners o where o.user_id = auth.uid())
+  select public.aal2() and exists (
+    select 1 from public.admin_roles ar
+    where ar.user_id = auth.uid() and lower(ar.role) = 'owner'
+  )
 $$;
 
 -- Active member of the property with one of the roles. Food Safety Manager and Administrator
@@ -22,6 +27,7 @@ language sql stable security definer set search_path = '' as $$
     from public.memberships m
     join public.profiles p on p.id = m.user_id
     where m.user_id = auth.uid() and m.property_id = p_property
+      and m.outlet_id is null
       and m.active and p.active and m.role = any (p_roles)
       and (m.role in ('employee', 'supervisor') or public.aal2())
   )
@@ -58,13 +64,19 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 -- ---------------------------------------------------------------- privileges
--- Supabase grants broad default privileges; remove them, then grant only what RLS may further narrow.
-revoke all on all tables in schema public from anon, authenticated;
-revoke all on all sequences in schema public from anon, authenticated;
-revoke execute on all functions in schema public from public, anon;
+-- Restrict only HACCP objects. Do not revoke privileges from unrelated public tables,
+-- including the existing knowledge library and admin_roles.
+revoke all on table public.properties, public.outlets, public.profiles, public.memberships,
+  public.record_types, public.haccp_records, public.haccp_record_versions,
+  public.record_reviews, public.corrective_actions, public.site_settings, public.content_drafts,
+  public.audit_log from anon, authenticated;
+revoke all on sequence public.record_no_seq from anon, authenticated;
+revoke execute on function public.aal2(), public.is_owner(),
+  public.has_role(uuid, public.app_role[]), public.has_role_for_outlet(uuid, uuid, public.app_role[]),
+  public.is_member(uuid), public.shares_property(uuid) from public, anon;
 
 grant usage on schema public to authenticated;
-grant select on public.properties, public.outlets, public.profiles, public.memberships, public.owners,
+grant select on public.properties, public.outlets, public.profiles, public.memberships,
   public.record_types, public.haccp_records, public.haccp_record_versions, public.record_reviews,
   public.corrective_actions, public.audit_log, public.site_settings, public.content_drafts to authenticated;
 grant insert on public.haccp_records, public.corrective_actions to authenticated;
@@ -80,7 +92,6 @@ alter table public.properties enable row level security;
 alter table public.outlets enable row level security;
 alter table public.profiles enable row level security;
 alter table public.memberships enable row level security;
-alter table public.owners enable row level security;
 alter table public.record_types enable row level security;
 alter table public.haccp_records enable row level security;
 alter table public.haccp_record_versions enable row level security;
@@ -96,7 +107,9 @@ create policy properties_read on public.properties for select to authenticated u
 create policy properties_write on public.properties for insert to authenticated with check (public.is_owner());
 create policy properties_update on public.properties for update to authenticated using (public.is_owner()) with check (public.is_owner());
 
-create policy outlets_read on public.outlets for select to authenticated using (public.is_member(property_id));
+create policy outlets_read on public.outlets for select to authenticated
+  using (public.is_owner() or public.has_role_for_outlet(property_id, id,
+    array['employee', 'supervisor', 'food_safety_manager', 'admin']::public.app_role[]));
 create policy outlets_insert on public.outlets for insert to authenticated
   with check (public.is_owner() or public.has_role(property_id, array['admin']::public.app_role[]));
 create policy outlets_update on public.outlets for update to authenticated
@@ -122,8 +135,7 @@ create policy memberships_update on public.memberships for update to authenticat
   using (public.is_owner() or (public.has_role(property_id, array['admin']::public.app_role[]) and user_id <> auth.uid()))
   with check (public.is_owner() or (public.has_role(property_id, array['admin']::public.app_role[]) and user_id <> auth.uid()));
 
--- owners: a user may only learn whether they themselves are an owner. No client writes.
-create policy owners_self on public.owners for select to authenticated using (user_id = auth.uid());
+-- Owner identity remains in admin_roles; its existing self-read RLS policy is preserved.
 
 -- record types: readable by every signed-in user; changed by the owner
 create policy record_types_read on public.record_types for select to authenticated using (true);
@@ -133,7 +145,7 @@ create policy record_types_update on public.record_types for update to authentic
 -- records: employees see their own; supervisors, FSM and admins see the property; owner sees all.
 create policy records_read on public.haccp_records for select to authenticated
   using (created_by = auth.uid()
-         or public.has_role(property_id, array['supervisor', 'food_safety_manager', 'admin']::public.app_role[])
+         or public.has_role_for_outlet(property_id, outlet_id, array['supervisor', 'food_safety_manager', 'admin']::public.app_role[])
          or public.is_owner());
 create policy records_insert on public.haccp_records for insert to authenticated
   with check (created_by = auth.uid() and status = 'submitted'
@@ -148,12 +160,14 @@ create policy reviews_read on public.record_reviews for select to authenticated
 
 -- corrective actions: insert by supervisor/FSM; changes only through advance_corrective_action (04)
 create policy ca_read on public.corrective_actions for select to authenticated
-  using (owner_user = auth.uid() or created_by = auth.uid()
-         or public.has_role(property_id, array['supervisor', 'food_safety_manager', 'admin']::public.app_role[])
-         or public.is_owner());
+  using (owner_user = auth.uid() or created_by = auth.uid() or public.is_owner()
+         or exists (select 1 from public.haccp_records r where r.id = corrective_actions.record_id
+           and public.has_role_for_outlet(r.property_id, r.outlet_id, array['supervisor', 'food_safety_manager', 'admin']::public.app_role[])));
 create policy ca_insert on public.corrective_actions for insert to authenticated
   with check (created_by = auth.uid() and status = 'open'
-              and public.has_role(property_id, array['supervisor', 'food_safety_manager']::public.app_role[]));
+              and exists (select 1 from public.haccp_records r where r.id = corrective_actions.record_id
+                and r.property_id = corrective_actions.property_id
+                and public.has_role_for_outlet(r.property_id, r.outlet_id, array['supervisor', 'food_safety_manager']::public.app_role[])));
 
 -- owner administration
 create policy settings_all_read on public.site_settings for select to authenticated using (public.is_owner());

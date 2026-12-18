@@ -51,12 +51,8 @@ create table public.memberships (
 );
 create index memberships_user_idx on public.memberships (user_id) where active;
 
--- The owner is global and exists only because a row was inserted here by the project owner
--- in the Supabase SQL editor (see supabase/README.md). No client policy can insert into it.
-create table public.owners (
-  user_id uuid primary key references auth.users(id) on delete restrict,
-  created_at timestamptz not null default now()
-);
+-- Global owner identity is sourced from the site's existing public.admin_roles table.
+-- HACCP does not create a second owner registry.
 
 -- ---------------------------------------------------------------- record types
 create table public.record_types (
