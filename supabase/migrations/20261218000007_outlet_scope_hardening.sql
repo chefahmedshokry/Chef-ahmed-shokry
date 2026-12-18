@@ -214,6 +214,7 @@ declare
   v_outlet uuid;
   v_sup boolean;
   v_fsm boolean;
+  v_owner_active boolean;
 begin
   select * into c from public.corrective_actions where id = p_id for update;
   if not found then raise exception 'corrective action not found' using errcode = 'P0002'; end if;
@@ -222,9 +223,13 @@ begin
   if not found then raise exception 'source record not found' using errcode = '22023'; end if;
   v_sup := public.has_role_for_outlet(c.property_id, v_outlet, array['supervisor', 'food_safety_manager']::public.app_role[]);
   v_fsm := public.has_role_for_outlet(c.property_id, v_outlet, array['food_safety_manager']::public.app_role[]);
+  v_owner_active := public.has_role_for_outlet(c.property_id, v_outlet,
+    array['employee', 'supervisor', 'food_safety_manager', 'admin']::public.app_role[]);
   perform set_config('app.workflow', 'on', true);
   if c.status = 'open' and p_to = 'in_progress' then
-    if not (auth.uid() = c.owner_user or v_sup) then raise exception 'not allowed' using errcode = '42501'; end if;
+    if not ((auth.uid() = c.owner_user and v_owner_active) or v_sup) then
+      raise exception 'not allowed: action owner must remain an active member of this outlet' using errcode = '42501';
+    end if;
     update public.corrective_actions set status = 'in_progress' where id = p_id;
   elsif c.status = 'in_progress' and p_to = 'verified' then
     if not v_sup or auth.uid() = c.owner_user then
