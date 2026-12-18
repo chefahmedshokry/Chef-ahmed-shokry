@@ -45,6 +45,14 @@ Internal audit / verification / التدقيق الداخلي والتحقق
 CCP validation / HACCP review / اعتماد CCP ومراجعة الهاسب
 Corrective action / non-conformance / إجراء تصحيحي / عدم مطابقة
 Shift handover / service checklist / تسليم الوردية وقائمة فحص الخدمة
+Daily opening / closing hygiene checklist / قائمة النظافة اليومية للافتتاح والإغلاق
+Dishwasher / ware-washing temperature / درجات حرارة غسالة الأواني
+Stock rotation FIFO / FEFO / تدوير المخزون FIFO / FEFO
+Cross-contamination prevention checklist / قائمة منع التلوث المتبادل
+Product rejection / رفض المنتج
+Supplier evaluation / تقييم الموردين
+Product withdrawal / recall / سحب واستدعاء المنتج
+Cleaning verification / التحقق من التنظيف
 Other / أخرى / أخرى
 Date
 Time
