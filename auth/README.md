@@ -1,29 +1,30 @@
 # Owner authentication and MFA
 
-This is a first, isolated authentication increment. It does not alter the public library, Career Center, existing Supabase tables, RLS policies, or HACCP migrations.
+This is the first isolated owner-authentication increment. It does not alter the public library, Career Center, existing Supabase tables, RLS policies, or HACCP migrations.
 
 ## Files
 - `login.html`: email/password sign-in.
 - `setup-mfa.html`: TOTP enrolment, QR display, challenge and verification.
-- `verify-mfa.html`: challenge/verify for an already-enrolled TOTP factor.
-- `owner.html`: protected owner landing page.
-- `shared.js`: Supabase client and server-authoritative owner/AAL2 guard.
-- `config.js`: public project URL and publishable/anon key only.
+- `verify-mfa.html`: challenge/verify for an enrolled TOTP factor.
+- `owner.html`: protected owner access entry point.
+- `shared.js`: Supabase client and owner/AAL2 guard.
+- `config.js`: public project URL and publishable key only.
 
-## Required configuration
-1. Set `SUPABASE_ANON_KEY` in `config.js` to the project's public publishable/anon key.
-2. Never place a `service_role`, secret key, database password, or TOTP secret in the repository.
-3. Serve over HTTPS (Vercel does this for the deployed site). ES modules do not work reliably from `file://`; use a local web server for local testing.
-4. In Supabase Auth URL configuration, add the deployed origin to the allowed redirect URLs if required by the project's Auth settings.
+## Configuration and security
+- The Supabase project URL and public publishable key are configured in `config.js`.
+- Never place a `service_role`, secret key, database password, or TOTP secret in the repository.
+- Serve over HTTPS. ES modules do not work reliably from `file://`.
+- The deployed origin must be allowed in Supabase Auth URL settings if required by the project's Auth configuration.
+- Public sign-up is disabled. Only the pre-existing owner account with `public.admin_roles.role='owner'` may enrol the owner authenticator.
+- Keep the existing `admin_roles` self-read RLS policy intact.
 
-The known project URL is already configured. The public key has deliberately been left as a placeholder until it is copied from Project Settings → API. It is safe to share the publishable/anon key, but do not share any secret key.
-
-## Owner prerequisites
-- The user must already exist in Supabase Auth (public sign-up remains disabled).
-- The user must have the existing `public.admin_roles` row with `role='owner'`.
-- The `admin_roles` self-read RLS policy must remain intact.
-- Enrolment must be completed by the owner while signed in; project-level TOTP enablement alone is not enrolment.
-- After verification, the app checks `currentLevel === 'aal2'` and reads the owner's role from `admin_roles`.
+## Verified scope
+The owner completed live tests against the configured Supabase project:
+- Email/password sign-in.
+- TOTP authenticator enrolment and verification.
+- Sign-out and subsequent sign-in.
+- AAL2 challenge and verification.
+- Owner role confirmation on the protected owner page.
 
 ## Scope and limitations
-This is not the HACCP dashboard and does not connect HACCP data. It does not implement invitations, password reset, account recovery, owner-profile activation, or staff role management. The dashboard intentionally contains no data-management actions yet. Do not merge/deploy until the public key is configured and browser tests pass against the actual Supabase project.
+This is a protected authentication entry point, not the finished content-management dashboard. It does not yet implement content editing, HACCP management, invitations, password reset, account recovery, owner-profile activation, or staff role management. Do not treat the successful authentication test as verification of those future modules or of the live HACCP schema.
