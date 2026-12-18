@@ -1,5 +1,5 @@
 -- Security hardening for HACCP. Safe to apply after migrations 01-05.
--- Does not touch privileges, policies, or data belonging to the knowledge library.
+-- Reasserts the existing knowledge-library API grants; RLS remains the row-level boundary.
 
 -- Trigger-only/internal routines must never be callable through the PostgREST API.
 revoke all on function public.forbid_change() from public, anon, authenticated;
