@@ -7,11 +7,16 @@ language sql stable security definer set search_path = '' as $$
   select coalesce((auth.jwt() ->> 'aal') = 'aal2', false)
 $$;
 
--- Owner = a row in public.owners AND a session that completed MFA (aal2).
+-- Owner = the existing site admin_roles identity AND a session that completed MFA (aal2).
+-- SECURITY DEFINER is intentional: the helper checks the canonical role registry while
+-- callers remain constrained by the function's boolean result and the AAL2 claim.
 create or replace function public.is_owner() returns boolean
-language sql stable security definer set search_path = '' as $$
-  select public.aal2() and exists (select 1 from public.owners o where o.user_id = auth.uid())
-$$;
+language sql stable security definer set search_path = '' as $
+  select public.aal2() and exists (
+    select 1 from public.admin_roles ar
+    where ar.user_id = auth.uid() and lower(ar.role) = 'owner'
+  )
+$;
 
 -- Active member of the property with one of the roles. Food Safety Manager and Administrator
 -- additionally require an MFA session (aal2).
@@ -61,7 +66,7 @@ $$;
 -- Restrict only HACCP objects. Do not revoke privileges from unrelated public tables,
 -- including the existing knowledge library and admin_roles.
 revoke all on table public.properties, public.outlets, public.profiles, public.memberships,
-  public.owners, public.record_types, public.haccp_records, public.haccp_record_versions,
+  public.record_types, public.haccp_records, public.haccp_record_versions,
   public.record_reviews, public.corrective_actions, public.site_settings, public.content_drafts,
   public.audit_log from anon, authenticated;
 revoke all on sequence public.record_no_seq from anon, authenticated;
@@ -70,7 +75,7 @@ revoke execute on function public.aal2(), public.is_owner(),
   public.is_member(uuid), public.shares_property(uuid) from public, anon;
 
 grant usage on schema public to authenticated;
-grant select on public.properties, public.outlets, public.profiles, public.memberships, public.owners,
+grant select on public.properties, public.outlets, public.profiles, public.memberships,
   public.record_types, public.haccp_records, public.haccp_record_versions, public.record_reviews,
   public.corrective_actions, public.audit_log, public.site_settings, public.content_drafts to authenticated;
 grant insert on public.haccp_records, public.corrective_actions to authenticated;
@@ -86,7 +91,6 @@ alter table public.properties enable row level security;
 alter table public.outlets enable row level security;
 alter table public.profiles enable row level security;
 alter table public.memberships enable row level security;
-alter table public.owners enable row level security;
 alter table public.record_types enable row level security;
 alter table public.haccp_records enable row level security;
 alter table public.haccp_record_versions enable row level security;
@@ -128,8 +132,7 @@ create policy memberships_update on public.memberships for update to authenticat
   using (public.is_owner() or (public.has_role(property_id, array['admin']::public.app_role[]) and user_id <> auth.uid()))
   with check (public.is_owner() or (public.has_role(property_id, array['admin']::public.app_role[]) and user_id <> auth.uid()));
 
--- owners: a user may only learn whether they themselves are an owner. No client writes.
-create policy owners_self on public.owners for select to authenticated using (user_id = auth.uid());
+-- Owner identity remains in admin_roles; its existing self-read RLS policy is preserved.
 
 -- record types: readable by every signed-in user; changed by the owner
 create policy record_types_read on public.record_types for select to authenticated using (true);
