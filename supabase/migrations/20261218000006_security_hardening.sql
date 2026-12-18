@@ -94,7 +94,7 @@ grant select on public.admin_roles to authenticated;
 -- The insert trigger must call the now-private sequence routine. SECURITY DEFINER
 -- keeps that internal call working without exposing next_record_no to API users.
 create or replace function public.records_before_insert() returns trigger
-language plpgsql security definer set search_path = '' as $
+language plpgsql security definer set search_path = '' as $$
 begin
   perform public.check_record_data(new.data, new.record_date);
   if not exists (
@@ -111,12 +111,12 @@ begin
   new.created_at := now();
   new.voided_reason := null;
   return new;
-end $;
+end $$;
 revoke all on function public.records_before_insert() from public, anon, authenticated;
 
 -- A global audit chain is owner-only; do not expose cross-property integrity state.
 create or replace function public.verify_audit_chain() returns bigint
-language plpgsql stable security definer set search_path = '' as $
+language plpgsql stable security definer set search_path = '' as $$
 declare
   r record;
   v_prev text := 'GENESIS';
@@ -135,7 +135,7 @@ begin
     v_prev := r.hash;
   end loop;
   return null;
-end $;
+end $$;
 revoke all on function public.verify_audit_chain() from public, anon, authenticated;
 grant execute on function public.verify_audit_chain() to authenticated;
 
