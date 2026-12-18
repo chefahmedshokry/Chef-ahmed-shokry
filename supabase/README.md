@@ -3,7 +3,7 @@
 **Status: the repository contains the HACCP schema and a security-hardening review branch. The branch has not been applied to the real Supabase project, and the website connection is not yet verified. Do not treat this as production-ready.** Nothing here contains credentials.
 
 ## What only you can do (about 15 minutes, works from a phone browser)
-1. Go to supabase.com, sign in, and create a **new project** (choose a region close to the hotel; keep the database password in your password manager; never send it to anyone, including me).
+1. Use the existing Supabase project only after backing it up and completing the live-schema reconciliation below. Do **not** create a second project unless you explicitly choose to migrate the whole site.
 2. **Authentication → Providers → Email:** turn **off** "Allow new users to sign up" (accounts are created only by invitation). Turn on "Confirm email".
 3. **Authentication → Multi-factor:** enable TOTP (authenticator app). Owner, Food Safety Manager and Administrator sessions require MFA (`aal2`); the database refuses their actions without it.
 4. **SQL Editor:** do not run the migrations until the review branch is approved and the existing project schema has been reconciled. The reviewed sequence is migrations `01` through `06`; migration `06` is a hardening follow-up, not a substitute for checking which earlier migrations have already been applied. Never rerun an already-applied migration blindly.
@@ -22,7 +22,7 @@
 - Re-run the database tests against your real project (the local tests cannot prove behaviours that differ on Supabase: the `auth.users` trigger permission, the `aal` claim name, PostgREST role switching).
 
 ## Testing status
-`supabase/tests/00_stub_supabase.sql` is a disposable test-only Supabase `auth` stand-in and must never be run on a real project. `supabase/tests/10_rls_workflow_test.sql` covers workflow/RLS behaviour; `supabase/tests/20_security_regression_test.sql` checks function and table privileges after migrations 01–06. These tests have not been executed as part of this security-hardening branch. A successful SQL editor run or a written test file is not evidence that the full suite passed. Run them only in a disposable local PostgreSQL/Supabase-compatible environment before considering deployment.
+`supabase/tests/00_stub_supabase.sql` is a disposable test-only Supabase `auth` stand-in and must never be run on a real project. `supabase/tests/10_rls_workflow_test.sql` covers workflow/RLS behaviour; `supabase/tests/20_security_regression_test.sql` checks function and table privileges after migrations 01–06. The full suite was executed by GitHub Actions on commit `c2279a959d03f51386e1dcd7a60b09ebaf1e3e4c` (run `50298251377`) against a disposable PostgreSQL database; both `10_rls_workflow_test.sql` and `20_security_regression_test.sql` passed. This is not a live Supabase/PostgREST/MFA integration test.
 
 ## Backups and retention (to be confirmed on your plan)
 - Supabase's backup features depend on the plan. I have not verified what the free plan includes today: check Database → Backups in your dashboard and treat the free plan as a pilot.
