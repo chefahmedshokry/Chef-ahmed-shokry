@@ -6,8 +6,8 @@ insert into public.admin_roles (user_id, role)
 values ('00000000-0000-0000-0000-0000000000a0', 'owner');
 
 -- Seed one published row using the privileged test connection.
-insert into public.knowledge_articles (published) values (true);
-insert into public.knowledge_categories (published) values (true);
+insert into public.knowledge_articles (status) values ('published');
+insert into public.knowledge_categories (is_published) values (true);
 
 -- AAL1 owner cannot INSERT.
 begin;
@@ -38,10 +38,10 @@ select set_config('request.jwt.claims',
   '{"sub":"00000000-0000-0000-0000-0000000000a0","role":"authenticated","aal":"aal2"}', true);
 insert into public.knowledge_articles default values;
 insert into public.knowledge_categories default values;
-update public.knowledge_articles set published = false where not published;
-update public.knowledge_categories set published = false where not published;
-delete from public.knowledge_articles where not published;
-delete from public.knowledge_categories where not published;
+update public.knowledge_articles set status = 'draft' where status <> 'draft';
+update public.knowledge_categories set is_published = false where is_published;
+delete from public.knowledge_articles where status = 'draft';
+delete from public.knowledge_categories where not is_published;
 do $$ begin raise notice 'PASS: AAL2 owner article/category writes allowed'; end $$;
 rollback;
 
@@ -68,13 +68,13 @@ select set_config('request.jwt.claims', '{"role":"anon"}', true);
 do $$
 declare n bigint;
 begin
-  select count(*) into n from public.knowledge_articles where published;
+  select count(*) into n from public.knowledge_articles where status = 'published';
   if n <> 1 then raise exception 'FAIL: anon published article read'; end if;
-  select count(*) into n from public.knowledge_articles where not published;
+  select count(*) into n from public.knowledge_articles where status <> 'published';
   if n <> 0 then raise exception 'FAIL: anon saw unpublished article'; end if;
-  select count(*) into n from public.knowledge_categories where published;
+  select count(*) into n from public.knowledge_categories where is_published;
   if n <> 1 then raise exception 'FAIL: anon published category read'; end if;
-  select count(*) into n from public.knowledge_categories where not published;
+  select count(*) into n from public.knowledge_categories where not is_published;
   if n <> 0 then raise exception 'FAIL: anon saw unpublished category'; end if;
   raise notice 'PASS: anon retains published-only article/category reads';
 end $$;
