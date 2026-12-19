@@ -5,6 +5,15 @@
 
 begin;
 
+-- Idempotent rollout: the equivalent policies may already exist because this
+-- migration's SQL was applied manually to the live project before migration tracking.
+drop policy if exists "AAL2 owner write guard - articles insert" on public.knowledge_articles;
+drop policy if exists "AAL2 owner write guard - articles update" on public.knowledge_articles;
+drop policy if exists "AAL2 owner write guard - articles delete" on public.knowledge_articles;
+drop policy if exists "AAL2 owner write guard - categories insert" on public.knowledge_categories;
+drop policy if exists "AAL2 owner write guard - categories update" on public.knowledge_categories;
+drop policy if exists "AAL2 owner write guard - categories delete" on public.knowledge_categories;
+
 -- Articles: INSERT
 create policy "AAL2 owner write guard - articles insert"
 on public.knowledge_articles
