@@ -131,7 +131,13 @@ async function saveRecord(event) {
       const en={title:$("title-en").value.trim(),body:$("body-en").value.trim()};
       const ar={title:$("title-ar").value.trim(),body:$("body-ar").value.trim()};
       if(!en.title||!en.body||!ar.title||!ar.body)throw new Error("Complete both English and Arabic title and body fields.");
-      const payload={slug,category_id:$("category").value||null,translations:{en,ar},updated_by:user.id};
+      const existing=state.selected ? state.articles.find(row=>row.id===state.selected) : null;
+      const prior=translations(existing?.translations);
+      const payload={slug,category_id:$("category").value||null,translations:{
+        ...existing?.translations,
+        en:{...prior.en,...en},
+        ar:{...prior.ar,...ar}
+      },updated_by:user.id};
       if(state.selected){
         const {error}=await client.from("knowledge_articles").update(payload).eq("id",state.selected);if(error)throw error;
       }else{
@@ -141,7 +147,13 @@ async function saveRecord(event) {
       const en={name:$("category-en").value.trim(),description:$("description-en").value.trim()};
       const ar={name:$("category-ar").value.trim(),description:$("description-ar").value.trim()};
       if(!en.name||!ar.name)throw new Error("Enter the category name in both English and Arabic.");
-      const payload={slug,translations:{en,ar},updated_by:user.id};
+      const existing=state.selected ? state.categories.find(row=>row.id===state.selected) : null;
+      const prior=translations(existing?.translations);
+      const payload={slug,translations:{
+        ...existing?.translations,
+        en:{...prior.en,...en},
+        ar:{...prior.ar,...ar}
+      },updated_by:user.id};
       if(state.selected){const {error}=await client.from("knowledge_categories").update(payload).eq("id",state.selected);if(error)throw error;}
       else{const {error}=await client.from("knowledge_categories").insert({...payload,is_published:false,created_by:user.id});if(error)throw error;}
     }
