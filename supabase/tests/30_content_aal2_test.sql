@@ -3,7 +3,8 @@
 \set ON_ERROR_STOP on
 
 insert into public.admin_roles (user_id, role)
-values ('00000000-0000-0000-0000-0000000000a0', 'owner');
+values ('00000000-0000-0000-0000-0000000000a0', 'owner')
+on conflict (user_id) do update set role = excluded.role;
 
 -- Seed one published row using the privileged test connection.
 insert into public.knowledge_articles (status) values ('published');
