@@ -101,6 +101,7 @@ insert into public.knowledge_articles default values;
 insert into public.knowledge_categories default values;
 update public.knowledge_articles set status = 'reviewed' where status = 'draft';
 update public.knowledge_categories set is_published = true where not is_published;
+insert into public.knowledge_categories(is_published) values (false);
 delete from public.knowledge_articles where status = 'reviewed';
 delete from public.knowledge_categories where is_published = false;
 do $$ begin raise notice 'PASS: AAL2 owner INSERT/UPDATE/DELETE allowed'; end $$;
