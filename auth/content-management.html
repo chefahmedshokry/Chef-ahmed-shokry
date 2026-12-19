@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#28382e">
+  <title>Content Management | Chef Ahmed Shokry</title>
+  <link rel="stylesheet" href="./content-management.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./dashboard.html">AS <span>CHEF AHMED SHOKRY<small>PRIVATE ADMINISTRATION · لوحة الإدارة الخاصة</small></span></a>
+    <nav><a href="./dashboard.html">Dashboard · لوحة التحكم</a><button id="signout" type="button">Sign out · خروج</button></nav>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <p class="eyebrow">OWNER WORKSPACE / مساحة عمل المالك</p>
+      <h1>Content management <span>إدارة المحتوى</span></h1>
+      <p>Manage bilingual knowledge articles and categories in the secured database. إدارة المقالات المعرفية والتصنيفات باللغتين داخل قاعدة البيانات المؤمنة.</p>
+      <div class="notice" role="note"><strong>Editorial workspace only · مساحة تحرير فقط</strong><br>New articles are saved as drafts. This does not publish or update the public static HTML library. Public publishing remains a separately reviewed GitHub deployment.</div>
+      <div id="session-status" class="status" role="status" aria-live="polite">Verifying owner access and AAL2…</div>
+    </header>
+
+    <section class="toolbar" aria-label="Content actions">
+      <div class="tabs" role="group" aria-label="Choose content type">
+        <button id="articles-tab" class="tab active" type="button" aria-pressed="true">Articles · المقالات</button>
+        <button id="categories-tab" class="tab" type="button" aria-pressed="false">Categories · التصنيفات</button>
+      </div>
+      <button id="new-item" class="primary" type="button" disabled>New article · مقال جديد</button>
+    </section>
+
+    <section class="workspace">
+      <aside class="records">
+        <div class="records-head"><h2 id="list-title">Articles · المقالات</h2><span id="record-count">0</span></div>
+        <label class="search-label" for="search">Search · بحث</label>
+        <input id="search" type="search" placeholder="Search title or slug…">
+        <div id="records-list" class="records-list"><p class="muted">Loading records…</p></div>
+      </aside>
+
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="editor-head"><div><p class="eyebrow">BILINGUAL EDITOR / محرر ثنائي اللغة</p><h2 id="editor-title">Select a record</h2></div><span id="record-state" class="state">READ ONLY UNTIL VERIFIED</span></div>
+        <form id="content-form">
+          <input id="record-id" type="hidden">
+          <div class="field"><label for="slug">URL slug · الرابط المختصر</label><input id="slug" name="slug" maxlength="120" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" placeholder="e.g. knife-skills" required disabled></div>
+          <div id="article-fields">
+            <div class="field"><label for="category">Category · التصنيف</label><select id="category" disabled><option value="">Uncategorised · بدون تصنيف</option></select></div>
+            <div class="language-grid">
+              <fieldset><legend>English</legend><label for="title-en">Article title</label><input id="title-en" maxlength="240" required disabled><label for="body-en">Article body</label><textarea id="body-en" rows="12" maxlength="200000" required disabled></textarea></fieldset>
+              <fieldset dir="rtl"><legend>العربية</legend><label for="title-ar">عنوان المقال</label><input id="title-ar" maxlength="240" required disabled><label for="body-ar">محتوى المقال</label><textarea id="body-ar" rows="12" maxlength="200000" required disabled></textarea></fieldset>
+            </div>
+            <p class="help">Plain text only in this first editor. Existing status and publication date are preserved when editing; new records start as drafts.</p>
+          </div>
+          <div id="category-fields" hidden>
+            <div class="language-grid">
+              <fieldset><legend>English</legend><label for="category-en">Category name</label><input id="category-en" maxlength="160" disabled><label for="description-en">Description</label><textarea id="description-en" rows="5" maxlength="4000" disabled></textarea></fieldset>
+              <fieldset dir="rtl"><legend>العربية</legend><label for="category-ar">اسم التصنيف</label><input id="category-ar" maxlength="160" disabled><label for="description-ar">الوصف</label><textarea id="description-ar" rows="5" maxlength="4000" disabled></textarea></fieldset>
+            </div>
+            <p class="help">New categories remain unpublished by default. Existing publication state is not changed here.</p>
+          </div>
+          <div class="form-actions"><button id="save" class="primary" type="submit" disabled>Save draft · حفظ المسودة</button><button id="cancel" class="secondary" type="button" disabled>Cancel · إلغاء</button></div>
+        </form>
+        <div id="message" class="message" role="status" aria-live="polite"></div>
+      </section>
+    </section>
+    <footer>CHEF AHMED SHOKRY · KNOWLEDGE · CRAFT · INNOVATION</footer>
+  </main>
+  <script type="module" src="./content-management.js"></script>
+</body>
+</html>
