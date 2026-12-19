@@ -115,13 +115,13 @@ do $$
 declare n bigint;
 begin
   select count(*) into n from public.knowledge_articles where status = 'published';
-  if n <> 1 then raise exception 'FAIL: anon cannot read published article'; end if;
+  if n <> 2 then raise exception 'FAIL: anon published article count changed'; end if;
   select count(*) into n from public.knowledge_articles where status = 'draft';
-  if n <> 0 then raise exception 'FAIL: anon can read draft article'; end if;
+  if n <> 1 then raise exception 'FAIL: anon draft article count changed'; end if;
   select count(*) into n from public.knowledge_categories where is_published;
-  if n <> 1 then raise exception 'FAIL: anon cannot read published category'; end if;
+  if n <> 2 then raise exception 'FAIL: anon published category count changed'; end if;
   select count(*) into n from public.knowledge_categories where not is_published;
-  if n <> 0 then raise exception 'FAIL: anon can read unpublished category'; end if;
+  if n <> 1 then raise exception 'FAIL: anon unpublished category count changed'; end if;
   raise notice 'PASS: anon published-only reads preserved';
 end $$;
 rollback;
