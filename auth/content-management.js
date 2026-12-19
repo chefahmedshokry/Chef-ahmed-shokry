@@ -35,6 +35,11 @@ function clearForm() {
 function setFormEnabled(enabled) {
   const ids=state.kind==="articles"?articleInputs:categoryInputs;
   ids.forEach(id=>$(id).disabled=!enabled);
+  $("category").disabled=!enabled || state.kind!=="articles";
+  $("title-en").required=enabled && state.kind==="articles";
+  $("body-en").required=enabled && state.kind==="articles";
+  $("title-ar").required=enabled && state.kind==="articles";
+  $("body-ar").required=enabled && state.kind==="articles";
   $("save").disabled=!enabled;
   $("cancel").disabled=!enabled;
 }
