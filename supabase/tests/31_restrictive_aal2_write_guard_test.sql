@@ -1,6 +1,6 @@
 -- Regression tests for restrictive AAL2 write guards.
 -- Disposable PostgreSQL only; run through tools/test_supabase.sh.
-\\set ON_ERROR_STOP on
+\set ON_ERROR_STOP on
 
 -- Simulate a future/stray permissive policy. PostgreSQL ORs permissive policies;
 -- the restrictive guards must still prevent this policy from granting writes.
