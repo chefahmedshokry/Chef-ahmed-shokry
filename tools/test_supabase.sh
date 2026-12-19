@@ -11,7 +11,13 @@ if [ "$(id -u)" = 0 ]; then
   cp -R "$ROOT" "$W/repo"
   chmod -R a+rX "$W/repo"
   chown -R postgres "$W/repo"
-  exec su postgres -s /bin/bash -c "WORK=$W bash '$W/repo/tools/test_supabase.sh'"
+  if su postgres -s /bin/bash -c "WORK=$W bash '$W/repo/tools/test_supabase.sh'"; then
+    status=0
+  else
+    status=$?
+  fi
+  rm -rf -- "$W"
+  exit "$status"
 fi
 W="${WORK:-$(mktemp -d)}"
 "$BIN/initdb" -D "$W/data" -A trust >/dev/null
