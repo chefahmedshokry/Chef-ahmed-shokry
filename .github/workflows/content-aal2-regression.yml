@@ -1,6 +1,14 @@
 name: Content AAL2 security regression
 
 on:
+  push:
+    branches:
+      - "security/aal2-content-write-policies"
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
+      - "tools/test_supabase.sh"
+      - ".github/workflows/content-aal2-regression.yml"
   pull_request:
     paths:
       - "supabase/migrations/**"
