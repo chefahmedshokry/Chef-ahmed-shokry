@@ -7,7 +7,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BIN="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)"
 if [ "$(id -u)" = 0 ]; then
   W=/tmp/pg-test-$$; mkdir -p "$W"; chown postgres "$W"; chmod -R a+rX "$ROOT"; chmod a+rx "$ROOT/tools/test_supabase.sh"
-  exec su postgres -s /bin/bash -c "WORK=$W '$ROOT/tools/test_supabase.sh'"
+  exec su postgres -s /bin/bash -c "WORK=$W bash '$ROOT/tools/test_supabase.sh'"
 fi
 W="${WORK:-$(mktemp -d)}"
 "$BIN/initdb" -D "$W/data" -A trust >/dev/null
