@@ -80,8 +80,17 @@ function selectRecord(row) {
     $("description-ar").value=t.ar.description||"";
   }
   $("editor-title").textContent=labelOf(row,state.kind);
+  const published = state.kind==="articles" ? row.status==="published" : row.is_published===true;
   $("record-state").textContent=state.kind==="articles"?(row.status||"draft").toUpperCase():(row.is_published?"PUBLISHED":"UNPUBLISHED");
-  setFormEnabled(true);renderList();message("");
+  // Published rows are deliberately immutable in this first editor. Editing them
+  // would change data visible through the public SELECT policies immediately.
+  setFormEnabled(!published);
+  renderList();
+  if(published){
+    message("Published content is locked. Create a new draft for a reviewed replacement; direct edits are disabled. · المحتوى المنشور مقفل. أنشئ مسودة جديدة لمراجعتها؛ التعديل المباشر معطل.",true);
+  } else {
+    message("");
+  }
 }
 function setKind(kind) {
   state.kind=kind;state.selected=null;
