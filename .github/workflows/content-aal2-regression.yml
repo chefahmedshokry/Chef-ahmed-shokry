@@ -33,5 +33,5 @@ jobs:
           sudo apt-get install --yes postgresql postgresql-client
       - name: Run disposable database migrations and regression tests
         run: |
-          sudo chmod +x tools/test_supabase.sh
+          sudo chmod a+rx tools/test_supabase.sh
           sudo bash tools/test_supabase.sh
