@@ -1,8 +1,0 @@
-# GitHub Pages: keep development files out of the published site
-exclude:
-  - tools
-  - tests
-  - README.md
-  - PROGRESS.md
-  - TESTING.md
-  - vercel.json
