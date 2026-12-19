@@ -1,0 +1,37 @@
+name: Content AAL2 security regression
+
+on:
+  push:
+    branches:
+      - "security/aal2-content-write-policies"
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
+      - "tools/test_supabase.sh"
+      - ".github/workflows/content-aal2-regression.yml"
+  pull_request:
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
+      - "tools/test_supabase.sh"
+      - ".github/workflows/content-aal2-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disposable-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install PostgreSQL server and client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql postgresql-client
+      - name: Run disposable database migrations and regression tests
+        run: |
+          sudo chmod a+rx tools/test_supabase.sh
+          sudo bash tools/test_supabase.sh

@@ -6,8 +6,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BIN="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)"
 if [ "$(id -u)" = 0 ]; then
-  W=/tmp/pg-test-$$; mkdir -p "$W"; chown postgres "$W"; chmod -R a+rX "$ROOT/supabase"
-  exec su postgres -s /bin/bash -c "WORK=$W '$ROOT/tools/test_supabase.sh'"
+  W=/tmp/pg-test-$; mkdir -p "$W"; chown postgres "$W"; cp -R "$ROOT" "$W/repo"; chmod -R a+rX "$W/repo"; chown -R postgres "$W/repo"
+  exec su postgres -s /bin/bash -c "WORK=$W bash '$W/repo/tools/test_supabase.sh'"
 fi
 W="${WORK:-$(mktemp -d)}"
 "$BIN/initdb" -D "$W/data" -A trust >/dev/null
@@ -16,7 +16,7 @@ trap '"$BIN/pg_ctl" -D "$W/data" -m immediate stop >/dev/null 2>&1 || true' EXIT
 P="psql -h $W -p 5599 -d postgres -v ON_ERROR_STOP=1 -q"
 $P -f "$ROOT/supabase/tests/00_stub_supabase.sql"
 for f in "$ROOT"/supabase/migrations/*.sql; do echo "migration: $(basename "$f")"; $P -f "$f"; done
-for test_file in "$ROOT/supabase/tests/10_rls_workflow_test.sql" "$ROOT/supabase/tests/20_security_regression_test.sql"; do
+for test_file in "$ROOT/supabase/tests/10_rls_workflow_test.sql" "$ROOT/supabase/tests/20_security_regression_test.sql" "$ROOT/supabase/tests/30_content_aal2_test.sql"; do
   echo "test: $(basename "$test_file")"
   $P -f "$test_file" 2>&1 | grep -E "PASS|FAIL|ERROR|ALL CHECKS|SCOPE DEBUG" | sed 's/^psql:[^ ]* //; s/^NOTICE: *//'
 done

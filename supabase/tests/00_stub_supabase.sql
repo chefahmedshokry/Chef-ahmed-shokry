@@ -23,29 +23,29 @@ create table public.admin_roles (
 );
 create table public.knowledge_articles (
   id uuid primary key default gen_random_uuid(),
-  published boolean not null default false
+  status text not null default 'draft'
 );
 create table public.knowledge_categories (
   id uuid primary key default gen_random_uuid(),
-  published boolean not null default false
+  is_published boolean not null default false
 );
 alter table public.admin_roles enable row level security;
 alter table public.knowledge_articles enable row level security;
 alter table public.knowledge_categories enable row level security;
 
-create policy admin_roles_self_read on public.admin_roles
+create policy "Users can read their own role" on public.admin_roles
   for select to authenticated using (user_id = auth.uid());
-create policy knowledge_articles_public_read on public.knowledge_articles
-  for select to anon, authenticated using (published);
-create policy knowledge_articles_owner_all on public.knowledge_articles
+create policy "Public read published articles" on public.knowledge_articles
+  for select to anon, authenticated using (status = 'published');
+create policy "Owners manage articles" on public.knowledge_articles
   for all to authenticated using (
     exists (select 1 from public.admin_roles a where a.user_id = auth.uid() and a.role = 'owner')
   ) with check (
     exists (select 1 from public.admin_roles a where a.user_id = auth.uid() and a.role = 'owner')
   );
-create policy knowledge_categories_public_read on public.knowledge_categories
-  for select to anon, authenticated using (published);
-create policy knowledge_categories_owner_all on public.knowledge_categories
+create policy "Public read published categories" on public.knowledge_categories
+  for select to anon, authenticated using (is_published = true);
+create policy "Owners manage categories" on public.knowledge_categories
   for all to authenticated using (
     exists (select 1 from public.admin_roles a where a.user_id = auth.uid() and a.role = 'owner')
   ) with check (
