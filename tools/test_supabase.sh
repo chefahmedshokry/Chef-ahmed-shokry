@@ -6,8 +6,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BIN="$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)"
 if [ "$(id -u)" = 0 ]; then
-  W=/tmp/pg-test-$$; mkdir -p "$W"; chown postgres "$W"; chmod -R a+rX "$ROOT"; chmod a+rx "$ROOT/tools/test_supabase.sh"
-  exec su postgres -s /bin/bash -c "WORK=$W bash '$ROOT/tools/test_supabase.sh'"
+  W=/tmp/pg-test-$; mkdir -p "$W"; chown postgres "$W"; cp -R "$ROOT" "$W/repo"; chmod -R a+rX "$W/repo"; chown -R postgres "$W/repo"
+  exec su postgres -s /bin/bash -c "WORK=$W bash '$W/repo/tools/test_supabase.sh'"
 fi
 W="${WORK:-$(mktemp -d)}"
 "$BIN/initdb" -D "$W/data" -A trust >/dev/null
