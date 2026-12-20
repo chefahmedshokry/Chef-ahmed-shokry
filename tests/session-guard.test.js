@@ -192,3 +192,39 @@ test('collectDiagnostics flags unavailable storage and an absent session', async
   assert.equal(d.storedSessionKeys, 'unreadable');
   assert.equal(d.session, 'absent');
 });
+
+test('requireSession classifies failures and never reaches role/AAL checks', async () => {
+  const { requireSession, GUARD } = await load();
+  const none = fake({ session: null });
+  await assert.rejects(() => requireSession(none), e => e.code === GUARD.NO_SESSION);
+  assert.deepEqual(none.calls, ['initialize', 'getSession']);
+  const outage = fake({ userError: authErr('AuthRetryableFetchError', 0, undefined, 'Failed to fetch') });
+  await assert.rejects(() => requireSession(outage), e => e.code === GUARD.AUTH_UNREACHABLE);
+  const revoked = fake({ userError: authErr('AuthApiError', 403, 'session_not_found') });
+  await assert.rejects(() => requireSession(revoked), e => e.code === GUARD.SESSION_REJECTED);
+  const good = fake();
+  const user = await requireSession(good);
+  assert.equal(user.id, 'owner-id');
+  assert.ok(!good.calls.includes('aal') && !good.calls.some(c => c.startsWith('from:')), 'requireSession must not query AAL or tables');
+});
+
+test('guard failures expose separate English and Arabic parts (for lang/dir markup)', async () => {
+  const { describeGuardFailure, OwnerGuardError, GUARD } = await load();
+  const arabic = /[\u0600-\u06FF]/;
+  for (const code of Object.values(GUARD)) {
+    const info = describeGuardFailure(new OwnerGuardError(code, 'x'), { origin: 'https://a.example', productionOrigin: 'https://b.example' });
+    assert.ok(info.en && info.ar, `${code}: both parts present`);
+    assert.ok(!arabic.test(info.en.replace(/https?:\/\/\S+/g, '')), `${code}: English part has no Arabic`);
+    assert.ok(arabic.test(info.ar), `${code}: Arabic part is Arabic`);
+    assert.equal(info.text, `${info.en} · ${info.ar}`);
+  }
+});
+
+test('diagnostics contain no token, e-mail or user id', async () => {
+  const { collectDiagnostics } = await load();
+  const store = { 'sb-urizurpevvnlegkwvkzq-auth-token': 'VALUE_MUST_NOT_BE_READ', other: 'x', setItem() {}, removeItem() {} };
+  const d = await collectDiagnostics(fake(), { window: { location: { origin: 'https://x.example' }, localStorage: store }, productionOrigin: 'https://x.example' });
+  const json = JSON.stringify(d);
+  assert.doesNotMatch(json, /SECRET_ACCESS_TOKEN|VALUE_MUST_NOT_BE_READ|owner-id|o@example\.test/);
+  assert.deepEqual(d.storedSessionKeys, ['sb-urizurpevvnlegkwvkzq-auth-token']);
+});

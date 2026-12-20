@@ -1,8 +1,8 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.117.3";
 import { SUPABASE_URL, SUPABASE_ANON_KEY, PRODUCTION_ORIGIN } from "./config.js";
 import { describeGuardFailure } from "./session-guard.js";
 
-export { GUARD, OwnerGuardError, requireOwnerAal2, describeGuardFailure, describeQueryError, loadTable, collectDiagnostics } from "./session-guard.js";
+export { GUARD, OwnerGuardError, requireOwnerAal2, requireSession, describeGuardFailure, describeQueryError, loadTable, collectDiagnostics } from "./session-guard.js";
 export { PRODUCTION_ORIGIN };
 
 let clientInstance = null;
@@ -35,7 +35,10 @@ export function showMessage(el, message, isError=false) {
 // Renders a guard failure (text + optional "Sign in" link) into `el` using DOM text nodes only.
 export function renderGuardFailure(el, error) {
   const info = describeGuardFailure(error, { origin: location.origin, productionOrigin: PRODUCTION_ORIGIN });
-  el.replaceChildren(document.createTextNode(info.text));
+  // Separate language/direction per part so screen readers pick the right voice and Arabic is laid out right-to-left.
+  const en = document.createElement("span"); en.lang = "en"; en.dir = "ltr"; en.textContent = info.en;
+  const ar = document.createElement("span"); ar.lang = "ar"; ar.dir = "rtl"; ar.className = "bi-ar"; ar.textContent = info.ar;
+  el.replaceChildren(en, document.createTextNode(" "), ar);
   if (info.action) {
     const link = document.createElement("a");
     link.href = info.action.href;
@@ -43,6 +46,15 @@ export function renderGuardFailure(el, error) {
     el.append(link);
   }
   return info;
+}
+
+// Shows any error in a status box: guard failures get the classified bilingual text (and sign-in link),
+// everything else keeps its own message. Always visible and styled as an error.
+export function showFailure(el, error) {
+  if (error && error.name === "OwnerGuardError") renderGuardFailure(el, error);
+  else el.textContent = String(error?.message || error || "Unexpected error");
+  el.classList.remove("hidden");
+  el.classList.add("error");
 }
 
 // Local scope ends ONLY this browser's session. The library default ("global") revokes every session of

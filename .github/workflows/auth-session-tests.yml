@@ -6,6 +6,7 @@ on:
     paths:
       - "auth/**"
       - "tests/session-guard.test.js"
+      - "tests/dependency-pin.test.js"
       - "tests/auth-ui.e2e.js"
       - "vercel.json"
       - ".github/workflows/auth-session-tests.yml"
@@ -29,6 +30,9 @@ jobs:
       # Pure logic with fake clients: no network, no Supabase.
       - name: Run session guard unit tests
         run: node --test tests/session-guard.test.js
+
+      - name: Run dependency pin and secret checks
+        run: node --test tests/dependency-pin.test.js
 
       - name: Install Playwright
         run: |

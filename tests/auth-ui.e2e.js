@@ -41,7 +41,13 @@ export function createClient() {
       },
       async signOut(o) { log('signOut:' + JSON.stringify(o)); return { error: null }; },
       onAuthStateChange(cb) { listener = cb; return { data: { subscription: { unsubscribe() {} } } }; },
-      mfa: { async getAuthenticatorAssuranceLevel() { log('aal'); return { data: { currentLevel: S.aal || 'aal2', nextLevel: 'aal2' }, error: null }; } }
+      mfa: {
+        async getAuthenticatorAssuranceLevel() { log('aal'); return { data: { currentLevel: S.aal || 'aal2', nextLevel: 'aal2' }, error: null }; },
+        async listFactors() { log('listFactors'); return { data: { totp: [{ id: 'factor-1', status: 'verified' }] }, error: null }; },
+        async challenge() { log('challenge'); return { data: { id: 'challenge-1' }, error: null }; },
+        async verify() { log('verify'); return { error: { message: 'Invalid TOTP code entered' } }; },
+        async enroll() { log('WRITE:enroll'); throw new Error('enrolment is forbidden in tests'); }
+      }
     },
     from(name) { log('from:' + name); return builder(name); }
   };
@@ -67,20 +73,21 @@ const NET = { type: 'TypeError', message: 'Failed to fetch' };
 
   async function scenario(name, S, run, { file = 'content-management.html', width = 1280 } = {}) {
     const ctx = await browser.newContext({ viewport: { width, height: 900 } });
-    const page = await ctx.newPage(), log = [], external = [], errors = [];
+    const page = await ctx.newPage(), log = [], external = [], errors = [], esm = [];
     await page.exposeFunction('__log', e => log.push(e));
     await page.addInitScript(s => { window.__SCENARIO = s; }, S);
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/*', route => {
       const url = route.request().url();
       if (url.startsWith('http://127.0.0.1')) return route.continue();
-      if (url.startsWith('https://esm.sh/')) return route.fulfill({ status: 200, contentType: 'text/javascript', body: STUB });
+      if (url.startsWith('https://esm.sh/')) { esm.push(url); } if (url.startsWith('https://esm.sh/')) return route.fulfill({ status: 200, contentType: 'text/javascript', body: STUB });
       external.push(url); return route.abort();
     });
     try {
       await page.goto(BASE + file);
       await run(page, log, name);
     } catch (e) { ok(false, `${name}: threw ${String(e.message).split('\n')[0]}`); }
+    ok(esm.length >= 1 && esm.every(u => u === 'https://esm.sh/@supabase/supabase-js@2.117.3'), `${name}: every supabase-js load (incl. redirects) uses the exact pinned URL (saw ${esm.join(', ') || 'none'})`);
     ok(!log.some(e => e.startsWith('WRITE:')), `${name}: no database write was attempted`);
     ok(external.length === 0, `${name}: no external network request (saw ${external.join(', ') || 'none'})`);
     ok(errors.length === 0, `${name}: no uncaught page errors (${errors.join('; ')})`);
@@ -217,6 +224,44 @@ const NET = { type: 'TypeError', message: 'Failed to fetch' };
   });
 
   // 11. Dashboard -------------------------------------------------------------------------------------------------------
+  // Bilingual status uses separate language/direction attributes
+  await scenario('bilingual status markup', { session: false }, async (page, _l, n) => {
+    await settled(page, 'blocked');
+    const parts = await page.locator('#session-status').evaluate(el => [...el.querySelectorAll('span')].map(x => [x.lang, x.dir]));
+    ok(JSON.stringify(parts) === JSON.stringify([['en', 'ltr'], ['ar', 'rtl']]), `${n}: English part is lang=en dir=ltr and Arabic part is lang=ar dir=rtl (${JSON.stringify(parts)})`);
+    ok(/[\u0600-\u06FF]/.test(await page.locator('#session-status [lang=ar]').textContent()) && !/[\u0600-\u06FF]/.test(await page.locator('#session-status [lang=en]').textContent()), `${n}: no script mixing inside a part`);
+  });
+
+  // MFA pages use the shared session handling
+  const mfaClick = async (page, sel) => { await page.fill('#code', '123456').catch(() => {}); await page.click(sel); };
+  await scenario('verify-mfa without session', { session: false }, async (page, log, n) => {
+    await page.fill('#code', '123456'); await page.click('#verify');
+    await page.waitForSelector('#status.error:not(.hidden)', { timeout: 8000 });
+    ok(/No saved sign-in session was found/.test(await text(page, '#status')) && (await page.locator('#status a').getAttribute('href')) === './login.html', `${n}: classified message plus sign-in link`);
+    ok(!log.includes('challenge') && !log.includes('verify'), `${n}: no MFA challenge without a session`);
+  }, { file: 'verify-mfa.html' });
+  await scenario('verify-mfa auth outage', { userError: { name: 'AuthRetryableFetchError', status: 0, message: 'Failed to fetch' } }, async (page, _l, n) => {
+    await page.fill('#code', '123456'); await page.click('#verify');
+    await page.waitForSelector('#status.error:not(.hidden)', { timeout: 8000 });
+    ok(/NOT rejected/.test(await text(page, '#status')), `${n}: an outage is not reported as an expired session`);
+  }, { file: 'verify-mfa.html' });
+  await scenario('verify-mfa wrong code', { aal: 'aal1' }, async (page, log, n) => {
+    await page.fill('#code', '000000'); await page.click('#verify');
+    await page.waitForSelector('#status.error:not(.hidden)', { timeout: 8000 });
+    ok(/Invalid TOTP code/.test(await text(page, '#status')) && log.includes('challenge') && log.includes('verify'), `${n}: wrong code keeps its own error message (stubbed verify)`);
+  }, { file: 'verify-mfa.html' });
+  await scenario('setup-mfa without session', { session: false }, async (page, log, n) => {
+    await page.click('#start');
+    await page.waitForSelector('#status.error:not(.hidden)', { timeout: 8000 });
+    ok(/No saved sign-in session was found/.test(await text(page, '#status')), `${n}: classified message`);
+    ok(!log.includes('WRITE:enroll') && !log.includes('from:admin_roles'), `${n}: no enrolment and no role query without a session`);
+  }, { file: 'setup-mfa.html' });
+  await scenario('setup-mfa role lookup error', { aal: 'aal1', role: null, roleError: { code: '42501', message: 'permission denied for table admin_roles' } }, async (page, log, n) => {
+    await page.click('#start');
+    await page.waitForSelector('#status.error:not(.hidden)', { timeout: 8000 });
+    ok(/Owner role check failed \[42501\]/.test(await text(page, '#status')) && !log.includes('WRITE:enroll'), `${n}: the role query error is shown with its code and nothing is enrolled`);
+  }, { file: 'setup-mfa.html' });
+
   await scenario('dashboard counts ok (0)', { counts: { knowledge_articles: { count: 0, error: null }, knowledge_categories: { count: 4, error: null } } }, async (page, _l, n) => {
     await page.waitForFunction(() => document.querySelector('#category-count').textContent === '4', null, { timeout: 8000 });
     ok((await text(page, '#article-count')) === '0' && /Connected/.test(await text(page, '#article-state')), `${n}: a real zero is shown as 0 + Connected`);

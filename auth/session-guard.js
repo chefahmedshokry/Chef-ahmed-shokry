@@ -56,24 +56,7 @@ function defaultMfaRedirect() {
 // Resolves the persisted browser session, then verifies AAL2 and the owner role.
 // Returns the supabase user (API-compatible with the previous version) or throws OwnerGuardError with a `code`.
 export async function requireOwnerAal2(client, { onMfaRequired = defaultMfaRedirect } = {}) {
-  // Wait for storage restoration explicitly (documented, idempotent). The result is ignored on purpose:
-  // an initialisation problem is surfaced by getSession() below with a precise error.
-  if (typeof client.auth.initialize === "function") await client.auth.initialize();
-
-  let sessionResult;
-  try { sessionResult = await client.auth.getSession(); } catch (error) { throw authFailure(error, "getSession"); }
-  if (sessionResult?.error) throw authFailure(sessionResult.error, "getSession");
-  if (!sessionResult?.data?.session) {
-    throw new OwnerGuardError(GUARD.NO_SESSION, "No saved sign-in session was found in this browser.", { step: "getSession" });
-  }
-
-  let userResult;
-  try { userResult = await client.auth.getUser(); } catch (error) { throw authFailure(error, "getUser"); }
-  if (userResult?.error) throw authFailure(userResult.error, "getUser");
-  if (!userResult?.data?.user) {
-    throw new OwnerGuardError(GUARD.SESSION_REJECTED, "The saved sign-in session could not be verified.", { step: "getUser" });
-  }
-  const user = userResult.data.user;
+  const user = await requireSession(client);
 
   let aalResult;
   try { aalResult = await client.auth.mfa.getAuthenticatorAssuranceLevel(); } catch (error) { throw authFailure(error, "getAuthenticatorAssuranceLevel"); }
@@ -100,33 +83,61 @@ export async function requireOwnerAal2(client, { onMfaRequired = defaultMfaRedir
   return user;
 }
 
-// Human-readable (English · Arabic) text for a guard failure, plus an optional action link.
+// Human-readable text for a guard failure, as separate English and Arabic parts so that the page can
+// render each with its own lang/dir attributes. `text` is the joined "English · Arabic" form.
 export function describeGuardFailure(error, { origin = "this address", productionOrigin = null } = {}) {
   const code = error?.code && Object.values(GUARD).includes(error.code) ? error.code : GUARD.AUTH_ERROR;
   const signIn = { href: "./login.html", label: "Sign in · تسجيل الدخول" };
   const differs = Boolean(productionOrigin) && origin !== productionOrigin;
   const hintEn = differs ? ` This page is running on ${origin}, not on ${productionOrigin}.` : "";
   const hintAr = differs ? ` هذه الصفحة تعمل على ${origin} وليس ${productionOrigin}.` : "";
+  const make = (retryable, action, en, ar) => ({ code, retryable, action, en, ar, text: `${en} · ${ar}` });
+  const detail = String(error?.message || "unknown error").slice(0, 200);
   switch (code) {
     case GUARD.NO_SESSION:
-      return { code, retryable: false, action: signIn, text:
-        `No saved sign-in session was found for ${origin}. Browsers keep sign-in separately for every web address (preview links and other domains have none), or the session was ended elsewhere.${hintEn} · لم يتم العثور على جلسة دخول محفوظة لهذا العنوان. يحفظ المتصفح الجلسة لكل عنوان موقع على حدة، أو أنها انتهت في مكان آخر.${hintAr}` };
+      return make(false, signIn,
+        `No saved sign-in session was found for ${origin}. Browsers keep sign-in separately for every web address (preview links and other domains have none), or the session was ended elsewhere.${hintEn}`,
+        `لم يتم العثور على جلسة دخول محفوظة لهذا العنوان. يحفظ المتصفح الجلسة لكل عنوان موقع على حدة، أو أنها انتهت في مكان آخر.${hintAr}`);
     case GUARD.SESSION_REJECTED:
-      return { code, retryable: false, action: signIn, text:
-        `The authentication service rejected the saved session (expired, revoked, or ended by Sign out in another browser).${hintEn} · رفضت خدمة المصادقة الجلسة المحفوظة (منتهية أو ملغاة أو أُنهيت بتسجيل الخروج من متصفح آخر).${hintAr}` };
+      return make(false, signIn,
+        `The authentication service rejected the saved session (expired, revoked, or ended by Sign out in another browser).${hintEn}`,
+        `رفضت خدمة المصادقة الجلسة المحفوظة (منتهية أو ملغاة أو أُنهيت بتسجيل الخروج من متصفح آخر).${hintAr}`);
     case GUARD.AUTH_UNREACHABLE:
-      return { code, retryable: true, action: null, text:
-        "Could not reach the authentication service. Your session was NOT rejected; check the connection and retry. · تعذر الوصول إلى خدمة المصادقة. لم يتم رفض جلستك؛ تحقق من الاتصال ثم أعد المحاولة." };
+      return make(true, null,
+        "Could not reach the authentication service. Your session was NOT rejected; check the connection and retry.",
+        "تعذر الوصول إلى خدمة المصادقة. لم يتم رفض جلستك؛ تحقق من الاتصال ثم أعد المحاولة.");
     case GUARD.MFA_REQUIRED:
-      return { code, retryable: false, action: null, text: "Additional verification (AAL2) is required. Redirecting to verification… · مطلوب تحقق إضافي. جارٍ التحويل…" };
+      return make(false, null, "Additional verification (AAL2) is required. Redirecting to verification…", "مطلوب تحقق إضافي. جارٍ التحويل…");
     case GUARD.NOT_OWNER:
-      return { code, retryable: false, action: null, text: "This account is not authorised as the site owner. · هذا الحساب غير مخول كمالك للموقع." };
+      return make(false, null, "This account is not authorised as the site owner.", "هذا الحساب غير مخول كمالك للموقع.");
     case GUARD.ROLE_CHECK_FAILED:
-      return { code, retryable: true, action: null, text:
-        `The owner-role check failed${error?.details?.code ? ` [${error.details.code}]` : ""}: ${String(error?.message || "unknown error").slice(0, 200)}. · فشل التحقق من دور المالك.` };
+      return make(true, null, `The owner-role check failed${error?.details?.code ? ` [${error.details.code}]` : ""}: ${detail}.`, "فشل التحقق من دور المالك.");
     default:
-      return { code, retryable: true, action: null, text: `Owner verification failed: ${String(error?.message || "unknown error").slice(0, 200)} · فشل التحقق من المالك.` };
+      return make(true, null, `Owner verification failed: ${detail}`, "فشل التحقق من المالك.");
   }
+}
+
+// Resolves the persisted browser session and verifies it with the auth server (no role or AAL check).
+// Shared by the owner guard and the MFA pages so that every page classifies failures identically.
+// Returns the supabase user or throws OwnerGuardError (NO_SESSION / SESSION_REJECTED / AUTH_UNREACHABLE / AUTH_ERROR).
+export async function requireSession(client) {
+  // Wait for storage restoration explicitly (documented, idempotent). Any problem is surfaced by getSession() below.
+  if (typeof client.auth.initialize === "function") await client.auth.initialize();
+
+  let sessionResult;
+  try { sessionResult = await client.auth.getSession(); } catch (error) { throw authFailure(error, "getSession"); }
+  if (sessionResult?.error) throw authFailure(sessionResult.error, "getSession");
+  if (!sessionResult?.data?.session) {
+    throw new OwnerGuardError(GUARD.NO_SESSION, "No saved sign-in session was found in this browser.", { step: "getSession" });
+  }
+
+  let userResult;
+  try { userResult = await client.auth.getUser(); } catch (error) { throw authFailure(error, "getUser"); }
+  if (userResult?.error) throw authFailure(userResult.error, "getUser");
+  if (!userResult?.data?.user) {
+    throw new OwnerGuardError(GUARD.SESSION_REJECTED, "The saved sign-in session could not be verified.", { step: "getUser" });
+  }
+  return userResult.data.user;
 }
 
 // Normalises a PostgREST / fetch error into { code, message, hint } so it can be shown, never hidden.
