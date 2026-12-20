@@ -1,0 +1,40 @@
+name: Owner session and editor tests
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "auth/**"
+      - "tests/session-guard.test.js"
+      - "tests/auth-ui.e2e.js"
+      - "vercel.json"
+      - ".github/workflows/auth-session-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  auth-session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out tested commit
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Pure logic with fake clients: no network, no Supabase.
+      - name: Run session guard unit tests
+        run: node --test tests/session-guard.test.js
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      # Real auth pages from a local server; only supabase-js is stubbed. Writes and external requests fail the run.
+      - name: Run owner editor and dashboard browser tests
+        run: node tests/auth-ui.e2e.js

@@ -22,3 +22,14 @@ The first dashboard increment is intentionally read-only. It does not write to t
 
 ## Verified authentication scope
 The owner previously completed live email/password sign-in, TOTP enrolment, sign-out/sign-in, MFA challenge and AAL2 owner-role verification. This does not imply that future dashboard modules or HACCP migrations have been tested against the live project.
+
+## Session lifecycle and troubleshooting
+- Sessions live in the browser's `localStorage` under the library's default key (`sb-<project-ref>-auth-token`). Storage is **per origin**: a session created on `https://chef-ahmed-shokry.vercel.app` does not exist on a Vercel/Netlify preview URL, another domain, or `http` vs `https`. Open the editor on the origin where you signed in.
+- `getClient()` returns one client per page. `requireOwnerAal2` (in `session-guard.js`) awaits client initialisation, then session, then server verification (`getUser`), AAL2 and the `admin_roles` owner row. Failures carry a `code`: `NO_SESSION`, `SESSION_REJECTED`, `AUTH_UNREACHABLE`, `MFA_REQUIRED`, `NOT_OWNER`, `ROLE_CHECK_FAILED`.
+- Sign out uses `scope: "local"`. The library default (`global`) ends every session of the owner on every browser, including production.
+- The editor never shows a number or "No records found" unless the query succeeded. Failed queries show the database error code; blocked access shows `—`. The collapsible *Connection diagnostics* panel lists origin, storage availability, stored-session key *names*, session/AAL state and per-table query results. It never contains tokens, e-mail addresses or user ids.
+- `supabase-js` is loaded from `esm.sh/@supabase/supabase-js@2` (floating major version). Pinning or vendoring is recommended as a separate change.
+
+## Tests
+- `node --test tests/session-guard.test.js` — guard/query/diagnostics logic with fake clients.
+- `node tests/auth-ui.e2e.js` — real pages in Chromium with a stubbed Supabase library; no network, writes forbidden. Covers missing, revoked, AAL1, AAL2 owner, non-owner, query-error, empty, outage-and-retry and sign-out-while-open cases.
