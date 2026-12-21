@@ -1,6 +1,7 @@
 # GitHub Pages: keep development files out of the published site
 exclude:
   - tools
+  - api
   - tests
   - README.md
   - PROGRESS.md
