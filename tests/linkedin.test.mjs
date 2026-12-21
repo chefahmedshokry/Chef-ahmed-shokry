@@ -3,7 +3,7 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, encrypt, decrypt } from "../api/_lib/linkedin.mjs";
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, encrypt, decrypt } from "../api/_linkedin.mjs";
 import { POST as start } from "../api/linkedin/start.mjs";
 import { GET as callback } from "../api/linkedin/callback.mjs";
 import { GET as status, DELETE as disconnect } from "../api/linkedin/status.mjs";
@@ -19,13 +19,14 @@ Object.assign(process.env, {
 });
 
 const jwt = (aal) => ["h", Buffer.from(JSON.stringify({ sub: USER, aal })).toString("base64url"), "s"].join(".");
-let states, tokens, exchanges, role;
-beforeEach(() => { states = new Map(); tokens = new Map(); exchanges = []; role = "owner"; console.error = () => {}; });
+let states, tokens, exchanges, role, linkedInDown;
+beforeEach(() => { states = new Map(); tokens = new Map(); exchanges = []; role = "owner"; linkedInDown = false; console.error = () => {}; });
 
 globalThis.fetch = async (input, init = {}) => {
   const url = new URL(input), method = init.method || "GET";
   const reply = (body) => new Response(JSON.stringify(body), { status: 200 });
   if (url.hostname === "www.linkedin.com") {
+    if (linkedInDown) throw new TypeError("network down");
     if (url.pathname.endsWith("introspectToken")) return reply({ active: true });
     exchanges.push(Object.fromEntries(init.body));
     return reply({ access_token: "ACCESS-TOKEN", expires_in: 5184000, scope: "w_member_social" });
@@ -115,6 +116,22 @@ test("status and disconnect never return secrets", async () => {
   assert.ok(!/ACCESS-TOKEN|CLIENT-SECRET|sb_secret|access_token/.test(text));
   await disconnect(request("/api/linkedin/status", { method: "DELETE" }));
   assert.equal(tokens.size, 0);
+});
+
+test("status still answers when LinkedIn is unreachable or the token cannot be decrypted", async () => {
+  const { state, cookie } = await begin();
+  await back(`code=abc&state=${state}`, cookie);
+  const read = async () => (await status(request("/api/linkedin/status"))).json();
+  linkedInDown = true;
+  assert.equal((await read()).active, null);
+  linkedInDown = false;
+  tokens.get(USER).access_token_enc = encrypt("x", Buffer.alloc(32, 9), USER);
+  assert.equal((await read()).active, false);
+});
+
+test("status and disconnect refuse sessions without MFA", async () => {
+  assert.equal((await status(request("/api/linkedin/status", { aal: "aal1" }))).status, 403);
+  assert.equal((await disconnect(request("/api/linkedin/status", { method: "DELETE", aal: "aal1" }))).status, 403);
 });
 
 test("a ciphertext cannot be moved to another user", () => {

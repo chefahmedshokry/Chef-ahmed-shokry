@@ -1,7 +1,7 @@
 // GET /api/linkedin/callback : LinkedIn redirects here. Validates state, then exchanges the code server side.
 import {
   SCOPE, STATE_COOKIE, TOKEN_URL, db, encrypt, getConfig, hashState, linkedInPost, readCookie, sameString, stateCookie,
-} from "../_lib/linkedin.mjs";
+} from "../_linkedin.mjs";
 
 // Only fixed result codes reach the page. Nothing supplied by the request is echoed back.
 function finish(result) {

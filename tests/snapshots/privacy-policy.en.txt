@@ -1,0 +1,74 @@
+=== head
+Privacy Policy | Chef Ahmed Shokry
+Privacy Policy for the Chef Ahmed Shokry Culinary Knowledge Library, in English and Arabic.
+lang=en dir=ltr
+=== page
+Skip to content
+EST. 2026 · EGYPT / UAE · KNOWLEDGE · CRAFT · INNOVATION
+CHEF AHMED SHOKRY
+Privacy & Data Protection
+Privacy Policy
+Effective date: 21 December 2026 · Last updated: 21 December 2026
+العربية
+About this policy
+This policy explains how the Chef Ahmed Shokry website and Culinary Knowledge Library (the “Website”) may process information when you browse the public pages or choose to use its tools. It is written to describe the features currently present in the project and does not promise that a feature or integration is active where it has not yet been enabled or verified.
+1. Information you provide
+The public knowledge-library pages can generally be browsed without creating an account. If you contact us by email or another contact method, we receive the information you choose to include, such as your email address, name and message. Please do not send passwords, payment-card details, passport copies or other sensitive identity documents by ordinary email.
+The optional Chef Career Center tools allow you to enter CV details, cover-letter content, interview-practice answers and job-application notes. These tools are designed to keep saved working data in your browser on your device when you explicitly enable the save option. You can choose not to save, clear locally saved entries, or export a backup. Imported/exported files remain under your control.
+2. Browser storage and logbook tools
+Some tools use browser storage such as localStorage to remember information only on the current browser/device after you opt in. Examples include CV-builder data, cover-letter drafts, interview-practice answers, job-tracker entries, and the HACCP/logbook feature where available. This information is not automatically synchronized between devices by those browser-only tools. Anyone with access to your unlocked device or browser profile may be able to view locally saved information. Avoid saving personal information on shared devices and use the available clear/delete controls when finished.
+Essential browser storage may also be used by the private sign-in area to maintain an authenticated session. Do not use a shared device for owner sign-in, and always sign out when finished.
+3. Owner account and service providers
+Private administration features are intended only for authorized owner access. The project includes authentication and database integration components configured for Supabase. If and when these services are enabled for a feature, Supabase may process account identifiers, authentication/session information and the content or records submitted to that feature, subject to its service terms and privacy documentation. Access is intended to be restricted by account permissions and security controls, including multi-factor authentication for privileged access.
+The Website is hosted through Vercel. Hosting and infrastructure providers may process technical information such as IP address, browser/device details, request logs and security events as part of delivering and protecting the Website. Their processing is governed by their own terms and privacy policies.
+The Website does not ask for or store your LinkedIn password. The LinkedIn account connection is described in section 4.
+4. LinkedIn integration
+The Website can connect to LinkedIn using LinkedIn’s OAuth 2.0 sign-in. It is for the Website owner’s own account only and requires owner sign-in with multi-factor authentication. Visitors cannot connect an account, and this integration collects no visitor’s LinkedIn data.
+Permission requested
+Only w_member_social (Share on LinkedIn). This permission allows an application to post, comment and react on the member’s behalf. Connecting does not publish anything, and the Website does not currently post, comment or react.
+Authorization data collected
+A one-time authorization code from LinkedIn, used at once to obtain tokens and not saved in the Website’s database. Hosting request logs may record it.
+An access token, and a refresh token if LinkedIn issues one.
+The permission granted, the token expiry dates and the time of the last update.
+The owner’s internal account identifier in Supabase.
+During sign-in, a one-way hash of a random security value with the account identifier and expiry time, and a matching essential cookie that lasts up to 10 minutes.
+The integration does not collect the LinkedIn password, name, email address, profile, connections or messages.
+Storage and protection
+Access tokens (and any refresh token) are encrypted using AES-256-GCM before being stored server-side in Supabase. The encryption key is kept separately in the server settings on Vercel. Browsers cannot read the token records, and tokens are never sent to the browser. The server sends the access token to LinkedIn to check that it is still active.
+Why the tokens are stored
+To keep the owner’s account connected, so the connection can be checked and used for LinkedIn sharing without authorizing again each time.
+Retention and expiration
+LinkedIn access tokens normally expire after 60 days; the date LinkedIn returns is recorded. A refresh token, if issued, has its own expiry date.
+Expired tokens are not deleted automatically. They remain, encrypted, until replaced by connecting again, deleted by disconnecting, or removed with the owner account.
+A sign-in security record is deleted when used. An unused one stops working after 10 minutes and is removed the next time a connection is started.
+Service providers’ backups and logs may keep copies for their own retention periods.
+How to disconnect
+In the owner dashboard, open LinkedIn connection and choose Disconnect. This deletes the stored tokens from the Website’s database. To also withdraw the permission at LinkedIn, remove the application in your LinkedIn settings under Data privacy, in the list of permitted services. You may also ask us by email to delete the stored data.
+5. How information is used
+Information may be used to respond to messages, provide the feature you choose to use, maintain the security and operation of the Website, troubleshoot errors, protect the owner area from unauthorized access, and meet applicable legal obligations. We do not sell personal information. We do not use CV or interview-practice content for advertising.
+6. Cookies, analytics and external links
+The project may use essential browser storage for the functions described above. This policy does not claim that optional analytics or advertising cookies are in use. If analytics, advertising technologies or additional tracking are introduced, this policy and any required consent controls will be updated. Links to LinkedIn, WhatsApp, Facebook or other external websites are governed by the privacy policies of those services; we do not control their practices.
+7. Retention, security and your choices
+Locally stored tool data remains in your browser until you delete it, clear browser data, or the browser removes it. Messages sent to us may be retained for as long as reasonably needed to respond, maintain records and address legal or security matters. Where a backend service is enabled, records may be retained according to the feature's operational needs and applicable requirements. No method of online storage or transmission is completely secure; use the tools thoughtfully and do not submit information you are not comfortable sharing.
+You may request access to, correction of, or deletion of personal information you have sent to us, subject to applicable legal and operational requirements. For locally stored information, use the relevant tool's clear/delete control or the browser's site-data settings.
+8. Children and policy changes
+The Website is a professional culinary knowledge and career resource and is not designed to solicit personal information from children. We may update this policy when the Website's features, providers or legal requirements change. The latest version and effective date will appear on this page.
+9. Contact about privacy
+For privacy questions or requests, contact:
+Ahmed-shokry1@outlook.com
+Website: chef-ahmed-shokry.vercel.app
+← Back to the Website
+CHEF AHMED SHOKRY
+KNOWLEDGE · CRAFT · INNOVATION
+Home
+--- attributes
+--- links
+#main
+mailto:Ahmed-shokry1@outlook.com
+https://chef-ahmed-shokry.vercel.app/
+index.html
+index.html
+--- anchors
+langBtn
+main
+linkedin

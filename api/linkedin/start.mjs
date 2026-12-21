@@ -1,7 +1,7 @@
 // POST /api/linkedin/start : owner only. Creates a single-use state and returns the LinkedIn consent URL.
 import {
   AUTHORIZE_URL, SCOPE, STATE_TTL_SECONDS, db, getConfig, hashState, json, randomState, requireOwner, stateCookie,
-} from "../_lib/linkedin.mjs";
+} from "../_linkedin.mjs";
 
 export async function POST(request) {
   try {

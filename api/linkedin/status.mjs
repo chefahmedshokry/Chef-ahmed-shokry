@@ -1,6 +1,6 @@
 // GET: connection status, checked live with LinkedIn. DELETE: remove the stored tokens. Owner only.
 // Tokens are never included in a response.
-import { INTROSPECT_URL, db, decrypt, getConfig, json, linkedInPost, requireOwner } from "../_lib/linkedin.mjs";
+import { INTROSPECT_URL, db, decrypt, getConfig, json, linkedInPost, requireOwner } from "../_linkedin.mjs";
 
 async function guard(request) {
   const config = getConfig();
@@ -17,11 +17,23 @@ export async function GET(request) {
       `linkedin_tokens?select=access_token_enc,scope,expires_at&user_id=eq.${encodeURIComponent(userId)}`);
     if (!row) return json({ connected: false });
 
-    const check = await linkedInPost(INTROSPECT_URL, {
-      client_id: config.clientId, client_secret: config.clientSecret,
-      token: decrypt(row.access_token_enc, config.tokenKey, userId),
-    });
-    const result = check.ok ? await check.json() : null;
+    let accessToken;
+    try {
+      accessToken = decrypt(row.access_token_enc, config.tokenKey, userId);
+    } catch {
+      // The encryption key changed or the row was altered: the token is unusable, so reconnect.
+      console.error("LinkedIn status: stored token could not be decrypted");
+      return json({ connected: true, active: false, scope: row.scope, expiresAt: row.expires_at });
+    }
+    let result = null;
+    try {
+      const check = await linkedInPost(INTROSPECT_URL, {
+        client_id: config.clientId, client_secret: config.clientSecret, token: accessToken,
+      });
+      if (check.ok) result = await check.json();
+    } catch (error) {
+      console.error("LinkedIn status check unavailable:", error.name);
+    }
     return json({
       connected: true,
       // true or false as LinkedIn reports it; null when LinkedIn could not be asked.

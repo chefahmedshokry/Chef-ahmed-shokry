@@ -1,4 +1,4 @@
-// Server-only helpers for the LinkedIn connection. Vercel does not expose files under api/_lib.
+// Server-only helpers for the LinkedIn connection. The leading underscore stops Vercel making this file an endpoint.
 // Secrets are read from environment variables and are never logged or returned to the browser.
 import { createCipheriv, createDecipheriv, createHash, randomBytes, timingSafeEqual } from "node:crypto";
 
@@ -40,6 +40,8 @@ export function getConfig(env = process.env) {
   }
   return { ...config, origin: url.origin, missing };
 }
+
+const timeout = () => AbortSignal.timeout(8000);
 
 export function json(body, status = 200, headers = {}) {
   return new Response(JSON.stringify(body), {
@@ -92,14 +94,14 @@ export async function requireOwner(request) {
   const headers = { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${token}` };
 
   // Supabase Auth verifies the token. Only after that are its claims read.
-  const userResponse = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers });
+  const userResponse = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers, signal: timeout() });
   if (!userResponse.ok) return { error: json({ error: "not_signed_in" }, 401) };
   const user = await userResponse.json();
   const claims = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString("utf8"));
   if (!user.id || claims.sub !== user.id || claims.aal !== "aal2") return { error: json({ error: "mfa_required" }, 403) };
 
   const roleResponse = await fetch(
-    `${SUPABASE_URL}/rest/v1/admin_roles?select=role&user_id=eq.${encodeURIComponent(user.id)}`, { headers });
+    `${SUPABASE_URL}/rest/v1/admin_roles?select=role&user_id=eq.${encodeURIComponent(user.id)}`, { headers, signal: timeout() });
   const roles = roleResponse.ok ? await roleResponse.json() : [];
   if (!roles.some((r) => r.role === "owner")) return { error: json({ error: "not_owner" }, 403) };
   return { userId: user.id };
@@ -112,7 +114,7 @@ export async function db(config, path, { method = "GET", body, prefer } = {}) {
   if (config.serviceKey.startsWith("eyJ")) headers.Authorization = `Bearer ${config.serviceKey}`;
   if (body) headers["Content-Type"] = "application/json";
   if (prefer) headers.Prefer = prefer;
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { method, headers, body: body && JSON.stringify(body) });
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { method, headers, body: body && JSON.stringify(body), signal: timeout() });
   if (!response.ok) throw new Error(`database ${method} ${path.split("?")[0]} failed with ${response.status}`);
   const text = await response.text();
   return text ? JSON.parse(text) : null;
@@ -123,6 +125,6 @@ export function linkedInPost(url, fields) {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams(fields),
-    signal: AbortSignal.timeout(8000),
+    signal: timeout(),
   });
 }
