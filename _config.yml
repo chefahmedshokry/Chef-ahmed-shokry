@@ -1,5 +1,6 @@
 # GitHub Pages: keep development files out of the published site
 exclude:
+  - auth/
   - tools
   - tests
   - README.md
