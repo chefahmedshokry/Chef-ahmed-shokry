@@ -1,5 +1,15 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+
+// The Supabase library is served from this site (supabase-js 2.120.0, browser build, unmodified).
+// It is loaded here so that every page importing this module gets it without its own script tag.
+await new Promise((resolve, reject) => {
+  const script = document.createElement("script");
+  script.src = new URL("./vendor/supabase-2.120.0.js", import.meta.url).href;
+  script.onload = resolve;
+  script.onerror = () => reject(new Error("The sign-in library could not be loaded."));
+  document.head.append(script);
+});
+const { createClient } = globalThis.supabase;
 
 export function getClient() {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes("PASTE_YOUR_")) {
