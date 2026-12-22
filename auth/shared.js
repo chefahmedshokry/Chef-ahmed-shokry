@@ -11,6 +11,20 @@ await new Promise((resolve, reject) => {
 });
 const { createClient } = globalThis.supabase;
 
+// Preview copies use the live database, so they may read and sign in but not change anything.
+// This guards against accidental changes from the pages. It is not a server-side permission.
+const host = location.hostname;
+const isPreview = /\.(vercel|netlify)\.app$/.test(host) && host !== "chef-ahmed-shokry.vercel.app";
+const PREVIEW_POSTS = /^\/auth\/v1\/(token|logout|factors\/[^/]+\/(challenge|verify))$/;
+
+function previewFetch(input, init) {
+  const request = new Request(input, init);
+  const reading = ["GET", "HEAD", "OPTIONS"].includes(request.method);
+  if (reading || (request.method === "POST" && PREVIEW_POSTS.test(new URL(request.url).pathname))) return fetch(request);
+  const message = "Preview is read-only: nothing was changed. · المعاينة للقراءة فقط: لم يتغير شيء.";
+  return Promise.resolve(new Response(JSON.stringify({ message, msg: message }), { status: 403, headers: { "Content-Type": "application/json" } }));
+}
+
 export function getClient() {
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes("PASTE_YOUR_")) {
     throw new Error("Supabase public key is not configured. Add the publishable/anon key in auth/config.js. Never use a service_role or secret key.");
@@ -21,7 +35,8 @@ export function getClient() {
       autoRefreshToken: true,
       detectSessionInUrl: true,
       flowType: "pkce"
-    }
+    },
+    global: isPreview ? { fetch: previewFetch } : {}
   });
 }
 

@@ -57,12 +57,18 @@ server.listen(0, async () => {
   const base = `http://localhost:${server.address().port}/auth/`;
   const browser = await chromium.launch();
   const outside = [], errors = [];
+  const PREVIEW = 'test-branch-preview.vercel.app';
   async function open(options) {
     const api = fakeSupabase(options), context = await browser.newContext(), page = await context.newPage();
     await context.route('**/*', route => {
       const host = new URL(route.request().url()).hostname;
       if (host === 'localhost') return route.continue();
       if (host === API) return api.handle(route);
+      if (host === PREVIEW) {
+        const file = path.join(root, new URL(route.request().url()).pathname);
+        const contentType = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html' }[path.extname(file)];
+        return route.fulfill({ path: file, contentType, headers: { 'Content-Security-Policy': csp } });
+      }
       outside.push(host); return route.abort();
     });
     page.on('pageerror', e => errors.push(e.message));
@@ -117,6 +123,32 @@ server.listen(0, async () => {
     await signIn(page); await at(page, 'verify-mfa.html');
     await page.fill('#code', '123456'); await page.click('#verify');
     check(await at(page, 'owner.html') && await has(page, '#status', 'not authorised'), 'non-owner is refused');
+    await context.close();
+
+    ({ api, page, context } = await open());
+    const preview = name => `https://${PREVIEW}/auth/${name}`;
+    await page.goto(preview('login.html'));
+    await page.fill('#email', 'owner@example.com'); await page.fill('#password', 'right'); await page.click('#submit');
+    await page.waitForURL(preview('verify-mfa.html'));
+    await page.fill('#code', '123456'); await page.click('#verify');
+    check(await page.waitForURL(preview('owner.html')).then(() => true, () => false) && await has(page, '#identity', 'AAL2 verified'), 'preview: sign-in and MFA work');
+    await page.goto(preview('content-management.html'));
+    await has(page, '#records-list', 'No records');
+    await page.click('#categories-tab'); await page.click('#new-item');
+    await page.fill('#slug', 'test-category'); await page.fill('#category-en', 'Test'); await page.fill('#category-ar', 'اختبار');
+    await page.click('#save');
+    check(await has(page, '#message', 'read-only') && !api.saved && !api.calls.some(c => c.startsWith('POST /rest/')), 'preview: saving is blocked before it reaches the database');
+    await page.goto(preview('owner.html'));
+    await page.click('#signout');
+    check(await page.waitForURL(preview('login.html')).then(() => true, () => false) && api.calls.includes('POST /auth/v1/logout'), 'preview: sign out works');
+    await context.close();
+
+    ({ api, page, context } = await open({ enrolled: false }));
+    await page.goto(preview('login.html'));
+    await page.fill('#email', 'owner@example.com'); await page.fill('#password', 'right'); await page.click('#submit');
+    await page.waitForURL(preview('setup-mfa.html'));
+    await page.click('#start');
+    check(await has(page, '#status', 'read-only') && !api.calls.includes('POST /auth/v1/factors'), 'preview: enrolling an authenticator is blocked');
     await context.close();
 
     check(outside.length === 0, 'no requests to other outside hosts ' + outside.join());
