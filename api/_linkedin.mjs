@@ -120,6 +120,9 @@ export async function db(config, path, { method = "GET", body, prefer } = {}) {
   return text ? JSON.parse(text) : null;
 }
 
+// JSON parse errors can quote the data being parsed, so only their name is logged.
+export const describe = (error) => (error instanceof SyntaxError ? error.name : error.message);
+
 export function linkedInPost(url, fields) {
   return fetch(url, {
     method: "POST",

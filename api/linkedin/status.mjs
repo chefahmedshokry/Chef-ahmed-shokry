@@ -1,6 +1,6 @@
 // GET: connection status, checked live with LinkedIn. DELETE: remove the stored tokens. Owner only.
 // Tokens are never included in a response.
-import { INTROSPECT_URL, db, decrypt, getConfig, json, linkedInPost, requireOwner } from "../_linkedin.mjs";
+import { INTROSPECT_URL, db, describe, decrypt, getConfig, json, linkedInPost, requireOwner } from "../_linkedin.mjs";
 
 async function guard(request) {
   const config = getConfig();
@@ -42,7 +42,7 @@ export async function GET(request) {
       expiresAt: row.expires_at,
     });
   } catch (error) {
-    console.error("LinkedIn status failed:", error.message);
+    console.error("LinkedIn status failed:", describe(error));
     return json({ error: "server_error" }, 500);
   }
 }
@@ -54,7 +54,7 @@ export async function DELETE(request) {
     await db(config, `linkedin_tokens?user_id=eq.${encodeURIComponent(userId)}`, { method: "DELETE" });
     return json({ connected: false });
   } catch (error) {
-    console.error("LinkedIn disconnect failed:", error.message);
+    console.error("LinkedIn disconnect failed:", describe(error));
     return json({ error: "server_error" }, 500);
   }
 }

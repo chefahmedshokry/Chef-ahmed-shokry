@@ -6,7 +6,9 @@ begin;
 create table if not exists public.linkedin_oauth_states (
   state_hash text primary key,
   user_id uuid not null references auth.users (id) on delete cascade,
-  expires_at timestamptz not null
+  expires_at timestamptz not null,
+  -- LinkedIn authorization code, encrypted, held only until MFA is checked again.
+  code_enc text
 );
 
 create table if not exists public.linkedin_tokens (

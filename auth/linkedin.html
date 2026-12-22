@@ -5,9 +5,10 @@
 import {getClient,requireOwnerAal2,showMessage} from "./shared.js";
 const $=id=>document.getElementById(id),client=getClient();
 const RESULTS={connected:"LinkedIn connected.",cancelled:"LinkedIn authorisation was cancelled.",failed:"LinkedIn connection failed. Check the server logs and try again.",missing_scope:"LinkedIn did not grant w_member_social.",not_configured:"The server settings for LinkedIn are incomplete."};
-const ERRORS={not_configured:"The server settings for LinkedIn are incomplete.",wrong_origin:"Open this page on the production domain.",not_signed_in:"Sign in again.",mfa_required:"Additional verification required.",not_owner:"This account is not authorised as the site owner."};
+const ERRORS={not_configured:"The server settings for LinkedIn are incomplete.",wrong_origin:"Open this page on the production domain.",not_signed_in:"Sign in again.",mfa_required:"Additional verification required.",not_owner:"This account is not authorised as the site owner.",expired_request:"The connection request expired. Press Connect again."};
 const result=new URLSearchParams(location.search).get("result");
-if(result&&Object.hasOwn(RESULTS,result)){showMessage($("status"),RESULTS[result],result!=="connected");history.replaceState(null,"",location.pathname);}
+const report=r=>showMessage($("status"),RESULTS[r]||RESULTS.failed,r!=="connected");
+if(result){history.replaceState(null,"",location.pathname);if(Object.hasOwn(RESULTS,result))report(result);}
 async function api(path,method){
   const {data}=await client.auth.getSession();
   const res=await fetch(path,{method,headers:{Authorization:"Bearer "+(data.session?.access_token||"")}});
@@ -30,5 +31,10 @@ async function refresh(){
 const fail=err=>showMessage($("status"),err.message,true);
 $("connect").addEventListener("click",async()=>{try{const {url}=await api("/api/linkedin/start","POST");location.assign(url);}catch(err){fail(err);}});
 $("disconnect").addEventListener("click",async()=>{try{await api("/api/linkedin/status","DELETE");await refresh();showMessage($("status"),"Stored LinkedIn tokens removed.");}catch(err){fail(err);}});
-try{await requireOwnerAal2(client);$("connect").disabled=false;await refresh();}catch(err){$("state").textContent="Status unavailable.";fail(err);}
+try{
+  await requireOwnerAal2(client);
+  // Returning from LinkedIn: the server checks the owner and MFA again before it requests any token.
+  if(result==="verify"){try{report((await api("/api/linkedin/complete","POST")).result);}catch(err){fail(err);}}
+  $("connect").disabled=false;await refresh();
+}catch(err){$("state").textContent="Status unavailable.";fail(err);}
 </script></body></html>

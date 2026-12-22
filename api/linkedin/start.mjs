@@ -1,6 +1,6 @@
 // POST /api/linkedin/start : owner only. Creates a single-use state and returns the LinkedIn consent URL.
 import {
-  AUTHORIZE_URL, SCOPE, STATE_TTL_SECONDS, db, getConfig, hashState, json, randomState, requireOwner, stateCookie,
+  AUTHORIZE_URL, SCOPE, STATE_TTL_SECONDS, db, describe, getConfig, hashState, json, randomState, requireOwner, stateCookie,
 } from "../_linkedin.mjs";
 
 export async function POST(request) {
@@ -28,7 +28,7 @@ export async function POST(request) {
     });
     return json({ url: url.toString() }, 200, { "Set-Cookie": stateCookie(state, STATE_TTL_SECONDS) });
   } catch (error) {
-    console.error("LinkedIn start failed:", error.message);
+    console.error("LinkedIn start failed:", describe(error));
     return json({ error: "server_error" }, 500);
   }
 }
