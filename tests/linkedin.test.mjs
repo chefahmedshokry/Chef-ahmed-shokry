@@ -30,7 +30,8 @@ globalThis.fetch = async (input, init = {}) => {
     if (linkedInDown) throw new TypeError("network down");
     if (url.pathname.endsWith("introspectToken")) return reply({ active: true });
     exchanges.push(Object.fromEntries(init.body));
-    return reply({ access_token: "ACCESS-TOKEN", expires_in: 5184000, scope: "w_member_social" });
+    return reply({ access_token: "ACCESS-TOKEN", expires_in: 5184000, scope: "w_member_social",
+      refresh_token: "REFRESH-TOKEN", refresh_token_expires_in: 31536000 });
   }
   if (url.pathname === "/auth/v1/user") return reply({ id: USER });
   if (url.pathname.endsWith("/admin_roles")) return reply([{ role }]);
@@ -122,6 +123,8 @@ test("completion checks owner and MFA again before exchanging", async () => {
   assert.equal(exchanges[0].client_secret, "CLIENT-SECRET");
   assert.ok(!JSON.stringify(tokens.get(USER)).includes("ACCESS-TOKEN"));
   assert.equal(decrypt(tokens.get(USER).access_token_enc, createHash("sha256").update(process.env.LINKEDIN_TOKEN_ENCRYPTION_KEY).digest(), USER), "ACCESS-TOKEN");
+  assert.deepEqual(Object.keys(tokens.get(USER)).sort(),
+    ["access_token_enc", "expires_at", "scope", "updated_at", "user_id"], "no refresh token is stored");
   assert.equal(states.size, 0, "code removed");
   assert.equal((await finishFlow(cookie)).status, 400, "single use");
 });
@@ -165,7 +168,7 @@ test("logs never contain codes, tokens or secrets", async () => {
     ? new Response(JSON.stringify({ error: "invalid_grant", error_description: "AUTH-CODE" }), { status: 400 })
     : working(input, init));
   try { await finishFlow(cookie); } finally { globalThis.fetch = working; }
-  assert.ok(logs.length && !/AUTH-CODE|ACCESS-TOKEN|CLIENT-SECRET|sb_secret/.test(logs.join("\n")));
+  assert.ok(logs.length && !/AUTH-CODE|ACCESS-TOKEN|REFRESH-TOKEN|CLIENT-SECRET|sb_secret/.test(logs.join("\n")));
 });
 
 test("status and disconnect never return secrets", async () => {

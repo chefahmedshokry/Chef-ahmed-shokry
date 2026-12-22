@@ -28,22 +28,22 @@ Permission requested
 Only w_member_social (Share on LinkedIn). This permission allows an application to post, comment and react on the member’s behalf. Connecting does not publish anything, and the Website does not currently post, comment or react.
 Authorization data collected
 A one-time authorization code from LinkedIn. It is held encrypted in the database while the owner is checked again, and deleted when it is used to request tokens. If that step is not completed, the Website stops accepting it after 10 minutes, and the encrypted record is removed the next time a connection is started. Hosting request logs may record the code.
-An access token, and a refresh token if LinkedIn issues one.
-The permission granted, the token expiry dates and the time of the last update.
+An access token. If LinkedIn also sends a refresh token, the Website does not store it.
+The permission granted, the token expiry date and the time of the last update.
 The owner’s internal account identifier in Supabase.
 During sign-in, a one-way hash of a random security value with the account identifier and expiry time, and a matching essential cookie that lasts up to 10 minutes.
 The integration does not collect the LinkedIn password, name, email address, profile, connections or messages.
 Storage and protection
-Access tokens (and any refresh token), and the temporarily held authorization code, are encrypted using AES-256-GCM before being stored server-side in Supabase. The encryption key is kept separately in the server settings on Vercel. Browsers cannot read these records, and tokens are never sent to the browser. The server sends the access token to LinkedIn to check that it is still active. The Website’s own server logs record connection errors without authorization codes, tokens or secrets.
-Why the tokens are stored
+Access tokens, and the temporarily held authorization code, are encrypted using AES-256-GCM before being stored server-side in Supabase. The encryption key is kept separately in the server settings on Vercel. Browsers cannot read these records, and tokens are never sent to the browser. The server sends the access token to LinkedIn to check that it is still active. The Website’s own server logs record connection errors without authorization codes, tokens or secrets.
+Why the token is stored
 To keep the owner’s account connected, so the connection can be checked and used for LinkedIn sharing without authorizing again each time.
 Retention and expiration
-LinkedIn access tokens normally expire after 60 days; the date LinkedIn returns is recorded. A refresh token, if issued, has its own expiry date.
+LinkedIn access tokens normally expire after 60 days; the date LinkedIn returns is recorded.
 Expired tokens are not deleted automatically. They remain, encrypted, until replaced by connecting again, deleted by disconnecting, or removed with the owner account.
 A sign-in security record is deleted when used. An unused one stops working after 10 minutes and is removed the next time a connection is started.
 Service providers’ backups and logs may keep copies for their own retention periods.
 How to disconnect
-In the owner dashboard, open LinkedIn connection and choose Disconnect. This deletes the stored tokens from the Website’s database. To also withdraw the permission at LinkedIn, remove the application in your LinkedIn settings under Data privacy, in the list of permitted services. You may also ask us by email to delete the stored data.
+In the owner dashboard, open LinkedIn connection and choose Disconnect. This deletes the stored token from the Website’s database. To also withdraw the permission at LinkedIn, remove the application in your LinkedIn settings under Data privacy, in the list of permitted services. You may also ask us by email to delete the stored data.
 5. How information is used
 Information may be used to respond to messages, provide the feature you choose to use, maintain the security and operation of the Website, troubleshoot errors, protect the owner area from unauthorized access, and meet applicable legal obligations. We do not sell personal information. We do not use CV or interview-practice content for advertising.
 6. Cookies, analytics and external links

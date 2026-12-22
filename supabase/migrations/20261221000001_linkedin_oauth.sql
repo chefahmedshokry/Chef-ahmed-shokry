@@ -14,10 +14,8 @@ create table if not exists public.linkedin_oauth_states (
 create table if not exists public.linkedin_tokens (
   user_id uuid primary key references auth.users (id) on delete cascade,
   access_token_enc text not null,
-  refresh_token_enc text,
   scope text not null,
   expires_at timestamptz not null,
-  refresh_expires_at timestamptz,
   updated_at timestamptz not null default now()
 );
 

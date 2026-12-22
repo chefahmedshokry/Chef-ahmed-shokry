@@ -36,18 +36,16 @@ export async function POST(request) {
     const scope = token.scope || SCOPE;
     if (!scope.split(/[\s,]+/).includes(SCOPE)) return done({ result: "missing_scope" });
 
+    // Only the access token is kept. A refresh token, if LinkedIn sends one, is discarded: nothing uses it.
     const now = Date.now();
-    const later = (seconds) => new Date(now + seconds * 1000).toISOString();
     await db(config, "linkedin_tokens?on_conflict=user_id", {
       method: "POST",
       prefer: "resolution=merge-duplicates",
       body: {
         user_id: userId,
         access_token_enc: encrypt(token.access_token, config.tokenKey, userId),
-        refresh_token_enc: token.refresh_token ? encrypt(token.refresh_token, config.tokenKey, userId) : null,
         scope,
-        expires_at: later(token.expires_in),
-        refresh_expires_at: token.refresh_token_expires_in ? later(token.refresh_token_expires_in) : null,
+        expires_at: new Date(now + token.expires_in * 1000).toISOString(),
         updated_at: new Date(now).toISOString(),
       },
     });

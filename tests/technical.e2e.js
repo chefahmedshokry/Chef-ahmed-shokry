@@ -46,7 +46,7 @@ const pages = fs.readdirSync(root).filter(f => f.endsWith('.html') && f !== '404
           unlabelled: [...document.querySelectorAll('input:not([type=hidden]),select,textarea')].filter(e => !e.labels.length && !e.getAttribute('aria-label')).length };
       });
       // The privacy policy is published under the custom domain; the other pages have not moved yet.
-      const want = (f === 'privacy-policy.html' ? 'https://chefahmedshokry.com/' : BASE) + (f === 'index.html' ? '' : f);
+      const want = (f === 'privacy-policy.html' ? 'https://www.chefahmedshokry.com/' : BASE) + (f === 'index.html' ? '' : f);
       ok(d.dir === (lang === 'ar' ? 'rtl' : 'ltr') && d.lang === lang, `${tag} dir/lang ${d.dir} ${d.lang}`);
       ok(/[؀-ۿ]/.test(d.title) === (lang === 'ar'), `${tag} title "${d.title}"`);
       ok(d.canon === want && d.ogurl === want && d.og, `${tag} canonical/social ${d.canon}`);
