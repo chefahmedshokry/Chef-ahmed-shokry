@@ -2,6 +2,7 @@
 exclude:
   - auth/
   - tools
+  - api
   - tests
   - README.md
   - PROGRESS.md

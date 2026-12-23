@@ -57,6 +57,9 @@ jobs:
       - name: Run unit and content tests
         run: node --test tests/numbers.test.js tests/content.test.js tests/search.test.js
 
+      - name: Test the LinkedIn connection
+        run: node --test tests/linkedin.test.mjs
+
       - name: Validate HACCP records logbook
         run: node tests/haccp-records.test.js
 
