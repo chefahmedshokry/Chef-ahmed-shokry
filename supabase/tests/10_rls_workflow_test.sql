@@ -87,6 +87,9 @@ begin
   perform t.ok(t.fails('update public.profiles set active = false where id = ''' || E2 || '''', '42501'),
     'property administrator cannot deactivate a multi-property account globally');
   update public.memberships set active = false where user_id = E2 and property_id = P1;
+  get diagnostics v = row_count;
+  perform t.ok(v = 1,
+    'property administrator update affects exactly one target membership row');
   perform t.ok((select active from public.memberships where user_id = E2 and property_id = P1) = false
     and (select active from public.profiles where id = E2) = true,
     'property administrator can deactivate only the membership within their property');
