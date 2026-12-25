@@ -49,7 +49,7 @@ begin
     (E1, 'e1@x', '{}'), (E2, 'e2@x', '{}'), (X, 'x@x', '{}'), (Z, 'z@x', '{}'),
     ('00000000-0000-0000-0000-0000000000b3', 'sibling-profile@x', '{}'),
     ('00000000-0000-0000-0000-0000000000b4', 'disabled-profile@x', '{}');
-  perform t.ok((select count(*) from public.profiles) = 8 and (select count(*) from public.profiles where active) = 0,
+  perform t.ok((select count(*) from public.profiles) = 10 and (select count(*) from public.profiles where active) = 0,
     'new auth users get an INACTIVE profile automatically');
   insert into public.admin_roles (user_id, role) values (O, 'owner');
   perform t.as_user(O, 'aal2');
