@@ -86,8 +86,10 @@ begin
   update public.memberships set granted_by = X where user_id = Z and property_id = P1;
   perform t.ok((select granted_by = A from public.memberships where user_id = Z and property_id = P1),
     'membership grantor cannot be rewritten');
-  perform t.ok(t.fails('update public.profiles set active = false where id = ''' || E2 || '''', '42501'),
-    'property administrator cannot deactivate a multi-property account globally');
+  update public.profiles set active = false where id = E2;
+  get diagnostics v = row_count;
+  perform t.ok(v = 0,
+    'property administrator cannot update a global profile shared across properties');
   update public.memberships set active = false where user_id = E2 and property_id = P1;
   get diagnostics v = row_count;
   raise notice 'DIAG membership update: row_count=%, P1 visible active=%, P2 visible active=%, profile active=%',
