@@ -112,4 +112,4 @@ This migration changes hash format for new audit/version rows while retaining hi
 
 ## 6. Current verification boundary
 
-The branch's disposable PostgreSQL regression workflow passed on commit `264a475b5435c8d5c7690f09d3b328f05fd549f9` (GitHub Actions run #102). That validates the repository's local test harness only. No production migration, production data mutation, deployment, or external project setting change is performed by this runbook.
+The branch's disposable PostgreSQL regression workflow passed on commit `f693807e80e82aa3d5f3f31af252818a152af87f` (GitHub Actions run #104). That validates the repository's local test harness only. No production migration, production data mutation, deployment, or external project setting change is performed by this runbook.
