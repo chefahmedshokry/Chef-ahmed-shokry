@@ -4,7 +4,7 @@
 begin;
 
 -- Enforce that an outlet belongs to the same property as its membership.
-do $
+do $guard$
 begin
   if exists (
     select 1 from public.memberships m
@@ -13,7 +13,7 @@ begin
   ) then
     raise exception 'HACCP migration blocked: existing memberships contain outlet/property mismatches; reconcile them before retrying';
   end if;
-end $;
+end $guard$;
 alter table public.outlets
   add constraint outlets_property_id_id_unique unique (property_id, id);
 alter table public.memberships
