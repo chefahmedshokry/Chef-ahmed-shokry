@@ -193,6 +193,11 @@ begin
     'version 1 with genesis hash was created automatically');
   perform t.ok((select changed_by from public.haccp_record_versions where record_id = r1 and version = 1) = E1,
     'initial version actor is forced to the authenticated record creator, not the supplied created_by value');
+  perform t.ok(exists (
+    select 1 from public.audit_log
+    where table_name = 'haccp_records' and row_id = r1::text
+      and property_id = P1 and outlet_id = OUT1 and actor = E1 and actor_role = 'employee'
+  ), 'record audit captures the authenticated actor, property, outlet and membership role');
 
   -- Verify that the new verifier still accepts a historical v1 record-version digest.
   begin
@@ -534,7 +539,9 @@ begin
   perform t.ok(exists (
     select 1 from public.audit_log
     where table_name = 'corrective_actions' and row_id = ca_o2::text
-      and property_id = p and actor_role = 'supervisor'
+      and property_id = p
+      and outlet_id = (select outlet_id from public.haccp_records where id = record_o2)
+      and actor_role = 'supervisor'
   ), 'corrective-action audit rows inherit property, outlet and acting role from their source record');
 
   perform t.as_user(scoped_sup);
