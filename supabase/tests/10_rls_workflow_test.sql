@@ -95,9 +95,10 @@ begin
     (select p.active from public.profiles p where p.id = E2);
   perform t.ok(v = 1,
     'property administrator update affects exactly one target membership row');
-  perform t.ok((select active from public.memberships where user_id = E2 and property_id = P1) = false
-    and (select active from public.profiles where id = E2) = true,
-    'property administrator can deactivate only the membership within their property');
+  perform t.ok((select active from public.memberships where user_id = E2 and property_id = P1) = false,
+    'property administrator deactivates the target property membership');
+  perform t.ok((select active from public.profiles where id = E2) = true,
+    'property administrator cannot deactivate the global profile');
   reset role;
   perform t.ok((select active from public.memberships where user_id = E2 and property_id = P2) = true,
     'deactivation in property one leaves the property two membership active');
