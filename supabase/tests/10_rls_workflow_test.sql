@@ -135,7 +135,7 @@ begin
   update public.memberships set active = true where user_id = E2 and property_id = P1;
   perform t.ok(t.fails('insert into public.memberships (user_id, property_id, outlet_id, role) values (''' || E2 || ''',''' || P1 || ''',''' || OUT2 || ''',''employee'')', '23503'),
     'membership cannot reference an outlet belonging to another property');
-  perform t.ok(t.fails('update public.memberships set outlet_id = ''' || OUT2 || ''' where user_id = ''' || E2 || ''' and property_id = ''' || P1 || ''' and outlet_id is null', '23503'),
+  perform t.ok(t.fails('update public.memberships set outlet_id = ''' || OUT2 || ''' where user_id = ''' || E2 || ''' and property_id = ''' || P1 || '''', '23503'),
     'membership outlet/property mismatch is rejected on update');
   update public.profiles set active = false where id = X;
   reset role;
