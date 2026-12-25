@@ -91,6 +91,15 @@ begin
     where p.polrelid = 'public.profiles'::regclass and p.polcmd = 'w'
   ), 'profiles has exactly one permissive UPDATE policy, granted only to authenticated');
 
+  -- shares_property is not used by current policies and must not be exposed
+  -- as a membership-relationship oracle through PostgREST.
+  perform regression.assert_true(not has_function_privilege('anon',
+    'public.shares_property(uuid)', 'EXECUTE'),
+    'anon cannot call the unused shares_property helper');
+  perform regression.assert_true(not has_function_privilege('authenticated',
+    'public.shares_property(uuid)', 'EXECUTE'),
+    'authenticated cannot probe whether arbitrary users share a property');
+
   -- Workflow API functions are authenticated-only, never PUBLIC/anon.
   perform regression.assert_true(not has_function_privilege('anon',
     'public.review_record(uuid,public.review_decision,text)', 'EXECUTE'),
