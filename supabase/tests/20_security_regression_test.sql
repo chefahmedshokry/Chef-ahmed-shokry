@@ -61,6 +61,20 @@ begin
       and tgname = 'memberships_guard_trg' and not tgisinternal
   ), 'membership grantor is guarded by a database trigger');
 
+  -- The profile visibility helper must not be exposed as a public PostgREST RPC.
+  perform regression.assert_true(to_regprocedure('public.can_view_colleague_profile(uuid)') is null,
+    'profile visibility helper is absent from the public RPC schema');
+  perform regression.assert_true(to_regprocedure('private.can_view_colleague_profile(uuid)') is not null,
+    'profile visibility helper exists in the private schema for RLS use');
+  perform regression.assert_true(not has_function_privilege('anon',
+    'private.can_view_colleague_profile(uuid)', 'EXECUTE'),
+    'anon cannot execute the private profile visibility helper');
+  perform regression.assert_true(has_function_privilege('authenticated',
+    'private.can_view_colleague_profile(uuid)', 'EXECUTE'),
+    'authenticated RLS evaluation can execute the private profile visibility helper');
+  perform regression.assert_true(not has_schema_privilege('anon', 'private', 'USAGE'),
+    'anon cannot access the private helper schema');
+
   -- Workflow API functions are authenticated-only, never PUBLIC/anon.
   perform regression.assert_true(not has_function_privilege('anon',
     'public.review_record(uuid,public.review_decision,text)', 'EXECUTE'),
