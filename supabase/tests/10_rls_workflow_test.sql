@@ -104,18 +104,21 @@ begin
   perform t.ok(t.n('select 1 from public.profiles where id = ''' || X || '''') = 0,
     'property administrator cannot enumerate profiles belonging only to another property');
   reset role;
-  -- A property-wide admin can see colleagues in both outlets; an outlet-scoped
-  -- admin must not enumerate profiles that belong only to a sibling outlet.
+  -- An outlet-scoped administrator may see colleagues in the same outlet,
+  -- but not a profile belonging only to a sibling outlet.
+  insert into auth.users (id, email, raw_user_meta_data)
+  values ('00000000-0000-0000-0000-0000000000b3', 'scoped-admin-profile@x', '{}');
+  perform t.as_user(O, 'aal2');
+  update public.profiles set active = true where id = '00000000-0000-0000-0000-0000000000b3';
   insert into public.memberships (user_id, property_id, outlet_id, role)
-  values ('00000000-0000-0000-0000-0000000000a5', P1, OUT1, 'employee');
-  insert into public.memberships (user_id, property_id, outlet_id, role)
-  values ('00000000-0000-0000-0000-0000000000b1', P1, OUT1, 'admin');
-  insert into public.memberships (user_id, property_id, outlet_id, role)
-  values ('00000000-0000-0000-0000-0000000000b2', P1, OUT2, 'employee');
-  perform t.as_user('00000000-0000-0000-0000-0000000000b1', 'aal2');
-  perform t.ok(t.n('select 1 from public.profiles where id = ''00000000-0000-0000-0000-0000000000a5''') = 1,
+  values ('00000000-0000-0000-0000-0000000000b3', P1, OUT1, 'admin'),
+         (E2, P1, OUT1, 'employee'),
+         (X, P1, OUT2, 'employee');
+  reset role;
+  perform t.as_user('00000000-0000-0000-0000-0000000000b3', 'aal2');
+  perform t.ok(t.n('select 1 from public.profiles where id = ''' || E2 || '''') = 1,
     'outlet-scoped administrator can see a colleague in the same outlet');
-  perform t.ok(t.n('select 1 from public.profiles where id = ''00000000-0000-0000-0000-0000000000b2''') = 0,
+  perform t.ok(t.n('select 1 from public.profiles where id = ''' || X || '''') = 0,
     'outlet-scoped administrator cannot enumerate a colleague from a sibling outlet');
   reset role;
   perform t.ok((select active from public.memberships where user_id = E2 and property_id = P2) = true,
