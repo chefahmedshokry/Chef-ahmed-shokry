@@ -191,6 +191,8 @@ begin
   reset role;
   perform t.ok((select count(*) from public.haccp_record_versions where record_id = r1 and version = 1 and prev_hash = 'GENESIS') = 1,
     'version 1 with genesis hash was created automatically');
+  perform t.ok((select changed_by from public.haccp_record_versions where record_id = r1 and version = 1) = E1,
+    'initial version actor is forced to the authenticated record creator, not the supplied created_by value');
 
   -- Verify that the new verifier still accepts a historical v1 record-version digest.
   begin
@@ -259,6 +261,8 @@ begin
   perform t.as_user(E1);
   perform public.amend_record(r1, jsonb_build_object('date', d, 'station', 'Hot line', 'by', 'E1', 'result', 'Compliant / مطابق', 'reading', '76'), 'probe reading corrected');
   perform t.ok((select current_version from public.haccp_records where id = r1) = 2, 'author amendment creates version 2');
+  perform t.ok((select changed_by from public.haccp_record_versions where record_id = r1 and version = 2) = E1,
+    'amendment version actor is derived from auth.uid()');
   perform t.ok(t.fails('select public.amend_record(''' || r1 || ''', ''{"date":"' || d || '","station":"s","by":"b"}'', ''x'')', '22023'), 'amendment needs a reason');
   perform t.ok(t.fails('select public.review_record(''' || r1 || ''', ''approved'', '''')', '42501'), 'an employee cannot review');
   reset role;
