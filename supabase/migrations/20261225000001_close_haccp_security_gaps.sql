@@ -137,10 +137,8 @@ begin
     from public.haccp_records r where r.id = (j ->> 'record_id')::uuid;
   end if;
 
-  if v_actor is not null and exists (
-    select 1 from public.admin_roles ar
-    where ar.user_id = v_actor and lower(ar.role) = 'owner'
-  ) then
+  if public.is_owner() then
+    -- Owner attribution requires the same AAL2-qualified identity used by authorization.
     v_actor_role := 'owner';
   elsif v_actor is not null then
     select m.role::text into v_actor_role
@@ -148,6 +146,7 @@ begin
     where m.user_id = v_actor and m.property_id = v_prop
       and (m.outlet_id is null or (v_outlet is not null and m.outlet_id = v_outlet))
       and m.active and p.active
+      and (m.role in ('employee', 'supervisor') or public.aal2())
     order by case m.role when 'admin' then 1 when 'food_safety_manager' then 2
       when 'supervisor' then 3 when 'employee' then 4 else 5 end
     limit 1;
