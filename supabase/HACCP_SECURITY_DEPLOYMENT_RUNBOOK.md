@@ -37,20 +37,15 @@ Expected result: **zero rows**. Any row blocks the migration. Reconcile it delib
 
 ### Existing audit chain
 
-Run `select public.verify_audit_chain();` as the owner with AAL2.
+Call the `verify_audit_chain` RPC through the application using a real authenticated owner session with AAL2. The function authorizes through `auth.uid()` and the JWT assurance claim; running it as the generic `postgres` role in the SQL editor does not prove owner identity and is not a valid substitute.
 
 Expected result: `NULL`. A returned audit row ID blocks the migration pending investigation.
 
 ### Existing record-version chains
 
-```sql
-select r.id as record_id,
-       public.verify_record_version_chain(r.id) as first_broken_version
-from public.haccp_records r
-where public.verify_record_version_chain(r.id) is not null;
-```
+Call `verify_record_version_chain(record_id)` through the application using the authenticated owner session with AAL2, for every HACCP record. The owner authorization is evaluated from the caller's JWT. Do not assume a SQL-editor session carries that identity.
 
-Expected result: **zero rows**. Investigate any returned record/version before proceeding.
+Expected result: every call returns `NULL`. A returned version number or any authorization/error response blocks the migration pending investigation.
 
 ### Constraint and row inventory
 
@@ -117,4 +112,4 @@ This migration changes hash format for new audit/version rows while retaining hi
 
 ## 6. Current verification boundary
 
-The branch's disposable PostgreSQL regression workflow passed on commit `ae9e3871fe93b7b0186832eb6144cd9567f005af` (GitHub Actions run #96). That validates the repository's local test harness only. No production migration, production data mutation, deployment, or external project setting change is performed by this runbook.
+The branch's disposable PostgreSQL regression workflow passed on commit `71645b8d4721d7151a1956e5b607260a03d13951` (GitHub Actions run #101). That validates the repository's local test harness only. No production migration, production data mutation, deployment, or external project setting change is performed by this runbook.
