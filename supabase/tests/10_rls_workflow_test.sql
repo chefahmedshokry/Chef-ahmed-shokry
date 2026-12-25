@@ -39,7 +39,7 @@ declare
   E2 uuid := '00000000-0000-0000-0000-0000000000a5'; -- employee
   X uuid := '00000000-0000-0000-0000-0000000000a6';  -- member of another property
   Z uuid := '00000000-0000-0000-0000-0000000000a7';  -- inactive account
-  P1 uuid; P2 uuid; OUT1 uuid; OUT2 uuid;
+  P1 uuid; P2 uuid; OUT1 uuid; OUT2 uuid; OUT3 uuid;
   r1 uuid; r2 uuid; r3 uuid; ca uuid; v bigint;
   d text := current_date::text;
 begin
@@ -104,6 +104,9 @@ begin
   perform t.ok(t.n('select 1 from public.profiles where id = ''' || X || '''') = 0,
     'property administrator cannot enumerate profiles belonging only to another property');
   reset role;
+  -- Create a second outlet in the same property for a true sibling-outlet isolation test.
+  insert into public.outlets (property_id, name)
+  values (P1, 'Second kitchen') returning id into OUT3;
   -- An outlet-scoped administrator may see colleagues in the same outlet,
   -- but not a profile belonging only to a sibling outlet.
   insert into auth.users (id, email, raw_user_meta_data)
@@ -113,7 +116,7 @@ begin
   insert into public.memberships (user_id, property_id, outlet_id, role)
   values ('00000000-0000-0000-0000-0000000000b3', P1, OUT1, 'admin'),
          (E2, P1, OUT1, 'employee'),
-         (X, P1, OUT2, 'employee');
+         (X, P1, OUT3, 'employee');
   reset role;
   perform t.as_user('00000000-0000-0000-0000-0000000000b3', 'aal2');
   perform t.ok(t.n('select 1 from public.profiles where id = ''' || E2 || '''') = 1,
