@@ -22,7 +22,7 @@
 - Re-run the database tests against your real project (the local tests cannot prove behaviours that differ on Supabase: the `auth.users` trigger permission, the `aal` claim name, PostgREST role switching).
 
 ## Testing status
-`supabase/tests/00_stub_supabase.sql` is a disposable test-only Supabase `auth` stand-in and must never be run on a real project. `supabase/tests/10_rls_workflow_test.sql` covers workflow/RLS behaviour; `supabase/tests/20_security_regression_test.sql` checks function and table privileges after migrations 01–07. The full suite was executed by GitHub Actions on commit `c2279a959d03f51386e1dcd7a60b09ebaf1e3e4c` (run `50298251377`) against a disposable PostgreSQL database; both `10_rls_workflow_test.sql` and `20_security_regression_test.sql` passed. This is not a live Supabase/PostgREST/MFA integration test.
+`supabase/tests/00_stub_supabase.sql` is a disposable test-only Supabase `auth` stand-in and must never be run on a real project. `supabase/tests/10_rls_workflow_test.sql` covers workflow/RLS behaviour; `supabase/tests/20_security_regression_test.sql` checks function and table privileges after migrations 01–07. The latest verified full suite was executed by GitHub Actions on commit `8324a95698953c602a5ec9812363f6b3be0209b8` (run #126, run ID `51865738099`) against a disposable PostgreSQL database; its test log reported 180 PASS and 0 FAIL/ERROR. This is not a live Supabase/PostgREST/MFA integration test.
 
 ## Backups and retention (to be confirmed on your plan)
 - Supabase's backup features depend on the plan. I have not verified what the free plan includes today: check Database → Backups in your dashboard and treat the free plan as a pilot.
@@ -32,7 +32,7 @@
 
 ## Security-hardening review branch
 
-The branch `haccp-security-hardening` contains reviewed edits to migrations 02–04 and a new migration 06. It narrows HACCP function/table privilege changes, blocks direct API execution of internal trigger/version/sequence routines, adds a per-record version-chain verifier, and enforces outlet-scoped access including deactivation-aware record and corrective-action visibility. It also includes a regression test for API-role privileges and preservation of the existing knowledge-library grants.
+The branch `fix/haccp-security-gaps-2026-12-25` contains the current HACCP security-hardening review, including follow-up migration `20261225000001_close_haccp_security_gaps.sql`. It narrows HACCP function/table privilege changes, blocks direct API execution of internal trigger/version/sequence routines, adds a per-record version-chain verifier, and enforces outlet-scoped access including deactivation-aware record and corrective-action visibility. It also includes a regression test for API-role privileges and preservation of the existing knowledge-library grants.
 
 **Important unresolved integration checks before production:**
 - HACCP uses the existing `public.admin_roles` row as its sole owner identity source; owner-only operations additionally require an AAL2 session. No separate `public.owners` table is created.
