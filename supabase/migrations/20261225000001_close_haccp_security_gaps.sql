@@ -39,7 +39,7 @@ revoke all on function public.profiles_guard() from public, anon, authenticated;
 -- recursive evaluation of profiles_read while checking the viewer's active profile.
 create or replace function public.can_view_colleague_profile(p_target uuid)
 returns boolean
-language sql stable security definer set search_path = '' as $
+language sql stable security definer set search_path = '' as $function$
   select exists (
     select 1
     from public.memberships viewer
@@ -56,7 +56,7 @@ language sql stable security definer set search_path = '' as $
         or viewer.outlet_id = target.outlet_id
       )
   )
-$;
+$function$;
 revoke all on function public.can_view_colleague_profile(uuid) from public, anon;
 grant execute on function public.can_view_colleague_profile(uuid) to authenticated;
 
