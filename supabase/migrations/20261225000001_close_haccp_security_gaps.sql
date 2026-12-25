@@ -35,29 +35,39 @@ begin
 end $$;
 revoke all on function public.profiles_guard() from public, anon, authenticated;
 
+-- Profile visibility helper runs as a tightly-scoped definer to avoid
+-- recursive evaluation of profiles_read while checking the viewer's active profile.
+create or replace function public.can_view_colleague_profile(p_target uuid)
+returns boolean
+language sql stable security definer set search_path = '' as $
+  select exists (
+    select 1
+    from public.memberships viewer
+    join public.profiles viewer_profile
+      on viewer_profile.id = viewer.user_id and viewer_profile.active
+    join public.memberships target
+      on target.property_id = viewer.property_id
+    where viewer.user_id = auth.uid()
+      and target.user_id = p_target
+      and viewer.active and target.active
+      and (
+        viewer.outlet_id is null
+        or target.outlet_id is null
+        or viewer.outlet_id = target.outlet_id
+      )
+  )
+$;
+revoke all on function public.can_view_colleague_profile(uuid) from public, anon;
+grant execute on function public.can_view_colleague_profile(uuid) to authenticated;
+
 -- Keep a disabled member's profile visible to the administrator who manages
 -- that membership. Otherwise the administrator loses read access immediately
--- after deactivation because shares_property() considers only active memberships.
+-- after deactivation because active-membership sharing no longer applies.
 drop policy if exists profiles_read on public.profiles;
 create policy profiles_read on public.profiles for select to authenticated
   using (
     id = auth.uid()
-    or exists (
-      select 1
-      from public.memberships viewer
-      join public.profiles viewer_profile
-        on viewer_profile.id = viewer.user_id and viewer_profile.active
-      join public.memberships target
-        on target.property_id = viewer.property_id
-      where viewer.user_id = auth.uid()
-        and target.user_id = profiles.id
-        and viewer.active and target.active
-        and (
-          viewer.outlet_id is null
-          or target.outlet_id is null
-          or viewer.outlet_id = target.outlet_id
-        )
-    )
+    or public.can_view_colleague_profile(id)
     or public.is_owner()
     or exists (
       select 1
