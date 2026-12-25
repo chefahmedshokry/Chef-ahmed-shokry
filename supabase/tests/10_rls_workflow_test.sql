@@ -103,7 +103,9 @@ begin
     'property administrator deactivates the target property membership');
   perform t.ok((select active from public.profiles where id = E2) = true,
     'property administrator cannot deactivate the global profile');
-  perform t.ok(t.fails('update public.profiles set full_name = ''Changed by property admin'' where id = ''' || E2 || '''', '42501'),
+  update public.profiles set full_name = 'Changed by property admin' where id = E2;
+  get diagnostics v = row_count;
+  perform t.ok(v = 0 and (select full_name from public.profiles where id = E2) is distinct from 'Changed by property admin',
     'property administrator cannot rewrite a global profile shared across properties');
   update public.profiles set full_name = 'Self edited' where id = A;
   perform t.ok((select full_name from public.profiles where id = A) = 'Self edited',
