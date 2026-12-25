@@ -117,6 +117,8 @@ alter table public.audit_log
   add column hash_version smallint not null default 1 check (hash_version in (1, 2));
 -- Backfill existing rows as v1, but ensure every future implicit insert is v2.
 alter table public.haccp_record_versions alter column hash_version set default 2;
+-- Preserve outlet scope in new audit entries; historical V1 rows remain NULL.
+alter table public.audit_log add column outlet_id uuid;
 alter table public.audit_log alter column hash_version set default 2;
 
 create or replace function public.append_version(
@@ -200,13 +202,13 @@ begin
   v_hash := encode(sha256(convert_to(
     v_prev || '|v2|' || coalesce(v_actor::text, '') || '|' || v_actor_role || '|' ||
     tg_op || '|' || tg_table_name || '|' || coalesce(v_row, '') || '|' ||
-    coalesce(v_prop::text, '') || '|' || coalesce(j_new::text, '') || '|' ||
+    coalesce(v_prop::text, '') || '|' || coalesce(v_outlet::text, '') || '|' || coalesce(j_new::text, '') || '|' ||
     coalesce(j_old::text, '') || '|' || extract(epoch from v_at)::text, 'UTF8')), 'hex');
 
   insert into public.audit_log
-    (at, actor, actor_role, action, table_name, row_id, property_id,
+    (at, actor, actor_role, action, table_name, row_id, property_id, outlet_id,
      old_data, new_data, prev_hash, hash, hash_version)
-  values (v_at, v_actor, v_actor_role, tg_op, tg_table_name, v_row, v_prop,
+  values (v_at, v_actor, v_actor_role, tg_op, tg_table_name, v_row, v_prop, v_outlet,
     j_old, j_new, v_prev, v_hash, 2);
   return null;
 end $$;
@@ -235,7 +237,7 @@ begin
         v_prev || '|v2|' || coalesce(r.actor::text, '') || '|' ||
         coalesce(r.actor_role, '') || '|' || r.action || '|' || r.table_name || '|' ||
         coalesce(r.row_id, '') || '|' || coalesce(r.property_id::text, '') || '|' ||
-        coalesce(r.new_data::text, '') || '|' || coalesce(r.old_data::text, '') || '|' ||
+        coalesce(r.outlet_id::text, '') || '|' || coalesce(r.new_data::text, '') || '|' || coalesce(r.old_data::text, '') || '|' ||
         extract(epoch from r.at)::text, 'UTF8')), 'hex');
     else
       return r.id;
