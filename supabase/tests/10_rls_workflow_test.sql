@@ -99,6 +99,10 @@ begin
     'property administrator deactivates the target property membership');
   perform t.ok((select active from public.profiles where id = E2) = true,
     'property administrator cannot deactivate the global profile');
+  perform t.ok(t.n('select 1 from public.profiles where id = ''' || E2 || '''') = 1,
+    'property administrator can still read the profile of a member just deactivated in that property');
+  perform t.ok(t.n('select 1 from public.profiles where id = ''' || X || '''') = 0,
+    'property administrator cannot enumerate profiles belonging only to another property');
   reset role;
   perform t.ok((select active from public.memberships where user_id = E2 and property_id = P2) = true,
     'deactivation in property one leaves the property two membership active');
