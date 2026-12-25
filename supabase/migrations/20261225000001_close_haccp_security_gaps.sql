@@ -170,6 +170,10 @@ begin
   if v_prop is null and tg_table_name = 'properties' then
     v_prop := nullif(j ->> 'id', '')::uuid;
   end if;
+  -- Outlet rows use their primary key as the outlet context.
+  if v_outlet is null and tg_table_name = 'outlets' then
+    v_outlet := nullif(j ->> 'id', '')::uuid;
+  end if;
   -- Version, review and corrective-action rows inherit outlet context from their record.
   if tg_table_name in ('haccp_record_versions', 'record_reviews', 'corrective_actions')
      and (v_prop is null or v_outlet is null) then
