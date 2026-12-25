@@ -194,6 +194,17 @@ begin
     where n.nspname = 'public' and c.relkind = 'S'
   ), 'anon and authenticated have no direct privileges on public sequences');
 
+  -- No SECURITY DEFINER routine in the exposed public schema may be executable
+  -- by anon (including privileges inherited from PUBLIC).
+  perform regression.assert_true(not exists (
+    select 1
+    from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace
+    where n.nspname = 'public'
+      and p.prosecdef
+      and has_function_privilege('anon', p.oid, 'EXECUTE')
+  ), 'anon cannot execute any SECURITY DEFINER function in the exposed public schema');
+
   -- Every table in the original audit scope must retain its row-level audit trigger.
   perform regression.assert_true((
     select count(*) = 11
