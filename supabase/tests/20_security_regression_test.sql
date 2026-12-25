@@ -132,6 +132,60 @@ begin
     'public.record_no_seq', 'USAGE'),
     'authenticated cannot consume HACCP sequence');
 
+  -- Exact effective table ACL matrix for every HACCP-owned table.
+  -- RLS does not replace GRANT checks: callers must not have unplanned direct
+  -- mutation privileges even when a current policy would filter their rows.
+  perform regression.assert_true((
+    with expected(table_name, privilege, allowed) as (values
+      ('properties','SELECT',true),('properties','INSERT',true),('properties','UPDATE',true),
+      ('outlets','SELECT',true),('outlets','INSERT',true),('outlets','UPDATE',true),
+      ('profiles','SELECT',true),('profiles','UPDATE',true),
+      ('memberships','SELECT',true),('memberships','INSERT',true),('memberships','UPDATE',true),
+      ('record_types','SELECT',true),('record_types','INSERT',true),('record_types','UPDATE',true),
+      ('haccp_records','SELECT',true),('haccp_records','INSERT',true),
+      ('haccp_record_versions','SELECT',true),
+      ('record_reviews','SELECT',true),
+      ('corrective_actions','SELECT',true),('corrective_actions','INSERT',true),
+      ('site_settings','SELECT',true),('site_settings','INSERT',true),('site_settings','UPDATE',true),
+      ('content_drafts','SELECT',true),('content_drafts','INSERT',true),
+      ('content_drafts','UPDATE',true),('content_drafts','DELETE',true),
+      ('audit_log','SELECT',true)
+    ), all_privileges(privilege) as (values
+      ('SELECT'),('INSERT'),('UPDATE'),('DELETE'),('TRUNCATE'),('REFERENCES'),('TRIGGER')
+    ), matrix as (
+      select t.table_name, p.privilege,
+        coalesce(e.allowed, false) as expected_allowed
+      from unnest(array[
+        'properties','outlets','profiles','memberships','record_types','haccp_records',
+        'haccp_record_versions','record_reviews','corrective_actions','site_settings',
+        'content_drafts','audit_log'
+      ]) t(table_name)
+      cross join all_privileges p
+      left join expected e using (table_name, privilege)
+    )
+    select bool_and(
+      has_table_privilege('anon', format('public.%I', table_name), privilege) = false
+      and has_table_privilege('authenticated', format('public.%I', table_name), privilege)
+          = expected_allowed
+    )
+    from matrix
+  ), 'anon and authenticated have only the explicitly intended effective privileges on all 12 HACCP tables');
+
+  -- End-user API roles must not be able to bypass insert policies via sequences.
+  perform regression.assert_true((
+    select bool_and(
+      not has_sequence_privilege('anon', c.oid, 'USAGE')
+      and not has_sequence_privilege('anon', c.oid, 'SELECT')
+      and not has_sequence_privilege('anon', c.oid, 'UPDATE')
+      and not has_sequence_privilege('authenticated', c.oid, 'USAGE')
+      and not has_sequence_privilege('authenticated', c.oid, 'SELECT')
+      and not has_sequence_privilege('authenticated', c.oid, 'UPDATE')
+    )
+    from pg_class c
+    join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relkind = 'S'
+  ), 'anon and authenticated have no direct privileges on public sequences');
+
   -- Every table in the original audit scope must retain its row-level audit trigger.
   perform regression.assert_true((
     select count(*) = 11
