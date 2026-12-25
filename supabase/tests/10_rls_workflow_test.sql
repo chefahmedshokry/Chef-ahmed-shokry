@@ -484,6 +484,11 @@ begin
   values (record_o2, p, 'Repair pastry chiller', '00000000-0000-0000-0000-0000000000a4', now() + interval '1 day')
   returning id into ca_o2;
   reset role;
+  perform t.ok(exists (
+    select 1 from public.audit_log
+    where table_name = 'corrective_actions' and row_id = ca_o2::text
+      and property_id = p and actor_role = 'supervisor'
+  ), 'corrective-action audit rows inherit property, outlet and acting role from their source record');
 
   perform t.as_user(scoped_sup);
   perform t.ok(t.n('select 1 from public.outlets') = 1,
