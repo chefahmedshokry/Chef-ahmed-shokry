@@ -46,7 +46,9 @@ begin
   -- ---------- setup (as the database superuser, like the SQL editor)
   insert into auth.users (id, email, raw_user_meta_data) values
     (O, 'o@x', '{"full_name":"Owner"}'), (A, 'a@x', '{}'), (F, 'f@x', '{}'), (S, 's@x', '{}'),
-    (E1, 'e1@x', '{}'), (E2, 'e2@x', '{}'), (X, 'x@x', '{}'), (Z, 'z@x', '{}');
+    (E1, 'e1@x', '{}'), (E2, 'e2@x', '{}'), (X, 'x@x', '{}'), (Z, 'z@x', '{}'),
+    ('00000000-0000-0000-0000-0000000000b3', 'sibling-profile@x', '{}'),
+    ('00000000-0000-0000-0000-0000000000b4', 'disabled-profile@x', '{}');
   perform t.ok((select count(*) from public.profiles) = 8 and (select count(*) from public.profiles where active) = 0,
     'new auth users get an INACTIVE profile automatically');
   insert into public.admin_roles (user_id, role) values (O, 'owner');
@@ -109,8 +111,6 @@ begin
   values (P1, 'Second kitchen') returning id into OUT3;
   -- An outlet-scoped administrator may see colleagues in the same outlet,
   -- but not a profile belonging only to a sibling outlet.
-  insert into auth.users (id, email, raw_user_meta_data)
-  values ('00000000-0000-0000-0000-0000000000b3', 'sibling-profile@x', '{}');
   perform t.as_user(O, 'aal2');
   update public.profiles set active = true where id = '00000000-0000-0000-0000-0000000000b3';
   update public.memberships set outlet_id = OUT1, role = 'admin'
@@ -120,8 +120,6 @@ begin
   insert into public.memberships (user_id, property_id, outlet_id, role)
   values ('00000000-0000-0000-0000-0000000000b3', P1, OUT3, 'employee');
   -- An active membership must not expose a globally disabled profile to colleagues.
-  insert into auth.users (id, email, raw_user_meta_data)
-  values ('00000000-0000-0000-0000-0000000000b4', 'disabled-profile@x', '{}');
   update public.profiles set active = true where id = '00000000-0000-0000-0000-0000000000b4';
   insert into public.memberships (user_id, property_id, outlet_id, role)
   values ('00000000-0000-0000-0000-0000000000b4', P1, OUT1, 'employee');
