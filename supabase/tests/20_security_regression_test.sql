@@ -1,5 +1,5 @@
 -- Security regression checks for HACCP hardening.
--- Run only in the disposable local Supabase/PostgreSQL test environment after migrations 01-06.
+-- Run only in the disposable local Supabase/PostgreSQL test environment after all HACCP migrations.
 -- These catalog checks do not replace behavioural RLS/workflow tests in 10_rls_workflow_test.sql.
 \set ON_ERROR_STOP on
 
@@ -41,6 +41,25 @@ begin
   perform regression.assert_true(has_function_privilege('authenticated',
     'public.verify_record_version_chain(uuid)', 'EXECUTE'),
     'authenticated may call role-gated record-version verifier');
+
+  perform regression.assert_true(exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'haccp_record_versions' and column_name = 'hash_version'
+  ), 'record-version rows carry an explicit hash format version');
+  perform regression.assert_true(exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'audit_log' and column_name = 'hash_version'
+  ), 'audit rows carry an explicit hash format version');
+  perform regression.assert_true(exists (
+    select 1 from pg_constraint
+    where conrelid = 'public.memberships'::regclass
+      and conname = 'memberships_outlet_property_fk'
+  ), 'membership outlet must belong to its declared property');
+  perform regression.assert_true(exists (
+    select 1 from pg_trigger
+    where tgrelid = 'public.memberships'::regclass
+      and tgname = 'memberships_guard_trg' and not tgisinternal
+  ), 'membership grantor is guarded by a database trigger');
 
   -- Workflow API functions are authenticated-only, never PUBLIC/anon.
   perform regression.assert_true(not has_function_privilege('anon',
