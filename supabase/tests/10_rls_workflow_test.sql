@@ -491,6 +491,20 @@ begin
   exception when others then
     if sqlerrm <> 'rollback audit property_id' then raise; end if;
   end;
+  -- Outlet attribution is part of the V2 digest, not merely display metadata.
+  begin
+    alter table public.audit_log disable trigger audit_log_no_update;
+    update public.audit_log set outlet_id = gen_random_uuid()
+      where id = (select max(id) from public.audit_log where outlet_id is not null);
+    alter table public.audit_log enable trigger audit_log_no_update;
+    perform t.as_user(O, 'aal2');
+    v := public.verify_audit_chain();
+    reset role;
+    perform t.ok(v is not null, 'audit verifier detects outlet_id tampering');
+    raise exception 'rollback audit outlet_id';
+  exception when others then
+    if sqlerrm <> 'rollback audit outlet_id' then raise; end if;
+  end;
   perform t.ok((select count(*) from pg_trigger where tgname = 'audit_log_no_update' and tgenabled = 'O') = 1, 'append-only trigger is enabled again after the tamper experiment');
   raise notice 'ALL CHECKS PASSED';
 end $$;
