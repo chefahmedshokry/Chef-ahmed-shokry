@@ -125,8 +125,15 @@ declare
 begin
   v_prop := nullif(j ->> 'property_id', '')::uuid;
   v_outlet := nullif(j ->> 'outlet_id', '')::uuid;
-  if v_prop is null and tg_table_name in ('haccp_record_versions', 'record_reviews') then
-    select r.property_id, r.outlet_id into v_prop, v_outlet
+  -- Property rows use their primary key as the property context.
+  if v_prop is null and tg_table_name = 'properties' then
+    v_prop := nullif(j ->> 'id', '')::uuid;
+  end if;
+  -- Version, review and corrective-action rows inherit outlet context from their record.
+  if tg_table_name in ('haccp_record_versions', 'record_reviews', 'corrective_actions')
+     and (v_prop is null or v_outlet is null) then
+    select coalesce(v_prop, r.property_id), coalesce(v_outlet, r.outlet_id)
+      into v_prop, v_outlet
     from public.haccp_records r where r.id = (j ->> 'record_id')::uuid;
   end if;
 
