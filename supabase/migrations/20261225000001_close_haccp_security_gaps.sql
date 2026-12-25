@@ -35,6 +35,25 @@ begin
 end $$;
 revoke all on function public.profiles_guard() from public, anon, authenticated;
 
+-- Keep a disabled member's profile visible to the administrator who manages
+-- that membership. Otherwise the administrator loses read access immediately
+-- after deactivation because shares_property() considers only active memberships.
+drop policy if exists profiles_read on public.profiles;
+create policy profiles_read on public.profiles for select to authenticated
+  using (
+    id = auth.uid()
+    or public.shares_property(id)
+    or public.is_owner()
+    or exists (
+      select 1
+      from public.memberships target
+      where target.user_id = profiles.id
+        and public.has_role_for_outlet(
+          target.property_id, target.outlet_id, array['admin']::public.app_role[]
+        )
+    )
+  );
+
 -- The database, not the API caller, assigns and preserves membership grantor.
 create or replace function public.memberships_guard() returns trigger
 language plpgsql set search_path = '' as $$
