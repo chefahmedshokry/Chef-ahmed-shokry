@@ -162,6 +162,23 @@ begin
   perform t.as_user(O, 'aal2');
   perform t.ok(public.verify_record_version_chain(r1) is null,
     'owner verifies the complete record-version hash chain');
+
+  -- A privileged bypass of append-only protection must still be detected by the v2 digest.
+  begin
+    alter table public.haccp_record_versions disable trigger versions_no_update;
+    update public.haccp_record_versions set reason = reason || ' [tampered]'
+      where record_id = r1 and version = 1;
+    alter table public.haccp_record_versions enable trigger versions_no_update;
+    perform t.as_user(O, 'aal2');
+    v := public.verify_record_version_chain(r1);
+    reset role;
+    perform t.ok(v = 1, 'tampering with a version reason is detected by the record-version verifier');
+    raise exception 'rollback version tamper';
+  exception when others then
+    if sqlerrm <> 'rollback version tamper' then raise; end if;
+  end;
+  perform t.ok((select count(*) from pg_trigger where tgname = 'versions_no_update' and tgenabled = 'O') = 1,
+    'record-version append-only trigger is enabled after tamper experiment');
   reset role;
   perform t.as_user(E2);
   perform t.ok(t.fails('select public.amend_record(''' || r1 || ''', ''{"date":"' || d || '","station":"s","by":"b"}'', ''not mine'')', '42501'), 'another employee cannot amend my record');
@@ -294,18 +311,44 @@ begin
   perform t.ok((select count(*) from public.audit_log where table_name = 'haccp_records' and action = 'UPDATE') >= 4, 'every record change was audited');
   perform t.ok((select count(*) from public.audit_log where actor = E1) > 0, 'audit rows carry the acting user');
 
-  -- tamper test, rolled back afterwards: a privileged person who bypasses the triggers is detected
+  -- Privileged bypass tests: every integrity-relevant v2 audit field must be covered by the digest.
   begin
     alter table public.audit_log disable trigger audit_log_no_update;
-    update public.audit_log set new_data = '{"forged":true}'::jsonb where id = (select min(id) + 5 from public.audit_log);
+    update public.audit_log set new_data = '{"forged":true}'::jsonb where id = (select max(id) from public.audit_log);
     alter table public.audit_log enable trigger audit_log_no_update;
     perform t.as_user(O, 'aal2');
     v := public.verify_audit_chain();
     reset role;
-    perform t.ok(v is not null, 'tampering with an audit row is DETECTED by verify_audit_chain (first bad id ' || v || ')');
-    raise exception 'rollback tamper';
+    perform t.ok(v is not null, 'audit verifier detects new_data tampering');
+    raise exception 'rollback audit new_data';
   exception when others then
-    if sqlerrm <> 'rollback tamper' then raise; end if;
+    if sqlerrm <> 'rollback audit new_data' then raise; end if;
+  end;
+  begin
+    alter table public.audit_log disable trigger audit_log_no_update;
+    update public.audit_log set actor_role = coalesce(actor_role, '') || ' [tampered]'
+      where id = (select max(id) from public.audit_log);
+    alter table public.audit_log enable trigger audit_log_no_update;
+    perform t.as_user(O, 'aal2');
+    v := public.verify_audit_chain();
+    reset role;
+    perform t.ok(v is not null, 'audit verifier detects actor_role tampering');
+    raise exception 'rollback audit actor_role';
+  exception when others then
+    if sqlerrm <> 'rollback audit actor_role' then raise; end if;
+  end;
+  begin
+    alter table public.audit_log disable trigger audit_log_no_update;
+    update public.audit_log set property_id = gen_random_uuid()
+      where id = (select max(id) from public.audit_log);
+    alter table public.audit_log enable trigger audit_log_no_update;
+    perform t.as_user(O, 'aal2');
+    v := public.verify_audit_chain();
+    reset role;
+    perform t.ok(v is not null, 'audit verifier detects property_id tampering');
+    raise exception 'rollback audit property_id';
+  exception when others then
+    if sqlerrm <> 'rollback audit property_id' then raise; end if;
   end;
   perform t.ok((select count(*) from pg_trigger where tgname = 'audit_log_no_update' and tgenabled = 'O') = 1, 'append-only trigger is enabled again after the tamper experiment');
   raise notice 'ALL CHECKS PASSED';

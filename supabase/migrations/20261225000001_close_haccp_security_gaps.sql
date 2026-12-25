@@ -1,0 +1,227 @@
+-- HACCP security gap closure, additive and backward-compatible.
+-- Requires migrations 20261218000001 through 20261218000007.
+-- Validate only in disposable local PostgreSQL before any production approval.
+begin;
+
+-- Enforce that an outlet belongs to the same property as its membership.
+alter table public.outlets
+  add constraint outlets_property_id_id_unique unique (property_id, id);
+alter table public.memberships
+  add constraint memberships_outlet_property_fk
+  foreign key (property_id, outlet_id)
+  references public.outlets (property_id, id);
+
+-- Global profile activation is owner-only; property admins manage membership.active.
+create or replace function public.profiles_guard() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.id is distinct from old.id then
+    raise exception 'profile id is immutable' using errcode = '42501';
+  end if;
+  if new.active is distinct from old.active and not public.is_owner() then
+    raise exception 'only the owner with AAL2 may change global account activation' using errcode = '42501';
+  end if;
+  return new;
+end $$;
+revoke all on function public.profiles_guard() from public, anon, authenticated;
+
+-- The database, not the API caller, assigns and preserves membership grantor.
+create or replace function public.memberships_guard() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if tg_op = 'INSERT' then
+    new.granted_by := auth.uid();
+  else
+    new.granted_by := old.granted_by;
+  end if;
+  return new;
+end $$;
+revoke all on function public.memberships_guard() from public, anon, authenticated;
+drop trigger if exists memberships_guard_trg on public.memberships;
+create trigger memberships_guard_trg
+before insert or update on public.memberships
+for each row execute function public.memberships_guard();
+
+-- Hash format versioning preserves existing v1 history while all new rows use v2.
+alter table public.haccp_record_versions
+  add column hash_version smallint not null default 1 check (hash_version in (1, 2));
+alter table public.audit_log
+  add column hash_version smallint not null default 1 check (hash_version in (1, 2));
+
+create or replace function public.append_version(
+  p_record uuid, p_version integer, p_data jsonb, p_by uuid, p_reason text
+) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_prev text;
+  v_at timestamptz := clock_timestamp();
+  v_reason text := trim(coalesce(p_reason, ''));
+  v_hash text;
+begin
+  if length(v_reason) < 5 then
+    raise exception 'version reason must contain at least 5 characters' using errcode = '22023';
+  end if;
+  select v.hash into v_prev from public.haccp_record_versions v
+  where v.record_id = p_record order by v.version desc limit 1;
+  v_prev := coalesce(v_prev, 'GENESIS');
+  v_hash := encode(sha256(convert_to(
+    v_prev || '|v2|' || p_record::text || '|' || p_version::text || '|' ||
+    p_data::text || '|' || p_by::text || '|' || v_reason || '|' ||
+    extract(epoch from v_at)::text, 'UTF8')), 'hex');
+  insert into public.haccp_record_versions
+    (record_id, version, data, changed_by, changed_at, reason, prev_hash, hash, hash_version)
+  values (p_record, p_version, p_data, p_by, v_at, v_reason, v_prev, v_hash, 2);
+end $$;
+revoke all on function public.append_version(uuid, integer, jsonb, uuid, text)
+  from public, anon, authenticated;
+
+-- V2 audit digest includes property_id and the application membership role.
+create or replace function public.audit_row() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  j_new jsonb := case when tg_op = 'DELETE' then null else to_jsonb(new) end;
+  j_old jsonb := case when tg_op = 'INSERT' then null else to_jsonb(old) end;
+  j jsonb := coalesce(j_new, j_old);
+  v_prop uuid;
+  v_outlet uuid;
+  v_prev text;
+  v_at timestamptz := clock_timestamp();
+  v_actor uuid := auth.uid();
+  v_actor_role text;
+  v_row text := coalesce(j ->> 'id', j ->> 'key', j ->> 'code', j ->> 'user_id');
+  v_hash text;
+begin
+  v_prop := nullif(j ->> 'property_id', '')::uuid;
+  v_outlet := nullif(j ->> 'outlet_id', '')::uuid;
+  if v_prop is null and tg_table_name in ('haccp_record_versions', 'record_reviews') then
+    select r.property_id, r.outlet_id into v_prop, v_outlet
+    from public.haccp_records r where r.id = (j ->> 'record_id')::uuid;
+  end if;
+
+  if v_actor is not null and exists (
+    select 1 from public.admin_roles ar
+    where ar.user_id = v_actor and lower(ar.role) = 'owner'
+  ) then
+    v_actor_role := 'owner';
+  elsif v_actor is not null then
+    select m.role::text into v_actor_role
+    from public.memberships m join public.profiles p on p.id = m.user_id
+    where m.user_id = v_actor and m.property_id = v_prop
+      and (m.outlet_id is null or v_outlet is null or m.outlet_id = v_outlet)
+      and m.active and p.active
+    order by case m.role when 'admin' then 1 when 'food_safety_manager' then 2
+      when 'supervisor' then 3 when 'employee' then 4 else 5 end
+    limit 1;
+    if v_actor_role is null then
+      select m.role::text into v_actor_role
+      from public.memberships m join public.profiles p on p.id = m.user_id
+      where m.user_id = v_actor and m.active and p.active
+      order by case m.role when 'admin' then 1 when 'food_safety_manager' then 2
+        when 'supervisor' then 3 when 'employee' then 4 else 5 end
+      limit 1;
+    end if;
+  end if;
+  v_actor_role := coalesce(v_actor_role, auth.role(), 'unknown');
+
+  perform pg_advisory_xact_lock(7771001);
+  select a.hash into v_prev from public.audit_log a order by a.id desc limit 1;
+  v_prev := coalesce(v_prev, 'GENESIS');
+  v_hash := encode(sha256(convert_to(
+    v_prev || '|v2|' || coalesce(v_actor::text, '') || '|' || v_actor_role || '|' ||
+    tg_op || '|' || tg_table_name || '|' || coalesce(v_row, '') || '|' ||
+    coalesce(v_prop::text, '') || '|' || coalesce(j_new::text, '') || '|' ||
+    coalesce(j_old::text, '') || '|' || extract(epoch from v_at)::text, 'UTF8')), 'hex');
+
+  insert into public.audit_log
+    (at, actor, actor_role, action, table_name, row_id, property_id,
+     old_data, new_data, prev_hash, hash, hash_version)
+  values (v_at, v_actor, v_actor_role, tg_op, tg_table_name, v_row, v_prop,
+    j_old, j_new, v_prev, v_hash, 2);
+  return null;
+end $$;
+revoke all on function public.audit_row() from public, anon, authenticated;
+
+-- Owner-only global audit verifier supports historical v1 and current v2 rows.
+create or replace function public.verify_audit_chain() returns bigint
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  r record;
+  v_prev text := 'GENESIS';
+  v_expected text;
+begin
+  if not public.is_owner() then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  for r in select * from public.audit_log order by id loop
+    if r.hash_version = 1 then
+      v_expected := encode(sha256(convert_to(
+        v_prev || '|' || coalesce(r.actor::text, '') || '|' || r.action || '|' ||
+        r.table_name || '|' || coalesce(r.row_id, '') || '|' ||
+        coalesce(r.new_data::text, '') || '|' || coalesce(r.old_data::text, '') || '|' ||
+        extract(epoch from r.at)::text, 'UTF8')), 'hex');
+    elsif r.hash_version = 2 then
+      v_expected := encode(sha256(convert_to(
+        v_prev || '|v2|' || coalesce(r.actor::text, '') || '|' ||
+        coalesce(r.actor_role, '') || '|' || r.action || '|' || r.table_name || '|' ||
+        coalesce(r.row_id, '') || '|' || coalesce(r.property_id::text, '') || '|' ||
+        coalesce(r.new_data::text, '') || '|' || coalesce(r.old_data::text, '') || '|' ||
+        extract(epoch from r.at)::text, 'UTF8')), 'hex');
+    else
+      return r.id;
+    end if;
+    if r.prev_hash <> v_prev or r.hash <> v_expected then return r.id; end if;
+    v_prev := r.hash;
+  end loop;
+  return null;
+end $$;
+revoke all on function public.verify_audit_chain() from public, anon, authenticated;
+grant execute on function public.verify_audit_chain() to authenticated;
+
+-- Per-record verifier binds reason in v2 while continuing to verify existing v1 rows.
+create or replace function public.verify_record_version_chain(p_record uuid)
+returns integer
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  r record;
+  v_property uuid;
+  v_outlet uuid;
+  v_prev text := 'GENESIS';
+  v_expected text;
+  v_next integer := 1;
+begin
+  select property_id, outlet_id into v_property, v_outlet
+  from public.haccp_records where id = p_record;
+  if not found then raise exception 'record not found' using errcode = 'P0002'; end if;
+  if not public.is_owner() and not public.has_role_for_outlet(
+    v_property, v_outlet, array['food_safety_manager']::public.app_role[]
+  ) then
+    raise exception 'not allowed' using errcode = '42501';
+  end if;
+  for r in select version, data, changed_by, changed_at, reason, prev_hash, hash, hash_version
+    from public.haccp_record_versions where record_id = p_record order by version
+  loop
+    if r.version <> v_next then return v_next; end if;
+    if r.hash_version = 1 then
+      v_expected := encode(sha256(convert_to(
+        v_prev || '|' || p_record::text || '|' || r.version::text || '|' ||
+        r.data::text || '|' || r.changed_by::text || '|' ||
+        extract(epoch from r.changed_at)::text, 'UTF8')), 'hex');
+    elsif r.hash_version = 2 then
+      v_expected := encode(sha256(convert_to(
+        v_prev || '|v2|' || p_record::text || '|' || r.version::text || '|' ||
+        r.data::text || '|' || r.changed_by::text || '|' || r.reason || '|' ||
+        extract(epoch from r.changed_at)::text, 'UTF8')), 'hex');
+    else
+      return r.version;
+    end if;
+    if r.prev_hash <> v_prev or r.hash <> v_expected then return r.version; end if;
+    v_prev := r.hash;
+    v_next := v_next + 1;
+  end loop;
+  if v_next = 1 then return 1; end if;
+  return null;
+end $$;
+revoke all on function public.verify_record_version_chain(uuid) from public, anon, authenticated;
+grant execute on function public.verify_record_version_chain(uuid) to authenticated;
+
+commit;
