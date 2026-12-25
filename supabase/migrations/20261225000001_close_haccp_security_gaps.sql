@@ -336,4 +336,9 @@ revoke all on function public.ca_before_insert() from public, anon, authenticate
 -- Do not expose this SECURITY DEFINER relationship check as a PostgREST RPC.
 revoke all on function public.shares_property(uuid) from public, anon, authenticated;
 
+-- check_record_data is an internal validator called by SECURITY DEFINER workflow
+-- routines. It is not an application RPC and should not expose its validation
+-- schema to anonymous or authenticated callers.
+revoke all on function public.check_record_data(jsonb, date) from public, anon, authenticated;
+
 commit;
