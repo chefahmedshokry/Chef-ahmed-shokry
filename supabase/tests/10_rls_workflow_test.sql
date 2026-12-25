@@ -58,9 +58,10 @@ begin
   update public.profiles set active = true where id in (A, F, S, E1, E2, X);
   insert into public.memberships (user_id, property_id, role) values
     (A, P1, 'admin'), (F, P1, 'food_safety_manager'), (S, P1, 'supervisor'),
-    (E1, P1, 'employee'), (E2, P1, 'employee'), (X, P2, 'employee');
+    (E1, P1, 'employee'), (E2, P1, 'employee'), (X, P2, 'employee'),
+    (E2, P2, 'employee'); -- one account is intentionally a member of both properties
   reset role;
-  perform t.ok(t.n('select 1 from public.memberships') = 6, 'owner created properties, outlets, profiles activation and memberships');
+  perform t.ok(t.n('select 1 from public.memberships') = 7, 'owner created properties, outlets, profiles activation and memberships');
 
   -- ---------- owner needs MFA
   perform t.as_user(O, 'aal1');
@@ -77,10 +78,24 @@ begin
   perform t.as_user(A, 'aal2');
   perform t.ok(t.fails('insert into public.memberships (user_id, property_id, role) values (''' || A || ''',''' || P1 || ''',''food_safety_manager'')'),
     'administrator cannot grant themselves another role');
-  insert into public.memberships (user_id, property_id, role) values (Z, P1, 'employee');
-  update public.profiles set active = true where id = Z;
-  update public.profiles set active = false where id = Z;
-  perform t.ok((select active from public.profiles where id = Z) = false, 'administrator can manage accounts of their property');
+  insert into public.memberships (user_id, property_id, role, granted_by) values (Z, P1, 'employee', X);
+  perform t.ok((select granted_by = A from public.memberships where user_id = Z and property_id = P1),
+    'membership grantor is server-derived from the authenticated administrator');
+  update public.memberships set granted_by = X where user_id = Z and property_id = P1;
+  perform t.ok((select granted_by = A from public.memberships where user_id = Z and property_id = P1),
+    'membership grantor cannot be rewritten');
+  perform t.ok(t.fails('update public.profiles set active = false where id = ''' || E2 || '''', '42501'),
+    'property administrator cannot deactivate a multi-property account globally');
+  update public.memberships set active = false where user_id = E2 and property_id = P1;
+  perform t.ok((select active from public.memberships where user_id = E2 and property_id = P1) = false
+    and (select active from public.memberships where user_id = E2 and property_id = P2) = true
+    and (select active from public.profiles where id = E2) = true,
+    'property administrator can deactivate only the membership within their property');
+  update public.memberships set active = true where user_id = E2 and property_id = P1;
+  perform t.ok(t.fails('insert into public.memberships (user_id, property_id, outlet_id, role) values (''' || E2 || ''',''' || P1 || ''',''' || OUT2 || ''',''employee'')', '23503'),
+    'membership cannot reference an outlet belonging to another property');
+  perform t.ok(t.fails('update public.memberships set outlet_id = ''' || OUT2 || ''' where user_id = ''' || E2 || ''' and property_id = ''' || P1 || ''' and outlet_id is null', '23503'),
+    'membership outlet/property mismatch is rejected on update');
   update public.profiles set active = false where id = X;
   reset role;
   perform t.ok((select active from public.profiles where id = X) = true, 'administrator cannot deactivate a user of another property (row is invisible to the update)');
@@ -237,7 +252,7 @@ begin
     'action owner must belong to the property');
   reset role;
   perform t.as_user(A, 'aal2');
-  update public.profiles set active = false where id = E1;
+  update public.memberships set active = false where user_id = E1 and property_id = P1;
   reset role;
   perform t.as_user(E1);
   perform t.ok((select count(*) from public.haccp_records) = 0,
@@ -248,7 +263,7 @@ begin
     'deactivated action owner cannot advance corrective actions');
   reset role;
   perform t.as_user(A, 'aal2');
-  update public.profiles set active = true where id = E1;
+  update public.memberships set active = true where user_id = E1 and property_id = P1;
   reset role;
   perform t.as_user(E1);
   perform t.ok((select count(*) from public.corrective_actions) = 1, 'active action owner can see their action');
