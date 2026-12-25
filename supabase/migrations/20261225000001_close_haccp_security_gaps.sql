@@ -4,6 +4,16 @@
 begin;
 
 -- Enforce that an outlet belongs to the same property as its membership.
+do $
+begin
+  if exists (
+    select 1 from public.memberships m
+    join public.outlets o on o.id = m.outlet_id
+    where m.outlet_id is not null and m.property_id <> o.property_id
+  ) then
+    raise exception 'HACCP migration blocked: existing memberships contain outlet/property mismatches; reconcile them before retrying';
+  end if;
+end $;
 alter table public.outlets
   add constraint outlets_property_id_id_unique unique (property_id, id);
 alter table public.memberships
@@ -47,6 +57,9 @@ alter table public.haccp_record_versions
   add column hash_version smallint not null default 1 check (hash_version in (1, 2));
 alter table public.audit_log
   add column hash_version smallint not null default 1 check (hash_version in (1, 2));
+-- Backfill existing rows as v1, but ensure every future implicit insert is v2.
+alter table public.haccp_record_versions alter column hash_version set default 2;
+alter table public.audit_log alter column hash_version set default 2;
 
 create or replace function public.append_version(
   p_record uuid, p_version integer, p_data jsonb, p_by uuid, p_reason text
@@ -121,7 +134,7 @@ begin
       limit 1;
     end if;
   end if;
-  v_actor_role := coalesce(v_actor_role, auth.role(), 'unknown');
+  v_actor_role := coalesce(v_actor_role, case when v_actor is null then 'system' else 'authenticated_user' end);
 
   perform pg_advisory_xact_lock(7771001);
   select a.hash into v_prev from public.audit_log a order by a.id desc limit 1;

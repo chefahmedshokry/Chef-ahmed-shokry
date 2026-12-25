@@ -177,6 +177,7 @@ begin
   perform t.as_user(O, 'aal2');
   perform t.ok(public.verify_record_version_chain(r1) is null,
     'owner verifies the complete record-version hash chain');
+  reset role;
 
   -- A privileged bypass of append-only protection must still be detected by the v2 digest.
   begin
