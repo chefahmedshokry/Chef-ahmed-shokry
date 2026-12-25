@@ -75,6 +75,18 @@ begin
   perform regression.assert_true(not has_schema_privilege('anon', 'private', 'USAGE'),
     'anon cannot access the private helper schema');
 
+  -- RLS policies are permissive by default (OR-combined). Ensure no second
+  -- UPDATE policy can silently widen access beyond self/global-owner edits.
+  perform regression.assert_true((
+    select count(*) = 1 and bool_and(
+      p.polname = 'profiles_update'
+      and p.polpermissive
+      and p.polroles = array[(select oid from pg_roles where rolname = 'authenticated')]::oid[]
+    )
+    from pg_policy p
+    where p.polrelid = 'public.profiles'::regclass and p.polcmd = 'w'
+  ), 'profiles has exactly one permissive UPDATE policy, granted only to authenticated');
+
   -- Workflow API functions are authenticated-only, never PUBLIC/anon.
   perform regression.assert_true(not has_function_privilege('anon',
     'public.review_record(uuid,public.review_decision,text)', 'EXECUTE'),
