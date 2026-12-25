@@ -145,6 +145,26 @@ begin
   perform t.ok((select count(*) from public.haccp_record_versions where record_id = r1 and version = 1 and prev_hash = 'GENESIS') = 1,
     'version 1 with genesis hash was created automatically');
 
+  -- Verify that the new verifier still accepts a historical v1 record-version digest.
+  begin
+    alter table public.haccp_record_versions disable trigger versions_no_update;
+    update public.haccp_record_versions
+    set hash_version = 1,
+        hash = encode(sha256(convert_to(
+          prev_hash || '|' || record_id::text || '|' || version::text || '|' ||
+          data::text || '|' || changed_by::text || '|' ||
+          extract(epoch from changed_at)::text, 'UTF8')), 'hex')
+    where record_id = r1 and version = 1;
+    alter table public.haccp_record_versions enable trigger versions_no_update;
+    perform t.as_user(O, 'aal2');
+    perform t.ok(public.verify_record_version_chain(r1) is null,
+      'record-version verifier accepts the historical v1 hash format');
+    reset role;
+    raise exception 'rollback legacy record-version fixture';
+  exception when others then
+    if sqlerrm <> 'rollback legacy record-version fixture' then raise; end if;
+  end;
+
   -- ---------- visibility
   perform t.as_user(E2);
   perform t.ok(t.n('select 1 from public.haccp_records') = 0, 'another employee does not see colleagues'' records');
@@ -330,6 +350,27 @@ begin
   perform t.as_user(O, 'aal2');
   perform t.ok(public.verify_audit_chain() is null, 'owner verifies the global audit hash chain as intact');
   reset role;
+
+  -- Convert the final audit row to the exact historical v1 digest in a rolled-back fixture.
+  begin
+    alter table public.audit_log disable trigger audit_log_no_update;
+    update public.audit_log
+    set hash_version = 1,
+        hash = encode(sha256(convert_to(
+          prev_hash || '|' || coalesce(actor::text, '') || '|' || action || '|' ||
+          table_name || '|' || coalesce(row_id, '') || '|' ||
+          coalesce(new_data::text, '') || '|' || coalesce(old_data::text, '') || '|' ||
+          extract(epoch from at)::text, 'UTF8')), 'hex')
+    where id = (select max(id) from public.audit_log);
+    alter table public.audit_log enable trigger audit_log_no_update;
+    perform t.as_user(O, 'aal2');
+    perform t.ok(public.verify_audit_chain() is null,
+      'audit verifier accepts the historical v1 hash format');
+    reset role;
+    raise exception 'rollback legacy audit fixture';
+  exception when others then
+    if sqlerrm <> 'rollback legacy audit fixture' then raise; end if;
+  end;
   perform t.as_user(E1);
   perform t.ok(t.fails('select public.verify_audit_chain()', '42501'), 'employee cannot run audit verification');
   reset role;
