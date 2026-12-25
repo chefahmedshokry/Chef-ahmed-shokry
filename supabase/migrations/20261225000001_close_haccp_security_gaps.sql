@@ -51,6 +51,8 @@ language sql stable security definer set search_path = '' as $function$
       on viewer_profile.id = viewer.user_id and viewer_profile.active
     join public.memberships target
       on target.property_id = viewer.property_id
+    join public.profiles target_profile
+      on target_profile.id = target.user_id and target_profile.active
     where viewer.user_id = auth.uid()
       and target.user_id = p_target
       and viewer.active and target.active
