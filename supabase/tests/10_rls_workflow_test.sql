@@ -273,6 +273,14 @@ begin
   perform t.as_user(E1);
   perform t.ok(t.fails('update public.haccp_records set data = ''{"date":"' || d || '","station":"x","by":"forged"}'' where id = ''' || r1 || '''', '42501'), 'direct UPDATE of a record is not granted to any API user');
   perform t.ok(t.fails('delete from public.haccp_records where id = ''' || r1 || '''', '42501'), 'direct DELETE is not granted');
+  -- Adversarial test: authenticated can set arbitrary custom GUCs, so app.workflow
+  -- is not an authorization credential. Table grants must still block direct writes.
+  perform set_config('app.workflow', 'on', true);
+  perform t.ok(current_setting('app.workflow', true) = 'on',
+    'authenticated session can set the workflow GUC (not trusted as an identity proof)');
+  perform t.ok(t.fails('update public.haccp_records set status = ''approved'' where id = ''' || r1 || '''', '42501'),
+    'forged workflow GUC does not grant direct record UPDATE');
+  perform set_config('app.workflow', 'off', true);
   reset role;
   perform t.ok(t.fails('update public.haccp_records set status = ''approved'' where id = ''' || r1 || '''', '42501'),
     'even a superuser UPDATE outside the workflow functions is refused');
@@ -404,6 +412,12 @@ begin
     'FSM closes a verified action');
   reset role;
   perform t.ok(t.fails('update public.corrective_actions set status = ''open'' where id = ''' || ca || '''', '42501'), 'closed action cannot be reopened outside the workflow');
+  perform set_config('app.workflow', 'on', true);
+  perform t.ok(t.fails('update public.corrective_actions set status = ''open'' where id = ''' || ca || '''', '42501'),
+    'forged workflow GUC does not grant direct corrective-action UPDATE');
+  perform t.ok(t.fails('delete from public.corrective_actions where id = ''' || ca || '''', '42501'),
+    'forged workflow GUC does not grant direct corrective-action DELETE');
+  perform set_config('app.workflow', 'off', true);
 
   -- ---------- dashboard views respect RLS
   perform t.as_user(S);
