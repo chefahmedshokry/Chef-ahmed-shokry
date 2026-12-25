@@ -35,9 +35,13 @@ begin
 end $$;
 revoke all on function public.profiles_guard() from public, anon, authenticated;
 
--- Profile visibility helper runs as a tightly-scoped definer to avoid
--- recursive evaluation of profiles_read while checking the viewer's active profile.
-create or replace function public.can_view_colleague_profile(p_target uuid)
+-- Keep this SECURITY DEFINER policy helper outside the PostgREST-exposed
+-- public schema. Otherwise authenticated users could call it as an RPC boolean
+-- oracle to enumerate profile UUIDs, even though profiles_read filters table rows.
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
+create or replace function private.can_view_colleague_profile(p_target uuid)
 returns boolean
 language sql stable security definer set search_path = '' as $function$
   select exists (
@@ -57,8 +61,8 @@ language sql stable security definer set search_path = '' as $function$
       )
   )
 $function$;
-revoke all on function public.can_view_colleague_profile(uuid) from public, anon;
-grant execute on function public.can_view_colleague_profile(uuid) to authenticated;
+revoke all on function private.can_view_colleague_profile(uuid) from public, anon;
+grant execute on function private.can_view_colleague_profile(uuid) to authenticated;
 
 -- Keep a disabled member's profile visible to the administrator who manages
 -- that membership. Otherwise the administrator loses read access immediately
@@ -67,7 +71,7 @@ drop policy if exists profiles_read on public.profiles;
 create policy profiles_read on public.profiles for select to authenticated
   using (
     id = auth.uid()
-    or public.can_view_colleague_profile(id)
+    or private.can_view_colleague_profile(id)
     or public.is_owner()
     or exists (
       select 1
