@@ -332,4 +332,8 @@ begin
 end $ca_scope$;
 revoke all on function public.ca_before_insert() from public, anon, authenticated;
 
+-- shares_property is no longer used by the outlet-aware profile policy.
+-- Do not expose this SECURITY DEFINER relationship check as a PostgREST RPC.
+revoke all on function public.shares_property(uuid) from public, anon, authenticated;
+
 commit;
