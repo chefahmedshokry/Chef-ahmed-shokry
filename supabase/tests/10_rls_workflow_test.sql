@@ -110,20 +110,25 @@ begin
   -- An outlet-scoped administrator may see colleagues in the same outlet,
   -- but not a profile belonging only to a sibling outlet.
   insert into auth.users (id, email, raw_user_meta_data)
-  values ('00000000-0000-0000-0000-0000000000b3', 'scoped-admin-profile@x', '{}');
+  values ('00000000-0000-0000-0000-0000000000b3', 'sibling-profile@x', '{}');
   perform t.as_user(O, 'aal2');
   update public.profiles set active = true where id = '00000000-0000-0000-0000-0000000000b3';
+  update public.memberships set outlet_id = OUT1, role = 'admin'
+  where user_id = S and property_id = P1;
+  update public.memberships set outlet_id = OUT1
+  where user_id = E2 and property_id = P1;
   insert into public.memberships (user_id, property_id, outlet_id, role)
-  values ('00000000-0000-0000-0000-0000000000b3', P1, OUT1, 'admin'),
-         (E2, P1, OUT1, 'employee'),
-         (X, P1, OUT3, 'employee');
+  values ('00000000-0000-0000-0000-0000000000b3', P1, OUT3, 'employee');
   reset role;
-  perform t.as_user('00000000-0000-0000-0000-0000000000b3', 'aal2');
+  perform t.as_user(S, 'aal2');
   perform t.ok(t.n('select 1 from public.profiles where id = ''' || E2 || '''') = 1,
     'outlet-scoped administrator can see a colleague in the same outlet');
-  perform t.ok(t.n('select 1 from public.profiles where id = ''' || X || '''') = 0,
+  perform t.ok(t.n('select 1 from public.profiles where id = ''00000000-0000-0000-0000-0000000000b3''') = 0,
     'outlet-scoped administrator cannot enumerate a colleague from a sibling outlet');
   reset role;
+  perform t.as_user(O, 'aal2');
+  update public.memberships set outlet_id = null, role = 'supervisor'
+  where user_id = S and property_id = P1;
   perform t.ok((select active from public.memberships where user_id = E2 and property_id = P2) = true,
     'deactivation in property one leaves the property two membership active');
   perform t.as_user(A, 'aal2');
