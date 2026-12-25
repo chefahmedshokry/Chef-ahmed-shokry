@@ -42,7 +42,22 @@ drop policy if exists profiles_read on public.profiles;
 create policy profiles_read on public.profiles for select to authenticated
   using (
     id = auth.uid()
-    or public.shares_property(id)
+    or exists (
+      select 1
+      from public.memberships viewer
+      join public.profiles viewer_profile
+        on viewer_profile.id = viewer.user_id and viewer_profile.active
+      join public.memberships target
+        on target.property_id = viewer.property_id
+      where viewer.user_id = auth.uid()
+        and target.user_id = profiles.id
+        and viewer.active and target.active
+        and (
+          viewer.outlet_id is null
+          or target.outlet_id is null
+          or viewer.outlet_id = target.outlet_id
+        )
+    )
     or public.is_owner()
     or exists (
       select 1
