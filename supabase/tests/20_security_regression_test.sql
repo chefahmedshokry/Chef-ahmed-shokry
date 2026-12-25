@@ -100,6 +100,14 @@ begin
     'public.shares_property(uuid)', 'EXECUTE'),
     'authenticated cannot probe whether arbitrary users share a property');
 
+  -- Internal record validator is callable only from privileged trigger/workflow code.
+  perform regression.assert_true(not has_function_privilege('anon',
+    'public.check_record_data(jsonb,date)', 'EXECUTE'),
+    'anon cannot call the internal record validator');
+  perform regression.assert_true(not has_function_privilege('authenticated',
+    'public.check_record_data(jsonb,date)', 'EXECUTE'),
+    'authenticated cannot call the internal record validator as a public RPC');
+
   -- Workflow API functions are authenticated-only, never PUBLIC/anon.
   perform regression.assert_true(not has_function_privilege('anon',
     'public.review_record(uuid,public.review_decision,text)', 'EXECUTE'),
