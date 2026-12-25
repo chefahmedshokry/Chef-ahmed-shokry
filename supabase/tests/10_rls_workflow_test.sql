@@ -411,13 +411,17 @@ begin
   perform t.ok((select status from public.corrective_actions where id = ca) = 'closed' and (select closed_by from public.corrective_actions where id = ca) = F,
     'FSM closes a verified action');
   reset role;
-  perform t.ok(t.fails('update public.corrective_actions set status = ''open'' where id = ''' || ca || '''', '42501'), 'closed action cannot be reopened outside the workflow');
+  perform t.as_user(F, 'aal2');
+  perform t.ok(t.fails('update public.corrective_actions set status = ''open'' where id = ''' || ca || '''', '42501'),
+    'authenticated user cannot reopen a closed action outside the workflow');
+  -- Test the forged GUC under the actual API role, not the database superuser.
   perform set_config('app.workflow', 'on', true);
   perform t.ok(t.fails('update public.corrective_actions set status = ''open'' where id = ''' || ca || '''', '42501'),
     'forged workflow GUC does not grant direct corrective-action UPDATE');
   perform t.ok(t.fails('delete from public.corrective_actions where id = ''' || ca || '''', '42501'),
     'forged workflow GUC does not grant direct corrective-action DELETE');
   perform set_config('app.workflow', 'off', true);
+  reset role;
 
   -- ---------- dashboard views respect RLS
   perform t.as_user(S);
