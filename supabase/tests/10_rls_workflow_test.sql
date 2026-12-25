@@ -88,9 +88,12 @@ begin
     'property administrator cannot deactivate a multi-property account globally');
   update public.memberships set active = false where user_id = E2 and property_id = P1;
   perform t.ok((select active from public.memberships where user_id = E2 and property_id = P1) = false
-    and (select active from public.memberships where user_id = E2 and property_id = P2) = true
     and (select active from public.profiles where id = E2) = true,
     'property administrator can deactivate only the membership within their property');
+  reset role;
+  perform t.ok((select active from public.memberships where user_id = E2 and property_id = P2) = true,
+    'deactivation in property one leaves the property two membership active');
+  perform t.as_user(A, 'aal2');
   update public.memberships set active = true where user_id = E2 and property_id = P1;
   perform t.ok(t.fails('insert into public.memberships (user_id, property_id, outlet_id, role) values (''' || E2 || ''',''' || P1 || ''',''' || OUT2 || ''',''employee'')', '23503'),
     'membership cannot reference an outlet belonging to another property');
