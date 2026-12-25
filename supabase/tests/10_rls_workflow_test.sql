@@ -165,6 +165,22 @@ begin
     if sqlerrm <> 'rollback legacy record-version fixture' then raise; end if;
   end;
 
+  -- V2 must bind the human-readable reason into the version digest.
+  begin
+    alter table public.haccp_record_versions disable trigger versions_no_update;
+    update public.haccp_record_versions
+    set reason = reason || ' [tampered]'
+    where record_id = r1 and version = (select max(version) from public.haccp_record_versions where record_id = r1);
+    alter table public.haccp_record_versions enable trigger versions_no_update;
+    perform t.as_user(O, 'aal2');
+    v := public.verify_record_version_chain(r1);
+    reset role;
+    perform t.ok(v is not null, 'record-version verifier detects reason tampering');
+    raise exception 'rollback record-version reason tampering';
+  exception when others then
+    if sqlerrm <> 'rollback record-version reason tampering' then raise; end if;
+  end;
+
   -- ---------- visibility
   perform t.as_user(E2);
   perform t.ok(t.n('select 1 from public.haccp_records') = 0, 'another employee does not see colleagues'' records');
