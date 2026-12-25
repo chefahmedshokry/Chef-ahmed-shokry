@@ -67,6 +67,7 @@ jobs:
           node tests/technical.e2e.js
           node tests/links.e2e.js
           node tests/stage2.e2e.js
+          node tests/auth.e2e.js
 
       # Keep bilingual baselines in exact generated reference order; this check is blocking.
       - name: Compare content snapshots
