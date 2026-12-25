@@ -106,6 +106,39 @@ begin
   perform regression.assert_true(not has_sequence_privilege('authenticated',
     'public.record_no_seq', 'USAGE'),
     'authenticated cannot consume HACCP sequence');
+
+  -- Every table in the original audit scope must retain its row-level audit trigger.
+  perform regression.assert_true((
+    select count(*) = 11
+    from (values
+      ('properties'), ('outlets'), ('profiles'), ('memberships'), ('record_types'),
+      ('haccp_records'), ('haccp_record_versions'), ('record_reviews'),
+      ('corrective_actions'), ('site_settings'), ('content_drafts')
+    ) expected(table_name)
+    join pg_class c on c.relname = expected.table_name
+    join pg_namespace n on n.oid = c.relnamespace and n.nspname = 'public'
+    join pg_trigger t on t.tgrelid = c.oid
+      and t.tgname = expected.table_name || '_audit'
+      and not t.tgisinternal
+  ), 'all 11 audited HACCP tables retain their audit triggers');
+
+  -- Every SECURITY DEFINER routine introduced or replaced by the hardening migration
+  -- must pin an empty search_path to prevent object-shadowing attacks.
+  perform regression.assert_true((
+    select count(*) = 6
+    from pg_proc p
+    join pg_namespace n on n.oid = p.pronamespace
+    where (n.nspname, p.proname) in (
+      ('public', 'profiles_guard'),
+      ('public', 'append_version'),
+      ('public', 'audit_row'),
+      ('public', 'verify_audit_chain'),
+      ('public', 'verify_record_version_chain'),
+      ('private', 'can_view_colleague_profile')
+    )
+      and p.prosecdef
+      and p.proconfig @> array['search_path=""']::text[]
+  ), 'all six hardened SECURITY DEFINER functions pin an empty search_path');
 end $$;
 
 drop schema regression cascade;
