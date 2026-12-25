@@ -139,7 +139,7 @@ begin
     select m.role::text into v_actor_role
     from public.memberships m join public.profiles p on p.id = m.user_id
     where m.user_id = v_actor and m.property_id = v_prop
-      and (m.outlet_id is null or v_outlet is null or m.outlet_id = v_outlet)
+      and (m.outlet_id is null or (v_outlet is not null and m.outlet_id = v_outlet))
       and m.active and p.active
     order by case m.role when 'admin' then 1 when 'food_safety_manager' then 2
       when 'supervisor' then 3 when 'employee' then 4 else 5 end
