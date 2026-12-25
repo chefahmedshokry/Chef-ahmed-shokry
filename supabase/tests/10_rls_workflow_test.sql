@@ -88,6 +88,11 @@ begin
     'property administrator cannot deactivate a multi-property account globally');
   update public.memberships set active = false where user_id = E2 and property_id = P1;
   get diagnostics v = row_count;
+  raise notice 'DIAG membership update: row_count=%, P1 visible active=%, P2 visible active=%, profile active=%',
+    v,
+    (select m.active from public.memberships m where m.user_id = E2 and m.property_id = P1),
+    (select m.active from public.memberships m where m.user_id = E2 and m.property_id = P2),
+    (select p.active from public.profiles p where p.id = E2);
   perform t.ok(v = 1,
     'property administrator update affects exactly one target membership row');
   perform t.ok((select active from public.memberships where user_id = E2 and property_id = P1) = false
