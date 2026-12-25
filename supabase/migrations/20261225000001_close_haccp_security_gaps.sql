@@ -85,6 +85,14 @@ create policy profiles_read on public.profiles for select to authenticated
     )
   );
 
+-- Profile attributes are global across properties. Members edit their own profile;
+-- only the global owner may edit another user's profile. Property admins manage
+-- membership.active instead of changing shared global profile data.
+drop policy if exists profiles_update on public.profiles;
+create policy profiles_update on public.profiles for update to authenticated
+  using (id = auth.uid() or public.is_owner())
+  with check (id = auth.uid() or public.is_owner());
+
 -- The database, not the API caller, assigns and preserves membership grantor.
 create or replace function public.memberships_guard() returns trigger
 language plpgsql set search_path = '' as $$
