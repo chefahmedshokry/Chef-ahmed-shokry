@@ -199,6 +199,24 @@ begin
       and property_id = P1 and outlet_id = OUT1 and actor = E1 and actor_role = 'employee'
   ), 'record audit captures the authenticated actor, property, outlet and membership role');
 
+
+  -- ---------- corrective-action owner must be in the linked record's outlet
+  perform t.as_user(O, 'aal2');
+  update public.memberships set outlet_id = OUT3
+  where user_id = E2 and property_id = P1 and role = 'employee';
+  reset role;
+  perform t.as_user(S, 'aal2');
+  perform t.ok(t.fails(
+    'insert into public.corrective_actions (record_id, property_id, description, owner_user, due_at) values ('''
+      || r1 || ''',''' || P1 || ''',''Cross-outlet assignment test'',''' || E2 || ''', now() + interval ''1 day'')',
+    '22023'
+  ), 'cannot assign a corrective action to an employee scoped only to a sibling outlet');
+  reset role;
+  perform t.as_user(O, 'aal2');
+  update public.memberships set outlet_id = OUT1
+  where user_id = E2 and property_id = P1 and role = 'employee';
+  reset role;
+
   -- Verify that the new verifier still accepts a historical v1 record-version digest.
   begin
     alter table public.haccp_record_versions disable trigger versions_no_update;
