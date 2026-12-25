@@ -155,6 +155,75 @@ begin
       and p.prosecdef
       and p.proconfig @> array['search_path=""']::text[]
   ), 'all six hardened SECURITY DEFINER functions pin an empty search_path');
-end $$;
+
+  -- Full HACCP SECURITY DEFINER inventory: every exposed/privileged routine pins
+  -- an empty search_path. This prevents future function additions from escaping review.
+  perform regression.assert_true((
+    select count(*) = 23
+      and bool_and(p.prosecdef and p.proconfig @> array['search_path=""']::text[])
+    from unnest(array[
+      'public.aal2()',
+      'public.is_owner()',
+      'public.has_role(uuid,public.app_role[])',
+      'public.has_role_for_outlet(uuid,uuid,public.app_role[])',
+      'public.is_member(uuid)',
+      'public.shares_property(uuid)',
+      'public.audit_row()',
+      'public.verify_audit_chain()',
+      'public.handle_new_user()',
+      'public.profiles_guard()',
+      'public.next_record_no()',
+      'public.records_before_insert()',
+      'public.append_version(uuid,integer,jsonb,uuid,text)',
+      'public.records_after_insert()',
+      'public.ca_before_insert()',
+      'public._can_see_property_admin(uuid)',
+      'public.amend_record(uuid,jsonb,text)',
+      'public.review_record(uuid,public.review_decision,text)',
+      'public.void_record(uuid,text)',
+      'public.advance_corrective_action(uuid,public.action_status,text)',
+      'public.verify_record_version_chain(uuid)',
+      'public.has_role_for_record(uuid,public.app_role[])',
+      'private.can_view_colleague_profile(uuid)'
+    ]) signatures(signature)
+    join pg_proc p on p.oid = to_regprocedure(signatures.signature)
+  ), 'all 23 HACCP SECURITY DEFINER routines pin an empty search_path');
+
+  -- Trigger-only routines must not be callable as PostgREST RPC endpoints.
+  perform regression.assert_true((
+    select bool_and(
+      not has_function_privilege('anon', signature, 'EXECUTE')
+      and not has_function_privilege('authenticated', signature, 'EXECUTE')
+    )
+    from unnest(array[
+      'public.forbid_change()',
+      'public.require_workflow()',
+      'public.audit_row()',
+      'public.handle_new_user()',
+      'public.profiles_guard()',
+      'public.records_before_insert()',
+      'public.records_after_insert()',
+      'public.ca_before_insert()',
+      'public.memberships_guard()',
+      'public.append_version(uuid,integer,jsonb,uuid,text)',
+      'public.next_record_no()'
+    ]) signatures(signature)
+  ), 'all trigger-only HACCP routines are denied to API roles');
+
+  -- The four workflow entry points are authenticated-only and must not be PUBLIC/anon.
+  perform regression.assert_true((
+    select bool_and(
+      has_function_privilege('authenticated', signature, 'EXECUTE')
+      and not has_function_privilege('anon', signature, 'EXECUTE')
+    )
+    from unnest(array[
+      'public.amend_record(uuid,jsonb,text)',
+      'public.review_record(uuid,public.review_decision,text)',
+      'public.void_record(uuid,text)',
+      'public.advance_corrective_action(uuid,public.action_status,text)'
+    ]) signatures(signature)
+  ), 'all four workflow RPCs are authenticated-only');
+
+end $;
 
 drop schema regression cascade;
