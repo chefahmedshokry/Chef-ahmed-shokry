@@ -101,6 +101,11 @@ begin
     'property administrator deactivates the target property membership');
   perform t.ok((select active from public.profiles where id = E2) = true,
     'property administrator cannot deactivate the global profile');
+  perform t.ok(t.fails('update public.profiles set full_name = ''Changed by property admin'' where id = ''' || E2 || '''', '42501'),
+    'property administrator cannot rewrite a global profile shared across properties');
+  update public.profiles set full_name = 'Self edited' where id = A;
+  perform t.ok((select full_name from public.profiles where id = A) = 'Self edited',
+    'user can still edit their own global profile');
   perform t.ok(t.n('select 1 from public.profiles where id = ''' || E2 || '''') = 1,
     'property administrator can still read the profile of a member just deactivated in that property');
   perform t.ok(t.n('select 1 from public.profiles where id = ''' || X || '''') = 0,
