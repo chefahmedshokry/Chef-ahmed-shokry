@@ -144,14 +144,8 @@ begin
     order by case m.role when 'admin' then 1 when 'food_safety_manager' then 2
       when 'supervisor' then 3 when 'employee' then 4 else 5 end
     limit 1;
-    if v_actor_role is null then
-      select m.role::text into v_actor_role
-      from public.memberships m join public.profiles p on p.id = m.user_id
-      where m.user_id = v_actor and m.active and p.active
-      order by case m.role when 'admin' then 1 when 'food_safety_manager' then 2
-        when 'supervisor' then 3 when 'employee' then 4 else 5 end
-      limit 1;
-    end if;
+    -- No cross-property fallback: without a row's property context the role
+    -- is deliberately recorded as authenticated_user, not an unrelated role.
   end if;
   v_actor_role := coalesce(v_actor_role, case when v_actor is null then 'system' else 'authenticated_user' end);
 
