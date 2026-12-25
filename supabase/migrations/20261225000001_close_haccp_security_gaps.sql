@@ -301,4 +301,35 @@ end $$;
 revoke all on function public.verify_record_version_chain(uuid) from public, anon, authenticated;
 grant execute on function public.verify_record_version_chain(uuid) to authenticated;
 
+
+-- Corrective-action owners must be assigned within the record's outlet scope.
+-- A property-wide membership (outlet_id NULL) or membership in the same outlet is valid.
+create or replace function public.ca_before_insert() returns trigger
+language plpgsql security definer set search_path = '' as $
+declare
+  r public.haccp_records;
+begin
+  select * into r from public.haccp_records
+  where id = new.record_id and property_id = new.property_id;
+  if not found then
+    raise exception 'corrective action must belong to a record of the same property' using errcode = '22023';
+  end if;
+  if not exists (
+    select 1 from public.memberships m
+    join public.profiles p on p.id = m.user_id
+    where m.user_id = new.owner_user and m.property_id = r.property_id
+      and (m.outlet_id is null or m.outlet_id = r.outlet_id)
+      and m.active and p.active
+  ) then
+    raise exception 'action owner must be an active member of the record outlet' using errcode = '22023';
+  end if;
+  new.created_by := auth.uid();
+  new.status := 'open';
+  new.verified_by := null;
+  new.closed_by := null;
+  new.closed_at := null;
+  return new;
+end $;
+revoke all on function public.ca_before_insert() from public, anon, authenticated;
+
 commit;
