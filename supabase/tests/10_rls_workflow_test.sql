@@ -119,6 +119,17 @@ begin
   where user_id = E2 and property_id = P1;
   insert into public.memberships (user_id, property_id, outlet_id, role)
   values ('00000000-0000-0000-0000-0000000000b3', P1, OUT3, 'employee');
+  -- An active membership must not expose a globally disabled profile to colleagues.
+  insert into auth.users (id, email, raw_user_meta_data)
+  values ('00000000-0000-0000-0000-0000000000b4', 'disabled-profile@x', '{}');
+  update public.profiles set active = true where id = '00000000-0000-0000-0000-0000000000b4';
+  insert into public.memberships (user_id, property_id, outlet_id, role)
+  values ('00000000-0000-0000-0000-0000000000b4', P1, OUT1, 'employee');
+  update public.profiles set active = false where id = '00000000-0000-0000-0000-0000000000b4';
+  reset role;
+  perform t.as_user(E1);
+  perform t.ok(t.n('select 1 from public.profiles where id = ''00000000-0000-0000-0000-0000000000b4''') = 0,
+    'colleague cannot read a globally disabled profile even while its membership remains active');
   reset role;
   perform t.as_user(S, 'aal2');
   perform t.ok(t.n('select 1 from public.profiles where id = ''' || E2 || '''') = 1,
