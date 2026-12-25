@@ -51,6 +51,10 @@ begin
     where table_schema = 'public' and table_name = 'audit_log' and column_name = 'hash_version'
   ), 'audit rows carry an explicit hash format version');
   perform regression.assert_true(exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'audit_log' and column_name = 'outlet_id'
+  ), 'audit rows preserve outlet-level context for new entries');
+  perform regression.assert_true(exists (
     select 1 from pg_constraint
     where conrelid = 'public.memberships'::regclass
       and conname = 'memberships_outlet_property_fk'
