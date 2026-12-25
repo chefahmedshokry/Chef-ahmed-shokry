@@ -1,8 +1,15 @@
-import { getClient, requireOwnerAal2 } from "./shared.js";
+import { getClient, requireOwnerAal2, loadTable, collectDiagnostics, renderGuardFailure, signOutOwner, PRODUCTION_ORIGIN } from "./shared.js";
 
 const client = getClient();
 const $ = id => document.getElementById(id);
-const state = { user:null, kind:"articles", articles:[], categories:[], selected:null, ready:false };
+// `load[kind].status` is the single source of truth for what the list may show:
+// loading | ok | error (query failed) | blocked (owner/session guard failed). Only "ok" can mean "empty".
+const state = { user:null, kind:"articles", articles:[], categories:[], selected:null, ready:false,
+  load:{ articles:{status:"loading"}, categories:{status:"loading"} } };
+const TABLES = {
+  categories:{ table:"knowledge_categories", columns:"id,slug,translations,is_published,sort_order,created_at,updated_at", order:[{column:"sort_order"}], limit:1000 },
+  articles:{ table:"knowledge_articles", columns:"id,slug,translations,status,category_id,published_at,created_at,updated_at", order:[{column:"updated_at",ascending:false}], limit:1000 }
+};
 const articleInputs = ["slug","category","title-en","body-en","title-ar","body-ar"];
 const categoryInputs = ["slug","category-en","description-en","category-ar","description-ar"];
 
@@ -48,13 +55,34 @@ function fillCategoryOptions() {
   select.replaceChildren(new Option("Uncategorised · بدون تصنيف",""));
   state.categories.forEach(row=>select.add(new Option(labelOf(row,"categories"),row.id)));
 }
+function notice(text, className) {
+  const p=document.createElement("p");p.className=className;p.textContent=text;
+  if(className==="alert")p.setAttribute("role","alert");
+  return p;
+}
 function renderList() {
+  const list=$("records-list"),load=state.load[state.kind],noun=state.kind==="articles"?"articles":"categories";
+  list.replaceChildren();
+  list.dataset.load=load.status;$("record-count").dataset.load=load.status;
+  // A list that was not successfully loaded never shows a number or "No records found".
+  if(load.status==="loading"){$("record-count").textContent="—";list.append(notice("Loading records… · جارٍ تحميل السجلات…","muted"));return;}
+  if(load.status==="blocked"){$("record-count").textContent="—";list.append(notice(`Not loaded: owner access is blocked [${load.reason?.code||"BLOCKED"}]. This is NOT an empty list; see the status above. · لم يتم التحميل: الوصول محظور. هذه ليست قائمة فارغة.`,"alert"));return;}
+  if(load.status==="error"){
+    $("record-count").textContent="—";
+    list.append(notice(`Could not load ${noun} [${load.error.code}]: ${load.error.message}${load.error.hint?" — "+load.error.hint:""} · تعذر تحميل السجلات. هذه ليست قائمة فارغة.`,"alert"));
+    return;
+  }
+  const all=state.kind==="articles"?state.articles:state.categories;
   const query=$("search").value.trim().toLowerCase();
-  const rows=(state.kind==="articles"?state.articles:state.categories)
-    .filter(row=>(row.slug+" "+labelOf(row,state.kind)).toLowerCase().includes(query));
+  const rows=all.filter(row=>(row.slug+" "+labelOf(row,state.kind)).toLowerCase().includes(query));
   $("record-count").textContent=String(rows.length);
-  $("records-list").replaceChildren();
-  if(!rows.length){const p=document.createElement("p");p.className="muted";p.textContent="No records found. · لا توجد سجلات."; $("records-list").append(p);return;}
+  if(!rows.length){
+    list.append(notice(all.length
+      ? "No records match your search. · لا توجد نتائج مطابقة."
+      : `Query succeeded: 0 ${noun} in this table. The table is empty, or its rows are hidden from this account by row-level security. · نجح الاستعلام: لا توجد سجلات. الجدول فارغ أو أن صلاحيات الصفوف تخفيها عن هذا الحساب.`,"muted"));
+    return;
+  }
+  if(load.truncated)list.append(notice("Showing the first 1000 records only. · عرض أول 1000 سجل فقط.","muted"));
   rows.forEach(row=>{
     const b=document.createElement("button");b.type="button";b.className="record"+(state.selected===row.id?" selected":"");
     const strong=document.createElement("strong");strong.textContent=labelOf(row,state.kind);
@@ -106,17 +134,66 @@ function setKind(kind) {
   $("category").disabled=!articles;
   setFormEnabled(false);clearForm();renderList();
 }
+async function showDiagnostics(open) {
+  try {
+    const d=await collectDiagnostics(client,{productionOrigin:PRODUCTION_ORIGIN});
+    const lines=[
+      `Checked at: ${d.checkedAt}`,
+      `Page origin: ${d.origin}${d.onProductionOrigin===false?"  (NOT the production origin "+d.productionOrigin+" — sessions are stored per origin)":""}`,
+      `Browser storage: ${d.localStorage}`,
+      `Stored session keys (names only): ${Array.isArray(d.storedSessionKeys)?(d.storedSessionKeys.join(", ")||"none"):d.storedSessionKeys}`,
+      `Session: ${d.session}${typeof d.sessionExpiresInMinutes==="number"?` (access token renews in ~${d.sessionExpiresInMinutes} min)`:""}`,
+      `Assurance level: ${d.assurance?`${d.assurance.current} (next: ${d.assurance.next})`:"unknown"}`,
+      `Owner guard: ${state.blocked?`BLOCKED [${state.blocked.code}]`:state.user?"passed":"not run"}`
+    ];
+    for(const kind of ["articles","categories"]){
+      const l=state.load[kind];
+      lines.push(`${kind}: ${l.status==="ok"?`query OK, ${(kind==="articles"?state.articles:state.categories).length} row(s) visible`:l.status==="error"?`QUERY FAILED [${l.error.code}] ${l.error.message}`:l.status}`);
+    }
+    $("diag-body").textContent=lines.join("\n");
+    if(open)$("diagnostics").open=true;
+  } catch { $("diag-body").textContent="Diagnostics could not be collected."; }
+}
+function blockAccess(error) {
+  const info=renderGuardFailure($("session-status"),error);
+  state.blocked=info;state.user=null;
+  state.load.articles={status:"blocked",reason:info};state.load.categories={status:"blocked",reason:info};
+  setEnabled(false);setFormEnabled(false);
+  $("retry").hidden=!info.retryable;
+  $("record-state").textContent="ACCESS BLOCKED";
+  message("Access blocked. No content was loaded or changed. · تم حظر الوصول ولم يتم تحميل المحتوى أو تغييره.",true);
+  renderList();
+  return showDiagnostics(true);
+}
+function sessionEnded() {
+  // Fired by the auth listener when the session ends while the editor is open (sign-out here or elsewhere).
+  if(!state.ready)return;
+  blockAccess({code:"SESSION_REJECTED",message:"Signed out."});
+}
 async function loadRecords() {
+  setEnabled(false);state.blocked=null;$("retry").hidden=true;
+  state.load.articles={status:"loading"};state.load.categories={status:"loading"};
+  renderList();
   $("session-status").textContent="Verifying owner role and AAL2 session…";
-  const user=await requireOwnerAal2(client);state.user=user;
+  let user;
+  try { user=await requireOwnerAal2(client); }
+  catch(error){ await blockAccess(error); return false; }
+  state.user=user;
   $("session-status").textContent="Secure owner session confirmed · تم تأكيد جلسة المالك الآمنة.";
-  const [cats,arts]=await Promise.all([
-    client.from("knowledge_categories").select("id,slug,translations,is_published,sort_order,created_at,updated_at").order("sort_order").limit(1000),
-    client.from("knowledge_articles").select("id,slug,translations,status,category_id,published_at,created_at,updated_at").order("updated_at",{ascending:false}).limit(1000)
-  ]);
-  if(cats.error)throw cats.error;if(arts.error)throw arts.error;
-  state.categories=cats.data||[];state.articles=arts.data||[];
-  fillCategoryOptions();renderList();setEnabled(true);$("record-state").textContent="SELECT A RECORD";
+  const [cats,arts]=await Promise.all([loadTable(client,TABLES.categories),loadTable(client,TABLES.articles)]);
+  state.categories=cats.ok?cats.rows:[];state.articles=arts.ok?arts.rows:[];
+  state.load.categories=cats.ok?{status:"ok",truncated:cats.truncated}:{status:"error",error:cats.error};
+  state.load.articles=arts.ok?{status:"ok",truncated:arts.truncated}:{status:"error",error:arts.error};
+  const allOk=cats.ok&&arts.ok;
+  fillCategoryOptions();renderList();setEnabled(allOk);
+  $("record-state").textContent=allOk?"SELECT A RECORD":"LOAD ERROR";
+  $("retry").hidden=allOk;
+  if(!allOk){
+    const failed=[cats,arts].filter(r=>!r.ok).map(r=>`${r.table} [${r.error.code}] ${r.error.message}`).join(" | ");
+    message(`Database read failed: ${failed}. Editing is disabled until the data loads. · فشلت قراءة قاعدة البيانات. تم تعطيل التحرير حتى يتم تحميل البيانات.`,true);
+  }
+  await showDiagnostics(!allOk);
+  return allOk;
 }
 function validSlug(value){return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);}
 async function saveRecord(event) {
@@ -157,8 +234,9 @@ async function saveRecord(event) {
       if(state.selected){const {error}=await client.from("knowledge_categories").update(payload).eq("id",state.selected);if(error)throw error;}
       else{const {error}=await client.from("knowledge_categories").insert({...payload,is_published:false,created_by:user.id});if(error)throw error;}
     }
-    await loadRecords();clearForm();setFormEnabled(false);
-    message("Saved securely. New records remain unpublished drafts. · تم الحفظ بأمان. تظل السجلات الجديدة مسودات غير منشورة.");
+    const refreshed=await loadRecords();clearForm();setFormEnabled(false);
+    if(refreshed)message("Saved securely. New records remain unpublished drafts. · تم الحفظ بأمان. تظل السجلات الجديدة مسودات غير منشورة.");
+    else message("Saved, but the list could not be refreshed. See the status above. · تم الحفظ لكن تعذر تحديث القائمة.",true);
   }catch(error){message(error?.message||"Save failed.",true);}
   finally{$("save").disabled=!state.ready||!state.selected&&!$("slug").value;}
 }
@@ -168,6 +246,10 @@ $("new-item").addEventListener("click",()=>{clearForm();setFormEnabled(true);$("
 $("cancel").addEventListener("click",()=>{clearForm();setFormEnabled(false);});
 $("search").addEventListener("input",renderList);
 $("content-form").addEventListener("submit",saveRecord);
-$("signout").addEventListener("click",async()=>{await client.auth.signOut();location.assign("./login.html");});
-try{await loadRecords();setKind("articles");setFormEnabled(false);}
-catch(error){$("session-status").textContent=error?.message||"Owner verification failed.";message("Access blocked. No content was loaded or changed. · تم حظر الوصول ولم يتم تحميل المحتوى أو تغييره.",true);setEnabled(false);}
+$("signout").addEventListener("click",()=>signOutOwner(client));
+$("retry").addEventListener("click",async()=>{await loadRecords();setFormEnabled(false);});
+// DOM-only handler: auth methods must not be awaited inside the listener.
+client.auth.onAuthStateChange(event=>{if(event==="SIGNED_OUT")setTimeout(sessionEnded,0);});
+setKind("articles");
+await loadRecords();
+setFormEnabled(false);
