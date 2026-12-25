@@ -224,6 +224,6 @@ begin
     ]) signatures(signature)
   ), 'all four workflow RPCs are authenticated-only');
 
-end $;
+end $$;
 
 drop schema regression cascade;
