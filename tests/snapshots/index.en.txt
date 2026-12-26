@@ -94,6 +94,7 @@ Private titles are displayed as previews only. Protected files require a secure 
 CHEF AHMED SHOKRY
 Culinary Knowledge · Professional Practice · Creative Excellence
 Contact the Chef
+Privacy Policy · سياسة الخصوصية
 © 2026 Chef Ahmed Shokry
 ↑
 --- attributes
@@ -130,6 +131,7 @@ stocks-broths-consommes.html
 food-safety-haccp.html
 menu-engineering-costing.html
 profile.html#contact
+privacy-policy.html
 #page
 --- anchors
 topline

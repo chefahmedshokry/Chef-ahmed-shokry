@@ -1,0 +1,77 @@
+=== head
+Privacy Policy | Chef Ahmed Shokry
+Privacy Policy for the Chef Ahmed Shokry Culinary Knowledge Library, in English and Arabic.
+lang=en dir=ltr
+=== page
+Skip to main content · تخطي إلى المحتوى الرئيسي
+EST. 2026 · EGYPT / UAE · KNOWLEDGE · CRAFT · INNOVATION
+CHEF AHMED SHOKRY
+Privacy & Data Protection
+Privacy Policy
+سياسة الخصوصية
+Effective date: 21 December 2026 · Last updated: 21 December 2026
+About this policy
+This policy explains how the Chef Ahmed Shokry website and Culinary Knowledge Library (the “Website”) may process information when you browse the public pages or choose to use its tools. It is written to describe the features currently present in the project and does not promise that a feature or integration is active where it has not yet been enabled or verified.
+عن هذه السياسة
+توضح هذه السياسة كيفية تعامل موقع الشيف أحمد شكري ومكتبة المعرفة في فنون الطهي («الموقع») مع المعلومات عند تصفح الصفحات العامة أو اختيار استخدام الأدوات المتاحة. تصف السياسة الوظائف الموجودة في المشروع، ولا تدّعي أن أي خدمة أو تكامل يعمل إذا لم يتم تفعيله والتحقق منه بعد.
+1. Information you provide
+The public knowledge-library pages can generally be browsed without creating an account. If you contact us by email or another contact method, we receive the information you choose to include, such as your email address, name and message. Please do not send passwords, payment-card details, passport copies or other sensitive identity documents by ordinary email.
+The optional Chef Career Center tools allow you to enter CV details, cover-letter content, interview-practice answers and job-application notes. These tools are designed to keep saved working data in your browser on your device when you explicitly enable the save option. You can choose not to save, clear locally saved entries, or export a backup. Imported/exported files remain under your control.
+١. المعلومات التي تقدمها
+يمكن عادةً تصفح صفحات مكتبة المعرفة العامة دون إنشاء حساب. إذا تواصلت معنا عبر البريد الإلكتروني أو وسيلة تواصل أخرى، فسنتلقى المعلومات التي تختار إرسالها، مثل اسمك وعنوان بريدك ومحتوى رسالتك. يُرجى عدم إرسال كلمات المرور أو بيانات البطاقات البنكية أو صور جوازات السفر أو مستندات الهوية الحساسة عبر البريد الإلكتروني العادي.
+تتيح أدوات مركز المسار المهني الاختيارية إدخال بيانات السيرة الذاتية وخطابات التقديم وإجابات التدريب على المقابلات وملاحظات طلبات التوظيف. صُممت هذه الأدوات لحفظ بيانات العمل داخل متصفحك على جهازك عند تفعيل خيار الحفظ بنفسك. يمكنك عدم تفعيل الحفظ أو مسح البيانات المحفوظة محلياً أو تصدير نسخة احتياطية. وتظل الملفات التي تستوردها أو تصدرها تحت سيطرتك.
+2. Browser storage and logbook tools
+Some tools use browser storage such as localStorage to remember information only on the current browser/device after you opt in. Examples include CV-builder data, cover-letter drafts, interview-practice answers, job-tracker entries, and the HACCP/logbook feature where available. This information is not automatically synchronized between devices by those browser-only tools. Anyone with access to your unlocked device or browser profile may be able to view locally saved information. Avoid saving personal information on shared devices and use the available clear/delete controls when finished.
+Essential browser storage may also be used by the private sign-in area to maintain an authenticated session. Do not use a shared device for owner sign-in, and always sign out when finished.
+٢. التخزين داخل المتصفح وأدوات السجلات
+تستخدم بعض الأدوات مساحة تخزين المتصفح، مثل localStorage، لتذكر المعلومات على المتصفح والجهاز الحاليين فقط بعد موافقتك على الحفظ. ومن أمثلتها بيانات منشئ السيرة الذاتية ومسودات خطابات التقديم وإجابات التدريب على المقابلات وسجل طلبات التوظيف وأداة سجلات HACCP عند توفرها. لا تتم مزامنة هذه المعلومات تلقائياً بين الأجهزة بواسطة هذه الأدوات التي تعمل داخل المتصفح. وقد يتمكن أي شخص لديه وصول إلى جهازك غير المقفل أو ملف المتصفح من الاطلاع على المعلومات المحفوظة محلياً. تجنب الحفظ على الأجهزة المشتركة واستخدم أدوات المسح والحذف المتاحة عند الانتهاء.
+قد تُستخدم مساحة تخزين المتصفح الضرورية أيضاً في منطقة تسجيل الدخول الخاصة للحفاظ على جلسة مصادقة المستخدم. لا تسجل دخول المالك من جهاز مشترك، واحرص على تسجيل الخروج بعد الانتهاء.
+3. Owner account and service providers
+Private administration features are intended only for authorized owner access. The project includes authentication and database integration components configured for Supabase. If and when these services are enabled for a feature, Supabase may process account identifiers, authentication/session information and the content or records submitted to that feature, subject to its service terms and privacy documentation. Access is intended to be restricted by account permissions and security controls, including multi-factor authentication for privileged access.
+The Website is hosted through Vercel. Hosting and infrastructure providers may process technical information such as IP address, browser/device details, request logs and security events as part of delivering and protecting the Website. Their processing is governed by their own terms and privacy policies.
+The Website does not ask for or store your LinkedIn password. A direct LinkedIn account integration is not currently represented as an active feature of this Website. If an authorized LinkedIn integration is introduced later, this policy should be updated to explain the exact permissions, information accessed, purpose and retention before that feature is used.
+٣. حساب المالك ومقدمو الخدمات
+وظائف الإدارة الخاصة مخصصة لدخول المالك المصرح له فقط. يتضمن المشروع مكونات للمصادقة وقاعدة بيانات معدّة للتكامل مع Supabase. عند تفعيل هذه الخدمات لأي وظيفة، قد تعالج Supabase معرّفات الحساب ومعلومات المصادقة والجلسة والمحتوى أو السجلات التي تُرسل إلى تلك الوظيفة، وفقاً لشروط الخدمة ووثائق الخصوصية الخاصة بها. ويُفترض تقييد الوصول بحسب صلاحيات الحساب وضوابط الأمان، بما في ذلك المصادقة متعددة العوامل للوصول ذي الامتيازات.
+تتم استضافة الموقع عبر Vercel. وقد يعالج مزودو الاستضافة والبنية التقنية معلومات فنية مثل عنوان IP وبيانات المتصفح والجهاز وسجلات الطلبات وأحداث الأمان، وذلك لتشغيل الموقع وحمايته. ويخضع تعاملهم مع هذه المعلومات لشروطهم وسياسات الخصوصية الخاصة بهم.
+لا يطلب الموقع كلمة مرور LinkedIn الخاصة بك ولا يخزنها. ولا يُعرض حالياً تكامل مباشر مع حساب LinkedIn باعتباره وظيفة نشطة في هذا الموقع. وإذا أُضيف تكامل معتمد مع LinkedIn مستقبلاً، فيجب تحديث هذه السياسة لشرح الصلاحيات والمعلومات التي يتم الوصول إليها والغرض منها ومدة الاحتفاظ بها قبل استخدام تلك الوظيفة.
+4. How information is used
+Information may be used to respond to messages, provide the feature you choose to use, maintain the security and operation of the Website, troubleshoot errors, protect the owner area from unauthorized access, and meet applicable legal obligations. We do not sell personal information. We do not use CV or interview-practice content for advertising.
+٤. كيفية استخدام المعلومات
+قد تُستخدم المعلومات للرد على الرسائل وتقديم الوظيفة التي تختار استخدامها وتشغيل الموقع وحمايته ومعالجة الأخطاء ومنع الوصول غير المصرح به إلى منطقة المالك والوفاء بالالتزامات القانونية المنطبقة. لا نبيع المعلومات الشخصية، ولا نستخدم محتوى السير الذاتية أو التدريب على المقابلات لأغراض إعلانية.
+5. Cookies, analytics and external links
+The project may use essential browser storage for the functions described above. This policy does not claim that optional analytics or advertising cookies are in use. If analytics, advertising technologies or additional tracking are introduced, this policy and any required consent controls will be updated. Links to LinkedIn, WhatsApp, Facebook or other external websites are governed by the privacy policies of those services; we do not control their practices.
+٥. ملفات تعريف الارتباط والتحليلات والروابط الخارجية
+قد يستخدم المشروع مساحة تخزين ضرورية داخل المتصفح للوظائف الموضحة أعلاه. ولا تدّعي هذه السياسة استخدام ملفات تعريف ارتباط اختيارية للتحليلات أو الإعلانات. إذا أُضيفت تقنيات للتحليلات أو الإعلانات أو التتبع مستقبلاً، فسيتم تحديث السياسة وأدوات الموافقة المطلوبة. وتخضع الروابط إلى LinkedIn وWhatsApp وFacebook أو غيرها من المواقع الخارجية لسياسات الخصوصية الخاصة بتلك الخدمات، ولا نتحكم في ممارساتها.
+6. Retention, security and your choices
+Locally stored tool data remains in your browser until you delete it, clear browser data, or the browser removes it. Messages sent to us may be retained for as long as reasonably needed to respond, maintain records and address legal or security matters. Where a backend service is enabled, records may be retained according to the feature's operational needs and applicable requirements. No method of online storage or transmission is completely secure; use the tools thoughtfully and do not submit information you are not comfortable sharing.
+You may request access to, correction of, or deletion of personal information you have sent to us, subject to applicable legal and operational requirements. For locally stored information, use the relevant tool's clear/delete control or the browser's site-data settings.
+٦. الاحتفاظ بالمعلومات والأمان وخياراتك
+تظل بيانات الأدوات المحفوظة محلياً في متصفحك حتى تحذفها أو تمسح بيانات المتصفح أو يقوم المتصفح بإزالتها. وقد نحتفظ بالرسائل المرسلة إلينا للمدة اللازمة بشكل معقول للرد عليها والاحتفاظ بالسجلات ومعالجة المسائل القانونية أو الأمنية. وعند تفعيل خدمة خلفية، قد يتم الاحتفاظ بالسجلات وفقاً لاحتياجات تشغيل الوظيفة والمتطلبات المنطبقة. لا توجد وسيلة تخزين أو نقل عبر الإنترنت آمنة بصورة مطلقة؛ استخدم الأدوات بحكمة ولا ترسل معلومات لا ترغب في مشاركتها.
+يمكنك طلب الاطلاع على المعلومات الشخصية التي أرسلتها إلينا أو تصحيحها أو حذفها، مع مراعاة المتطلبات القانونية والتشغيلية المنطبقة. أما المعلومات المحفوظة محلياً، فيمكنك حذفها من خلال أداة المسح داخل الوظيفة المعنية أو إعدادات بيانات الموقع في المتصفح.
+7. Children and policy changes
+The Website is a professional culinary knowledge and career resource and is not designed to solicit personal information from children. We may update this policy when the Website's features, providers or legal requirements change. The latest version and effective date will appear on this page.
+٧. الأطفال وتحديثات السياسة
+الموقع مورد مهني للمعرفة في فنون الطهي والمسار الوظيفي، ولم يُصمم لطلب معلومات شخصية من الأطفال. قد نحدّث هذه السياسة عند تغيير وظائف الموقع أو مزودي الخدمات أو المتطلبات القانونية. وستظهر أحدث نسخة وتاريخ سريانها في هذه الصفحة.
+8. Contact about privacy
+For privacy questions or requests, contact:
+admin@chefahmedshokry.com
+Website: www.chefahmedshokry.com
+٨. التواصل بشأن الخصوصية
+للاستفسارات أو الطلبات المتعلقة بالخصوصية، يُرجى التواصل عبر:
+admin@chefahmedshokry.com
+الموقع: www.chefahmedshokry.com
+← Back to the Website · العودة إلى الموقع
+CHEF AHMED SHOKRY
+KNOWLEDGE · CRAFT · INNOVATION
+Home · الرئيسية
+--- attributes
+--- links
+#main
+mailto:admin@chefahmedshokry.com
+https://www.chefahmedshokry.com/
+mailto:admin@chefahmedshokry.com
+https://www.chefahmedshokry.com/
+index.html
+index.html
+--- anchors
+main
