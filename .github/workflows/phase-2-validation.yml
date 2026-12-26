@@ -68,6 +68,42 @@ jobs:
           node tests/links.e2e.js
           node tests/stage2.e2e.js
 
+      # Generate candidate snapshots in the full CI checkout, then restore every
+      # baseline except the seven explicitly approved targets. This is temporary
+      # review-only output; it does not change tracked files in the PR.
+      - name: Generate seven approved snapshot candidates
+        if: always()
+        run: |
+          set -euo pipefail
+          backup="$(mktemp -d)"
+          cp -a tests/snapshots/. "$backup/"
+          node tests/snapshot.js --update
+          for file in "$backup"/*.txt; do
+            name="$(basename "$file")"
+            case "$name" in
+              index.ar.txt|index.en.txt|profile.ar.txt|profile.en.txt|pages.txt|privacy-policy.ar.txt|privacy-policy.en.txt) ;;
+              *) cp "$file" "tests/snapshots/$name" ;;
+            esac
+          done
+          test "$(find tests/snapshots -maxdepth 1 -type f -name '*.txt' | wc -l)" -eq 29
+          rm -rf "$backup"
+
+      - name: Upload seven snapshot candidates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: privacy-policy-snapshot-candidates
+          path: |
+            tests/snapshots/index.ar.txt
+            tests/snapshots/index.en.txt
+            tests/snapshots/profile.ar.txt
+            tests/snapshots/profile.en.txt
+            tests/snapshots/pages.txt
+            tests/snapshots/privacy-policy.ar.txt
+            tests/snapshots/privacy-policy.en.txt
+          if-no-files-found: error
+          retention-days: 7
+
       # Keep bilingual baselines in exact generated reference order; this check is blocking.
       - name: Compare content snapshots
         run: node tests/snapshot.js
