@@ -1,0 +1,53 @@
+name: Apply approved privacy-policy snapshots
+
+on:
+  push:
+    branches:
+      - fix/privacy-policy-only-2026-12-26
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out approved PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: fix/privacy-policy-only-2026-12-26
+          fetch-depth: 0
+
+      - name: Download the reviewed snapshot artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: privacy-policy-snapshot-candidates
+          repository: chefahmedshokry/Chef-ahmed-shokry
+          run-id: 51872765077
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/approved-snapshots
+
+      - name: Validate and apply only seven approved files
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected=$(printf '%s\\n' index.ar.txt index.en.txt profile.ar.txt profile.en.txt pages.txt privacy-policy.ar.txt privacy-policy.en.txt | sort)
+          actual=$(find /tmp/approved-snapshots -maxdepth 1 -type f -printf '%f\\n' | sort)
+          test "$actual" = "$expected"
+          test "$(find tests/snapshots -maxdepth 1 -type f -name '*.txt' | wc -l)" -eq 56
+          git diff --quiet HEAD -- tests/snapshots
+          cp /tmp/approved-snapshots/*.txt tests/snapshots/
+          changed=$(git diff --name-only HEAD -- tests/snapshots | sed 's#^tests/snapshots/##' | sort)
+          test "$changed" = "$expected"
+          git fetch origin main
+          git checkout origin/main -- .github/workflows/phase-2-validation.yml
+          git add tests/snapshots/index.ar.txt tests/snapshots/index.en.txt tests/snapshots/profile.ar.txt tests/snapshots/profile.en.txt tests/snapshots/pages.txt tests/snapshots/privacy-policy.ar.txt tests/snapshots/privacy-policy.en.txt .github/workflows/phase-2-validation.yml
+          git rm .github/workflows/apply-approved-snapshots.yml
+          staged=$(git diff --cached --name-only | sort)
+          expected_staged=$(printf '%s\\n' .github/workflows/apply-approved-snapshots.yml .github/workflows/phase-2-validation.yml tests/snapshots/index.ar.txt tests/snapshots/index.en.txt tests/snapshots/pages.txt tests/snapshots/privacy-policy.ar.txt tests/snapshots/privacy-policy.en.txt tests/snapshots/profile.ar.txt tests/snapshots/profile.en.txt | sort)
+          test "$staged" = "$expected_staged"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add seven approved privacy policy snapshots and remove temporary workflow"
+          git push origin HEAD:fix/privacy-policy-only-2026-12-26
