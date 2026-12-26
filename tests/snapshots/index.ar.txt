@@ -94,6 +94,7 @@ AS
 CHEF AHMED SHOKRY
 المعرفة في الطهي · الممارسة المهنية · الإبداع والتميز
 تواصل مع الشيف
+Privacy Policy · سياسة الخصوصية
 © 2026 Chef Ahmed Shokry
 ↑
 --- attributes
@@ -130,6 +131,7 @@ stocks-broths-consommes.html
 food-safety-haccp.html
 menu-engineering-costing.html
 profile.html#contact
+privacy-policy.html
 #page
 --- anchors
 topline
