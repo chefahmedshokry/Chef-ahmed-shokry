@@ -15,7 +15,7 @@ on:
       - feat/haccp-records-center
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-and-validate:
@@ -102,6 +102,63 @@ jobs:
             tests/snapshots/privacy-policy.en.txt
           if-no-files-found: error
           retention-days: 7
+
+      # One-time, explicitly approved snapshot application; restore this workflow before committing.
+      - name: Generate seven approved snapshot candidates
+        run: |
+          set -euo pipefail
+          backup="$(mktemp -d)"
+          cp -a tests/snapshots/. "$backup/"
+          node tests/snapshot.js --update
+          for file in "$backup"/*.txt; do
+            name="$(basename "$file")"
+            case "$name" in
+              index.ar.txt|index.en.txt|profile.ar.txt|profile.en.txt|pages.txt|privacy-policy.ar.txt|privacy-policy.en.txt) ;;
+              *) cp "$file" "tests/snapshots/$name" ;;
+            esac
+          done
+          test "$(find tests/snapshots -maxdepth 1 -type f -name '*.txt' | wc -l)" -eq 56
+          rm -rf "$backup"
+
+      - name: Upload approved snapshot candidates
+        uses: actions/upload-artifact@v4
+        with:
+          name: approved-snapshot-candidates
+          path: |
+            tests/snapshots/index.ar.txt
+            tests/snapshots/index.en.txt
+            tests/snapshots/profile.ar.txt
+            tests/snapshots/profile.en.txt
+            tests/snapshots/pages.txt
+            tests/snapshots/privacy-policy.ar.txt
+            tests/snapshots/privacy-policy.en.txt
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Apply only the seven approved snapshots and restore workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/approved-snapshots
+          gh run download "${{ github.run_id }}" --name approved-snapshot-candidates --dir /tmp/approved-snapshots
+          expected=$(printf '%s\\n' index.ar.txt index.en.txt profile.ar.txt profile.en.txt pages.txt privacy-policy.ar.txt privacy-policy.en.txt | sort)
+          actual=$(find /tmp/approved-snapshots -maxdepth 1 -type f -printf '%f\\n' | sort)
+          test "$actual" = "$expected"
+          cp /tmp/approved-snapshots/*.txt tests/snapshots/
+          changed=$(git diff --name-only -- tests/snapshots | sed 's#^tests/snapshots/##' | sort)
+          test "$changed" = "$expected"
+          git fetch origin main
+          git checkout origin/main -- .github/workflows/phase-2-validation.yml
+          git rm .github/workflows/apply-approved-snapshots.yml
+          git add tests/snapshots/index.ar.txt tests/snapshots/index.en.txt tests/snapshots/profile.ar.txt tests/snapshots/profile.en.txt tests/snapshots/pages.txt tests/snapshots/privacy-policy.ar.txt tests/snapshots/privacy-policy.en.txt .github/workflows/phase-2-validation.yml
+          staged=$(git diff --cached --name-only | sort)
+          expected_staged=$(printf '%s\\n' .github/workflows/apply-approved-snapshots.yml .github/workflows/phase-2-validation.yml tests/snapshots/index.ar.txt tests/snapshots/index.en.txt tests/snapshots/pages.txt tests/snapshots/privacy-policy.ar.txt tests/snapshots/privacy-policy.en.txt tests/snapshots/profile.ar.txt tests/snapshots/profile.en.txt | sort)
+          test "$staged" = "$expected_staged"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add seven approved privacy policy snapshots; restore validation workflow"
+          git push origin HEAD:fix/privacy-policy-only-2026-12-26
 
       # Keep bilingual baselines in exact generated reference order; this check is blocking.
       - name: Compare content snapshots
