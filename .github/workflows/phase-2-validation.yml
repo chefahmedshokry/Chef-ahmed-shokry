@@ -68,11 +68,10 @@ jobs:
           node tests/links.e2e.js
           node tests/stage2.e2e.js
 
-      # Generate candidate snapshots in the full CI checkout, then restore every
-      # baseline except the seven explicitly approved targets. This is temporary
-      # review-only output; it does not change tracked files in the PR.
+      # Generate candidates in the full CI checkout, preserving every baseline
+      # except the seven explicitly approved targets. Review-only; never committed here.
       - name: Generate seven approved snapshot candidates
-        if: always()
+        id: snapshot_candidates
         run: |
           set -euo pipefail
           backup="$(mktemp -d)"
@@ -85,11 +84,11 @@ jobs:
               *) cp "$file" "tests/snapshots/$name" ;;
             esac
           done
-          test "$(find tests/snapshots -maxdepth 1 -type f -name '*.txt' | wc -l)" -eq 29
+          test "$(find tests/snapshots -maxdepth 1 -type f -name '*.txt' | wc -l)" -eq 56
           rm -rf "$backup"
 
       - name: Upload seven snapshot candidates
-        if: always()
+        if: steps.snapshot_candidates.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: privacy-policy-snapshot-candidates
