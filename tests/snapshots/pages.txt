@@ -14,7 +14,6 @@ meat-poultry-game.html
 menu-engineering-costing.html
 modernist-cuisine.html
 pastry-desserts-chocolate.html
-privacy-policy.html
 production-quality-systems.html
 profile.html
 rice-pasta-grains.html
