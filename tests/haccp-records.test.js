@@ -69,7 +69,7 @@ function expectValidation(name, record, expected) {
 expectValidation('rejects missing common fields', {}, false);
 expectValidation('accepts complete common record', baseRecord, true);
 expectValidation('rejects temperature log without actual reading', {...baseRecord, type:'Cooking / core temperature'}, false);
-expectValidation('accepts complete temperature log with a verifiable numeric limit', {...baseRecord, type:'Cooking / core temperature', item:'Chicken', reading:'74', unit:'C', limit:'≥74', equipment:'Oven-1', instrument:'Probe-1', parameter:'Core temperature', method:'Probe', checkTime:'12:30'}, true);
+expectValidation('accepts complete temperature log with a verifiable numeric limit', {...baseRecord, type:'Cooking / core temperature', item:'Chicken', reading:'74', unit:'C', limit:'≥74', result:'Compliant / مطابق', equipment:'Oven-1', instrument:'Probe-1', parameter:'Core temperature', method:'Probe', checkTime:'12:30'}, true);
 expectValidation('rejects cooling log without start and end readings', {...baseRecord, type:'Cooling / blast chilling', item:'Soup', reading:'4', unit:'C', limit:'site approved', equipment:'Blast chiller', instrument:'Probe-1', parameter:'Cooling profile', method:'Probe', checkTime:'14:00'}, false);
 expectValidation('rejects water test without lab evidence', {...baseRecord, type:'Water / ice quality', area:'Ice machine'}, false);
 expectValidation('rejects mock recall without lot and disposition', {...baseRecord, type:'Traceability / mock recall'}, false);
