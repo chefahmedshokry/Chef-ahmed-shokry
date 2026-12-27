@@ -114,6 +114,7 @@ career-center/index.html
 library.html
 haccp-center.html
 tools.html
+search.html
 #contact
 #fundamentals
 profile.html
