@@ -125,7 +125,7 @@ fish-seafood.html
 bakery-bread-science.html
 pastry-desserts-chocolate.html
 kitchen-management-leadership.html
-food-safety-haccp.html
+haccp-center.html
 cooking-fundamentals-advanced.html
 sauces-emulsions.html
 stocks-broths-consommes.html
