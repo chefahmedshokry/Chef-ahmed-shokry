@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - haccp-security-hardening
+      - fix/haccp-security-clean-main-2026-12-27
   pull_request:
     paths:
       - "supabase/**"

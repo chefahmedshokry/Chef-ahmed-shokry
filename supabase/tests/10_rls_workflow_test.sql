@@ -39,15 +39,17 @@ declare
   E2 uuid := '00000000-0000-0000-0000-0000000000a5'; -- employee
   X uuid := '00000000-0000-0000-0000-0000000000a6';  -- member of another property
   Z uuid := '00000000-0000-0000-0000-0000000000a7';  -- inactive account
-  P1 uuid; P2 uuid; OUT1 uuid; OUT2 uuid;
+  P1 uuid; P2 uuid; OUT1 uuid; OUT2 uuid; OUT3 uuid;
   r1 uuid; r2 uuid; r3 uuid; ca uuid; v bigint;
   d text := current_date::text;
 begin
   -- ---------- setup (as the database superuser, like the SQL editor)
   insert into auth.users (id, email, raw_user_meta_data) values
     (O, 'o@x', '{"full_name":"Owner"}'), (A, 'a@x', '{}'), (F, 'f@x', '{}'), (S, 's@x', '{}'),
-    (E1, 'e1@x', '{}'), (E2, 'e2@x', '{}'), (X, 'x@x', '{}'), (Z, 'z@x', '{}');
-  perform t.ok((select count(*) from public.profiles) = 8 and (select count(*) from public.profiles where active) = 0,
+    (E1, 'e1@x', '{}'), (E2, 'e2@x', '{}'), (X, 'x@x', '{}'), (Z, 'z@x', '{}'),
+    ('00000000-0000-0000-0000-0000000000b3', 'sibling-profile@x', '{}'),
+    ('00000000-0000-0000-0000-0000000000b4', 'disabled-profile@x', '{}');
+  perform t.ok((select count(*) from public.profiles) = 10 and (select count(*) from public.profiles where active) = 0,
     'new auth users get an INACTIVE profile automatically');
   insert into public.admin_roles (user_id, role) values (O, 'owner');
   perform t.as_user(O, 'aal2');
@@ -58,9 +60,10 @@ begin
   update public.profiles set active = true where id in (A, F, S, E1, E2, X);
   insert into public.memberships (user_id, property_id, role) values
     (A, P1, 'admin'), (F, P1, 'food_safety_manager'), (S, P1, 'supervisor'),
-    (E1, P1, 'employee'), (E2, P1, 'employee'), (X, P2, 'employee');
+    (E1, P1, 'employee'), (E2, P1, 'employee'), (X, P2, 'employee'),
+    (E2, P2, 'employee'); -- one account is intentionally a member of both properties
   reset role;
-  perform t.ok(t.n('select 1 from public.memberships') = 6, 'owner created properties, outlets, profiles activation and memberships');
+  perform t.ok(t.n('select 1 from public.memberships') = 7, 'owner created properties, outlets, profiles activation and memberships');
 
   -- ---------- owner needs MFA
   perform t.as_user(O, 'aal1');
@@ -77,10 +80,81 @@ begin
   perform t.as_user(A, 'aal2');
   perform t.ok(t.fails('insert into public.memberships (user_id, property_id, role) values (''' || A || ''',''' || P1 || ''',''food_safety_manager'')'),
     'administrator cannot grant themselves another role');
-  insert into public.memberships (user_id, property_id, role) values (Z, P1, 'employee');
-  update public.profiles set active = true where id = Z;
-  update public.profiles set active = false where id = Z;
-  perform t.ok((select active from public.profiles where id = Z) = false, 'administrator can manage accounts of their property');
+  insert into public.memberships (user_id, property_id, role, granted_by) values (Z, P1, 'employee', X);
+  perform t.ok((select granted_by = A from public.memberships where user_id = Z and property_id = P1),
+    'membership grantor is server-derived from the authenticated administrator');
+  update public.memberships set granted_by = X where user_id = Z and property_id = P1;
+  perform t.ok((select granted_by = A from public.memberships where user_id = Z and property_id = P1),
+    'membership grantor cannot be rewritten');
+  update public.profiles set active = false where id = E2;
+  get diagnostics v = row_count;
+  perform t.ok(v = 0,
+    'property administrator cannot update a global profile shared across properties');
+  update public.memberships set active = false where user_id = E2 and property_id = P1;
+  get diagnostics v = row_count;
+  raise notice 'DIAG membership update: row_count=%, P1 visible active=%, P2 visible active=%, profile active=%',
+    v,
+    (select m.active from public.memberships m where m.user_id = E2 and m.property_id = P1),
+    (select m.active from public.memberships m where m.user_id = E2 and m.property_id = P2),
+    (select p.active from public.profiles p where p.id = E2);
+  perform t.ok(v = 1,
+    'property administrator update affects exactly one target membership row');
+  perform t.ok((select active from public.memberships where user_id = E2 and property_id = P1) = false,
+    'property administrator deactivates the target property membership');
+  perform t.ok((select active from public.profiles where id = E2) = true,
+    'property administrator cannot deactivate the global profile');
+  update public.profiles set full_name = 'Changed by property admin' where id = E2;
+  get diagnostics v = row_count;
+  perform t.ok(v = 0 and (select full_name from public.profiles where id = E2) is distinct from 'Changed by property admin',
+    'property administrator cannot rewrite a global profile shared across properties');
+  update public.profiles set full_name = 'Self edited' where id = A;
+  perform t.ok((select full_name from public.profiles where id = A) = 'Self edited',
+    'user can still edit their own global profile');
+  perform t.ok(t.n('select 1 from public.profiles where id = ''' || E2 || '''') = 1,
+    'property administrator can still read the profile of a member just deactivated in that property');
+  perform t.ok(t.n('select 1 from public.profiles where id = ''' || X || '''') = 0,
+    'property administrator cannot enumerate profiles belonging only to another property');
+  reset role;
+  -- Create a second outlet in the same property for a true sibling-outlet isolation test.
+  insert into public.outlets (property_id, name)
+  values (P1, 'Second kitchen') returning id into OUT3;
+  -- An outlet-scoped administrator may see colleagues in the same outlet,
+  -- but not a profile belonging only to a sibling outlet.
+  perform t.as_user(O, 'aal2');
+  update public.profiles set active = true where id = '00000000-0000-0000-0000-0000000000b3';
+  update public.memberships set outlet_id = OUT1, role = 'admin'
+  where user_id = S and property_id = P1;
+  update public.memberships set outlet_id = OUT1
+  where user_id = E2 and property_id = P1;
+  insert into public.memberships (user_id, property_id, outlet_id, role)
+  values ('00000000-0000-0000-0000-0000000000b3', P1, OUT3, 'employee');
+  -- An active membership must not expose a globally disabled profile to colleagues.
+  update public.profiles set active = true where id = '00000000-0000-0000-0000-0000000000b4';
+  insert into public.memberships (user_id, property_id, outlet_id, role)
+  values ('00000000-0000-0000-0000-0000000000b4', P1, OUT1, 'employee');
+  update public.profiles set active = false where id = '00000000-0000-0000-0000-0000000000b4';
+  reset role;
+  perform t.as_user(E1);
+  perform t.ok(t.n('select 1 from public.profiles where id = ''00000000-0000-0000-0000-0000000000b4''') = 0,
+    'colleague cannot read a globally disabled profile even while its membership remains active');
+  reset role;
+  perform t.as_user(S, 'aal2');
+  perform t.ok(t.n('select 1 from public.profiles where id = ''' || E2 || '''') = 1,
+    'outlet-scoped administrator can see a colleague in the same outlet');
+  perform t.ok(t.n('select 1 from public.profiles where id = ''00000000-0000-0000-0000-0000000000b3''') = 0,
+    'outlet-scoped administrator cannot enumerate a colleague from a sibling outlet');
+  reset role;
+  perform t.as_user(O, 'aal2');
+  update public.memberships set outlet_id = null, role = 'supervisor'
+  where user_id = S and property_id = P1;
+  perform t.ok((select active from public.memberships where user_id = E2 and property_id = P2) = true,
+    'deactivation in property one leaves the property two membership active');
+  perform t.as_user(A, 'aal2');
+  update public.memberships set active = true where user_id = E2 and property_id = P1;
+  perform t.ok(t.fails('insert into public.memberships (user_id, property_id, outlet_id, role) values (''' || E2 || ''',''' || P1 || ''',''' || OUT2 || ''',''employee'')', '23503'),
+    'membership cannot reference an outlet belonging to another property');
+  perform t.ok(t.fails('update public.memberships set outlet_id = ''' || OUT2 || ''' where user_id = ''' || E2 || ''' and property_id = ''' || P1 || '''', '23503'),
+    'membership outlet/property mismatch is rejected on update');
   update public.profiles set active = false where id = X;
   reset role;
   perform t.ok((select active from public.profiles where id = X) = true, 'administrator cannot deactivate a user of another property (row is invisible to the update)');
@@ -117,6 +191,67 @@ begin
   reset role;
   perform t.ok((select count(*) from public.haccp_record_versions where record_id = r1 and version = 1 and prev_hash = 'GENESIS') = 1,
     'version 1 with genesis hash was created automatically');
+  perform t.ok((select changed_by from public.haccp_record_versions where record_id = r1 and version = 1) = E1,
+    'initial version actor is forced to the authenticated record creator, not the supplied created_by value');
+  perform t.ok(exists (
+    select 1 from public.audit_log
+    where table_name = 'haccp_records' and row_id = r1::text
+      and property_id = P1 and outlet_id = OUT1 and actor = E1 and actor_role = 'employee'
+  ), 'record audit captures the authenticated actor, property, outlet and membership role');
+
+
+  -- ---------- corrective-action owner must be in the linked record's outlet
+  perform t.as_user(O, 'aal2');
+  update public.memberships set outlet_id = OUT3
+  where user_id = E2 and property_id = P1 and role = 'employee';
+  reset role;
+  perform t.as_user(S, 'aal2');
+  perform t.ok(t.fails(
+    'insert into public.corrective_actions (record_id, property_id, description, owner_user, due_at) values ('''
+      || r1 || ''',''' || P1 || ''',''Cross-outlet assignment test'',''' || E2 || ''', now() + interval ''1 day'')',
+    '22023'
+  ), 'cannot assign a corrective action to an employee scoped only to a sibling outlet');
+  reset role;
+  perform t.as_user(O, 'aal2');
+  update public.memberships set outlet_id = OUT1
+  where user_id = E2 and property_id = P1 and role = 'employee';
+  reset role;
+
+  -- Verify that the new verifier still accepts a historical v1 record-version digest.
+  begin
+    alter table public.haccp_record_versions disable trigger versions_no_update;
+    update public.haccp_record_versions
+    set hash_version = 1,
+        hash = encode(sha256(convert_to(
+          prev_hash || '|' || record_id::text || '|' || version::text || '|' ||
+          data::text || '|' || changed_by::text || '|' ||
+          extract(epoch from changed_at)::text, 'UTF8')), 'hex')
+    where record_id = r1 and version = 1;
+    alter table public.haccp_record_versions enable trigger versions_no_update;
+    perform t.as_user(O, 'aal2');
+    perform t.ok(public.verify_record_version_chain(r1) is null,
+      'record-version verifier accepts the historical v1 hash format');
+    reset role;
+    raise exception 'rollback legacy record-version fixture';
+  exception when others then
+    if sqlerrm <> 'rollback legacy record-version fixture' then raise; end if;
+  end;
+
+  -- V2 must bind the human-readable reason into the version digest.
+  begin
+    alter table public.haccp_record_versions disable trigger versions_no_update;
+    update public.haccp_record_versions
+    set reason = reason || ' [tampered]'
+    where record_id = r1 and version = (select max(version) from public.haccp_record_versions where record_id = r1);
+    alter table public.haccp_record_versions enable trigger versions_no_update;
+    perform t.as_user(O, 'aal2');
+    v := public.verify_record_version_chain(r1);
+    reset role;
+    perform t.ok(v is not null, 'record-version verifier detects reason tampering');
+    raise exception 'rollback record-version reason tampering';
+  exception when others then
+    if sqlerrm <> 'rollback record-version reason tampering' then raise; end if;
+  end;
 
   -- ---------- visibility
   perform t.as_user(E2);
@@ -138,6 +273,14 @@ begin
   perform t.as_user(E1);
   perform t.ok(t.fails('update public.haccp_records set data = ''{"date":"' || d || '","station":"x","by":"forged"}'' where id = ''' || r1 || '''', '42501'), 'direct UPDATE of a record is not granted to any API user');
   perform t.ok(t.fails('delete from public.haccp_records where id = ''' || r1 || '''', '42501'), 'direct DELETE is not granted');
+  -- Adversarial test: authenticated can set arbitrary custom GUCs, so app.workflow
+  -- is not an authorization credential. Table grants must still block direct writes.
+  perform set_config('app.workflow', 'on', true);
+  perform t.ok(current_setting('app.workflow', true) = 'on',
+    'authenticated session can set the workflow GUC (not trusted as an identity proof)');
+  perform t.ok(t.fails('update public.haccp_records set status = ''approved'' where id = ''' || r1 || '''', '42501'),
+    'forged workflow GUC does not grant direct record UPDATE');
+  perform set_config('app.workflow', 'off', true);
   reset role;
   perform t.ok(t.fails('update public.haccp_records set status = ''approved'' where id = ''' || r1 || '''', '42501'),
     'even a superuser UPDATE outside the workflow functions is refused');
@@ -149,6 +292,8 @@ begin
   perform t.as_user(E1);
   perform public.amend_record(r1, jsonb_build_object('date', d, 'station', 'Hot line', 'by', 'E1', 'result', 'Compliant / مطابق', 'reading', '76'), 'probe reading corrected');
   perform t.ok((select current_version from public.haccp_records where id = r1) = 2, 'author amendment creates version 2');
+  perform t.ok((select changed_by from public.haccp_record_versions where record_id = r1 and version = 2) = E1,
+    'amendment version actor is derived from auth.uid()');
   perform t.ok(t.fails('select public.amend_record(''' || r1 || ''', ''{"date":"' || d || '","station":"s","by":"b"}'', ''x'')', '22023'), 'amendment needs a reason');
   perform t.ok(t.fails('select public.review_record(''' || r1 || ''', ''approved'', '''')', '42501'), 'an employee cannot review');
   reset role;
@@ -162,6 +307,24 @@ begin
   perform t.as_user(O, 'aal2');
   perform t.ok(public.verify_record_version_chain(r1) is null,
     'owner verifies the complete record-version hash chain');
+  reset role;
+
+  -- A privileged bypass of append-only protection must still be detected by the v2 digest.
+  begin
+    alter table public.haccp_record_versions disable trigger versions_no_update;
+    update public.haccp_record_versions set reason = reason || ' [tampered]'
+      where record_id = r1 and version = 1;
+    alter table public.haccp_record_versions enable trigger versions_no_update;
+    perform t.as_user(O, 'aal2');
+    v := public.verify_record_version_chain(r1);
+    reset role;
+    perform t.ok(v = 1, 'tampering with a version reason is detected by the record-version verifier');
+    raise exception 'rollback version tamper';
+  exception when others then
+    if sqlerrm <> 'rollback version tamper' then raise; end if;
+  end;
+  perform t.ok((select count(*) from pg_trigger where tgname = 'versions_no_update' and tgenabled = 'O') = 1,
+    'record-version append-only trigger is enabled after tamper experiment');
   reset role;
   perform t.as_user(E2);
   perform t.ok(t.fails('select public.amend_record(''' || r1 || ''', ''{"date":"' || d || '","station":"s","by":"b"}'', ''not mine'')', '42501'), 'another employee cannot amend my record');
@@ -220,7 +383,7 @@ begin
     'action owner must belong to the property');
   reset role;
   perform t.as_user(A, 'aal2');
-  update public.profiles set active = false where id = E1;
+  update public.memberships set active = false where user_id = E1 and property_id = P1;
   reset role;
   perform t.as_user(E1);
   perform t.ok((select count(*) from public.haccp_records) = 0,
@@ -231,7 +394,7 @@ begin
     'deactivated action owner cannot advance corrective actions');
   reset role;
   perform t.as_user(A, 'aal2');
-  update public.profiles set active = true where id = E1;
+  update public.memberships set active = true where user_id = E1 and property_id = P1;
   reset role;
   perform t.as_user(E1);
   perform t.ok((select count(*) from public.corrective_actions) = 1, 'active action owner can see their action');
@@ -248,7 +411,17 @@ begin
   perform t.ok((select status from public.corrective_actions where id = ca) = 'closed' and (select closed_by from public.corrective_actions where id = ca) = F,
     'FSM closes a verified action');
   reset role;
-  perform t.ok(t.fails('update public.corrective_actions set status = ''open'' where id = ''' || ca || '''', '42501'), 'closed action cannot be reopened outside the workflow');
+  perform t.as_user(F, 'aal2');
+  perform t.ok(t.fails('update public.corrective_actions set status = ''open'' where id = ''' || ca || '''', '42501'),
+    'authenticated user cannot reopen a closed action outside the workflow');
+  -- Test the forged GUC under the actual API role, not the database superuser.
+  perform set_config('app.workflow', 'on', true);
+  perform t.ok(t.fails('update public.corrective_actions set status = ''open'' where id = ''' || ca || '''', '42501'),
+    'forged workflow GUC does not grant direct corrective-action UPDATE');
+  perform t.ok(t.fails('delete from public.corrective_actions where id = ''' || ca || '''', '42501'),
+    'forged workflow GUC does not grant direct corrective-action DELETE');
+  perform set_config('app.workflow', 'off', true);
+  reset role;
 
   -- ---------- dashboard views respect RLS
   perform t.as_user(S);
@@ -285,6 +458,27 @@ begin
   perform t.as_user(O, 'aal2');
   perform t.ok(public.verify_audit_chain() is null, 'owner verifies the global audit hash chain as intact');
   reset role;
+
+  -- Convert the final audit row to the exact historical v1 digest in a rolled-back fixture.
+  begin
+    alter table public.audit_log disable trigger audit_log_no_update;
+    update public.audit_log
+    set hash_version = 1,
+        hash = encode(sha256(convert_to(
+          prev_hash || '|' || coalesce(actor::text, '') || '|' || action || '|' ||
+          table_name || '|' || coalesce(row_id, '') || '|' ||
+          coalesce(new_data::text, '') || '|' || coalesce(old_data::text, '') || '|' ||
+          extract(epoch from at)::text, 'UTF8')), 'hex')
+    where id = (select max(id) from public.audit_log);
+    alter table public.audit_log enable trigger audit_log_no_update;
+    perform t.as_user(O, 'aal2');
+    perform t.ok(public.verify_audit_chain() is null,
+      'audit verifier accepts the historical v1 hash format');
+    reset role;
+    raise exception 'rollback legacy audit fixture';
+  exception when others then
+    if sqlerrm <> 'rollback legacy audit fixture' then raise; end if;
+  end;
   perform t.as_user(E1);
   perform t.ok(t.fails('select public.verify_audit_chain()', '42501'), 'employee cannot run audit verification');
   reset role;
@@ -294,18 +488,58 @@ begin
   perform t.ok((select count(*) from public.audit_log where table_name = 'haccp_records' and action = 'UPDATE') >= 4, 'every record change was audited');
   perform t.ok((select count(*) from public.audit_log where actor = E1) > 0, 'audit rows carry the acting user');
 
-  -- tamper test, rolled back afterwards: a privileged person who bypasses the triggers is detected
+  -- Privileged bypass tests: every integrity-relevant v2 audit field must be covered by the digest.
   begin
     alter table public.audit_log disable trigger audit_log_no_update;
-    update public.audit_log set new_data = '{"forged":true}'::jsonb where id = (select min(id) + 5 from public.audit_log);
+    update public.audit_log set new_data = '{"forged":true}'::jsonb where id = (select max(id) from public.audit_log);
     alter table public.audit_log enable trigger audit_log_no_update;
     perform t.as_user(O, 'aal2');
     v := public.verify_audit_chain();
     reset role;
-    perform t.ok(v is not null, 'tampering with an audit row is DETECTED by verify_audit_chain (first bad id ' || v || ')');
-    raise exception 'rollback tamper';
+    perform t.ok(v is not null, 'audit verifier detects new_data tampering');
+    raise exception 'rollback audit new_data';
   exception when others then
-    if sqlerrm <> 'rollback tamper' then raise; end if;
+    if sqlerrm <> 'rollback audit new_data' then raise; end if;
+  end;
+  begin
+    alter table public.audit_log disable trigger audit_log_no_update;
+    update public.audit_log set actor_role = coalesce(actor_role, '') || ' [tampered]'
+      where id = (select max(id) from public.audit_log);
+    alter table public.audit_log enable trigger audit_log_no_update;
+    perform t.as_user(O, 'aal2');
+    v := public.verify_audit_chain();
+    reset role;
+    perform t.ok(v is not null, 'audit verifier detects actor_role tampering');
+    raise exception 'rollback audit actor_role';
+  exception when others then
+    if sqlerrm <> 'rollback audit actor_role' then raise; end if;
+  end;
+  begin
+    alter table public.audit_log disable trigger audit_log_no_update;
+    update public.audit_log set property_id = gen_random_uuid()
+      where id = (select max(id) from public.audit_log);
+    alter table public.audit_log enable trigger audit_log_no_update;
+    perform t.as_user(O, 'aal2');
+    v := public.verify_audit_chain();
+    reset role;
+    perform t.ok(v is not null, 'audit verifier detects property_id tampering');
+    raise exception 'rollback audit property_id';
+  exception when others then
+    if sqlerrm <> 'rollback audit property_id' then raise; end if;
+  end;
+  -- Outlet attribution is part of the V2 digest, not merely display metadata.
+  begin
+    alter table public.audit_log disable trigger audit_log_no_update;
+    update public.audit_log set outlet_id = gen_random_uuid()
+      where id = (select max(id) from public.audit_log where outlet_id is not null);
+    alter table public.audit_log enable trigger audit_log_no_update;
+    perform t.as_user(O, 'aal2');
+    v := public.verify_audit_chain();
+    reset role;
+    perform t.ok(v is not null, 'audit verifier detects outlet_id tampering');
+    raise exception 'rollback audit outlet_id';
+  exception when others then
+    if sqlerrm <> 'rollback audit outlet_id' then raise; end if;
   end;
   perform t.ok((select count(*) from pg_trigger where tgname = 'audit_log_no_update' and tgenabled = 'O') = 1, 'append-only trigger is enabled again after the tamper experiment');
   raise notice 'ALL CHECKS PASSED';
@@ -352,6 +586,13 @@ begin
   values (record_o2, p, 'Repair pastry chiller', '00000000-0000-0000-0000-0000000000a4', now() + interval '1 day')
   returning id into ca_o2;
   reset role;
+  perform t.ok(exists (
+    select 1 from public.audit_log
+    where table_name = 'corrective_actions' and row_id = ca_o2::text
+      and property_id = p
+      and outlet_id = (select outlet_id from public.haccp_records where id = record_o2)
+      and actor_role = 'supervisor'
+  ), 'corrective-action audit rows inherit property, outlet and acting role from their source record');
 
   perform t.as_user(scoped_sup);
   perform t.ok(t.n('select 1 from public.outlets') = 1,
