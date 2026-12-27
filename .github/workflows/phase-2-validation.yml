@@ -16,7 +16,7 @@ on:
       - feat/haccp-public-center-2026-12-27
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-and-validate:
@@ -73,6 +73,20 @@ jobs:
       - name: Refresh approved content snapshots
         if: contains(github.event.head_commit.message, '[refresh-haccp-snapshots]')
         run: node tests/snapshot.js --update
+
+      # Persist the one-time approved refresh to this feature branch only.
+      - name: Commit approved content snapshots
+        if: contains(github.event.head_commit.message, '[refresh-haccp-snapshots]')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/snapshots/*.txt
+          if git diff --cached --quiet; then
+            echo "No snapshot changes to commit."
+          else
+            git commit -m "Commit approved HACCP content snapshots"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
 
       # Keep bilingual baselines in exact generated reference order; this check is blocking.
       - name: Compare content snapshots
