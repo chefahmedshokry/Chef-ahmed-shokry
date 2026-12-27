@@ -19,7 +19,7 @@ def TABLE(head, rows):
     b = ''.join('<tr>' + ''.join(f'<td>{cell(c)}</td>' for c in r) + '</tr>' for r in rows)
     return f'<div class="scroll"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
 
-BASE = 'https://chef-ahmed-shokry.vercel.app/'
+BASE = 'https://www.chefahmedshokry.com/'
 
 def social(filename, title_en, desc):
     url, title, d = BASE + filename, html.escape(title_en + ' | Chef Ahmed Shokry'), html.escape(desc)
