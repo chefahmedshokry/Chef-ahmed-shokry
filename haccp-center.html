@@ -55,7 +55,7 @@
  const cards=[...document.querySelectorAll('.record-card')];
  if(!input||!count||!empty||!cards.length)return;
  const items=cards.flatMap(card=>[...card.querySelectorAll('.record-list li')].map(li=>({li,card,text:(li.textContent||'').toLocaleLowerCase()})));
- const normalize=value=>(value||'').toLocaleLowerCase().normalize('NFD').replace(/[\\u064B-\\u065F\\u0670]/g,'').replace(/[\\u0640]/g,'').trim();
+ const normalize=value=>(value||'').toLocaleLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[\u0640]/g,'').trim();
  const render=()=>{
   const query=normalize(input.value);
   let visible=0;
