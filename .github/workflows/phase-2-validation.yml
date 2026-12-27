@@ -72,6 +72,20 @@ jobs:
       - name: Compare content snapshots
         run: node tests/snapshot.js
 
+      # Temporary maintainer capture: retain regenerated snapshots as an artifact for review.
+      - name: Capture refreshed snapshots for review
+        if: always()
+        run: node tests/snapshot.js --update
+
+      - name: Upload refreshed snapshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: haccp-refreshed-snapshots
+          path: tests/snapshots/*.txt
+          if-no-files-found: error
+          retention-days: 2
+
       - name: Upload generated build for review
         if: always()
         uses: actions/upload-artifact@v4
