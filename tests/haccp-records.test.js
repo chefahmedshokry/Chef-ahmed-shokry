@@ -52,6 +52,7 @@ const checks = [
 ];
 checks.push(
   ['local save returns true only after storage write succeeds', html.includes('function save(){if(!persist)return false;try{localStorage.setItem(key,JSON.stringify({version:2,rows:rows}));return true}catch(e){return false}}')],
+  ['failed local-save activation resets toggle and persistence state', html.includes('if(!saved){persist=false;this.checked=false}')],
   ['new record success message depends on actual save result', html.includes("var saved=save();render();$('haccpForm').reset();msg(saved?'Record saved locally")],
   ['review success message depends on actual save result', html.includes("r.state='reviewed';var saved=save();render();msg(saved?'Local review acknowledgement saved")],
   ['void success message depends on actual save result', html.includes("r.voidedAt=stamp();var saved=save();render();msg(saved?'Record voided with reason and retained.")],
