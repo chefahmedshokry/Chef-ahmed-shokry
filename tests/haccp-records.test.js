@@ -50,6 +50,27 @@ const checks = [
   ['enterprise recall specification covers lot transformations and mass balance', enterpriseSpec.includes('lot_transformations') && enterpriseSpec.includes('mass-balance variance') && enterpriseSpec.includes('quantity_recovered')],
   ['enterprise approvals specify signed-version integrity and separation of duties', enterpriseSpec.includes('record/version hash') && enterpriseSpec.includes('cannot approve their own critical deviation') && enterpriseSpec.includes('signature cannot be replayed')]
 ];
+checks.push(
+  ['local save returns true only after storage write succeeds', html.includes('function save(){if(!persist)return false;try{localStorage.setItem(key,JSON.stringify({version:2,rows:rows}));return true}catch(e){return false}}')],
+  ['new record success message depends on actual save result', html.includes("var saved=save();render();$('haccpForm').reset();msg(saved?'Record saved locally")],
+  ['review success message depends on actual save result', html.includes("r.state='reviewed';var saved=save();render();msg(saved?'Local review acknowledgement saved")],
+  ['void success message depends on actual save result', html.includes("r.voidedAt=stamp();var saved=save();render();msg(saved?'Record voided with reason and retained.")],
+  ['import success message depends on actual save result', html.includes("rows=imported;var saved=save();render();msg(saved?'Backup imported and saved locally.")]
+);
+const saveStart=html.indexOf('function save(){');
+const saveEnd=html.indexOf('function visibleRows(){',saveStart);
+if(saveStart<0||saveEnd<0)throw new Error('Could not isolate save function');
+const saveSource=html.slice(saveStart,saveEnd).trim();
+function testSave(persist, shouldThrow, expected, name){
+  const store={setItem(){if(shouldThrow)throw new Error('quota')}}; 
+  const fn=vm.runInNewContext('('+saveSource+')',{persist,rows:[],key:'haccp',localStorage:store});
+  assert.equal(fn(),expected,'save result: '+name);
+  console.log('PASS: save result — '+name);
+}
+testSave(false,false,false,'disabled storage does not claim persistence');
+testSave(true,false,true,'successful storage write');
+testSave(true,true,false,'quota or storage exception');
+
 for (const [name, ok] of checks) {
   if (!ok) throw new Error('FAIL: ' + name);
   console.log('PASS: ' + name);
