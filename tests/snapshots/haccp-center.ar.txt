@@ -162,3 +162,7 @@ library.html
 langBtn
 main
 record-types
+record-monitoring
+record-hygiene
+record-equipment
+record-verification
