@@ -1,0 +1,164 @@
+=== head
+HACCP & Food Safety Centre | Chef Ahmed Shokry
+The bilingual HACCP and food safety centre: professional guidance, 39 operational record templates, editable logbook, checklists and references.
+lang=en dir=ltr
+=== page
+Skip to content
+CHEF AHMED SHOKRYTHE INTERNATIONAL CULINARY KNOWLEDGE LIBRARY
+HomeAll SectionsHACCP GuideRecords & Logbook
+العربية
+Home / Library Index / HACCP Centre
+SECTION 14 · PROFESSIONAL FOOD SAFETY
+HACCP & Food Safety Centre
+One central place for the Chef Ahmed Shokry HACCP library: learning chapters, practical controls, editable forms, 39 record types, logbook tools and reference material for professional kitchens.
+Open the full HACCP guideOpen records & logbookBrowse all 39 record types
+Important operational boundary
+The educational material and blank templates are public. The current browser logbook is a pilot that stores entries in the visitor's browser and supports export/import; it is not yet a centrally managed hotel record system. Do not enter confidential guest, employee or property data on a shared device. Official deployment requires authenticated users, outlet-level access, server-side validation, trusted timestamps, protected audit history, backups and locally approved limits.
+HACCP learning library
+Complete food safety guide
+12 core chapters covering hazards, microbiology, allergens, hygiene, receiving, storage, cleaning, pest control, temperature control, HACCP principles, traceability and corrective action.
+Read the guide →
+Operational records & logbook
+Create, filter, print and export sample operational entries using the bilingual logbook.
+Open the logbook →
+Browser-local pilot only; not an official electronic record.
+Editable forms & checklists
+Jump to the editable forms and practical checklists inside the full guide.
+Open forms section →
+Knowledge assessment
+Review food safety and HACCP understanding with the knowledge assessment.
+Open assessment →
+Technical references
+Reference links and source notes are collected in the guide.
+Open references →
+Print and backup
+The logbook provides CSV export, JSON backup/import and print actions for the pilot records.
+Open logbook tools →
+All 39 operational record types
+These are blank record categories, not pre-filled readings or approved critical limits. Select the appropriate type in the logbook and enter actual observations only.
+Select any record type below to open the logbook with that form preselected.
+Monitoring & temperature control
+Receiving & supplier approval
+Chiller, freezer & cold room
+Cooking & core temperature
+Cooling & blast chilling
+Reheating
+Hot / cold holding & buffet
+Sous-vide, cook-chill & reduced-oxygen packaging
+Ready-to-eat date marking & shelf life
+Food preparation & thawing
+Raw fish, sushi & shellfish
+Dishwasher & ware-washing temperature
+Open logbook for these records →
+Hygiene, cleaning & prevention
+Allergen matrix & guest allergy order
+Cleaning, disinfection & CIP
+Sanitiser concentration & contact time
+Personal hygiene & illness reporting
+Handwashing & hygiene inspection
+Pest control
+Water & ice quality
+Waste & used oil management
+Glass & brittle plastic inspection
+Cross-contamination prevention checklist
+Cleaning verification
+Open logbook for these records →
+Equipment, suppliers & traceability
+Probe, scale & equipment calibration
+Maintenance & breakdown
+Traceability & mock recall
+Product rejection
+Supplier evaluation
+Product withdrawal & recall
+Food sample & retention
+Environmental swab & microbiology
+Open logbook for these records →
+Verification, training & corrective action
+Food complaint & suspected illness
+Training & competency
+Internal audit & verification
+CCP validation & HACCP review
+Corrective action & non-conformance
+Shift handover & service checklist
+Daily opening & closing hygiene checklist
+Stock rotation FIFO / FEFO
+Other / custom record
+Open logbook for these records →
+Professional disclaimer
+This library is an educational and record-keeping aid. It is not a certified HACCP plan, legal approval or substitute for the food code and competent authority requirements in the country where the kitchen operates. Each establishment must approve its own hazard analysis, critical limits, monitoring frequency, corrective actions, verification and retention schedule.
+CHEF AHMED SHOKRY
+KNOWLEDGE. CRAFT. INNOVATION.
+Home · Library Index
+↑
+--- attributes
+aria-label: Main navigation
+aria-label: Breadcrumb
+aria-label: Back to top
+--- links
+#main
+index.html
+index.html
+library.html
+food-safety-haccp.html
+haccp-records.html
+index.html
+library.html
+food-safety-haccp.html
+haccp-records.html
+#record-types
+food-safety-haccp.html
+haccp-records.html
+food-safety-haccp.html#forms
+food-safety-haccp.html#assessment
+food-safety-haccp.html#references
+haccp-records.html
+haccp-records.html?type=Receiving%20%26%20supplier%20approval%20%2F%20%D8%A7%D8%B3%D8%AA%D9%84%D8%A7%D9%85%20%D9%88%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF%20%D8%A7%D9%84%D9%85%D9%88%D8%B1%D8%AF%D9%8A%D9%86
+haccp-records.html?type=Chiller%20%2F%20freezer%20%2F%20cold%20room%20%2F%20%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AC%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D9%85%D8%AC%D9%85%D8%AF%D8%A7%D8%AA%20%D9%88%D8%BA%D8%B1%D9%81%20%D8%A7%D9%84%D8%AA%D8%A8%D8%B1%D9%8A%D8%AF
+haccp-records.html?type=Cooking%20%2F%20core%20temperature%20%2F%20%D8%A7%D9%84%D8%B7%D9%87%D9%8A%20%D9%88%D8%AF%D8%B1%D8%AC%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9
+haccp-records.html?type=Cooling%20%2F%20blast%20chilling%20%2F%20%D8%A7%D9%84%D8%AA%D8%A8%D8%B1%D9%8A%D8%AF%20%D9%88%D9%85%D8%A8%D8%B1%D8%AF%20%D8%A7%D9%84%D8%B5%D8%AF%D9%85%D8%A7%D8%AA
+haccp-records.html?type=Reheating%20%2F%20%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9%20%D8%A7%D9%84%D8%AA%D8%B3%D8%AE%D9%8A%D9%86
+haccp-records.html?type=Hot%20%2F%20cold%20holding%20%26%20buffet%20%2F%20%D8%A7%D9%84%D8%AD%D9%81%D8%B8%20%D8%A7%D9%84%D8%B3%D8%A7%D8%AE%D9%86%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D8%AF%20%D9%88%D8%A7%D9%84%D8%A8%D9%88%D9%81%D9%8A%D9%87
+haccp-records.html?type=Sous-vide%20%2F%20cook-chill%20%2F%20ROP%20%2F%20%D8%B3%D9%88%20%D9%81%D9%8A%D8%AF%20%2F%20%D9%83%D9%88%D9%83-%D8%AA%D8%B4%D9%8A%D9%84%20%2F%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A8%D8%A6%D8%A9%20%D9%85%D9%86%D8%AE%D9%81%D8%B6%D8%A9%20%D8%A7%D9%84%D8%A3%D9%83%D8%B3%D8%AC%D9%8A%D9%86
+haccp-records.html?type=RTE%20date%20marking%20%26%20shelf%20life%20%2F%20%D8%AA%D8%A3%D8%B1%D9%8A%D8%AE%20%D8%A7%D9%84%D8%A3%D8%BA%D8%B0%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D8%B5%D9%84%D8%A7%D8%AD%D9%8A%D8%A9
+haccp-records.html?type=Food%20preparation%20%2F%20thawing%20%2F%20%D8%A7%D9%84%D8%AA%D8%AD%D8%B6%D9%8A%D8%B1%20%D9%88%D9%81%D9%83%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D8%AF
+haccp-records.html?type=Raw%20fish%20%2F%20sushi%20%2F%20shellfish%20%2F%20%D8%A7%D9%84%D8%A3%D8%B3%D9%85%D8%A7%D9%83%20%D8%A7%D9%84%D9%86%D9%8A%D8%A6%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%88%D8%B4%D9%8A%20%D9%88%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B1
+haccp-records.html?type=Dishwasher%20%2F%20ware-washing%20temperature%20%2F%20%D8%AF%D8%B1%D8%AC%D8%A7%D8%AA%20%D8%AD%D8%B1%D8%A7%D8%B1%D8%A9%20%D8%BA%D8%B3%D8%A7%D9%84%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D8%A7%D9%86%D9%8A
+haccp-records.html
+haccp-records.html?type=Allergen%20matrix%20%2F%20guest%20allergy%20order%20%2F%20%D9%85%D8%B5%D9%81%D9%88%D9%81%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9%20%D9%88%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%B6%D9%8A%D9%81
+haccp-records.html?type=Cleaning%20%2F%20disinfection%20%2F%20CIP%20%2F%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D9%88%D8%A7%D9%84%D8%AA%D8%B7%D9%87%D9%8A%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86%D9%8A
+haccp-records.html?type=Sanitiser%20concentration%20%2F%20contact%20time%20%2F%20%D8%AA%D8%B1%D9%83%D9%8A%D8%B2%20%D8%A7%D9%84%D9%85%D8%B7%D9%87%D8%B1%20%D9%88%D8%B2%D9%85%D9%86%20%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D9%85%D8%B3
+haccp-records.html?type=Personal%20hygiene%20%2F%20illness%20reporting%20%2F%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%A5%D8%A8%D9%84%D8%A7%D8%BA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%B1%D8%B6
+haccp-records.html?type=Handwashing%20%2F%20hygiene%20inspection%20%2F%20%D8%BA%D8%B3%D9%84%20%D8%A7%D9%84%D9%8A%D8%AF%D9%8A%D9%86%20%D9%88%D8%A7%D9%84%D8%AA%D9%81%D8%AA%D9%8A%D8%B4%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A
+haccp-records.html?type=Pest%20control%20%2F%20%D9%85%D9%83%D8%A7%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%A2%D9%81%D8%A7%D8%AA
+haccp-records.html?type=Water%20%2F%20ice%20quality%20%2F%20%D8%AC%D9%88%D8%AF%D8%A9%20%D8%A7%D9%84%D9%85%D9%8A%D8%A7%D9%87%20%D9%88%D8%A7%D9%84%D8%AB%D9%84%D8%AC
+haccp-records.html?type=Waste%20%2F%20used%20oil%20management%20%2F%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%86%D9%81%D8%A7%D9%8A%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%B2%D9%8A%D9%88%D8%AA%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B9%D9%85%D9%84%D8%A9
+haccp-records.html?type=Glass%20%2F%20brittle%20plastic%20inspection%20%2F%20%D9%81%D8%AD%D8%B5%20%D8%A7%D9%84%D8%B2%D8%AC%D8%A7%D8%AC%20%D9%88%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D9%83%20%D8%A7%D9%84%D9%87%D8%B4
+haccp-records.html?type=Cross-contamination%20prevention%20checklist%20%2F%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D9%85%D9%86%D8%B9%20%D8%A7%D9%84%D8%AA%D9%84%D9%88%D8%AB%20%D8%A7%D9%84%D9%85%D8%AA%D8%A8%D8%A7%D8%AF%D9%84
+haccp-records.html?type=Cleaning%20verification%20%2F%20%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81
+haccp-records.html
+haccp-records.html?type=Probe%20%2F%20scale%20%2F%20equipment%20calibration%20%2F%20%D9%85%D8%B9%D8%A7%D9%8A%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%A8%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D9%8A%D8%B2%D8%A7%D9%86%20%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%AF%D8%A7%D8%AA
+haccp-records.html?type=Maintenance%20%2F%20breakdown%20%2F%20%D8%A7%D9%84%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%20%D9%88%D8%A7%D9%84%D8%A3%D8%B9%D8%B7%D8%A7%D9%84
+haccp-records.html?type=Traceability%20%2F%20mock%20recall%20%2F%20%D8%A7%D9%84%D8%AA%D8%AA%D8%A8%D8%B9%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%B9%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A
+haccp-records.html?type=Product%20rejection%20%2F%20%D8%B1%D9%81%D8%B6%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC
+haccp-records.html?type=Supplier%20evaluation%20%2F%20%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D9%88%D8%B1%D8%AF%D9%8A%D9%86
+haccp-records.html?type=Product%20withdrawal%20%2F%20recall%20%2F%20%D8%B3%D8%AD%D8%A8%20%D9%88%D8%A7%D8%B3%D8%AA%D8%AF%D8%B9%D8%A7%D8%A1%20%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC
+haccp-records.html?type=Food%20sample%20%2F%20retention%20%2F%20%D8%B9%D9%8A%D9%86%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%B9%D8%A7%D9%85%20%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D8%B8%20%D8%A8%D9%87%D8%A7
+haccp-records.html?type=Environmental%20swab%20%2F%20microbiology%20%2F%20%D8%A7%D9%84%D9%85%D8%B3%D8%AD%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%81%D8%AD%D9%88%D8%B5%20%D8%A7%D9%84%D9%85%D9%8A%D9%83%D8%B1%D9%88%D8%A8%D9%8A%D8%A9
+haccp-records.html
+haccp-records.html?type=Food%20complaint%20%2F%20suspected%20illness%20%2F%20%D8%B4%D9%83%D9%88%D9%89%20%D8%BA%D8%B0%D8%A7%D8%A6%D9%8A%D8%A9%20%2F%20%D8%A7%D8%B4%D8%AA%D8%A8%D8%A7%D9%87%20%D9%85%D8%B1%D8%B6
+haccp-records.html?type=Training%20%2F%20competency%20%2F%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%20%D9%88%D8%A7%D9%84%D9%83%D9%81%D8%A7%D8%A1%D8%A9
+haccp-records.html?type=Internal%20audit%20%2F%20verification%20%2F%20%D8%A7%D9%84%D8%AA%D8%AF%D9%82%D9%8A%D9%82%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%20%D9%88%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%82
+haccp-records.html?type=CCP%20validation%20%2F%20HACCP%20review%20%2F%20%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF%20CCP%20%D9%88%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D9%87%D8%A7%D8%B3%D8%A8
+haccp-records.html?type=Corrective%20action%20%2F%20non-conformance%20%2F%20%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%20%D8%AA%D8%B5%D8%AD%D9%8A%D8%AD%D9%8A%20%2F%20%D8%B9%D8%AF%D9%85%20%D9%85%D8%B7%D8%A7%D8%A8%D9%82%D8%A9
+haccp-records.html?type=Shift%20handover%20%2F%20service%20checklist%20%2F%20%D8%AA%D8%B3%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D9%88%D8%B1%D8%AF%D9%8A%D8%A9%20%D9%88%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D9%81%D8%AD%D8%B5%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9
+haccp-records.html?type=Daily%20opening%20%2F%20closing%20hygiene%20checklist%20%2F%20%D9%82%D8%A7%D8%A6%D9%85%D8%A9%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%81%D8%A9%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A%D8%A9%20%D9%84%D9%84%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD%20%D9%88%D8%A7%D9%84%D8%A5%D8%BA%D9%84%D8%A7%D9%82
+haccp-records.html?type=Stock%20rotation%20FIFO%20%2F%20FEFO%20%2F%20%D8%AA%D8%AF%D9%88%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%AE%D8%B2%D9%88%D9%86%20FIFO%20%2F%20FEFO
+haccp-records.html?type=Other%20%2F%20%D8%A3%D8%AE%D8%B1%D9%89%20%2F%20%D8%A3%D8%AE%D8%B1%D9%89
+haccp-records.html
+index.html
+library.html
+#main
+--- anchors
+langBtn
+main
+record-types

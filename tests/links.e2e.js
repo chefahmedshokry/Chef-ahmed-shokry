@@ -7,7 +7,7 @@ const ok = (c, m) => { if (c) passes++; else { failures++; console.log('FAIL ' +
 const DEEP = { 'index.html': ['lesson', 8, '#detailContent', 'h3'], 'sauces-emulsions.html': ['chapter', 12, '#body', 'h2'] };
 (async () => {
   const pages = fs.readdirSync(root).filter(f => f.endsWith('.html') && f !== '404.html').sort();
-  const sitemap = [...fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].replace('https://chef-ahmed-shokry.vercel.app/', '') || 'index.html');
+  const sitemap = [...fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8').matchAll(new RegExp('<loc>(.*?)</loc>', 'g'))].map(m => { const u = new URL(m[1]); return u.pathname.split('/').filter(Boolean).join('/') || 'index.html'; });
   for (const f of sitemap) ok(fs.existsSync(path.join(root, f)), 'sitemap address ' + f);
   const b = await chromium.launch();
   for (const lang of ['en', 'ar']) {

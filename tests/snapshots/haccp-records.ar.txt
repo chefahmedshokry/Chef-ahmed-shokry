@@ -5,7 +5,7 @@ lang=ar dir=rtl
 === page
 انتقل إلى المحتوى
 CHEF AHMED SHOKRYموسوعة المعرفة الدولية في فنون الطهي
-الرئيسيةكل الأقسامالملف المهنيالسيرة الذاتيةالحاسباتالبحث
+الرئيسيةكل الأقسامالملف المهنيالسيرة الذاتيةالحاسباتمركز الهاسبالبحث
 English
 الرئيسية / سلامة الغذاء / سجلات الهاسب
 القسم 14 · أدوات تشغيلية
@@ -147,6 +147,7 @@ Import JSON / استيراد
 ملف النسخة الاحتياطية
 Print / طباعة
 Clear filters / مسح عوامل التصفية
+Delete all local records / حذف جميع السجلات المحلية
 البحث في السجلات
 حالة سير العمل
 All statuses / كل الحالات
@@ -250,6 +251,7 @@ library.html
 profile.html
 career-center/index.html
 tools.html
+haccp-center.html
 search.html
 index.html
 food-safety-haccp.html
@@ -320,6 +322,7 @@ hImport
 hFile
 hPrint
 hClear
+hDeleteAll
 hSearch
 hStateFilter
 hSummary
