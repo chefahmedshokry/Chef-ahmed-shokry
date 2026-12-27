@@ -68,7 +68,7 @@
    const hasVisible=[...card.querySelectorAll('.record-list li')].some(li=>!li.hidden);
    card.hidden=!!query&&!hasVisible;
   }
-  count.textContent=query?(`${visible} / ${items.length} record types`):(`${items.length} record types`);
+  count.textContent=query?(`${visible} / ${items.length} record types · ${visible} / ${items.length} نوع سجل`):(`${items.length} record types · ${items.length} نوع سجل`);
   empty.style.display=visible?'none':'block';
  };
  input.addEventListener('input',render);
