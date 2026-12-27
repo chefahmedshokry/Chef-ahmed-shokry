@@ -109,24 +109,6 @@ begin
     and not has_table_privilege('anon', 'public.v_corrective_actions_status', 'SELECT'),
     'anon has no SELECT grant on dashboard views');
 
-  -- Dashboard views must execute as caller so underlying table RLS is applied.
-  perform regression.assert_true(exists (
-    select 1 from pg_class where oid = 'public.v_record_day_summary'::regclass
-      and relkind = 'v' and reloptions @> array['security_invoker=true']
-  ), 'daily summary view is SECURITY INVOKER');
-  perform regression.assert_true(exists (
-    select 1 from pg_class where oid = 'public.v_corrective_actions_status'::regclass
-      and relkind = 'v' and reloptions @> array['security_invoker=true']
-  ), 'corrective-action status view is SECURITY INVOKER');
-  perform regression.assert_true(
-    has_table_privilege('authenticated', 'public.v_record_day_summary', 'SELECT')
-    and has_table_privilege('authenticated', 'public.v_corrective_actions_status', 'SELECT'),
-    'authenticated has SELECT on both dashboard views');
-  perform regression.assert_true(
-    not has_table_privilege('anon', 'public.v_record_day_summary', 'SELECT')
-    and not has_table_privilege('anon', 'public.v_corrective_actions_status', 'SELECT'),
-    'anon has no SELECT grant on dashboard views');
-
   -- shares_property is not used by current policies and must not be exposed
   -- as a membership-relationship oracle through PostgREST.
   perform regression.assert_true(not has_function_privilege('anon',

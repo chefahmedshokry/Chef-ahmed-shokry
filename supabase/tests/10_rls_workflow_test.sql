@@ -17,7 +17,7 @@ begin
 end $$;
 -- Negative assertions must identify the expected SQLSTATE; an arbitrary exception is never a pass.
 create function t.fails(stmt text, expected_sqlstate text, expected_message_pattern text default null)
-returns boolean language plpgsql as $
+returns boolean language plpgsql as $func$
 declare actual_sqlstate text; actual_message text;
 begin
   if expected_sqlstate is null or length(expected_sqlstate) <> 5 then
@@ -36,11 +36,11 @@ begin
     return true;
   end;
   raise exception 'FAIL: statement unexpectedly succeeded; expected SQLSTATE %', expected_sqlstate;
-end $;
+end $func$;
 
 -- RLS can silently filter UPDATE/DELETE to zero rows instead of raising an exception.
 create function t.expect_row_count(stmt text, expected_rows bigint) returns void
-language plpgsql as $
+language plpgsql as $func$
 declare actual_rows bigint;
 begin
   execute stmt;
@@ -49,7 +49,7 @@ begin
     raise exception 'FAIL: expected % affected rows, got % for: %', expected_rows, actual_rows, stmt;
   end if;
   raise notice 'PASS: expected affected-row count %', expected_rows;
-end $;
+end $func$;
 create function t.n(stmt text) returns bigint language plpgsql as $$
 declare c bigint;
 begin execute 'select count(*) from (' || stmt || ') q' into c; return c; end $$;
