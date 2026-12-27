@@ -17,7 +17,7 @@ const server = http.createServer((q, r) => {
 });
 let failures = 0, passes = 0;
 const ok = (c, m) => { if (c) passes++; else { failures++; console.log('FAIL ' + m); } };
-const BASE = 'https://chef-ahmed-shokry.vercel.app/';
+const BASE = 'https://www.chefahmedshokry.com/';
 const pages = fs.readdirSync(root).filter(f => f.endsWith('.html') && f !== '404.html');
 (async () => {
   await new Promise(s => server.listen(0, s));
