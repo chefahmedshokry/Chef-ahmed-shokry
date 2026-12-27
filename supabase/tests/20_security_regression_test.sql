@@ -109,6 +109,24 @@ begin
     and not has_table_privilege('anon', 'public.v_corrective_actions_status', 'SELECT'),
     'anon has no SELECT grant on dashboard views');
 
+  -- Dashboard views must execute as caller so underlying table RLS is applied.
+  perform regression.assert_true(exists (
+    select 1 from pg_class where oid = 'public.v_record_day_summary'::regclass
+      and relkind = 'v' and reloptions @> array['security_invoker=true']
+  ), 'daily summary view is SECURITY INVOKER');
+  perform regression.assert_true(exists (
+    select 1 from pg_class where oid = 'public.v_corrective_actions_status'::regclass
+      and relkind = 'v' and reloptions @> array['security_invoker=true']
+  ), 'corrective-action status view is SECURITY INVOKER');
+  perform regression.assert_true(
+    has_table_privilege('authenticated', 'public.v_record_day_summary', 'SELECT')
+    and has_table_privilege('authenticated', 'public.v_corrective_actions_status', 'SELECT'),
+    'authenticated has SELECT on both dashboard views');
+  perform regression.assert_true(
+    not has_table_privilege('anon', 'public.v_record_day_summary', 'SELECT')
+    and not has_table_privilege('anon', 'public.v_corrective_actions_status', 'SELECT'),
+    'anon has no SELECT grant on dashboard views');
+
   -- shares_property is not used by current policies and must not be exposed
   -- as a membership-relationship oracle through PostgREST.
   perform regression.assert_true(not has_function_privilege('anon',
@@ -150,6 +168,39 @@ begin
   perform regression.assert_true(has_table_privilege('authenticated',
     'public.admin_roles', 'SELECT'),
     'authenticated retains admin_roles SELECT grant');
+
+  -- The test fixture must preserve the inspected site admin_roles contract exactly.
+  perform regression.assert_true(exists (
+    select 1 from pg_class
+    where oid = 'public.admin_roles'::regclass
+      and relrowsecurity and not relforcerowsecurity
+  ), 'admin_roles has RLS enabled but not forced');
+  perform regression.assert_true(exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'admin_roles'
+      and column_name = 'created_at' and is_nullable = 'NO'
+  ), 'admin_roles created_at is NOT NULL');
+  perform regression.assert_true(exists (
+    select 1 from pg_constraint
+    where conrelid = 'public.admin_roles'::regclass and contype = 'f'
+      and confrelid = 'auth.users'::regclass and confdeltype = 'c'
+  ), 'admin_roles user_id cascades to auth.users');
+  perform regression.assert_true(exists (
+    select 1 from pg_constraint
+    where conrelid = 'public.admin_roles'::regclass and contype = 'c'
+      and pg_get_constraintdef(oid) like '%owner%' and pg_get_constraintdef(oid) like '%admin%'
+  ), 'admin_roles role CHECK permits only owner/admin values');
+  perform regression.assert_true(exists (
+    select 1 from pg_policy
+    where polrelid = 'public.admin_roles'::regclass
+      and polname = 'Users can read their own role'
+      and polcmd = 'r'
+  ), 'admin_roles retains its self-read SELECT policy');
+  perform regression.assert_true(
+    not has_table_privilege('authenticated', 'public.admin_roles', 'INSERT')
+    and not has_table_privilege('authenticated', 'public.admin_roles', 'UPDATE')
+    and not has_table_privilege('authenticated', 'public.admin_roles', 'DELETE'),
+    'authenticated has no admin_roles mutation grants');
 
   perform regression.assert_true(not has_sequence_privilege('anon',
     'public.record_no_seq', 'USAGE'),

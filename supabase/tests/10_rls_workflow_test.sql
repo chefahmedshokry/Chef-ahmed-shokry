@@ -15,15 +15,41 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', uid, 'role', 'authenticated', 'aal', aal)::text, true);
   set local role authenticated;
 end $$;
--- true when the statement is rejected (optionally with a specific SQLSTATE)
-create function t.fails(stmt text, expected text default null) returns boolean language plpgsql as $$
+-- Negative assertions must identify the expected SQLSTATE; an arbitrary exception is never a pass.
+create function t.fails(stmt text, expected_sqlstate text, expected_message_pattern text default null)
+returns boolean language plpgsql as $
+declare actual_sqlstate text; actual_message text;
+begin
+  if expected_sqlstate is null or length(expected_sqlstate) <> 5 then
+    raise exception 'FAIL: t.fails requires an explicit five-character expected SQLSTATE';
+  end if;
+  begin
+    execute stmt;
+  exception when others then
+    get stacked diagnostics actual_sqlstate = returned_sqlstate, actual_message = message_text;
+    if actual_sqlstate <> expected_sqlstate then
+      raise exception 'FAIL: unexpected SQLSTATE %, expected %: %', actual_sqlstate, expected_sqlstate, actual_message;
+    end if;
+    if expected_message_pattern is not null and actual_message !~ expected_message_pattern then
+      raise exception 'FAIL: error message "%" does not match expected pattern "%"', actual_message, expected_message_pattern;
+    end if;
+    return true;
+  end;
+  raise exception 'FAIL: statement unexpectedly succeeded; expected SQLSTATE %', expected_sqlstate;
+end $;
+
+-- RLS can silently filter UPDATE/DELETE to zero rows instead of raising an exception.
+create function t.expect_row_count(stmt text, expected_rows bigint) returns void
+language plpgsql as $
+declare actual_rows bigint;
 begin
   execute stmt;
-  return false;
-exception when others then
-  if expected is not null and sqlstate <> expected then raise exception 'unexpected SQLSTATE % (%): %', sqlstate, expected, sqlerrm; end if;
-  return true;
-end $$;
+  get diagnostics actual_rows = row_count;
+  if actual_rows <> expected_rows then
+    raise exception 'FAIL: expected % affected rows, got % for: %', expected_rows, actual_rows, stmt;
+  end if;
+  raise notice 'PASS: expected affected-row count %', expected_rows;
+end $;
 create function t.n(stmt text) returns bigint language plpgsql as $$
 declare c bigint;
 begin execute 'select count(*) from (' || stmt || ') q' into c; return c; end $$;
@@ -72,13 +98,13 @@ begin
 
   -- ---------- roles cannot escalate
   perform t.as_user(E1);
-  perform t.ok(t.fails('insert into public.admin_roles (user_id, role) values (''' || E1 || ''',''owner'')'), 'employee cannot make themselves owner');
-  perform t.ok(t.fails('insert into public.memberships (user_id, property_id, role) values (''' || E1 || ''',''' || P1 || ''',''admin'')'),
+  perform t.ok(t.fails('insert into public.admin_roles (user_id, role) values (''' || E1 || ''',''owner'')', '42501'), 'employee cannot make themselves owner');
+  perform t.ok(t.fails('insert into public.memberships (user_id, property_id, role) values (''' || E1 || ''',''' || P1 || ''',''admin'')', '42501'),
     'employee cannot grant themselves a role');
-  perform t.ok(t.fails('update public.profiles set active = false where id = ''' || E1 || ''''), 'employee cannot deactivate/activate accounts');
+  perform t.ok(t.fails('update public.profiles set active = false where id = ''' || E1 || '''', '42501'), 'employee cannot deactivate/activate accounts');
   reset role;
   perform t.as_user(A, 'aal2');
-  perform t.ok(t.fails('insert into public.memberships (user_id, property_id, role) values (''' || A || ''',''' || P1 || ''',''food_safety_manager'')'),
+  perform t.ok(t.fails('insert into public.memberships (user_id, property_id, role) values (''' || A || ''',''' || P1 || ''',''food_safety_manager'')', '42501'),
     'administrator cannot grant themselves another role');
   insert into public.memberships (user_id, property_id, role, granted_by) values (Z, P1, 'employee', X);
   perform t.ok((select granted_by = A from public.memberships where user_id = Z and property_id = P1),
@@ -155,14 +181,14 @@ begin
     'membership cannot reference an outlet belonging to another property');
   perform t.ok(t.fails('update public.memberships set outlet_id = ''' || OUT2 || ''' where user_id = ''' || E2 || ''' and property_id = ''' || P1 || '''', '23503'),
     'membership outlet/property mismatch is rejected on update');
-  update public.profiles set active = false where id = X;
+  perform t.expect_row_count('update public.profiles set active = false where id = ''' || X || '''', 0);
   reset role;
   perform t.ok((select active from public.profiles where id = X) = true, 'administrator cannot deactivate a user of another property (row is invisible to the update)');
 
   -- ---------- inactive account sees and does nothing
   perform t.as_user(Z);
   perform t.ok(t.n('select 1 from public.haccp_records') = 0 and t.n('select 1 from public.outlets') = 0, 'inactive account sees nothing');
-  perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P1 || ''',''' || OUT1 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"' || d || '","station":"s","by":"z"}'')'),
+  perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P1 || ''',''' || OUT1 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"' || d || '","station":"s","by":"z"}'')', '42501'),
     'inactive account cannot insert records');
   reset role;
 
@@ -184,9 +210,9 @@ begin
     'unknown fields in record data are rejected');
   perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P1 || ''',''' || OUT1 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"1999-01-01","station":"s","by":"b"}'')', '22023'),
     'data.date must match record_date');
-  perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P1 || ''',''' || OUT2 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"' || d || '","station":"s","by":"b"}'')'),
+  perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P1 || ''',''' || OUT2 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"' || d || '","station":"s","by":"b"}'')', '23503')),
     'cannot write to an outlet of another property');
-  perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P2 || ''',''' || OUT2 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"' || d || '","station":"s","by":"b"}'')'),
+  perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P2 || ''',''' || OUT2 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"' || d || '","station":"s","by":"b"}'')', '42501'),
     'employee of property 1 cannot write into property 2');
   reset role;
   perform t.ok((select count(*) from public.haccp_record_versions where record_id = r1 and version = 1 and prev_hash = 'GENESIS') = 1,
@@ -371,7 +397,7 @@ begin
 
   -- ---------- corrective actions
   perform t.as_user(E1);
-  perform t.ok(t.fails('insert into public.corrective_actions (record_id,property_id,description,owner_user,due_at) values (''' || r2 || ''',''' || P1 || ''',''fix chiller'',''' || E1 || ''',now())'),
+  perform t.ok(t.fails('insert into public.corrective_actions (record_id,property_id,description,owner_user,due_at) values (''' || r2 || ''',''' || P1 || ''',''fix chiller'',''' || E1 || ''',now())', '42501'),
     'an employee cannot create corrective actions');
   reset role;
   perform t.as_user(S);
@@ -426,9 +452,13 @@ begin
   -- ---------- dashboard views respect RLS
   perform t.as_user(S);
   perform t.ok((select sum(total) from public.v_record_day_summary) = 3 and (select sum(deviations) from public.v_record_day_summary) = 1, 'dashboard view: supervisor sees property totals');
+  perform t.ok((select count(*) from public.v_corrective_actions_status) = 1,
+    'corrective-action dashboard view: supervisor sees property action status');
   reset role;
   perform t.as_user(E2);
   perform t.ok((select coalesce(sum(total), 0) from public.v_record_day_summary) = 0, 'dashboard view: employee sees only their own (none)');
+  perform t.ok((select count(*) from public.v_corrective_actions_status) = 0,
+    'corrective-action dashboard view: unrelated employee sees no action status');
   reset role;
 
   -- ---------- owner administration
@@ -440,7 +470,7 @@ begin
   perform t.ok(t.fails('delete from public.haccp_records', '42501'), 'owner cannot delete records either');
   reset role;
   perform t.as_user(A, 'aal2');
-  perform t.ok(t.n('select 1 from public.site_settings') = 0 and t.fails('insert into public.site_settings (key,value) values (''x'',''1'')'), 'administrator cannot touch owner settings');
+  perform t.ok(t.n('select 1 from public.site_settings') = 0 and t.fails('insert into public.site_settings (key,value) values (''x'',''1'')', '42501'), 'administrator cannot touch owner settings');
   perform t.ok(t.n('select 1 from public.content_drafts') = 0, 'administrator cannot read content drafts');
   reset role;
   perform t.as_user(E1);
