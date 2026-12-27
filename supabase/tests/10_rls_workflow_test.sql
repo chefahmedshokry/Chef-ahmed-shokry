@@ -51,7 +51,7 @@ begin
     ('00000000-0000-0000-0000-0000000000b4', 'disabled-profile@x', '{}');
   perform t.ok((select count(*) from public.profiles) = 10 and (select count(*) from public.profiles where active) = 0,
     'new auth users get an INACTIVE profile automatically');
-  insert into public.admin_roles (user_id, role) values (O, 'owner');
+  insert into public.admin_roles (user_id, role, created_at) values (O, 'owner', now());
   perform t.as_user(O, 'aal2');
   insert into public.properties (name, country_code) values ('Hotel One', 'EG') returning id into P1;
   insert into public.properties (name, country_code) values ('Hotel Two', 'AE') returning id into P2;

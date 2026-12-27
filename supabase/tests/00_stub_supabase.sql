@@ -14,12 +14,15 @@ grant usage on schema auth to anon, authenticated;
 grant execute on all functions in schema auth to anon, authenticated;
 
 
--- Minimal pre-existing site tables. These fixtures let regression test 20 prove that
--- HACCP migrations preserve the site's API grants. They are test-only and intentionally
--- model only the privilege surface, not the production table columns or business logic.
+-- Minimal pre-existing site tables. admin_roles mirrors the inspected production schema
+-- contract (PK/FK/CHECK/created_at/RLS/self-read/SELECT-only grant), without production rows.
+-- Knowledge tables remain privilege-surface fixtures, not full production schema replicas.
 create table public.admin_roles (
-  user_id uuid primary key,
+  user_id uuid primary key
+    references auth.users(id) on delete cascade,
   role text not null
+    check (role in ('owner', 'admin')),
+  created_at timestamptz not null
 );
 create table public.knowledge_articles (
   id uuid primary key default gen_random_uuid(),
@@ -30,11 +33,12 @@ create table public.knowledge_categories (
   is_published boolean not null default false
 );
 alter table public.admin_roles enable row level security;
+-- Production contract: RLS enabled but not forced; authenticated reads only their own role.
 alter table public.knowledge_articles enable row level security;
 alter table public.knowledge_categories enable row level security;
 
 create policy "Users can read their own role" on public.admin_roles
-  for select to authenticated using (user_id = auth.uid());
+  for select to authenticated using (auth.uid() = user_id);
 create policy "Public read published articles" on public.knowledge_articles
   for select to anon, authenticated using (status = 'published');
 create policy "Owners manage articles" on public.knowledge_articles
