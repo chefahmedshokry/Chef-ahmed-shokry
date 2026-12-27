@@ -145,7 +145,7 @@ navCategories
 navFundamentals
 navLibrary
 navIndex
-navTools
+navHaccp
 navSearch
 navContact
 langBtn
