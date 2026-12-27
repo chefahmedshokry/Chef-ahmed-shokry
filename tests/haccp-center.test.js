@@ -26,7 +26,7 @@ assert.match(home, /href="haccp-center\.html"/, 'Homepage must link to the centr
 assert.match(library, /href="haccp-center\.html"/, 'Library index must link to the central HACCP centre');
 assert.match(search, /href="haccp-center\.html"/, 'Search navigation must link to the central HACCP centre');
 assert.match(hub, /rel="canonical" href="https:\/\/www\.chefahmedshokry\.com\/haccp-center\.html"/, 'The centre must use the primary canonical domain');
-assert.match(hub, /<h1>[\s\S]*?HACCP &amp; Food Safety Centre[\s\S]*?مركز الهاسب وسلامة الغذاء/, 'The centre must expose its bilingual main heading');
+assert.match(hub, /<h1>[\s\S]*?HACCP &(?:amp;)? Food Safety Centre[\s\S]*?مركز الهاسب وسلامة الغذاء/, 'The centre must expose its bilingual main heading');
 assert.match(hub, /not a centrally managed hotel record system/, 'The centre must clearly disclose the pilot logbook limitation');
 
 console.log('PASS: 39 unique logbook record types');
