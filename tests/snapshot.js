@@ -26,7 +26,7 @@ function extract({ lang, selector }) {
       if (c.getAttribute('src')) links.push(c.getAttribute('src'));
       if (c.id) ids.push(c.id);
       if (c.tagName === 'BR') { flush(); continue; }
-      walk(c, INLINE.test(c.tagName) ? owner : c);
+      walk(c, c.matches('a') && c.parentElement?.matches('nav.record-jump') ? c : INLINE.test(c.tagName) ? owner : c);
     }
   })(top, top);
   flush();
