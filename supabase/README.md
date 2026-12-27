@@ -22,7 +22,7 @@
 - Re-run the database tests against your real project (the local tests cannot prove behaviours that differ on Supabase: the `auth.users` trigger permission, the `aal` claim name, PostgREST role switching).
 
 ## Testing status
-`supabase/tests/00_stub_supabase.sql` is a disposable test-only Supabase `auth` stand-in and must never be run on a real project. `supabase/tests/10_rls_workflow_test.sql` covers workflow/RLS behaviour; `supabase/tests/20_security_regression_test.sql` checks function and table privileges after migrations 01–07. The full suite was executed by GitHub Actions on commit `c2279a959d03f51386e1dcd7a60b09ebaf1e3e4c` (run `50298251377`) against a disposable PostgreSQL database; both `10_rls_workflow_test.sql` and `20_security_regression_test.sql` passed. This is not a live Supabase/PostgREST/MFA integration test.
+`supabase/tests/00_stub_supabase.sql` is a disposable test-only Supabase `auth` stand-in and must never be run on a real project. `supabase/tests/10_rls_workflow_test.sql` covers workflow/RLS behaviour; `supabase/tests/20_security_regression_test.sql` checks function and table privileges after migrations 01–07. The clean-main security review branch passed the disposable PostgreSQL suite on commit `954c166180dcfff0f391a5b94772750ddf487781` (GitHub Actions run #133, run ID `52161708715`); the test log reported 180 PASS and 0 FAIL/ERROR. This is not a live Supabase/PostgREST/MFA integration test.
 
 ## Backups and retention (to be confirmed on your plan)
 - Supabase's backup features depend on the plan. I have not verified what the free plan includes today: check Database → Backups in your dashboard and treat the free plan as a pilot.
