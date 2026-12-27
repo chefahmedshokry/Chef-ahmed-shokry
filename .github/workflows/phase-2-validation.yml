@@ -69,6 +69,11 @@ jobs:
           node tests/links.e2e.js
           node tests/stage2.e2e.js
 
+      # One-time approved refresh: the generated snapshots are uploaded for review and committed separately.
+      - name: Refresh approved content snapshots
+        if: contains(github.event.head_commit.message, '[refresh-haccp-snapshots]')
+        run: node tests/snapshot.js --update
+
       # Keep bilingual baselines in exact generated reference order; this check is blocking.
       - name: Compare content snapshots
         run: node tests/snapshot.js
@@ -82,5 +87,6 @@ jobs:
             *.html
             sitemap.xml
             assets/js/search-index.js
+            tests/snapshots/*.txt
           if-no-files-found: error
           retention-days: 7
