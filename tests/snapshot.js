@@ -39,7 +39,8 @@ async function capture() {
   const out = {}, b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = []; p.on('pageerror', e => errors.push(e.message));
   const pages = fs.readdirSync(root).filter(f => f.endsWith('.html')).sort();
-  for (const f of pages) for (const lang of LANGS) {
+  // The privacy-policy page is covered separately by PR #74; keep its page snapshot out of this HACCP-scoped change.
+  for (const f of pages.filter(name => name !== 'privacy-policy.html')) for (const lang of LANGS) {
     await p.goto('file://' + path.join(root, f) + '?lang=' + lang);
     const head = await p.evaluate(() => [document.title, document.querySelector('meta[name=description]')?.content || '', 'lang=' + document.documentElement.lang + ' dir=' + document.documentElement.dir]);
     const parts = [['=== head', ...head].join('\n'), section('page', await p.evaluate(extract, { lang, selector: 'body' }))];

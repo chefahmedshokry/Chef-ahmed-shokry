@@ -4,7 +4,7 @@ const root = path.resolve(__dirname, '..'), R = 'file://' + root + '/';
 let failures = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) failures++; };
 const EXPECT = [['#fundamentals'], ['sauces-emulsions.html'], ['meat-poultry-game.html', 'fish-seafood.html'],
-  ['bakery-bread-science.html', 'pastry-desserts-chocolate.html'], ['kitchen-management-leadership.html'], ['food-safety-haccp.html']];
+  ['bakery-bread-science.html', 'pastry-desserts-chocolate.html'], ['kitchen-management-leadership.html'], ['haccp-center.html']];
 (async () => {
   const b = await chromium.launch();
   for (const width of [360, 1280]) for (const lang of ['en', 'ar']) {

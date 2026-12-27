@@ -151,6 +151,7 @@ LinkedIn linkedin.com/in/ahmed-shokry-3b03a8170
 Facebook facebook.com/kr.yakw
 CHEF AHMED SHOKRY
 المعرفة. الحرفة. الابتكار.
+سياسة الخصوصية
 ↑
 --- attributes
 aria-label: Main
@@ -186,6 +187,7 @@ https://wa.me/971553963532
 https://wa.me/201037665375
 https://linkedin.com/in/ahmed-shokry-3b03a8170
 https://www.facebook.com/kr.yakw
+privacy-policy.html
 #main
 --- anchors
 langBtn
