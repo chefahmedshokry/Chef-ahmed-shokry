@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Owner Access | Chef Ahmed Shokry</title><link rel="stylesheet" href="./auth.css"></head>
 <body><main class="shell"><div class="brand">CHEF AHMED SHOKRY<small>PRIVATE OWNER CONSOLE · لوحة المالك</small></div><section class="panel"><h1>Owner access</h1><p id="identity">Checking your owner permissions…</p><div id="status" class="status hidden" role="status" aria-live="polite"></div><p>Your account is protected by the owner role and AAL2 multi-factor authentication.</p><a class="button" href="./dashboard.html">Open owner dashboard · فتح لوحة الإدارة</a><button id="signout" type="button">Sign out</button><div class="links"><a href="../index.html">Public website</a><a href="./setup-mfa.html">Authenticator settings</a></div></section></main>
 <script type="module">
-import {getClient,requireOwnerAal2,showMessage} from "./shared.js";
+import {getClient,requireOwnerAal2,renderGuardFailure,signOutOwner} from "./shared.js";
 const supabase=getClient(),status=document.querySelector("#status");
-try{const user=await requireOwnerAal2(supabase);document.querySelector("#identity").textContent="Signed in as "+user.email+" · Owner role confirmed · AAL2 verified.";}catch(err){showMessage(status,err.message,true);}
-document.querySelector("#signout").addEventListener("click",async()=>{await supabase.auth.signOut();location.assign("./login.html");});
+try{const user=await requireOwnerAal2(supabase);document.querySelector("#identity").textContent="Signed in as "+user.email+" · Owner role confirmed · AAL2 verified.";}catch(err){renderGuardFailure(status,err);status.classList.remove("hidden");status.classList.add("error");}
+document.querySelector("#signout").addEventListener("click",()=>signOutOwner(supabase));
 </script></body></html>

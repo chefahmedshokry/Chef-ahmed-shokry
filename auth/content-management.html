@@ -20,6 +20,8 @@
       <p>Manage bilingual knowledge articles and categories in the secured database. إدارة المقالات المعرفية والتصنيفات باللغتين داخل قاعدة البيانات المؤمنة.</p>
       <div class="notice" role="note"><strong>Editorial workspace only · مساحة تحرير فقط</strong><br>New articles are saved as drafts. This does not publish or update the public static HTML library. Public publishing remains a separately reviewed GitHub deployment.</div>
       <div id="session-status" class="status" role="status" aria-live="polite">Verifying owner access and AAL2…</div>
+      <button id="retry" class="secondary" type="button" hidden>Retry · إعادة المحاولة</button>
+      <details id="diagnostics" class="diagnostics"><summary>Connection diagnostics · تشخيص الاتصال</summary><pre id="diag-body">Not collected yet.</pre></details>
     </header>
 
     <section class="toolbar" aria-label="Content actions">
@@ -32,7 +34,7 @@
 
     <section class="workspace">
       <aside class="records">
-        <div class="records-head"><h2 id="list-title">Articles · المقالات</h2><span id="record-count">0</span></div>
+        <div class="records-head"><h2 id="list-title">Articles · المقالات</h2><span id="record-count">—</span></div>
         <label class="search-label" for="search">Search · بحث</label>
         <input id="search" type="search" placeholder="Search title or slug…">
         <div id="records-list" class="records-list"><p class="muted">Loading records…</p></div>

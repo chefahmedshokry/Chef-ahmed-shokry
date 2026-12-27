@@ -39,18 +39,22 @@
     <footer><span>CHEF AHMED SHOKRY · KNOWLEDGE · CRAFT · INNOVATION</span><button id="refresh" type="button" class="refresh">Refresh status · تحديث الحالة</button></footer>
   </main>
   <script type="module">
-    import {getClient,requireOwnerAal2} from "./shared.js";
+    import {getClient,requireOwnerAal2,renderGuardFailure,describeQueryError,signOutOwner} from "./shared.js";
     const $ = id => document.getElementById(id);
     const client = getClient();
     const setMetric = (countId,stateId,result,label) => {
-      if(result.status === "fulfilled" && !result.value.error) {
-        $(countId).textContent = String(result.value.count ?? 0);
+      const value = result.status === "fulfilled" ? result.value : null;
+      const error = result.status === "rejected" ? result.reason : value?.error;
+      if(!error && typeof value?.count === "number") {
+        $(countId).textContent = String(value.count);
         $(stateId).textContent = "Connected · متصل";
+        $(stateId).removeAttribute("title");
       } else {
+        // A failed or missing count is never shown as 0.
+        const info = error ? describeQueryError(error) : {code:"NO_COUNT",message:"The database returned no count."};
         $(countId).textContent = "—";
-        const error = result.status === "rejected" ? result.reason : result.value.error;
-        $(stateId).textContent = "Unavailable · غير متاح";
-        $(stateId).title = error?.message || label;
+        $(stateId).textContent = "Unavailable · غير متاح [" + info.code + "] " + info.message;
+        $(stateId).title = label + ": " + (info.hint || info.message);
       }
     };
     async function loadOverview() {
@@ -69,7 +73,7 @@
         setMetric("article-count","article-state",results[0],"knowledge_articles");
         setMetric("category-count","category-state",results[1],"knowledge_categories");
       } catch(error) {
-        $("session-status").textContent = error?.message || "Owner verification failed.";
+        renderGuardFailure($("session-status"), error);
         $("security-state").textContent = "BLOCKED";
         $("security-detail").textContent = "No dashboard data loaded · لم يتم تحميل البيانات";
         $("article-state").textContent = "Not checked";
@@ -79,7 +83,7 @@
       }
     }
     $("refresh").addEventListener("click",loadOverview);
-    $("signout").addEventListener("click",async()=>{await client.auth.signOut();location.assign("./login.html");});
+    $("signout").addEventListener("click",()=>signOutOwner(client));
     await loadOverview();
   </script>
 </body>
