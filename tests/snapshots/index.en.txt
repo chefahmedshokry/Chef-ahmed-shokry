@@ -113,6 +113,7 @@ career-center/index.html
 #library
 library.html
 haccp-center.html
+tools.html
 search.html
 #contact
 #fundamentals
