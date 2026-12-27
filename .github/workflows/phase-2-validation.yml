@@ -13,6 +13,7 @@ on:
       - fix/p13a-recipe-audit-clean
       - fix/career-job-directory-after-p13a
       - feat/haccp-records-center
+      - feat/haccp-public-center-2026-12-27
 
 permissions:
   contents: read
