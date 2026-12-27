@@ -12,7 +12,7 @@ function extract({ lang, selector }) {
   const top = document.querySelector(selector);
   const hidden = e => e.hasAttribute('lang') && e !== document.documentElement && e.getAttribute('lang') !== lang && getComputedStyle(e).display === 'none';
   // Quick-jump navigation is covered by dedicated browser tests; keep content snapshots focused on the record groups themselves.
-  const skip = e => e.matches('script,style,template,nav.record-jump') || hidden(e);
+  const skip = e => e.matches('script,style,template,nav.record-jump,.hub-tools') || hidden(e);
   const text = [], attrs = [], links = [], ids = [];
   let line = '', block = null;
   const flush = () => { const s = line.replace(/\s+/g, ' ').trim(); if (s) text.push(s); line = ''; };
