@@ -78,7 +78,9 @@ expectValidation('rejects internal audit without action owner and due date', {..
 expectValidation('rejects CAPA without owner, due date and effectiveness check', {...baseRecord, type:'Corrective action / non-conformance'}, false);
 expectValidation('accepts complete CAPA record with evidence and follow-up', {...baseRecord, type:'Corrective action / non-conformance', area:'Hot line', parameter:'Holding check', action:'Corrected process', root:'Equipment fault', prevent:'Preventive maintenance', actionOwner:'Supervisor', actionDue:'2026-12-19T12:00', effectiveness:'Verified next shift', follow:'2026-12-20T12:00', evidence:'WO-123'}, true);
 expectValidation('rejects deviation with held product but no hold location', {...baseRecord, type:'Cooking / core temperature', item:'Chicken', lot:'LOT-1', qty:'5 kg', reading:'60', unit:'C', limit:'site approved', equipment:'Oven-1', instrument:'Probe-1', parameter:'Core temperature', method:'Probe', checkTime:'12:30', result:'Deviation / انحراف', disposition:'Held / Quarantined / محجوز', action:'Stopped service', root:'Process failure', authority:'QA Manager', actionOwner:'Chef', actionDue:'2026-12-19T12:00', follow:'2026-12-19T14:00', evidence:'Incident-1'}, false);
-assert.ok(html.includes('Clear filters / مسح عوامل التصفية'), 'register action must clear filters, not delete records');\nassert.ok(html.includes('id="hDeleteAll"') && html.includes("localStorage.removeItem(key)") && html.includes("localStorage.removeItem('chefAhmed.haccpRecords.v1')"), 'explicit local record deletion must clear current and legacy HACCP storage');\nassert.ok(html.includes('pending internal review; it is not independently verified'), 'new local records must not claim independent verification');
+assert.ok(html.includes('Clear filters / مسح عوامل التصفية'), 'register action must clear filters, not delete records');
+assert.ok(html.includes('id="hDeleteAll"') && html.includes("localStorage.removeItem(key)") && html.includes("localStorage.removeItem('chefAhmed.haccpRecords.v1')"), 'explicit local record deletion must clear current and legacy HACCP storage');
+assert.ok(html.includes('pending internal review; it is not independently verified'), 'new local records must not claim independent verification');
 assert.ok(html.includes('Filters cleared; records were retained.'), 'filter reset must preserve all HACCP records');
 assert.ok(html.includes('Previously saved local data is retained'), 'pausing device saving must not silently erase saved records');
 assert.ok(html.includes("amend.dataset.action='amend'"), 'record table must expose linked correction action');
@@ -130,11 +132,14 @@ check('reading unit conflicting with selected unit rejected', { ...temp, reading
 check('limit in another unit rejected', { ...temp, reading: '4', limit: '≤41°F' }, false, 'different temperature unit');
 check('physically impossible reading rejected', { ...temp, reading: '900', limit: '≥74' }, false, 'physically possible');
 check('Fahrenheit reading with Fahrenheit limit passes', { ...temp, unit: '°F', reading: '165', limit: '≥165°F' }, true);
-check('free-text limit is not guessed when recorded as observation', { ...temp, reading: '60', limit: 'per approved HACCP plan', result: 'Observation / ملاحظة' }, true);\ncheck('free-text limit cannot be marked compliant without numeric verification', { ...temp, reading: '60', limit: 'per approved HACCP plan' }, false, 'cannot be marked Compliant');
+check('free-text limit is not guessed when recorded as observation', { ...temp, reading: '60', limit: 'per approved HACCP plan', result: 'Observation / ملاحظة' }, true);
+check('free-text limit cannot be marked compliant without numeric verification', { ...temp, reading: '60', limit: 'per approved HACCP plan' }, false, 'cannot be marked Compliant');
 
 // Scenario 1: failed temperature check -> deviation workflow
 const dev = { ...temp, reading: '60', limit: '≥74' };
-check('failed cooking check marked compliant is blocked', dev, false, 'set Result to Deviation');\ncheck('observation cannot bypass a failed numeric temperature limit', { ...dev, result: 'Observation / ملاحظة' }, false, 'set Result to Deviation');\ncheck('temperature record requires explicit result', { ...temp, result: '' }, false);
+check('failed cooking check marked compliant is blocked', dev, false, 'set Result to Deviation');
+check('observation cannot bypass a failed numeric temperature limit', { ...dev, result: 'Observation / ملاحظة' }, false, 'set Result to Deviation');
+check('temperature record requires explicit result', { ...temp, result: '' }, false);
 const devFull = { ...dev, result: 'Deviation / انحراف', disposition: 'Discarded / إتلاف', action: 'Continued cooking not possible; batch discarded', root: 'Oven door left open', authority: 'QA Manager', actionOwner: 'Sous chef', actionDue: '2026-12-18T12:00', follow: '2026-12-18T12:00', evidence: 'Probe photo P-12' };
 check('failed cooking check recorded as deviation with full corrective workflow', devFull, true);
 check('deviation without root cause rejected', { ...devFull, root: '' }, false, 'root cause');
