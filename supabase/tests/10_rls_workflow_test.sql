@@ -210,7 +210,7 @@ begin
     'unknown fields in record data are rejected');
   perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P1 || ''',''' || OUT1 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"1999-01-01","station":"s","by":"b"}'')', '22023'),
     'data.date must match record_date');
-  perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P1 || ''',''' || OUT2 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"' || d || '","station":"s","by":"b"}'')', '23503')),
+  perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P1 || ''',''' || OUT2 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"' || d || '","station":"s","by":"b"}'')', '22023'),
     'cannot write to an outlet of another property');
   perform t.ok(t.fails('insert into public.haccp_records (property_id,outlet_id,record_type,record_date,data) values (''' || P2 || ''',''' || OUT2 || ''',''cooking_core_temperature'',''' || d || ''',''{"date":"' || d || '","station":"s","by":"b"}'')', '42501'),
     'employee of property 1 cannot write into property 2');
