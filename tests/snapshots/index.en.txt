@@ -146,6 +146,7 @@ navFundamentals
 navLibrary
 navIndex
 navHaccp
+navTools
 navSearch
 navContact
 langBtn
