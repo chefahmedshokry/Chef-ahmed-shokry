@@ -21,18 +21,20 @@ def TABLE(head, rows):
 
 BASE = 'https://chef-ahmed-shokry.vercel.app/'
 
-def social(filename, title_en, desc):
-    url, title, d = BASE + filename, html.escape(title_en + ' | Chef Ahmed Shokry'), html.escape(desc)
+def social(filename, title_en, desc, base=BASE):
+    url, title, d = base + filename, html.escape(title_en + ' | Chef Ahmed Shokry'), html.escape(desc)
     return (f'<link rel="canonical" href="{url}">\n'
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="Chef Ahmed Shokry"><meta property="og:url" content="{url}">\n'
             f'<meta property="og:title" content="{title}"><meta property="og:description" content="{d}">\n'
             f'<meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_EG">\n'
-            f'<meta property="og:image" content="{BASE}assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image" content="{base}assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
             '<meta name="twitter:card" content="summary_large_image">\n')
 
-def page(filename, title_en, title_ar, desc, body, crumbs=(), extra_js=()):
+def page(filename, title_en, title_ar, desc, body, crumbs=(), extra_js=(), haccp_nav=False, base=BASE):
     nav = [('index.html', 'Home', 'الرئيسية'), ('library.html', 'All Sections', 'كل الأقسام'), ('profile.html', 'Chef Profile', 'الملف المهني'), ('career-center/index.html', 'CV Builder', 'السيرة الذاتية'),
            ('tools.html', 'Calculators', 'الحاسبات'), ('search.html', 'Search', 'البحث')]
+    if haccp_nav:
+        nav.insert(4, ('haccp-center.html', 'HACCP &amp; Food Safety', 'الهاسب وسلامة الغذاء'))
     links = ''.join(f'<a href="{u}"{" aria-current=\"page\"" if u == filename else ""}>{t(e, a)}</a>' for u, e, a in nav)
     bc = ''
     if crumbs:
@@ -45,7 +47,7 @@ def page(filename, title_en, title_ar, desc, body, crumbs=(), extra_js=()):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title_en} | Chef Ahmed Shokry</title>
 <meta name="description" content="{html.escape(desc)}">
-{social(filename, title_en, desc)}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+{social(filename, title_en, desc, base)}<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/library.css">
 </head>
 <body data-title-en="{title_en} | Chef Ahmed Shokry" data-title-ar="{title_ar} | الشيف أحمد شكري">

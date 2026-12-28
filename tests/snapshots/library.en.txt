@@ -53,7 +53,7 @@ Available · new
 International Cuisines & Culinary Identity
 Available · new
 14
-Food Safety, HACCP & Hygiene
+HACCP & Food Safety Centre
 Available · new
 15
 Menu Engineering, Costing & Purchasing
@@ -100,7 +100,7 @@ bakery-bread-science.html
 pastry-desserts-chocolate.html
 modernist-cuisine.html
 international-cuisines.html
-food-safety-haccp.html
+haccp-center.html
 menu-engineering-costing.html
 kitchen-management-leadership.html
 production-quality-systems.html

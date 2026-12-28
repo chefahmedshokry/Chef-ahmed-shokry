@@ -188,11 +188,15 @@ def library():
     extension = {n: f'<p><a href="{u}">{t("Professional extension and recipes","التوسعة المهنية والوصفات")}</a></p>' for n, u in ((1, 'cooking-fundamentals-advanced.html'), (2, 'sauces-advanced.html'))}
     items = ''
     for n, (en, ar, url, st) in enumerate(SECTIONS, 1):
-        name = f'<a href="{url}">{t(en, ar)}</a>' if url else t(en, ar)
+        # The index sends section 14 to the HACCP centre; SECTIONS keeps the chapter page for search grouping.
+        label, href = en, url
+        if url == 'food-safety-haccp.html':
+            label, href = 'HACCP &amp; Food Safety Centre', 'haccp-center.html'
+        name = f'<a href="{href}">{t(label, ar)}</a>' if url else t(en, ar)
         items += f'<li class="{"" if url else "pending"}"><span class="tag">{n:02d}</span><h3>{name}</h3><p>{t(*status[st])}</p>{extension.get(n, "")}</li>'
     body = f'<h1>{t("Library Index","فهرس الموسوعة")}</h1><p class="lead">{t("Eighteen sections. Only sections marked available have published content.", "ثمانية عشر قسمًا. الأقسام الموسومة «متاح» فقط لها محتوى منشور.")}</p><h2 class="sr">{t("Sections","الأقسام")}</h2><ul class="card-list">{items}</ul>'
     write('library.html', page('library.html','Library Index','فهرس الموسوعة','Section index of the Chef Ahmed Shokry International Culinary Knowledge Library.', body,
-          crumbs=[('index.html','Home','الرئيسية'), (None,'Library Index','فهرس الموسوعة')]))
+          crumbs=[('index.html','Home','الرئيسية'), (None,'Library Index','فهرس الموسوعة')], base='https://www.chefahmedshokry.com/'))
 
 # ---------- calculators ----------
 def tools():
@@ -246,7 +250,7 @@ def search():
     write('assets/js/search-index.js', 'window.SEARCH_INDEX=' + json.dumps(idx, ensure_ascii=False) + ';\n')
     body = f'<h1>{t("Search the Library","ابحث في الموسوعة")}</h1><div role="search" data-sections="{html.escape(json.dumps(section_files(), ensure_ascii=False))}"><label for="q">{t("Words in English or Arabic","كلمات بالعربية أو الإنجليزية")}</label><input id="q" type="search" style="width:100%" autocomplete="off" aria-controls="results"></div><p id="count" aria-live="polite"></p><ul id="results" class="results"></ul><noscript>Search needs JavaScript. Use the Library Index.</noscript>'
     write('search.html', page('search.html','Search','البحث','Search all published sections of the library in Arabic and English.', body,
-          crumbs=[('index.html','Home','الرئيسية'), (None,'Search','البحث')], extra_js=['search-index.js','search-core.js','search.js']))
+          crumbs=[('index.html','Home','الرئيسية'), (None,'Search','البحث')], extra_js=['search-index.js','search-core.js','search.js'], haccp_nav=True))
     return len(idx)
 
 stocks(); cooking(); safety(); costing(); glossary(); library(); tools(); n = search()

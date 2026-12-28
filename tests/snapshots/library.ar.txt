@@ -100,7 +100,7 @@ bakery-bread-science.html
 pastry-desserts-chocolate.html
 modernist-cuisine.html
 international-cuisines.html
-food-safety-haccp.html
+haccp-center.html
 menu-engineering-costing.html
 kitchen-management-leadership.html
 production-quality-systems.html
