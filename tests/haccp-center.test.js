@@ -25,9 +25,15 @@ assert.match(records, /requestedType&&Array\.prototype\.some\.call\(\$\('hType'\
 assert.match(home, /href="haccp-center\.html"/, 'Homepage must link to the central HACCP centre');
 assert.match(library, /href="haccp-center\.html"/, 'Library index must link to the central HACCP centre');
 assert.match(search, /href="haccp-center\.html"/, 'Search navigation must link to the central HACCP centre');
+for (const [name, page] of [['library index', library], ['search', search]]) {
+  const link = page.match(/<a href="haccp-center\.html"[^>]*>\s*(<span lang="en"[^>]*>[^<]+<\/span>)\s*(<span lang="ar"[^>]*>[^<]+<\/span>)\s*<\/a>/);
+  assert.ok(link, name + ' HACCP link needs an English and an Arabic label');
+}
+assert.ok(fs.existsSync('haccp-center.html') && fs.existsSync('haccp-records.html'), 'HACCP link targets must exist');
 assert.match(hub, /rel="canonical" href="https:\/\/www\.chefahmedshokry\.com\/haccp-center\.html"/, 'The centre must use the primary canonical domain');
 assert.match(hub, /<h1>[\s\S]*?HACCP &(?:amp;)? Food Safety Centre[\s\S]*?مركز الهاسب وسلامة الغذاء/, 'The centre must expose its bilingual main heading');
-assert.match(hub, /not a centrally managed hotel record system/, 'The centre must clearly disclose the pilot logbook limitation');
+assert.match(hub, /it is not yet a centrally managed hotel record system/, 'The centre must clearly disclose the pilot logbook limitation');
+assert.match(hub, /وليست بعد نظام سجلات فندقيًا مركزيًا/, 'The limitation must also be disclosed in Arabic');
 
 console.log('PASS: 39 unique logbook record types');
 console.log('PASS: all 39 centre links map to an existing logbook option');

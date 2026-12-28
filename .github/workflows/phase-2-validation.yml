@@ -7,6 +7,7 @@ on:
       - main
   push:
     branches:
+      - main
       - phase-2
       - content/p13a-recipe-labels
       - content/p13b-sources-stocks-grains
@@ -42,6 +43,13 @@ jobs:
           npm install --no-save playwright
           npx playwright install --with-deps chromium
 
+      # These read the committed files, so they must run before anything regenerates them.
+      - name: Check committed pages, HACCP links and CI coverage
+        run: |
+          node --test tests/ci-coverage.test.js
+          node --test tests/site-sync.test.js
+          node tests/haccp-center.test.js
+
       - name: Compile Python source
         run: python -m compileall -q tools
 
@@ -55,7 +63,7 @@ jobs:
         run: python tools/build.py
 
       - name: Run unit and content tests
-        run: node --test tests/numbers.test.js tests/content.test.js tests/search.test.js
+        run: node --test tests/numbers.test.js tests/content.test.js tests/search.test.js tests/terminology.test.js
 
       - name: Validate HACCP records logbook
         run: node tests/haccp-records.test.js
@@ -67,6 +75,8 @@ jobs:
           node tests/technical.e2e.js
           node tests/links.e2e.js
           node tests/stage2.e2e.js
+          node tests/profile.e2e.js
+          node tests/haccp-import.e2e.js
 
       # Keep bilingual baselines in exact generated reference order; this check is blocking.
       - name: Compare content snapshots
