@@ -55,6 +55,7 @@ English
 14
 سلامة الغذاء والهاسب والنظافة
 متاح · جديد
+دليل الهاسب الكامل
 15
 هندسة القوائم والتكلفة والمشتريات
 متاح · جديد
@@ -101,6 +102,7 @@ pastry-desserts-chocolate.html
 modernist-cuisine.html
 international-cuisines.html
 haccp-center.html
+food-safety-haccp.html
 menu-engineering-costing.html
 kitchen-management-leadership.html
 production-quality-systems.html

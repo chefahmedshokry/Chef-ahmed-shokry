@@ -55,6 +55,7 @@ Available · new
 14
 HACCP & Food Safety Centre
 Available · new
+Full HACCP guide
 15
 Menu Engineering, Costing & Purchasing
 Available · new
@@ -101,6 +102,7 @@ pastry-desserts-chocolate.html
 modernist-cuisine.html
 international-cuisines.html
 haccp-center.html
+food-safety-haccp.html
 menu-engineering-costing.html
 kitchen-management-leadership.html
 production-quality-systems.html

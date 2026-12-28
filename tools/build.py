@@ -186,6 +186,7 @@ SECTIONS = [
 def library():
     status = {'existing':('Available · original content','متاح · المحتوى الأصلي'), 'new':('Available · new','متاح · جديد'), '':('In preparation','قيد الإعداد')}
     extension = {n: f'<p><a href="{u}">{t("Professional extension and recipes","التوسعة المهنية والوصفات")}</a></p>' for n, u in ((1, 'cooking-fundamentals-advanced.html'), (2, 'sauces-advanced.html'))}
+    extension[14] = f'<p><a href="food-safety-haccp.html">{t("Full HACCP guide","دليل الهاسب الكامل")}</a></p>'
     items = ''
     for n, (en, ar, url, st) in enumerate(SECTIONS, 1):
         # The index sends section 14 to the HACCP centre; SECTIONS keeps the chapter page for search grouping.
