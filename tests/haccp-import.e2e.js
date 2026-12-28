@@ -34,6 +34,9 @@ const row = (n, extra = {}) => ({ id: 'R' + n, recordId: 'R' + n, type: 'Supplie
       const text = await page.textContent('#hRows');
       check(t('imported record is flagged as unverified'), text.includes('Imported — verification required'));
       check(t('earlier local review is not trusted'), !text.includes('Reviewed locally'));
+      const expected = lang === 'ar' ? ['بانتظار المراجعة: 1', 'تمت المراجعة محليًا: 0'] : ['Pending: 1', 'Reviewed locally: 0'];
+      const summary = await page.textContent('#hSummary');
+      check(t('imported record is stored as pending, not reviewed'), expected.every(part => summary.includes(part)));
       check(t('no review, amend or void buttons on imported record'), await page.locator('#hRows button').count() === 0);
       check(t('markup in a backup is shown as text'), text.includes('<img src=x') && await page.locator('#hRows img').count() === 0 && await page.evaluate(() => !window.pwned));
 
