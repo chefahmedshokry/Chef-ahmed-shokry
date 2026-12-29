@@ -9,6 +9,7 @@ on:
     paths:
       - "supabase/**"
       - "tools/test_supabase.sh"
+      - "tools/test_supabase_proposals.sh"
       - ".github/workflows/haccp-security-tests.yml"
 
 permissions:
@@ -30,3 +31,6 @@ jobs:
         run: |
           chmod +x tools/test_supabase.sh
           tools/test_supabase.sh
+
+      - name: Test the review-only SQL proposals on a disposable database
+        run: bash tools/test_supabase_proposals.sh
