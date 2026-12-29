@@ -1,0 +1,26 @@
+diff --git a/supabase/tests/10_rls_workflow_test.sql b/supabase/tests/10_rls_workflow_test.sql
+index 0e34349..dfc7b06 100644
+--- a/supabase/tests/10_rls_workflow_test.sql
++++ b/supabase/tests/10_rls_workflow_test.sql
+@@ -229,8 +229,8 @@ begin
+     where record_id = r1 and version = 1;
+     alter table public.haccp_record_versions enable trigger versions_no_update;
+     perform t.as_user(O, 'aal2');
+-    perform t.ok(public.verify_record_version_chain(r1) is null,
+-      'record-version verifier accepts the historical v1 hash format');
++    perform t.ok(public.verify_record_version_chain(r1) = 1,
++      'a row turned into v1 format after the history seal is rejected (record version)');
+     reset role;
+     raise exception 'rollback legacy record-version fixture';
+   exception when others then
+@@ -472,8 +472,8 @@ begin
+     where id = (select max(id) from public.audit_log);
+     alter table public.audit_log enable trigger audit_log_no_update;
+     perform t.as_user(O, 'aal2');
+-    perform t.ok(public.verify_audit_chain() is null,
+-      'audit verifier accepts the historical v1 hash format');
++    perform t.ok(public.verify_audit_chain() > 0,
++      'a row turned into v1 format after the history seal is rejected (audit log)');
+     reset role;
+     raise exception 'rollback legacy audit fixture';
+   exception when others then
