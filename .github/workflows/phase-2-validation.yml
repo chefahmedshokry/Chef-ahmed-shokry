@@ -77,6 +77,7 @@ jobs:
           node tests/stage2.e2e.js
           node tests/profile.e2e.js
           node tests/haccp-import.e2e.js
+          node tests/haccp-fields.e2e.js
 
       # Keep bilingual baselines in exact generated reference order; this check is blocking.
       - name: Compare content snapshots
