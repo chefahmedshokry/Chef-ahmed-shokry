@@ -46,7 +46,7 @@ const FAKE = `globalThis.supabase = { createClient() {
     return r;
   };
   return {
-    auth: { getSession: async () => ({ data: { session: uid() ? { user: { id: uid() } } : null } }) },
+    auth: { getSession: async () => ({ data: { session: uid() && !localStorage.getItem('testExpired') ? { user: { id: uid() } } : null } }) },
     rpc: (rpc, args) => net({ rpc, args }),
     from: table => { const call = { table, cols: '*', eq: [] };
       const q = { select: c => (call.cols = c, q), eq: (k, v) => (call.eq.push([k, v]), q), order: (k, o) => (call.order = [k, !o || o.ascending !== false], q),
@@ -127,6 +127,31 @@ const P = '10000000-0000-0000-0000-000000000001', OUT = '20000000-0000-0000-0000
     await e.page.fill('#f_station', 'Hot'); await e.page.selectOption('#f_result', 'Compliant'); await e.page.fill('#f_reading', '20'); await e.page.selectOption('#f_unit', 'C'); await e.page.fill('#f_notes', 'cold chicken');
     await e.page.click('#form button[type=submit]');
     check('a refused entry is kept with the server reason', await until(async () => (await e.page.textContent('#outbox')).includes('no approved limit')) && count("data->>'notes' = 'cold chicken'") === 0);
+
+    // review finding: "edit and resend" keeps the entry and never touches another record
+    await e.page.click('#reload');
+    await e.page.locator('#records article', { hasText: 'online entry' }).locator('button', { hasText: 'Correct' }).click();
+    await e.page.locator('#outbox button', { hasText: 'Edit and resend' }).click();
+    await e.page.reload();
+    await e.page.waitForSelector('#app:not([hidden])');
+    check('the refused entry survives "edit and resend" followed by a reload', await until(async () => (await e.page.textContent('#outbox')).includes('cold chicken')));
+    await e.page.locator('#records article', { hasText: 'online entry' }).locator('button', { hasText: 'Correct' }).click();
+    await e.page.locator('#outbox button', { hasText: 'Edit and resend' }).click();
+    await e.page.selectOption('#f_result', 'Observation');
+    await e.page.click('#form button[type=submit]');
+    check('the edited entry becomes a new record and the record being corrected is untouched', await until(() => count("data->>'notes' = 'cold chicken'") === 1) && count("data->>'notes' = 'online entry' and current_version = 1") === 1);
+    check('the outbox is empty after the resend', await until(async () => await e.page.textContent('#outbox') === ''));
+
+    // review finding: an expired session must not stop queueing or turn entries into refusals
+    await e.page.evaluate(() => localStorage.setItem('testExpired', '1'));
+    await e.page.reload();
+    await e.page.waitForSelector('#app:not([hidden])');
+    await enter(e.page, 'expired session entry');
+    check('with an expired session the entry is queued as waiting', await until(async () => (await e.page.textContent('#outbox')).includes('Waiting for a connection')) && count("data->>'notes' = 'expired session entry'") === 0);
+    await e.page.evaluate(() => localStorage.removeItem('testExpired'));
+    await e.page.reload();
+    check('it is sent after signing in again', await until(() => count("data->>'notes' = 'expired session entry'") === 1));
+    await e.page.waitForSelector('#app:not([hidden])');
 
     // approval against a stale screen
     const s = await device(U.S);

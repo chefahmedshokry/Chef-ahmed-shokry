@@ -72,6 +72,8 @@ revoke all on function public.audit_row() from public, anon, authenticated, serv
 -- L8: changes to the owner registry are audited.
 create trigger admin_roles_audit after insert or update or delete on public.admin_roles
   for each row execute function public.audit_row();
+-- baseline entry for owners that existed before this table was audited
+update public.admin_roles set user_id = user_id;
 
 -- ---------------------------------------------------------------- history seal for format 1 rows
 create or replace function private.audit_v1_digest(p_max_id bigint) returns text
@@ -93,6 +95,14 @@ create table private.history_seal (
   sealed_at timestamptz not null default now()
 );
 revoke all on private.history_seal from public, anon, authenticated, service_role;
+
+create or replace function private.limit_rows() returns setof jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if to_regclass('public.critical_limits') is null then return; end if;
+  return query execute 'select to_jsonb(x) from public.critical_limits x';
+end $$;
+revoke all on function private.limit_rows() from public, anon, authenticated, service_role;
 
 -- Returns every problem found. Empty result = intact. Internal: no permission check here.
 create or replace function private.integrity_problems() returns table (problem text, ref text)
@@ -166,22 +176,30 @@ begin
   with last as (
     select distinct on (a.table_name, a.row_id) a.table_name, a.row_id, a.action, a.new_data
     from public.audit_log a
-    where a.table_name in ('haccp_records', 'record_reviews', 'corrective_actions')
+    where a.table_name in ('haccp_records', 'record_reviews', 'corrective_actions', 'memberships', 'profiles',
+                           'properties', 'outlets', 'admin_roles', 'critical_limits')
     order by a.table_name, a.row_id, a.id desc
   ), live as (
     select 'haccp_records'::text as t, x.id::text as i, to_jsonb(x) as j from public.haccp_records x
     union all select 'record_reviews', x.id::text, to_jsonb(x) from public.record_reviews x
     union all select 'corrective_actions', x.id::text, to_jsonb(x) from public.corrective_actions x
+    union all select 'memberships', x.id::text, to_jsonb(x) from public.memberships x
+    union all select 'profiles', x.id::text, to_jsonb(x) from public.profiles x
+    union all select 'properties', x.id::text, to_jsonb(x) from public.properties x
+    union all select 'outlets', x.id::text, to_jsonb(x) from public.outlets x
+    union all select 'admin_roles', x.user_id::text, to_jsonb(x) from public.admin_roles x
+    -- the table is created by the next migration
+    union all select 'critical_limits', x ->> 'id', x from private.limit_rows() x
   )
   select case when live.i is null then 'audited_row_missing' when last.row_id is null then 'row_without_audit_entry'
               else 'row_differs_from_audit' end::text,
          coalesce(live.t, last.table_name) || ' ' || coalesce(live.i, last.row_id)
   from last full join live on live.t = last.table_name and live.i = last.row_id
-  where live.i is null or last.row_id is null
+  where (live.i is null and last.action <> 'DELETE') or last.row_id is null or (live.i is not null and last.action = 'DELETE')
      -- timestamps are compared as instants, because their text depends on the writer's time zone
      or exists (
        select 1 from jsonb_each_text(last.new_data) e
-       where case when e.key in ('created_at', 'closed_at', 'due_at', 'reviewed_at')
+       where case when e.key in ('created_at', 'updated_at', 'closed_at', 'due_at', 'reviewed_at')
                   then e.value::timestamptz is distinct from (live.j ->> e.key)::timestamptz
                   else e.value is distinct from (live.j ->> e.key) end);
 end $$;
@@ -226,7 +244,7 @@ begin
   return v;
 end $$;
 
--- A checkpoint stored OUTSIDE this database detects a rewrite of the whole history (tools/haccp_checkpoint.py).
+-- A checkpoint stored OUTSIDE this database detects a rewrite of the whole history (tools/haccp_backup.sh writes one).
 create or replace function public.export_checkpoint() returns jsonb
 language plpgsql stable security definer set search_path = '' as $$
 begin

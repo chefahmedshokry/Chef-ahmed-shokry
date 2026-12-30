@@ -83,7 +83,9 @@ insert into t4.ids values ('cid', gen_random_uuid());
 insert into t4.ids values ('o1', t4.mk('other', '{"notes":"one"}', t4.id('cid')));
 select t4.ok(t4.mk('other', '{"notes":"one"}', t4.id('cid')) = t4.id('o1'), 'retry with the same client id returns the same record');
 select t4.fails($q$select t4.mk('other', '{"notes":"changed"}', t4.id('cid'))$q$, 'PT409', 'same client id with other data is a conflict');
-select t4.fails($q$select t4.mk('other', '{"notes":"one"}')$q$, 'PT409', 'L11 identical record is refused');
+insert into t4.ids values ('timed', t4.mk('other', '{"notes":"timed","time":"00:01"}'));
+select t4.fails($q$select t4.mk('other', '{"notes":"timed","time":"00:01"}')$q$, 'PT409', 'L11 identical timed record is refused');
+select t4.ok(t4.mk('other', '{"notes":"one"}') is not null, 'an identical check without a time is accepted as a second check');
 insert into t4.ids values ('o2', t4.mk('other', '{"notes":"two"}'));
 reset role;
 select t4.ok((select max(right(record_no, 5)::int) = count(*) from public.haccp_records), 'L7 numbers have no gaps after rejected inserts');
@@ -141,6 +143,38 @@ select public.advance_corrective_action(t4.id('ca'), 'verified', 'closed', 'clos
 select t4.ok((select status = 'closed' and verified_by <> closed_by from public.corrective_actions where id = t4.id('ca')), 'CAPA full cycle with reopen completes');
 select public.review_record(t4.id('dev'), 2, 'approved');
 select t4.ok((select status = 'approved' from public.haccp_records where id = t4.id('dev')), 'deviation approved after CAPA');
+
+-- ---------- review findings
+select t4.who('E', 'aal1');
+select t4.fails($q$select t4.mk('receiving_supplier_approval', '{"result":"Compliant","reading":"25","unit":"C"}')$q$, '22023', 'receiving 25 against max 5 cannot be Compliant');
+select t4.fails($q$select t4.mk('receiving_supplier_approval', '{"result":"Observation"}')$q$, '22023', 'a check with a limit needs a reading');
+select t4.who('F');
+select public.set_critical_limit(t4.id('P1'), null, 'reheating', 'Soup', 'C', 75, null, 'test fixture only');
+select t4.who('E', 'aal1');
+select t4.fails($q$select t4.mk('reheating', '{"reading":"30","unit":"C","parameter":"sooup"}')$q$, '22023', 'a mistyped parameter cannot avoid the limit');
+insert into t4.ids values ('d2', t4.mk('other', '{"result":"Deviation","action":"a","disposition":"Held","notes":"chain"}'));
+select t4.fails($q$select t4.mk('pest_control', '{}', gen_random_uuid(), t4.id('d2'))$q$, '22023', 'a correction cannot change the record type');
+select t4.who('S');
+insert into t4.ids values ('ca2', public.create_corrective_action(t4.id('d2'), 'fix the cause', t4.id('E'), now() + interval '1 day'));
+select t4.who('F');
+select t4.fails($q$select public.review_record(t4.id('d2'), 1, 'approved')$q$, '22023', 'an action that is only open does not allow approval');
+insert into t4.ids values ('d3', t4.mk('other', '{"notes":"chain corrected"}', gen_random_uuid(), t4.id('d2')));
+select t4.who('E', 'aal1');
+select public.advance_corrective_action(t4.id('ca2'), 'open', 'in_progress', 'cause found');
+select t4.who('S');
+select t4.ok((select is_deviation from public.haccp_records where id = t4.id('d3')), 'a correction of a deviation stays a deviation');
+select t4.who('F2');
+select public.void_record(t4.id('d3'), 1, 'wrong correction');
+select t4.ok((select superseded_by is null from public.haccp_records where id = t4.id('d2')), 'voiding a correction restores the original');
+select t4.who('F');
+insert into t4.ids values ('d4', t4.mk('other', '{"notes":"chain corrected by manager"}', gen_random_uuid(), t4.id('d2')));
+select t4.who('E', 'aal1');
+select t4.fails($q$select t4.mk('pest_control', '{"notes":"one"}', t4.id('cid'))$q$, 'PT409', 'client id reuse with another record type is a conflict');
+select t4.who('F2');
+select public.review_record(t4.id('d4'), 1, 'approved');
+select t4.ok((select status = 'approved' from public.haccp_records where id = t4.id('d4')), 'the action on the original counts for its correction');
+reset role;
+insert into t4.ids values ('nrm', gen_random_uuid());
 
 -- ---------- void / supersede / amends
 select t4.who('F');
@@ -207,5 +241,13 @@ select t4.tamper($q$insert into public.haccp_record_versions (record_id, version
 select t4.tamper($q$update public.haccp_records set status = 'approved' where id = t4.id('ok')$q$, 'row_differs_from_audit', 'silent status change detected');
 select t4.tamper($q$delete from public.record_reviews where record_id = t4.id('o1')$q$, 'audited_row_missing', 'deleted review detected');
 select t4.tamper($q$update public.corrective_actions set effectiveness_check = 'rewritten' where id = t4.id('ca')$q$, 'row_differs_from_audit', 'rewritten effectiveness check detected');
+select t4.tamper($q$update public.critical_limits set max_value = 99 where max_value is not null$q$, 'row_differs_from_audit', 'raised limit detected');
+select t4.tamper($q$update public.memberships set role = 'food_safety_manager' where user_id = t4.id('E')$q$, 'row_differs_from_audit', 'silent promotion detected');
+select t4.tamper($q$insert into public.admin_roles values (t4.id('E'), 'owner')$q$, 'row_without_audit_entry', 'silent new owner detected');
+select t4.who('O');
+insert into public.memberships (user_id, property_id, role) values (t4.id('X'), t4.id('P2'), 'supervisor');
+delete from public.memberships where user_id = t4.id('X') and role = 'supervisor';
+select set_config('request.jwt.claims', '', false);
+select t4.ok((select count(*) = 0 from public.verify_integrity()), 'a legitimate delete of master data is not reported');
 select t4.ok((select count(*) = 0 from public.verify_integrity()) and public.verify_audit_chain() is null, 'history is intact after the rolled-back attacks');
 select 'ALL CHECKS 40 DONE';

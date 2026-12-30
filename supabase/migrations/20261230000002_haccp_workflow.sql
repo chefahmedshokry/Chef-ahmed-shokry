@@ -56,7 +56,7 @@ create or replace function private.prepare_record(p_property uuid, p_outlet uuid
 language plpgsql stable security definer set search_path = '' as $$
 declare
   v_tz text; v_now timestamp; v_time time; v_check time; v_prep text; v_res text; v_unit text; v_val numeric;
-  v_lim public.critical_limits; v_has_lim boolean; v_out boolean := false; k text; v text;
+  v_lim public.critical_limits; v_has_lim boolean; v_has_any boolean; v_out boolean := false; k text; v text;
   temp_types constant text[] := array['chiller_freezer_cold_room', 'cooking_core_temperature', 'cooling_blast_chilling',
     'reheating', 'hot_cold_holding_buffet', 'sous_vide_cook_chill_rop', 'food_preparation_thawing',
     'raw_fish_sushi_shellfish', 'dishwasher_ware_washing_temperature'];
@@ -107,7 +107,9 @@ begin
     when 'Observation' then 'obs' when 'Observation / ملاحظة' then 'obs' end;
   if v_res is null then raise exception 'result must be chosen: Compliant, Deviation or Observation' using errcode = '22023'; end if;
 
-  if p_type = any (temp_types) then
+  v_has_any := exists (select 1 from public.critical_limits l where l.active and l.property_id = p_property
+    and l.record_type = p_type and (l.outlet_id is null or l.outlet_id = p_outlet));
+  if p_type = any (temp_types) or v_has_any then
     v_unit := upper(replace(trim(coalesce(data ->> 'unit', '')), '°', ''));
     if v_unit not in ('C', 'F') then raise exception 'a temperature record needs unit C or F' using errcode = '22023'; end if;
     v_val := private.num(data ->> 'reading');
@@ -123,6 +125,11 @@ begin
       and lower(trim(l.parameter)) in ('', lower(trim(coalesce(data ->> 'parameter', ''))))
     order by (l.parameter <> '') desc, (l.outlet_id is not null) desc, l.created_at desc limit 1;
     v_has_lim := found;
+    if v_has_any and not v_has_lim then
+      raise exception 'parameter must be one that has an approved limit: %', (select string_agg(distinct nullif(trim(l.parameter), ''), ', ')
+        from public.critical_limits l where l.active and l.property_id = p_property and l.record_type = p_type
+          and (l.outlet_id is null or l.outlet_id = p_outlet)) using errcode = '22023';
+    end if;
     if v_has_lim then
       if v_lim.unit <> v_unit then raise exception 'the approved limit is in °%, not °%', v_lim.unit, v_unit using errcode = '22023'; end if;
       v_out := coalesce(v_val < v_lim.min_value, false) or coalesce(v_val > v_lim.max_value, false);
@@ -170,7 +177,7 @@ begin
     raise exception 'record date is older than the % days allowed for late entry', v_days using errcode = '22023';
   end if;
   perform pg_advisory_xact_lock(7771002, hashtext(new.property_id::text));
-  if exists (select 1 from public.haccp_records r where r.property_id = new.property_id and r.outlet_id = new.outlet_id
+  if coalesce(new.data ->> 'time', '') <> '' and exists (select 1 from public.haccp_records r where r.property_id = new.property_id and r.outlet_id = new.outlet_id
              and r.record_type = new.record_type and r.record_date = new.record_date and r.status <> 'voided'
              and r.data = new.data and r.id is distinct from new.amends_id) then
     raise exception 'an identical record already exists' using errcode = 'PT409';
@@ -201,8 +208,10 @@ begin
   perform pg_advisory_xact_lock(7771003, hashtext(auth.uid()::text || p_client_id::text));
   select r.id into v_id from public.haccp_records r where r.created_by = auth.uid() and r.client_id = p_client_id;
   if found then
-    if exists (select 1 from public.haccp_record_versions v where v.record_id = v_id and v.version = 1
-               and (v.data - array['by', 'limit']) <> (p_data - array['by', 'limit', 'verified', 'supervisor'])) then
+    if exists (select 1 from public.haccp_record_versions v join public.haccp_records h on h.id = v.record_id
+               where v.record_id = v_id and v.version = 1
+               and ((v.data - array['by', 'limit']) <> (p_data - array['by', 'limit', 'verified', 'supervisor'])
+                    or h.property_id <> p_property or h.outlet_id <> p_outlet or h.record_type <> p_type or h.record_date <> p_date)) then
       raise exception 'this client id was already used for different data' using errcode = 'PT409';
     end if;
     return v_id;
@@ -214,6 +223,9 @@ begin
     end if;
     if o.status = 'voided' or o.superseded_by is not null then
       raise exception 'that record is voided or already superseded' using errcode = 'PT409';
+    end if;
+    if o.record_type <> p_type or o.record_date <> p_date then
+      raise exception 'a correction keeps the record type and date of the original' using errcode = '22023';
     end if;
     if not (public.has_role_for_outlet(p_property, p_outlet, array['food_safety_manager']::public.app_role[])
             or (o.status <> 'approved' and o.created_by = auth.uid())) then
@@ -235,6 +247,14 @@ drop function public.amend_record(uuid, jsonb, text);
 drop function public.review_record(uuid, public.review_decision, text);
 drop function public.void_record(uuid, text);
 drop function public.advance_corrective_action(uuid, public.action_status, text);
+
+create or replace function private.chain(p uuid) returns setof uuid
+language sql stable security definer set search_path = '' as $$
+  with recursive c as (select id, amends_id from public.haccp_records where id = p
+    union select h.id, h.amends_id from public.haccp_records h join c on h.id = c.amends_id)
+  select id from c
+$$;
+revoke all on function private.chain(uuid) from public, anon, authenticated, service_role;
 
 -- Locks the record and refuses a caller who has not seen its current version.
 create or replace function private.lock_record(p_id uuid, p_expected integer) returns public.haccp_records
@@ -288,16 +308,17 @@ begin
   if r.status <> 'submitted' or r.superseded_by is not null then
     raise exception 'only current submitted records can be reviewed' using errcode = 'PT409';
   end if;
-  if exists (select 1 from public.haccp_record_versions v where v.record_id = p_id and v.changed_by = auth.uid())
-     or r.created_by = auth.uid() then
+  if exists (select 1 from public.haccp_record_versions v where v.record_id in (select private.chain(p_id)) and v.changed_by = auth.uid())
+     or exists (select 1 from public.haccp_records h where h.id in (select private.chain(p_id)) and h.created_by = auth.uid()) then
     raise exception 'you cannot review a record you created or edited' using errcode = '42501';
   end if;
   if r.is_deviation then
     if not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
       raise exception 'a deviation must be reviewed by a Food Safety Manager' using errcode = '42501';
     end if;
-    if p_decision = 'approved' and not exists (select 1 from public.corrective_actions c where c.record_id = p_id) then
-      raise exception 'open a corrective action before approving a deviation' using errcode = '22023';
+    if p_decision = 'approved' and not exists (select 1 from public.corrective_actions c
+         where c.record_id in (select private.chain(p_id)) and c.status <> 'open') then
+      raise exception 'a deviation needs a corrective action that has at least been started' using errcode = '22023';
     end if;
   end if;
   insert into public.record_reviews (record_id, version, decision, reviewer, comment)
@@ -323,6 +344,8 @@ begin
   end if;
   perform set_config('app.workflow', 'on', true);
   update public.haccp_records set status = 'voided', voided_reason = trim(p_reason) where id = p_id;
+  -- the original becomes current again, so it is never stranded behind a voided replacement
+  update public.haccp_records set superseded_by = null where superseded_by = p_id;
   perform set_config('app.workflow', 'off', true);
 end $$;
 
@@ -383,8 +406,8 @@ begin
     if not v_fsm then raise exception 'only a Food Safety Manager can reopen' using errcode = '42501'; end if;
     update public.corrective_actions set status = p_to, verified_by = null, effectiveness_check = '' where id = p_id;
   elsif c.status = 'verified' and p_to = 'closed' then
-    if not v_fsm or auth.uid() = c.owner_user or auth.uid() = c.verified_by then
-      raise exception 'closure needs a Food Safety Manager who neither owns nor verified the action' using errcode = '42501';
+    if not v_fsm or auth.uid() = c.owner_user or auth.uid() = c.verified_by or auth.uid() = c.created_by then
+      raise exception 'closure needs a Food Safety Manager who neither owns, opened nor verified the action' using errcode = '42501';
     end if;
     update public.corrective_actions set status = p_to, closed_by = auth.uid(), closed_at = now() where id = p_id;
   else

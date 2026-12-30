@@ -135,6 +135,11 @@ const OTHER = 'Other / أخرى / أخرى';
     const left = await stored(b);
     check('reviewed, voided and CAPA records survive delete', protectedIds.every(id => left.some(r => r.id === id)));
     check('deleted records stay deleted in the other tab', left.length === protectedIds.length + 1);
+    // review findings: imported evidence is kept, and imported deviations are not deletable
+    await load(b, pack([{ id: 'I1', recordId: 'I1', state: 'reviewed', verified: 'Chef Manager', reviewedAt: '2026-12-01 10:00', result: 'Deviation / انحراف', capaStatus: 'open', date: '2026-12-01' }]));
+    check('the earlier reviewer and time are kept as imported evidence', (await stored(b)).find(r => r.id === 'I1').importedReview === 'Chef Manager | 2026-12-01 10:00');
+    await b.click('#hDeleteAll');
+    check('an imported reviewed deviation survives delete', (await stored(b)).some(r => r.id === 'I1'));
     check('no script errors', errors.length === 0 || (console.log(errors), false));
     await context.close();
 

@@ -27,7 +27,9 @@ const CHOICES = { result: ['Compliant', 'Deviation', 'Observation'], unit: ['C',
 const el = (tag, text, parent) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (parent) parent.append(n); return n; };
 const say = text => { $('status').textContent = text; };
 
-let client, user, outlets = [], amending = null, sending = false;
+let client, user, outlets = [], amending = null, resending = null, sending = false, again = false;
+const LAST_USER = 'chefAhmed.haccpCentral.lastUser';
+const session = async () => { try { return (await client.auth.getSession()).data?.session || null; } catch { return null; } };
 
 // ---------- durable outbox (IndexedDB): an entry leaves only after the server confirms it
 const db = () => new Promise((resolve, reject) => {
@@ -49,25 +51,35 @@ const put = entry => tx('readwrite', s => s.put(entry));
 const drop = id => tx('readwrite', s => s.delete(id));
 
 // A request that never reached the server is retried; an answer from the server is final until the user acts.
-const offline = error => !navigator.onLine || !error.code || /fetch|network/i.test(error.message || '');
+const offline = response => !navigator.onLine || !response.error.code || /fetch|network/i.test(response.error.message || '')
+  || [401, 408, 429].includes(response.status) || response.status >= 500 || /^(5|08|40|PGRST[03])/.test(response.error.code);
 
 async function send() {
-  if (sending) return;
+  if (sending) { again = true; return; }
   sending = true;
   let sent = 0, waiting = 0, refused = 0;
   try {
+    // never send without this user's live session: the server would refuse an anonymous call
+    const live = await session();
+    if (!live || live.user.id !== user.id) {
+      $('signin').hidden = false;
+      await showOutbox();
+      return say('Sign in to send the waiting entries · سجّل الدخول لإرسال الإدخالات المنتظرة');
+    }
+    $('signin').hidden = true;
     for (const entry of await queued()) {
       if (entry.refused) { refused++; continue; }
       let response;
       try { response = await client.rpc('create_record', entry.args); } catch (error) { response = { error }; }
       if (!response.error) { await drop(entry.clientId); sent++; }
-      else if (offline(response.error) || /^(5|08|40|PGRST3)/.test(response.error.code)) waiting++;
+      else if (offline(response) || (response.error.code === '42501' && !await session())) waiting++;
       else { entry.refused = response.error.message; await put(entry); refused++; }
     }
   } finally { sending = false; }
   await showOutbox();
   say(`Sent ${sent} · waiting ${waiting} · refused ${refused} — أُرسل ${sent} · ينتظر ${waiting} · رُفض ${refused}`);
   if (sent) await showRecords();
+  if (again) { again = false; await send(); }
 }
 
 async function showOutbox() {
@@ -77,7 +89,9 @@ async function showOutbox() {
       (entry.refused ? 'Refused by the server · رفضه الخادم: ' + entry.refused : 'Waiting for a connection · بانتظار الاتصال'), box);
     if (entry.refused) {
       card.className = 'bad';
-      el('button', 'Edit and resend · عدّل وأعد الإرسال', card).onclick = async () => { fill(entry.args); await drop(entry.clientId); await showOutbox(); };
+      el('button', 'Edit and resend · عدّل وأعد الإرسال', card).onclick = () => {
+        reset(); resending = entry.clientId; fill(entry.args); $('cancel').hidden = false;
+      };
       el('button', 'Discard · احذف', card).onclick = async () => { if (confirm('Discard this unsent entry? · حذف هذا الإدخال غير المرسل؟')) { await drop(entry.clientId); await showOutbox(); } };
     }
   }
@@ -91,7 +105,7 @@ function fill(args) {
 
 function today() { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
 function reset() {
-  amending = null; $('form').reset(); $('date').value = today(); $('cancel').hidden = true;
+  amending = null; resending = null; $('form').reset(); $('date').value = today(); $('cancel').hidden = true;
   $('formTitle').textContent = 'New record · سجل جديد';
   for (const id of ['outlet', 'type', 'date']) $(id).disabled = false;
 }
@@ -112,7 +126,7 @@ async function save(event) {
     if (response.error) return say('Not saved; your text is still in the form · لم يُحفظ؛ النص ما زال في النموذج: ' + response.error.message);
     reset(); say('Correction saved · حُفظ التعديل'); return showRecords();
   }
-  const clientId = crypto.randomUUID();
+  const clientId = resending || crypto.randomUUID();
   await put({ clientId, userId: user.id, args: { p_property: outlet.property_id, p_outlet: outlet.id, p_type: $('type').value,
     p_date: data.date, p_data: data, p_client_id: clientId, p_amends: null } });
   reset(); await showOutbox(); await send();
@@ -180,8 +194,13 @@ async function master() {
 async function start() {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('haccp-sw.js').catch(() => {});
   client = getClient();
-  const { data } = await client.auth.getSession();
-  user = data?.session?.user;
+  user = (await session())?.user;
+  if (user) localStorage.setItem(LAST_USER, JSON.stringify({ id: user.id, at: Date.now() }));
+  else {
+    // keep accepting entries for the person who was signed in here within the last day; sending needs a sign-in
+    const last = JSON.parse(localStorage.getItem(LAST_USER) || 'null');
+    if (last && Date.now() - last.at < 864e5) { user = { id: last.id }; $('signin').hidden = false; }
+  }
   if (!user) { $('signin').hidden = false; return say('Sign in first · سجّل الدخول أولًا'); }
   for (const key of FIELDS) {
     const label = el('label', LABELS[key] || key, $('fields'));
@@ -206,7 +225,7 @@ async function start() {
   $('app').hidden = false;
   say('Ready · جاهز');
   await showOutbox();
-  await showRecords().catch(() => say('Offline: new entries will be queued · بلا اتصال: ستُحفظ الإدخالات في الطابور'));
+  if (await session()) await showRecords().catch(() => say('Offline: new entries will be queued · بلا اتصال: ستُحفظ الإدخالات في الطابور'));
   await send();
 }
 start().catch(error => say('Could not start · تعذر التشغيل: ' + error.message));
