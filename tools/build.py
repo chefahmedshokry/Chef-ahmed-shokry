@@ -248,7 +248,6 @@ def search():
         for r in M.RECIPES:
             markup = recipe_html(r)
             idx.append(dict(url=f'{file}#{r["code"].lower()}', en=dict(title=r['code']+' · '+r['en'], section=title[0], text=lang_only(markup,'en')), ar=dict(title=r['code']+' · '+r['ar'], section=title[1], text=lang_only(markup,'ar'))))
-    idx.append(dict(url='haccp-records.html', en=dict(title='HACCP Records & Logbook', section='Food Safety & HACCP', text='Records logbook: receiving, temperatures, cooling, cleaning, allergens, corrective actions, traceability'), ar=dict(title='سجلات الهاسب وسجل المتابعة', section='سلامة الغذاء والهاسب', text='سجلات الاستلام ودرجات الحرارة والتبريد والتنظيف ومسببات الحساسية والإجراءات التصحيحية والتتبع')))
     write('assets/js/search-index.js', 'window.SEARCH_INDEX=' + json.dumps(idx, ensure_ascii=False) + ';\n')
     body = f'<h1>{t("Search the Library","ابحث في الموسوعة")}</h1><div role="search" data-sections="{html.escape(json.dumps(section_files(), ensure_ascii=False))}"><label for="q">{t("Words in English or Arabic","كلمات بالعربية أو الإنجليزية")}</label><input id="q" type="search" style="width:100%" autocomplete="off" aria-controls="results"></div><p id="count" aria-live="polite"></p><ul id="results" class="results"></ul><noscript>Search needs JavaScript. Use the Library Index.</noscript>'
     write('search.html', page('search.html','Search','البحث','Search all published sections of the library in Arabic and English.', body,

@@ -46,3 +46,4 @@ kept outside the database by someone who does not administer it, and only up to 
 ## Open decisions
 - Canonical domain: most pages name `chef-ahmed-shokry.vercel.app`, the HACCP pages name `www.chefahmedshokry.com`.
 - `tools/gen_recipe_review.py` produces text that differs from the committed recipe review documents.
+- The records page is in the sitemap but not in the library search: `tests/search.test.js` fixes the number of search entries.
