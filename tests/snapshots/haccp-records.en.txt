@@ -53,7 +53,7 @@ Product rejection / رفض المنتج
 Supplier evaluation / تقييم الموردين
 Product withdrawal / recall / سحب واستدعاء المنتج
 Cleaning verification / التحقق من التنظيف
-Other / أخرى / أخرى
+Other / أخرى
 Date
 Time
 Area / equipment / supplier
@@ -61,6 +61,7 @@ Food / item / batch
 Actual reading / observation
 Site-approved limit
 Result
+— Choose / اختر —
 Compliant / مطابق
 Deviation / انحراف
 Observation / ملاحظة
@@ -69,6 +70,7 @@ Verified by
 Outlet
 Kitchen / station
 Shift
+— Choose / اختر —
 AM / صباحي
 PM / مسائي
 Night / ليلي
@@ -90,6 +92,7 @@ CCP / OPRP / SOP reference
 Monitoring method
 Sample size
 Unit
+— Choose / اختر —
 °C
 °F
 ppm
@@ -98,6 +101,7 @@ Minutes / دقائق
 Visual / بصري
 Other / أخرى
 Product disposition
+— Choose / اختر —
 Not applicable / لا ينطبق
 Released / إفراج
 Held / Quarantined / محجوز
@@ -326,5 +330,6 @@ hDeleteAll
 hSearch
 hStateFilter
 hSummary
+hPrintAll
 haccpTable
 hRows

@@ -53,7 +53,7 @@ Product rejection / رفض المنتج
 Supplier evaluation / تقييم الموردين
 Product withdrawal / recall / سحب واستدعاء المنتج
 Cleaning verification / التحقق من التنظيف
-Other / أخرى / أخرى
+Other / أخرى
 التاريخ
 الوقت
 المنطقة / المعدة / المورد
@@ -61,6 +61,7 @@ Other / أخرى / أخرى
 القراءة / الملاحظة الفعلية
 الحد المعتمد بالمنشأة
 النتيجة
+— Choose / اختر —
 Compliant / مطابق
 Deviation / انحراف
 Observation / ملاحظة
@@ -69,6 +70,7 @@ Observation / ملاحظة
 المنفذ / الفندق أو المطعم
 المطبخ / المحطة
 الوردية
+— Choose / اختر —
 AM / صباحي
 PM / مسائي
 Night / ليلي
@@ -90,6 +92,7 @@ Production / تحضير
 طريقة المراقبة والقياس
 عدد العينات
 وحدة القياس
+— Choose / اختر —
 °C
 °F
 ppm
@@ -98,6 +101,7 @@ Minutes / دقائق
 Visual / بصري
 Other / أخرى
 التصرف في المنتج
+— Choose / اختر —
 Not applicable / لا ينطبق
 Released / إفراج
 Held / Quarantined / محجوز
@@ -326,5 +330,6 @@ hDeleteAll
 hSearch
 hStateFilter
 hSummary
+hPrintAll
 haccpTable
 hRows

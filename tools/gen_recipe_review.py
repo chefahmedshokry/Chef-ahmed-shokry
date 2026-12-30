@@ -305,7 +305,7 @@ Record ingredient mass and volume separately, finished-product mass, yield basis
         f.write(needs)
 
     with open(log_path, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=columns, extrasaction='ignore')
+        writer = csv.DictWriter(f, fieldnames=columns, extrasaction='ignore', lineterminator='\n')
         writer.writeheader()
         for code in sorted(log_rows):
             writer.writerow(log_rows[code])
