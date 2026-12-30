@@ -270,6 +270,7 @@ select t4.ok(not exists (select 1 from unnest(array['anon','authenticated','serv
     where has_sequence_privilege(r, q, 'UPDATE') or has_sequence_privilege(r, q, 'USAGE'))
   and not exists (select 1 from unnest(array['public.v_record_day_summary','public.v_corrective_actions_status']) v where has_table_privilege('anon', v, 'SELECT') or has_table_privilege('authenticated', v, 'UPDATE')),
   'L10 no leftover sequence or view privileges');
+select set_config('request.jwt.claims', '', false);
 select t4.tamper($q$insert into public.audit_log (at, actor_role, action, table_name, prev_hash, hash, hash_version)
   values (now(), 'x', 'INSERT', 'haccp_records', 'a', 'b', 1)$q$, 'audit_format1_after_seal', 'M6 a format 1 row forged after the seal is detected');
 select t4.who('E', 'aal1');
