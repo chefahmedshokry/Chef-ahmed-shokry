@@ -148,9 +148,12 @@ const P = '10000000-0000-0000-0000-000000000001', OUT = '20000000-0000-0000-0000
     await e.page.waitForSelector('#app:not([hidden])');
     await enter(e.page, 'expired session entry');
     check('with an expired session the entry is queued as waiting', await until(async () => (await e.page.textContent('#outbox')).includes('Waiting for a connection')) && count("data->>'notes' = 'expired session entry'") === 0);
+    check('a signed-out screen does not show the queued content', !(await e.page.textContent('#outbox')).includes('expired session entry') && (await e.page.textContent('#signin')).includes('Not signed in'));
+    let asked = '';
+    e.page.on('dialog', d => { if (d.message().includes('nobody was signed in')) asked = d.message(); });
     await e.page.evaluate(() => localStorage.removeItem('testExpired'));
     await e.page.reload();
-    check('it is sent after signing in again', await until(() => count("data->>'notes' = 'expired session entry'") === 1));
+    check('it is sent after signing in again, and only after confirmation', await until(() => count("data->>'notes' = 'expired session entry'") === 1) && asked.includes('expired session entry'));
     await e.page.waitForSelector('#app:not([hidden])');
 
     // approval against a stale screen

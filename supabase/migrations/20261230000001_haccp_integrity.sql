@@ -28,7 +28,7 @@ declare
   j jsonb := coalesce(j_new, j_old);
   v_prop uuid; v_outlet uuid; v_prev text; v_at timestamptz; v_actor uuid := auth.uid();
   v_actor_role text;
-  v_row text := coalesce(j ->> 'id', j ->> 'key', j ->> 'code', j ->> 'user_id');
+  v_row text := case when tg_table_name = 'admin_roles' then j ->> 'user_id' else coalesce(j ->> 'id', j ->> 'key', j ->> 'code', j ->> 'user_id') end;
   v_hash text; v_id bigint;
 begin
   v_prop := nullif(j ->> 'property_id', '')::uuid;
@@ -199,7 +199,7 @@ begin
      -- timestamps are compared as instants, because their text depends on the writer's time zone
      or exists (
        select 1 from jsonb_each_text(last.new_data) e
-       where case when e.key in ('created_at', 'updated_at', 'closed_at', 'due_at', 'reviewed_at')
+       where (last.table_name <> 'admin_roles' or e.key in ('user_id', 'role')) and case when e.key in ('created_at', 'updated_at', 'closed_at', 'due_at', 'reviewed_at')
                   then e.value::timestamptz is distinct from (live.j ->> e.key)::timestamptz
                   else e.value is distinct from (live.j ->> e.key) end);
 end $$;

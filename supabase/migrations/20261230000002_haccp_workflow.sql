@@ -61,7 +61,7 @@ declare
     'reheating', 'hot_cold_holding_buffet', 'sous_vide_cook_chill_rop', 'food_preparation_thawing',
     'raw_fish_sushi_shellfish', 'dishwasher_ware_washing_temperature'];
 begin
-  data := p_data - 'verified' - 'supervisor';   -- review identity comes only from review_record
+  data := p_data - 'verified' - 'supervisor' - 'limitFlag';   -- review identity comes only from review_record
   perform public.check_record_data(data, p_date);
   if not exists (select 1 from public.record_types t where t.code = p_type and t.active) then
     raise exception 'record type is unknown or inactive' using errcode = '22023';
@@ -109,7 +109,9 @@ begin
 
   v_has_any := exists (select 1 from public.critical_limits l where l.active and l.property_id = p_property
     and l.record_type = p_type and (l.outlet_id is null or l.outlet_id = p_outlet));
-  if p_type = any (temp_types) or v_has_any then
+  if v_has_any and not (p_type = any (temp_types)) and trim(coalesce(data ->> 'reading', '')) = '' then
+    data := data || jsonb_build_object('limitFlag', 'no reading although an approved limit exists for this check');
+  elsif p_type = any (temp_types) or v_has_any then
     v_unit := upper(replace(trim(coalesce(data ->> 'unit', '')), '°', ''));
     if v_unit not in ('C', 'F') then raise exception 'a temperature record needs unit C or F' using errcode = '22023'; end if;
     v_val := private.num(data ->> 'reading');
@@ -126,9 +128,7 @@ begin
     order by (l.parameter <> '') desc, (l.outlet_id is not null) desc, l.created_at desc limit 1;
     v_has_lim := found;
     if v_has_any and not v_has_lim then
-      raise exception 'parameter must be one that has an approved limit: %', (select string_agg(distinct nullif(trim(l.parameter), ''), ', ')
-        from public.critical_limits l where l.active and l.property_id = p_property and l.record_type = p_type
-          and (l.outlet_id is null or l.outlet_id = p_outlet)) using errcode = '22023';
+      data := data || jsonb_build_object('limitFlag', 'parameter matches no approved limit');
     end if;
     if v_has_lim then
       if v_lim.unit <> v_unit then raise exception 'the approved limit is in °%, not °%', v_lim.unit, v_unit using errcode = '22023'; end if;
@@ -173,7 +173,7 @@ begin
   from private.prepare_record(new.property_id, new.outlet_id, new.record_type, new.record_date, new.data) d;
   select (now() at time zone timezone)::date, backdate_days into v_tz_today, v_days
   from public.properties where id = new.property_id;
-  if new.record_date < v_tz_today - v_days then
+  if new.amends_id is null and new.record_date < v_tz_today - v_days then
     raise exception 'record date is older than the % days allowed for late entry', v_days using errcode = '22023';
   end if;
   perform pg_advisory_xact_lock(7771002, hashtext(new.property_id::text));
@@ -210,7 +210,7 @@ begin
   if found then
     if exists (select 1 from public.haccp_record_versions v join public.haccp_records h on h.id = v.record_id
                where v.record_id = v_id and v.version = 1
-               and ((v.data - array['by', 'limit']) <> (p_data - array['by', 'limit', 'verified', 'supervisor'])
+               and ((v.data - array['by', 'limit', 'limitFlag']) <> (p_data - array['by', 'limit', 'limitFlag', 'verified', 'supervisor'])
                     or h.property_id <> p_property or h.outlet_id <> p_outlet or h.record_type <> p_type or h.record_date <> p_date)) then
       raise exception 'this client id was already used for different data' using errcode = 'PT409';
     end if;
@@ -312,6 +312,9 @@ begin
      or exists (select 1 from public.haccp_records h where h.id in (select private.chain(p_id)) and h.created_by = auth.uid()) then
     raise exception 'you cannot review a record you created or edited' using errcode = '42501';
   end if;
+  if r.data ? 'limitFlag' and not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
+    raise exception 'a check that no approved limit covers must be reviewed by a Food Safety Manager' using errcode = '42501';
+  end if;
   if r.is_deviation then
     if not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
       raise exception 'a deviation must be reviewed by a Food Safety Manager' using errcode = '42501';
@@ -337,6 +340,7 @@ begin
     raise exception 'only a Food Safety Manager of this outlet can void' using errcode = '42501';
   end if;
   if r.status = 'voided' then raise exception 'record already voided' using errcode = 'PT409'; end if;
+  if r.superseded_by is not null then raise exception 'void the latest correction of this record first' using errcode = 'PT409'; end if;
   if length(trim(coalesce(p_reason, ''))) < 5 then raise exception 'a void reason of at least 5 characters is required' using errcode = '22023'; end if;
   if r.is_deviation and (r.created_by = auth.uid() or exists (select 1 from public.haccp_record_versions v
        where v.record_id = p_id and v.changed_by = auth.uid())) then

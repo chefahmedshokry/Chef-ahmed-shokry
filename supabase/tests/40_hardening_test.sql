@@ -147,11 +147,17 @@ select t4.ok((select status = 'approved' from public.haccp_records where id = t4
 -- ---------- review findings
 select t4.who('E', 'aal1');
 select t4.fails($q$select t4.mk('receiving_supplier_approval', '{"result":"Compliant","reading":"25","unit":"C"}')$q$, '22023', 'receiving 25 against max 5 cannot be Compliant');
-select t4.fails($q$select t4.mk('receiving_supplier_approval', '{"result":"Observation"}')$q$, '22023', 'a check with a limit needs a reading');
+insert into t4.ids values ('nr', t4.mk('receiving_supplier_approval', '{"result":"Compliant","item":"rice","limitFlag":"spoofed"}'));
+select t4.ok((select data ->> 'limitFlag' like 'no reading%' from public.haccp_records where id = t4.id('nr')), 'a delivery without a temperature is stored and flagged');
+select t4.who('S');
+select t4.fails($q$select public.review_record(t4.id('nr'), 1, 'approved')$q$, '42501', 'a flagged record needs a Food Safety Manager');
+select t4.who('E', 'aal1');
 select t4.who('F');
 select public.set_critical_limit(t4.id('P1'), null, 'reheating', 'Soup', 'C', 75, null, 'test fixture only');
 select t4.who('E', 'aal1');
-select t4.fails($q$select t4.mk('reheating', '{"reading":"30","unit":"C","parameter":"sooup"}')$q$, '22023', 'a mistyped parameter cannot avoid the limit');
+select t4.fails($q$select t4.mk('reheating', '{"result":"Compliant","reading":"30","unit":"C","parameter":"sooup"}')$q$, '22023', 'a mistyped parameter cannot be Compliant');
+insert into t4.ids values ('um', t4.mk('reheating', '{"reading":"30","unit":"C","parameter":"sooup"}'));
+select t4.ok((select data ->> 'limitFlag' like 'parameter matches%' from public.haccp_records where id = t4.id('um')), 'an unmatched parameter is flagged for the manager');
 insert into t4.ids values ('d2', t4.mk('other', '{"result":"Deviation","action":"a","disposition":"Held","notes":"chain"}'));
 select t4.fails($q$select t4.mk('pest_control', '{}', gen_random_uuid(), t4.id('d2'))$q$, '22023', 'a correction cannot change the record type');
 select t4.who('S');
@@ -163,6 +169,8 @@ select t4.who('E', 'aal1');
 select public.advance_corrective_action(t4.id('ca2'), 'open', 'in_progress', 'cause found');
 select t4.who('S');
 select t4.ok((select is_deviation from public.haccp_records where id = t4.id('d3')), 'a correction of a deviation stays a deviation');
+select t4.who('F2');
+select t4.fails($q$select public.void_record(t4.id('d2'), 1, 'void the middle')$q$, 'PT409', 'a superseded record cannot be voided before its correction');
 select t4.who('F2');
 select public.void_record(t4.id('d3'), 1, 'wrong correction');
 select t4.ok((select superseded_by is null from public.haccp_records where id = t4.id('d2')), 'voiding a correction restores the original');

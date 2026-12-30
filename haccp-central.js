@@ -68,6 +68,10 @@ async function send() {
     }
     $('signin').hidden = true;
     for (const entry of await queued()) {
+      if (entry.signedOut) {
+        if (!confirm(`This entry was typed while nobody was signed in. Send it as ${live.user.email || live.user.id}?\nهذا الإدخال كُتب دون تسجيل دخول. هل ترسله باسمك؟\n${entry.args.p_type} · ${entry.args.p_date} · ${entry.args.p_data.notes || ''}`)) { waiting++; continue; }
+        delete entry.signedOut; await put(entry);
+      }
       if (entry.refused) { refused++; continue; }
       let response;
       try { response = await client.rpc('create_record', entry.args); } catch (error) { response = { error }; }
@@ -84,15 +88,19 @@ async function send() {
 
 async function showOutbox() {
   const box = $('outbox'); box.textContent = '';
+  const signedIn = !!await session();
   for (const entry of await queued()) {
-    const card = el('article', `${entry.args.p_type} · ${entry.args.p_date}\n${JSON.stringify(entry.args.p_data)}\n` +
+    // without a session the content stays hidden: the device may be shared
+    const card = el('article', `${entry.args.p_type} · ${entry.args.p_date}\n${signedIn ? JSON.stringify(entry.args.p_data) + '\n' : ''}` +
       (entry.refused ? 'Refused by the server · رفضه الخادم: ' + entry.refused : 'Waiting for a connection · بانتظار الاتصال'), box);
-    if (entry.refused) {
+    const discard = () => el('button', 'Discard · احذف', card).onclick = async () => { if (confirm('Discard this unsent entry? · حذف هذا الإدخال غير المرسل؟')) { await drop(entry.clientId); await showOutbox(); } };
+    if (signedIn && !entry.refused) discard();
+    if (entry.refused && signedIn) {
       card.className = 'bad';
       el('button', 'Edit and resend · عدّل وأعد الإرسال', card).onclick = () => {
         reset(); resending = entry.clientId; fill(entry.args); $('cancel').hidden = false;
       };
-      el('button', 'Discard · احذف', card).onclick = async () => { if (confirm('Discard this unsent entry? · حذف هذا الإدخال غير المرسل؟')) { await drop(entry.clientId); await showOutbox(); } };
+      discard();
     }
   }
 }
@@ -127,7 +135,7 @@ async function save(event) {
     reset(); say('Correction saved · حُفظ التعديل'); return showRecords();
   }
   const clientId = resending || crypto.randomUUID();
-  await put({ clientId, userId: user.id, args: { p_property: outlet.property_id, p_outlet: outlet.id, p_type: $('type').value,
+  await put({ clientId, userId: user.id, signedOut: !await session(), args: { p_property: outlet.property_id, p_outlet: outlet.id, p_type: $('type').value,
     p_date: data.date, p_data: data, p_client_id: clientId, p_amends: null } });
   reset(); await showOutbox(); await send();
 }
@@ -195,11 +203,14 @@ async function start() {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('haccp-sw.js').catch(() => {});
   client = getClient();
   user = (await session())?.user;
-  if (user) localStorage.setItem(LAST_USER, JSON.stringify({ id: user.id, at: Date.now() }));
+  if (user) localStorage.setItem(LAST_USER, JSON.stringify({ id: user.id, email: user.email, at: Date.now() }));
   else {
     // keep accepting entries for the person who was signed in here within the last day; sending needs a sign-in
     const last = JSON.parse(localStorage.getItem(LAST_USER) || 'null');
-    if (last && Date.now() - last.at < 864e5) { user = { id: last.id }; $('signin').hidden = false; }
+    if (last && Date.now() - last.at < 864e5) {
+      user = { id: last.id }; $('signin').hidden = false;
+      el('p', `Not signed in. Entries go to the queue of ${last.email || 'the last user of this device'} and are sent only after sign-in and confirmation. · غير مسجل الدخول: تُحفظ الإدخالات في طابور ${last.email || 'آخر مستخدم'} ولا تُرسل إلا بعد الدخول والتأكيد.`, $('signin'));
+    }
   }
   if (!user) { $('signin').hidden = false; return say('Sign in first · سجّل الدخول أولًا'); }
   for (const key of FIELDS) {
