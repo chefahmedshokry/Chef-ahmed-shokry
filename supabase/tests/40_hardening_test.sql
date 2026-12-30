@@ -250,4 +250,33 @@ delete from public.memberships where user_id = t4.id('X') and role = 'supervisor
 select set_config('request.jwt.claims', '', false);
 select t4.ok((select count(*) = 0 from public.verify_integrity()), 'a legitimate delete of master data is not reported');
 select t4.ok((select count(*) = 0 from public.verify_integrity()) and public.verify_audit_chain() is null, 'history is intact after the rolled-back attacks');
+-- ---------- M3: the manager who opened an action cannot close it
+select t4.who('F');
+set role authenticated;
+insert into t4.ids values ('d9', t4.mk('other', '{"result":"Deviation","action":"a","disposition":"Held","notes":"m3"}'));
+insert into t4.ids values ('ca9', public.create_corrective_action(t4.id('d9'), 'opened by a manager', t4.id('E'), now() + interval '1 day'));
+select t4.who('E', 'aal1');
+select public.advance_corrective_action(t4.id('ca9'), 'open', 'in_progress', 'cause found');
+select t4.who('S');
+select public.advance_corrective_action(t4.id('ca9'), 'in_progress', 'verified', 'checked and fine');
+select t4.who('F');
+select t4.fails($q$select public.advance_corrective_action(t4.id('ca9'), 'verified', 'closed', 'closing my own')$q$, '42501', 'M3 the opener cannot close the action');
+reset role;
+
+-- ---------- L2, L3, L10, M6
+select t4.ok(private.local_horizon('2026-10-29 21:30+00', 'Africa/Cairo') = timestamp '2026-10-30 00:35'
+  and timestamptz '2026-10-29 21:30+00' at time zone 'Africa/Cairo' = timestamp '2026-10-29 23:30', 'L2 the repeated autumn hour is not treated as the future');
+select t4.ok(not exists (select 1 from unnest(array['anon','authenticated','service_role']) r, unnest(array['public.record_no_seq','public.audit_log_id_seq','public.record_reviews_id_seq','public.haccp_record_versions_id_seq']) q
+    where has_sequence_privilege(r, q, 'UPDATE') or has_sequence_privilege(r, q, 'USAGE'))
+  and not exists (select 1 from unnest(array['public.v_record_day_summary','public.v_corrective_actions_status']) v where has_table_privilege('anon', v, 'SELECT') or has_table_privilege('authenticated', v, 'UPDATE')),
+  'L10 no leftover sequence or view privileges');
+select t4.tamper($q$insert into public.audit_log (at, actor_role, action, table_name, prev_hash, hash, hash_version)
+  values (now(), 'x', 'INSERT', 'haccp_records', 'a', 'b', 1)$q$, 'audit_format1_after_seal', 'M6 a format 1 row forged after the seal is detected');
+select t4.who('E', 'aal1');
+set role authenticated;
+select t4.fails($q$select t4.mk('other', '{"time":"00:01","checkTime":"00:00","notes":"l3a"}')$q$, '22023', 'L3 a check time before the start means after midnight, so it is in the future today');
+select t4.ok(public.create_record(t4.id('P1'), t4.id('OUT1'), 'other', (now() at time zone 'Africa/Cairo')::date - 1,
+  t4.data(jsonb_build_object('date', ((now() at time zone 'Africa/Cairo')::date - 1)::text, 'time', '23:59', 'checkTime', '00:00', 'notes', 'l3b')), gen_random_uuid()) is not null,
+  'L3 the same pair is accepted for yesterday');
+reset role;
 select 'ALL CHECKS 40 DONE';

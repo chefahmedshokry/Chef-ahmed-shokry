@@ -156,6 +156,31 @@ const OTHER = 'Other / أخرى / أخرى';
       await c.close();
     }
 
+    // Arabic link label (L14) and a split export that can be imported again (L12)
+    {
+      const c = await browser.newContext({ acceptDownloads: true });
+      const p = await c.newPage();
+      p.on('dialog', d => d.accept());
+      await p.goto(url + '?lang=ar');
+      const big = n => JSON.stringify({ app: 'chef-ahmed-haccp-records', version: 2, rows: Array.from({ length: 1600 }, (_, i) => ({ id: n + i, recordId: n + i, amendmentOf: i ? '' : 'X', notes: 'x'.repeat(1200), action: 'y'.repeat(1200) })) });
+      const load = async body => {
+        await p.evaluate(() => { document.getElementById('hStatus').textContent = ''; });
+        await p.setInputFiles('#hFile', { name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(body) });
+        await p.waitForFunction(() => document.getElementById('hFile').value === '' && document.getElementById('hStatus').textContent !== '', null, { timeout: 60000 });
+      };
+      await load(big('a'));
+      await load(big('b'));
+      check('the correction link is labelled in Arabic', (await p.textContent('#hRows')).includes('يصحح: X'));
+      const files = [];
+      p.on('download', d => files.push(d));
+      await p.click('#hJson');
+      for (let i = 0; i < 100 && files.length < 2; i++) await p.waitForTimeout(100);
+      await p.waitForTimeout(500);
+      const parts = await Promise.all(files.map(async d => fs.readFileSync(await d.path(), 'utf8')));
+      check('a large export is split into importable parts holding every record', parts.length >= 2 && parts.every(t => Buffer.byteLength(t) <= 5 * 1024 * 1024) && parts.reduce((n, t) => n + JSON.parse(t).rows.length, 0) === 3200);
+      await c.close();
+    }
+
     // leaving with unsaved records asks first (H8)
     const c = await browser.newContext();
     const p = await c.newPage();
