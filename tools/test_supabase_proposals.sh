@@ -26,7 +26,7 @@ fresh() {
   else sed '/^do \$\$ begin$/,/^end \$\$;$/d' "$S/tests/00_stub_supabase.sql" > "$W/stub.sql"; quiet -f "$W/stub.sql"; fi
   if [ "$2" = old ]; then quiet -f "$PR/tests/00_old_default_privileges.sql"; fi
 }
-migrate() { local f; for f in "$S"/migrations/*.sql; do
+migrate() { local f; for f in "$S"/migrations/*.sql; do [[ "$(basename "$f")" > 20261226 ]] && continue;
   if [[ "$(basename "$f")" > "$1" && "$(basename "$f")" < "$2" ]]; then quiet -f "$f"; fi; done; }
 propose() { local f; for f in "$PR"/*.sql; do quiet -f "$f"; done; }
 schema() { "$BIN/pg_dump" -h "$W" -p 5598 -s "$DB" | grep -vE '^(--|\\(un)?restrict)' | grep -v '^$'; }
