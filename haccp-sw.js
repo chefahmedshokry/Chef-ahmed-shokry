@@ -1,0 +1,15 @@
+// Lets haccp-central.html open without a connection. It touches only these files and never API requests.
+const CACHE = 'haccp-central-v1';
+const SHELL = ['haccp-central.html', 'haccp-central.js', 'auth/shared.js', 'auth/config.js', 'auth/vendor/supabase-2.120.0.js']
+  .map(path => new URL(path, self.location.href).href);
+self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', event => { event.waitUntil(clients.claim()); });
+self.addEventListener('fetch', event => {
+  const url = event.request.url.split('?')[0];
+  if (event.request.method !== 'GET' || !SHELL.includes(url)) return;
+  // network first, so a new deployment is picked up; the cache is only the offline fallback
+  event.respondWith(fetch(event.request).then(response => {
+    if (response.ok) { const copy = response.clone(); caches.open(CACHE).then(c => c.put(url, copy)); }
+    return response;
+  }).catch(() => caches.match(url)));
+});

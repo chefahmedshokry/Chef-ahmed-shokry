@@ -3,6 +3,7 @@ name: HACCP security regression tests
 on:
   push:
     branches:
+      - main
       - haccp-security-hardening
       - fix/haccp-security-clean-main-2026-12-27
   pull_request:
@@ -10,6 +11,7 @@ on:
       - "supabase/**"
       - "tools/test_supabase.sh"
       - "tools/test_supabase_proposals.sh"
+      - "tools/haccp_backup.sh"
       - ".github/workflows/haccp-security-tests.yml"
 
 permissions:

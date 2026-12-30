@@ -1,0 +1,170 @@
+'use strict';
+// haccp-central.html in a real browser against a real, disposable PostgreSQL with all migrations.
+// SIMULATED: the transport (supabase-js, PostgREST, Supabase Auth). A stand-in library turns the page's
+// calls into SQL run as the "authenticated" role, so database rules and RLS are real, the network is not.
+// Starts its own database through tools/test_haccp_central.sh.
+if (!process.env.HACCP_PG) {
+  const r = require('child_process').spawnSync('bash', [require('path').resolve(__dirname, '..', 'tools', 'test_haccp_central.sh')], { stdio: 'inherit' });
+  process.exit(r.status === null ? 1 : r.status);
+}
+const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const root = path.resolve(__dirname, '..');
+let failures = 0, passes = 0;
+const check = (name, ok) => { ok ? passes++ : failures++; console.log((ok ? 'PASS ' : 'FAIL ') + name); };
+
+const lit = v => (v === null || v === undefined) ? 'null' : "'" + (typeof v === 'object' ? JSON.stringify(v) : String(v)).replace(/'/g, "''") + "'";
+const ident = v => { if (!/^[a-z0-9_]+$/i.test(v)) throw new Error('identifier'); return v; };
+function sql(text) { return execFileSync('psql', ['-d', 'central', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1', '-v', 'VERBOSITY=verbose', '-qtAX'], { input: text, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'] }).trim(); }
+const asUser = (uid, body) => sql(`set standard_conforming_strings = on;\nselect set_config('request.jwt.claims', ${lit({ sub: uid, role: 'authenticated', aal: 'aal2' })}, false) \\g /dev/null\nset role authenticated;\n${body};`);
+function run(uid, call) {
+  try {
+    if (call.rpc) {
+      const args = Object.entries(call.args).map(([k, v]) => `${ident(k)} => ${lit(v)}`).join(', ');
+      return { data: asUser(uid, `select public.${ident(call.rpc)}(${args})`), error: null };
+    }
+    const cols = call.cols === '*' ? '*' : call.cols.split(',').map(ident).join(',');
+    let q = `select ${cols} from public.${ident(call.table)}`;
+    if (call.eq.length) q += ' where ' + call.eq.map(([k, v]) => `${ident(k)} = ${lit(v)}`).join(' and ');
+    if (call.order) q += ` order by ${ident(call.order[0])} ${call.order[1] ? 'asc' : 'desc'}`;
+    if (call.limit) q += ` limit ${Number(call.limit)}`;
+    return { data: JSON.parse(asUser(uid, `select coalesce(json_agg(x), '[]') from (${q}) x`)), error: null };
+  } catch (e) {
+    const m = String(e.stderr || e.message).match(/ERROR:\s+([0-9A-Z]{5}):\s*(.*)/);
+    return { data: null, error: { code: m ? m[1] : 'XX000', message: m ? m[2] : String(e.stderr || e.message) } };
+  }
+}
+const FAKE = `globalThis.supabase = { createClient() {
+  const uid = () => localStorage.getItem('testUser');
+  const net = async call => {
+    if (!navigator.onLine) return { data: null, error: { code: '', message: 'TypeError: Failed to fetch' } };
+    const r = await window.__db(uid(), call);
+    if (call.rpc && localStorage.getItem('testLoseResponse')) { localStorage.removeItem('testLoseResponse'); return { data: null, error: { code: '', message: 'TypeError: Failed to fetch' } }; }
+    return r;
+  };
+  return {
+    auth: { getSession: async () => ({ data: { session: uid() ? { user: { id: uid() } } : null } }) },
+    rpc: (rpc, args) => net({ rpc, args }),
+    from: table => { const call = { table, cols: '*', eq: [] };
+      const q = { select: c => (call.cols = c, q), eq: (k, v) => (call.eq.push([k, v]), q), order: (k, o) => (call.order = [k, !o || o.ascending !== false], q),
+        limit: n => (call.limit = n, q), then: (a, b) => net(call).then(a, b) }; return q; } };
+} };`;
+
+const U = { O: '00000000-0000-0000-0000-0000000000a0', E: '00000000-0000-0000-0000-0000000000a4', S: '00000000-0000-0000-0000-0000000000a3', F: '00000000-0000-0000-0000-0000000000a2' };
+const P = '10000000-0000-0000-0000-000000000001', OUT = '20000000-0000-0000-0000-000000000001';
+
+(async () => {
+  sql(`insert into auth.users (id, raw_user_meta_data) select v::uuid, jsonb_build_object('full_name', 'User ' || k) from (values ${Object.entries(U).map(([k, v]) => `('${k}','${v}')`).join(',')}) x(k, v);
+    insert into public.admin_roles values ('${U.O}', 'owner');
+    insert into public.properties (id, name, country_code) values ('${P}', 'Hotel', 'EG');
+    insert into public.outlets (id, property_id, name) values ('${OUT}', '${P}', 'Main kitchen');
+    select set_config('request.jwt.claims', '{"sub":"${U.O}","role":"authenticated","aal":"aal2"}', false) \\g /dev/null
+    update public.profiles set active = true where true;
+    insert into public.memberships (user_id, property_id, role) values ('${U.E}', '${P}', 'employee'), ('${U.S}', '${P}', 'supervisor'), ('${U.F}', '${P}', 'food_safety_manager');`);
+
+  const server = http.createServer((req, res) => {
+    const name = decodeURIComponent(req.url.split('?')[0]).slice(1);
+    const type = name.endsWith('.js') ? 'text/javascript' : 'text/html; charset=utf-8';
+    if (name.startsWith('auth/vendor/supabase-')) { res.writeHead(200, { 'content-type': type }); return res.end(FAKE); }
+    const file = path.join(root, path.normalize(name));
+    if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'content-type': type }); res.end(fs.readFileSync(file));
+  });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}/haccp-central.html`;
+  const browser = await chromium.launch();
+  const errors = [];
+  let answers = [];
+  const device = async uid => {
+    const context = await browser.newContext();
+    await context.exposeFunction('__db', run);
+    await context.addInitScript(u => localStorage.setItem('testUser', u), uid);
+    const page = await context.newPage();
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('dialog', d => (d.type() === 'prompt' ? (answers.length ? d.accept(answers.shift()) : d.dismiss()) : d.accept()));
+    await page.goto(base);
+    await page.waitForSelector('#app:not([hidden])');
+    return { context, page };
+  };
+  const count = where => Number(sql(`select count(*) from public.haccp_records where ${where}`));
+  const enter = async (page, notes, extra = {}) => {
+    await page.selectOption('#type', 'other');
+    await page.fill('#f_station', 'Hot');
+    await page.selectOption('#f_result', 'Observation');
+    await page.fill('#f_notes', notes);
+    for (const [k, v] of Object.entries(extra)) await ((await page.$eval('#f_' + k, e => e.tagName)) === 'SELECT' ? page.selectOption('#f_' + k, v) : page.fill('#f_' + k, v));
+    await page.click('#form button[type=submit]');
+  };
+  const until = async (fn, ms = 10000) => { const end = Date.now() + ms; while (Date.now() < end) { if (await fn()) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
+  try {
+    const e = await device(U.E);
+    await e.page.evaluate(() => navigator.serviceWorker.ready);
+    await enter(e.page, 'online entry');
+    check('an entry is stored in the central database', await until(() => count("data->>'notes' = 'online entry'") === 1));
+    check('nothing is left in the outbox', await until(async () => await e.page.textContent('#outbox') === ''));
+
+    await e.context.setOffline(true);
+    await enter(e.page, 'offline entry');
+    check('offline entry is queued, not reported as saved', await until(async () => (await e.page.textContent('#outbox')).includes('Waiting for a connection')) && count("data->>'notes' = 'offline entry'") === 0);
+    await e.page.reload();
+    await e.page.waitForSelector('#app:not([hidden])');
+    check('page reopens offline and the queued entry survived the reload', await until(async () => (await e.page.textContent('#outbox')).includes('offline entry')));
+    await e.context.setOffline(false);
+    await e.page.click('#send');
+    check('queued entry is sent when the connection returns', await until(() => count("data->>'notes' = 'offline entry'") === 1));
+
+    await e.page.evaluate(() => localStorage.setItem('testLoseResponse', '1'));
+    await enter(e.page, 'lost response');
+    await until(async () => (await e.page.textContent('#outbox')).includes('lost response'));
+    await e.page.click('#send');
+    check('a lost server reply does not create a second record', await until(async () => await e.page.textContent('#outbox') === '') && count("data->>'notes' = 'lost response'") === 1);
+
+    await until(async () => await e.page.textContent('#outbox') === '' && await e.page.inputValue('#f_notes') === '');
+    await e.page.selectOption('#type', 'cooking_core_temperature');
+    await e.page.fill('#f_station', 'Hot'); await e.page.selectOption('#f_result', 'Compliant'); await e.page.fill('#f_reading', '20'); await e.page.selectOption('#f_unit', 'C'); await e.page.fill('#f_notes', 'cold chicken');
+    await e.page.click('#form button[type=submit]');
+    check('a refused entry is kept with the server reason', await until(async () => (await e.page.textContent('#outbox')).includes('no approved limit')) && count("data->>'notes' = 'cold chicken'") === 0);
+
+    // approval against a stale screen
+    const s = await device(U.S);
+    const card = (page, text) => page.locator('#records article', { hasText: text });
+    await card(s.page, 'online entry').waitFor();
+    await e.page.click('#reload');
+    await card(e.page, 'online entry').locator('button', { hasText: 'Correct' }).click();
+    await e.page.fill('#f_notes', 'online entry corrected');
+    answers = ['typing mistake'];
+    await e.page.click('#form button[type=submit]');
+    check('correction creates version 2', await until(() => count("data->>'notes' = 'online entry corrected' and current_version = 2") === 1));
+    await card(s.page, 'online entry').locator('button', { hasText: 'Approve' }).click();
+    check('approval from a stale screen is refused', await until(async () => (await s.page.textContent('#status')).includes('record changed')) && count("status = 'approved'") === 0);
+    check('the stale screen now shows the new version', await until(async () => (await s.page.textContent('#records')).includes('online entry corrected')));
+    await card(s.page, 'online entry corrected').locator('button', { hasText: 'Approve' }).click();
+    check('the seen version is approved', await until(() => count("status = 'approved' and current_version = 2") === 1));
+
+    // deviation, corrective action and void through the page
+    await e.page.evaluate(() => document.getElementById('cancel').click());
+    await enter(e.page, 'deviation entry', { result: 'Deviation', action: 'isolated', disposition: 'Held' });
+    await until(() => count('is_deviation') === 1);
+    const f = await device(U.F);
+    await card(f.page, 'deviation entry').waitFor();
+    answers = ['repair the unit', U.E, new Date(Date.now() + 3 * 864e5).toISOString().slice(0, 10)];
+    await card(f.page, 'deviation entry').locator('button', { hasText: 'Open corrective action' }).click();
+    check('corrective action opened', await until(() => sql('select count(*) from public.corrective_actions') === '1'));
+    answers = ['door seal failed'];
+    await card(f.page, 'deviation entry').locator('button', { hasText: 'in_progress' }).click();
+    check('corrective action in progress with root cause', await until(() => sql("select count(*) from public.corrective_actions where status = 'in_progress' and root_cause = 'door seal failed'") === '1'));
+    answers = ['entered twice by mistake'];
+    await card(f.page, 'lost response').locator('button', { hasText: 'Void' }).click();
+    check('void keeps the record with its reason', await until(() => count("status = 'voided' and voided_reason = 'entered twice by mistake'") === 1));
+
+    check('database history verifies after all browser actions', sql('select count(*) from public.verify_integrity()') === '0');
+    check('no script errors', errors.length === 0 || (console.log(errors), false));
+  } finally {
+    await browser.close(); server.close();
+  }
+  console.log(`passes ${passes} failures ${failures}`);
+  process.exit(failures ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

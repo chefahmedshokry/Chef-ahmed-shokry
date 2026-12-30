@@ -1,0 +1,50 @@
+=== head
+HACCP Central Records | Chef Ahmed Shokry
+Central HACCP records for signed-in kitchen staff.
+lang=en dir=ltr
+=== page
+Skip to content · انتقل إلى المحتوى
+Home · الرئيسيةHACCP Centre · مركز الهاسب
+العربية
+HACCP Central Records · سجلات الهاسب المركزية
+The official copy is the central database. This device only holds entries waiting to be sent. · النسخة الرسمية في قاعدة البيانات المركزية، وهذا الجهاز يحتفظ فقط بالإدخالات التي تنتظر الإرسال.
+Loading… · جارٍ التحميل…
+Sign in · تسجيل الدخول
+Multi-factor verification · التحقق الثنائي · Device-only logbook · دفتر الجهاز
+New record · سجل جديد
+Outlet · المنفذ
+Record type · نوع السجل
+Date · التاريخ
+Save · حفظ
+Cancel correction · إلغاء التعديل
+Waiting to be sent · بانتظار الإرسال
+Send now · أرسل الآن
+Central records · السجلات المركزية
+Refresh · تحديث
+--- attributes
+aria-label: Main
+value: date = <current-now>
+--- links
+#main
+index.html
+haccp-center.html
+auth/login.html
+auth/verify-mfa.html
+haccp-records.html
+--- anchors
+lang
+main
+status
+signin
+app
+formTitle
+form
+outlet
+type
+date
+fields
+cancel
+outbox
+send
+reload
+records

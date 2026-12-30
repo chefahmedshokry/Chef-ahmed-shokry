@@ -6,6 +6,7 @@ food-safety-haccp.html
 garde-manger-cold-kitchen.html
 glossary-documentation-assessment.html
 haccp-center.html
+haccp-central.html
 haccp-records.html
 index.html
 international-cuisines.html
