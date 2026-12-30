@@ -1,5 +1,7 @@
 # HACCP record coverage (P1), 18 Dec 2026
 
+**Read this first (30 Dec 2026):** "existing" or "New" below means the form type exists. It does not mean the check is complete, validated or compliant. Several requested records are combined into one type, there is no separate product-hold or effectiveness-review type, and no food limits are built in.
+
 Scope: `haccp-records.html`, the browser-only prototype. It is **not** a secure record system; secure storage, login, roles and audit trail belong to the Supabase phase (P2+).
 "Mandatory fields" means the browser form refuses to save the record without them (`validateRecord`, covered by `tests/haccp-records.test.js`).
 

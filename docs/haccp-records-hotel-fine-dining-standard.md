@@ -2,6 +2,8 @@
 
 **Status:** Operational template specification / pilot. Not a certified HACCP plan, regulatory approval, or substitute for a property-specific food safety management system.
 
+**Read this first (30 Dec 2026):** sections below describe the intended catalogue and controls, not what is implemented. For what is implemented and tested see `docs/haccp-hotel-grade.md`.
+
 ## 1. Intended operating environments
 
 Designed as a records catalogue for multi-outlet hotels, luxury resorts, fine-dining restaurants, banqueting, room service, staff dining, central production kitchens, pastry, bakery, garde manger, butchery, fish preparation, hot line, cold kitchen, stewarding, receiving and stores.
