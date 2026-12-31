@@ -39,3 +39,4 @@ migrate hardened
 tests hardened 30_content_aal2_test.sql 31_restrictive_aal2_write_guard_test.sql 40_hardening_test.sql 41_operations_test.sql
 bash "$ROOT/supabase/tests/50_concurrency.sh" hardened
 bash "$ROOT/supabase/tests/60_backup_restore.sh" hardened "$W"
+bash "$ROOT/supabase/tests/70_anchor_offsite.sh" hardened "$W"

@@ -1,6 +1,12 @@
 # GitHub Pages: keep development files out of the published site
 exclude:
   - auth/
+  # pages that need the database and security headers are served by Vercel only
+  - haccp-central.html
+  - haccp-central.js
+  - haccp-sw.js
+  - supabase
+  - docs
   - tools
   - tests
   - README.md

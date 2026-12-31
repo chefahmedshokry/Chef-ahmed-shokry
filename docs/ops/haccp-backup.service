@@ -1,0 +1,11 @@
+# Runs on a separate backup host, not on the database server. Secrets come from the root-only environment file.
+[Unit]
+Description=HACCP encrypted backup and external anchor
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/haccp/backup.env
+ExecStart=/bin/bash /opt/haccp/tools/haccp_offsite.sh push ${HACCP_DB} ${HACCP_DEST}
+ExecStart=/bin/bash /opt/haccp/tools/haccp_anchor.sh anchor ${HACCP_DB} ${HACCP_ANCHOR_LOG}

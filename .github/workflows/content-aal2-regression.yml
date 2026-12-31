@@ -10,11 +10,6 @@ on:
       - "tools/test_supabase.sh"
       - ".github/workflows/content-aal2-regression.yml"
   pull_request:
-    paths:
-      - "supabase/migrations/**"
-      - "supabase/tests/**"
-      - "tools/test_supabase.sh"
-      - ".github/workflows/content-aal2-regression.yml"
   workflow_dispatch:
 
 permissions:

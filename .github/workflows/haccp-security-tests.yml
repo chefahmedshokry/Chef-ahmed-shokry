@@ -7,12 +7,6 @@ on:
       - haccp-security-hardening
       - fix/haccp-security-clean-main-2026-12-27
   pull_request:
-    paths:
-      - "supabase/**"
-      - "tools/test_supabase.sh"
-      - "tools/test_supabase_proposals.sh"
-      - "tools/haccp_backup.sh"
-      - ".github/workflows/haccp-security-tests.yml"
 
 permissions:
   contents: read
@@ -27,7 +21,7 @@ jobs:
       - name: Install PostgreSQL server tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y postgresql postgresql-client
+          sudo apt-get install -y postgresql postgresql-client age
 
       - name: Run disposable HACCP database tests
         run: |

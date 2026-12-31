@@ -11,4 +11,4 @@ trap "as_pg \"'$BIN/pg_ctl' -D '$W/data' -m immediate stop >/dev/null 2>&1\" || 
 export PGHOST="$W" PGPORT=5598 PATH="$BIN:$PATH"
 psql -U postgres -d postgres -qc 'create database central'
 for f in "$ROOT/supabase/tests/00_stub_supabase.sql" "$ROOT"/supabase/migrations/*.sql; do psql -U postgres -d central -v ON_ERROR_STOP=1 -q -f "$f" >/dev/null; done
-HACCP_PG=1 node "$ROOT/tests/haccp-central.e2e.js"
+HACCP_PG=1 node "$ROOT/tests/${1:-haccp-central.e2e.js}"

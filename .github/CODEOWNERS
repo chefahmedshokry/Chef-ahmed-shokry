@@ -1,0 +1,6 @@
+# Every change needs the owner's review; database and security paths are listed for visibility.
+*                  @chefahmedshokry
+/supabase/         @chefahmedshokry
+/auth/             @chefahmedshokry
+/.github/          @chefahmedshokry
+/tools/            @chefahmedshokry
