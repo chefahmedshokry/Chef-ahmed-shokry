@@ -1,5 +1,7 @@
 # HACCP Enterprise Platform — Backend Architecture & Acceptance Specification
 
+> **Status (31 Dec 2026):** this file is a design or older description, not evidence of what works. Verified state and open items: `docs/haccp-hotel-grade.md`.
+
 **Status:** Design specification only. No backend, database, authentication, e-signature or immutable audit service is deployed by this document.
 
 ## 1. Production architecture

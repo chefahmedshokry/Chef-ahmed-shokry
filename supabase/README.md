@@ -1,5 +1,7 @@
 # Supabase setup (owner instructions)
 
+> **Status (31 Dec 2026):** this file is a design or older description, not evidence of what works. Verified state and open items: `docs/haccp-hotel-grade.md`. It predates migrations 20261230–20261231, which change function signatures and roles.
+
 **Status: the repository contains the HACCP schema and a security-hardening review branch. The branch has not been applied to the real Supabase project, and the website connection is not yet verified. Do not treat this as production-ready.** Nothing here contains credentials.
 
 ## What only you can do (about 15 minutes, works from a phone browser)

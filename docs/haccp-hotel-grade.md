@@ -1,49 +1,103 @@
-# HACCP hardening: what exists, what is not verified, how it could be deployed
+# HACCP system: verified state, production dependencies, deployment plan
 
-Branch `fix/haccp-hotel-grade`. Nothing here has been applied to any Supabase project, pushed, or deployed.
+Branch `fix/haccp-hotel-grade`. Nothing here has been pushed, deployed or applied to any Supabase project.
+This file is the authoritative status; other HACCP documents describe intentions or older states.
 
-## Parts
-- `haccp-records.html`: device-only logbook. Not an official record.
-- `haccp-central.html`: central records through database functions only; new entries queue on the device while offline.
-  Corrections, reviews, voids and corrective actions need a connection.
-- `supabase/migrations/20261230000001_haccp_integrity.sql`: serialised audit chain, integrity verifier, checkpoint.
-- `supabase/migrations/20261230000002_haccp_workflow.sql`: validation, versioned workflow, roles, privileges.
+**Not production ready.** No part has been run against a real Supabase project.
 
-## Database functions
-`create_record`, `amend_record`, `review_record`, `void_record` (the last three need the version the user saw),
-`create_corrective_action`, `advance_corrective_action`, `set_critical_limit`, `verify_integrity`,
-`export_checkpoint`, `verify_checkpoint`. A version conflict returns SQLSTATE `PT409`.
-No food limits are shipped. A temperature record cannot be Compliant until a Food Safety Manager enters an approved limit with its source.
+## 1. Parts
+| Part | Role |
+|---|---|
+| `haccp-central.html/.js` | Central records through database functions. New entries queue on the device while offline; corrections, reviews, voids and corrective actions need a connection. |
+| `haccp-records.html` | Device-only logbook, opens offline. **Not an official record**: names are typed and unverified, data can be edited in the browser. |
+| `supabase/migrations/` | Schema, RLS, workflow functions, hash-chained audit, auditor role. |
+| `tools/haccp_backup.sh`, `haccp_offsite.sh`, `haccp_anchor.sh` | Verified backup, encrypted off-server copy and restore drill, signed external checkpoints. |
 
-## Verification commands
-    tools/test_supabase.sh                 # schema, roles, workflow, tampering, concurrency, backup and restore
-    tools/test_supabase_proposals.sh       # the earlier review-only proposals against the pre-hardening schema
-    tools/test_haccp_central.sh            # central page in Chromium on a real PostgreSQL (transport simulated)
-    node tests/haccp-safety.e2e.js         # local logbook data safety
+## 2. Verified locally (PostgreSQL 16, Chromium)
+Database rules, RLS, roles, concurrency, integrity checks, backup/restore, anchoring and encrypted copies on one
+machine; both pages in Chromium. The central page test uses a **simulated** Supabase transport.
 
-## Not verified
-Real Supabase (Auth, PostgREST, TOTP enrolment, `postgres` role attributes), PostgreSQL 17, Node 20,
-physical devices, Safari/Firefox, load beyond 16 concurrent writers, restore from a Supabase backup.
+## 3. NOT verified
+Real Supabase (Auth, TOTP, PostgREST, `postgres` role under FORCE RLS), PostgreSQL 17, Node 20, GitHub Actions,
+transport to a second machine, systemd scheduling on a real host, physical devices, Safari/Firefox, paper printing,
+load above 16 concurrent writers, the shape of production `admin_roles`.
+Commands: see section 9. The real-backend suite is `tests/supabase-real/` (**NOT RUN**).
 
-## Limits of the protection
-A database owner or superuser can disable triggers and rewrite every table, including the chain head.
-The verifier detects partial tampering. A full consistent rewrite is detected only by comparing with a checkpoint
-kept outside the database by someone who does not administer it, and only up to the time of that checkpoint.
+## 4. Roles and MFA
+| Role | Can | MFA |
+|---|---|---|
+| Employee | record; correct own unapproved records; work own corrective actions | only if the property sets `require_mfa_for_entry` |
+| Supervisor | above; review non-deviations; open and verify corrective actions | review and verification |
+| Food Safety Manager | review deviations and limit-flagged records; void; approve limits; close corrective actions | always |
+| Administrator | outlets, employee/supervisor memberships | always |
+| Auditor | read one property: records, versions, reviews, actions, its audit rows. Writes nothing; cannot hold another role there | always |
+| Owner (`admin_roles`) | properties, FSM/admin/auditor roles, integrity and checkpoint functions | always |
 
-## Deployment steps (not performed; each needs the owner's approval)
-1. Run the CI workflows on a pull request; do not merge before they pass.
-2. Apply all migrations to the empty test project first. Run `verify_integrity()`. Enrol real TOTP users and repeat
-   the browser scenarios of `tests/haccp-central.e2e.js` by hand, including the read-only preview behaviour.
-3. Disable public sign-up, enable leaked-password protection, require TOTP for supervisors and managers.
-4. Production: take a backup and a checkpoint, apply migrations, set each property's time zone and late-entry days,
-   create at least two Food Safety Managers (closure and voiding deviations need a second person), enter approved limits.
-5. Schedule `tools/haccp_backup.sh` (or a paid Supabase backup plan) with a copy off the database host, and
-   rehearse `restore` quarterly. The free plan has no automatic backups.
-6. GitHub: protect `main` (require both workflows, no force push). Turn off GitHub Pages, or accept that it serves
-   the site without the security headers in `vercel.json`.
-7. Rollback: restore the backup taken in step 4. The migrations have no down scripts.
+A site needs at least two Food Safety Managers, or deviations one of them records or owns cannot be voided or closed.
+Who typed a record is taken from the signed-in session, never from text. A queued entry typed without a confirmed
+session belongs to nobody until a signed-in person claims it; it is then marked `captured: signed-out`. The claim is
+that person's statement: a shared device cannot prove who typed.
 
-## Open decisions
-- Canonical domain: most pages name `chef-ahmed-shokry.vercel.app`, the HACCP pages name `www.chefahmedshokry.com`.
-- `tools/gen_recipe_review.py` produces text that differs from the committed recipe review documents.
-- The records page is in the sitemap but not in the library search: `tests/search.test.js` fixes the number of search entries.
+## 5. Food-safety content
+No limits are shipped. A Food Safety Manager enters each limit with its source. Under a limit, "Compliant" needs a
+reading; a check no limit covers is flagged for the manager. Record types for traceability, mock recall, product hold,
+water, ice and effectiveness verification require identifying fields only; no pass mark or recovery percentage is
+implied. `trace_lot(property, lot)` lists records naming a lot. It matches the typed lot text: a mistyped lot is not found.
+
+## 6. Protection limits and threat analysis
+| Threat | Control | Residual risk |
+|---|---|---|
+| Stolen or shared device | RLS, sessions, content hidden when signed out, explicit claim | Anyone holding an unlocked signed-in device acts as that user. Device queue is readable with developer tools. |
+| Stale screen or double submit | expected version, client id, disabled Save | — |
+| Self-approval, role escalation | separation of duties, owner-only privileged roles | Collusion of two accounts; one person holding two accounts. |
+| Forged values | server validation, approved limits | A false but plausible reading cannot be detected. |
+| API abuse with a stolen token | no direct table writes, MFA for sensitive actions | Employee entry without MFA unless the property requires it. |
+| Database owner / service key / Supabase staff | hash chain, live-vs-audit comparison, anchors signed with a key held elsewhere | **The owner can disable triggers and rewrite everything.** Only history up to the last anchor kept outside their reach is detectable; entries made and removed between anchors are not. |
+| Loss of the project | encrypted off-server copies | Loses everything after the last copy (up to 6 h with the sample timer). Auth users and project settings are not in the dump. |
+| Malicious code change | CI, branch ruleset (not yet applied) | A single owner can bypass or edit the ruleset. |
+| Device lost before sync | on-device queue | Unsent entries are lost with the device or cleared browser data. |
+
+## 7. Production dependencies (owner actions, none performed)
+1. **Branch protection:** import `docs/ops/github-ruleset-main.json` (Settings → Rules → Rulesets) after the three checks
+   have run once. `required_approving_review_count` is 0 because there is one maintainer; raise it with a second one.
+2. **Passwords and accounts:** disable public sign-up; minimum length 12 with mixed character classes; confirm email;
+   enable TOTP. Leaked-password protection is available only on the Supabase **Pro plan and above**
+   (https://supabase.com/docs/guides/auth/password-security); on the free plan it stays off.
+3. **GitHub Pages:** `_config.yml` keeps the central page, service worker, `supabase/` and `docs/` out of Pages. Better: turn
+   Pages off if Vercel is the only intended host.
+4. **Backup host:** a second machine with PostgreSQL client tools and `age`; install `docs/ops/haccp-backup.{service,timer}`;
+   `/etc/haccp/backup.env` (root only): PG* connection, `HACCP_DB`, `HACCP_DEST`, `HACCP_AGE_RECIPIENT`,
+   `HACCP_ANCHOR_KEY_FILE`, `HACCP_ANCHOR_LOG`. Keep the age private key off both servers. Use object lock or
+   equivalent at the destination. Run `haccp_offsite.sh drill` monthly and alert on any failed unit.
+5. **Canonical domain:** 23 pages point to `chef-ahmed-shokry.vercel.app`, 5 to `www.chefahmedshokry.com`. Choose one.
+6. **Pull request #72** (older approach) must not be merged over this work.
+
+## 8. Migration review and deployment order
+| File | Does | Risk |
+|---|---|---|
+| `20261230000001_haccp_integrity` | audit head lock, history seal, verifiers | refuses to run if existing history does not verify or `admin_roles(user_id)` is not unique |
+| `20261230000002_haccp_workflow` | validation, versioned functions, **drops the old review/amend/void signatures**, revokes direct writes, FORCE RLS | any client using old calls or direct inserts stops working |
+| `20261231000001_auditor_role` | adds enum value | cannot be removed |
+| `20261231000002_haccp_operations` | fields, types, auditor policies, MFA option, reviewer role | additive |
+
+There are no down scripts; rollback is restoring the backup taken just before.
+Order: PR with green CI → disposable Supabase project and `tests/supabase-real` → check production `admin_roles` →
+backup and anchor → apply in name order → set roles and limits → deploy the site → run the manual checks.
+
+## 9. Test commands
+```
+bash tools/test_supabase.sh            # database, concurrency, backup, anchors (age needed for the encrypted copy)
+bash tools/test_supabase_proposals.sh
+node tests/haccp-central.e2e.js        # simulated transport
+node tests/haccp-safety.e2e.js
+node tests/supabase-real-selftest.js   # checks the script only, against an emulator
+node tests/supabase-real/run.mjs       # NOT RUN here; needs a disposable Supabase project
+```
+The full site checks are the steps of `.github/workflows/phase-2-validation.yml`.
+
+## 10. Still open or limited
+- Branch protection, password settings, Pages setting, backup host, domain: owner actions above.
+- Water/ice and traceability/recall: separate types added; the old combined types remain for history.
+- Effectiveness verification is a record that references a real corrective action; it has no schedule or reminder.
+- Imported device-logbook records cannot be reviewed, corrected or voided on the device page.
+- Owner integrity functions are not available to auditors (they span all properties).

@@ -1,5 +1,7 @@
 # HACCP Records Framework — Hotel & Fine-Dining Edition
 
+> **Status (31 Dec 2026):** this file is a design or older description, not evidence of what works. Verified state and open items: `docs/haccp-hotel-grade.md`.
+
 **Status:** Operational template specification / pilot. Not a certified HACCP plan, regulatory approval, or substitute for a property-specific food safety management system.
 
 **Read this first (30 Dec 2026):** sections below describe the intended catalogue and controls, not what is implemented. For what is implemented and tested see `docs/haccp-hotel-grade.md`.

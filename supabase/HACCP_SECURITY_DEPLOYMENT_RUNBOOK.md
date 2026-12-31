@@ -1,5 +1,7 @@
 # HACCP security migration: production readiness runbook
 
+> **Status (31 Dec 2026):** this file is a design or older description, not evidence of what works. Verified state and open items: `docs/haccp-hotel-grade.md`. It predates migrations 20261230–20261231, which change function signatures and roles.
+
 **Status: documentation only. The migration in this branch has not been applied to production.**
 This runbook does not authorize a production change. Obtain explicit approval before backup jobs that alter infrastructure, SQL execution, environment changes, or deployment.
 

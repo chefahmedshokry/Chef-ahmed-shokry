@@ -1,5 +1,7 @@
 # HACCP audit history: threat model and external anchoring design
 
+> **Status (31 Dec 2026):** this file is a design or older description, not evidence of what works. Verified state and open items: `docs/haccp-hotel-grade.md`. External anchoring now exists as `tools/haccp_anchor.sh` (tested locally, not scheduled or connected).
+
 Status: design for review. Nothing described in part 2 has been built, configured or connected. Prices were read on 29 December 2026 and can change.
 
 ## 1. Hash-chain threat model
