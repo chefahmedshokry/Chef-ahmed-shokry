@@ -21,9 +21,37 @@ Waiting to be sent · بانتظار الإرسال
 Send now · أرسل الآن
 Central records · السجلات المركزية
 Refresh · تحديث
+Print · طباعة
+Status · الحالة
+All · الكل
+Waiting for review · بانتظار المراجعة
+Approved · معتمد
+Rejected · مرفوض
+Voided · ملغى
+Show older · عرض الأقدم
+Trace a lot · تتبع تشغيلة
+Lot (outlet selected above sets the property) · التشغيلة
+Trace · تتبع
+Approve a limit · اعتماد حد (مدير سلامة الغذاء)
+Uses the outlet and record type selected above. · يستخدم المنفذ ونوع السجل المختارين أعلاه.
+Parameter · المعيار
+Unit · الوحدة
+C
+F
+Minimum · الأدنى
+Maximum · الأقصى
+Source of the limit · مصدر الحد
+All outlets of the property · كل منافذ المنشأة
+Approve limit · اعتمد الحد
 --- attributes
 aria-label: Main
 value: date = <current-now>
+value: traceLot = 
+value: limitParameter = 
+value: limitMin = 
+value: limitMax = 
+value: limitSource = 
+value: limitAll = on
 --- links
 #main
 index.html
@@ -47,4 +75,18 @@ cancel
 outbox
 send
 reload
+print
+filter
 records
+older
+tools
+traceLot
+traceGo
+traceResult
+limitForm
+limitParameter
+limitUnit
+limitMin
+limitMax
+limitSource
+limitAll

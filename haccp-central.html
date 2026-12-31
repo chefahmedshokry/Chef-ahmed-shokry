@@ -26,6 +26,8 @@ button{cursor:pointer;margin:.15rem}
 article{border:1px solid #bbb;border-radius:6px;padding:.6rem;margin:.6rem 0;white-space:pre-wrap}
 .bad{border-color:#a00}
 [hidden]{display:none!important}
+.history{border-top:1px solid #bbb;margin-top:.4rem;font-size:.85rem}
+@media print{header,form,#outbox,button,select,#status,#tools{display:none!important}}
 </style>
 </head>
 <body>
@@ -52,8 +54,25 @@ article{border:1px solid #bbb;border-radius:6px;padding:.6rem;margin:.6rem 0;whi
 <div id="outbox"></div>
 <p><button type="button" id="send">Send now · أرسل الآن</button></p>
 <h2>Central records · السجلات المركزية</h2>
-<p><button type="button" id="reload">Refresh · تحديث</button></p>
+<p><button type="button" id="reload">Refresh · تحديث</button><button type="button" id="print">Print · طباعة</button>
+<label>Status · الحالة<select id="filter"><option value="">All · الكل</option><option value="submitted">Waiting for review · بانتظار المراجعة</option><option value="approved">Approved · معتمد</option><option value="rejected">Rejected · مرفوض</option><option value="voided">Voided · ملغى</option></select></label></p>
 <div id="records"></div>
+<p><button type="button" id="older" hidden>Show older · عرض الأقدم</button></p>
+<div id="tools">
+<h2>Trace a lot · تتبع تشغيلة</h2>
+<p><label>Lot (outlet selected above sets the property) · التشغيلة<input id="traceLot" maxlength="200"></label><button type="button" id="traceGo">Trace · تتبع</button></p>
+<div id="traceResult"></div>
+<h2>Approve a limit · اعتماد حد (مدير سلامة الغذاء)</h2>
+<p>Uses the outlet and record type selected above. · يستخدم المنفذ ونوع السجل المختارين أعلاه.</p>
+<form id="limitForm"><div class="grid">
+<label>Parameter · المعيار<input id="limitParameter" maxlength="200"></label>
+<label>Unit · الوحدة<select id="limitUnit"><option>C</option><option>F</option></select></label>
+<label>Minimum · الأدنى<input id="limitMin" type="number" step="0.001"></label>
+<label>Maximum · الأقصى<input id="limitMax" type="number" step="0.001"></label>
+<label>Source of the limit · مصدر الحد<input id="limitSource" required minlength="5" maxlength="500"></label>
+<label><input id="limitAll" type="checkbox"> All outlets of the property · كل منافذ المنشأة</label>
+</div><p><button type="submit">Approve limit · اعتمد الحد</button></p></form>
+</div>
 </section>
 </main>
 <script type="module" src="haccp-central.js"></script>

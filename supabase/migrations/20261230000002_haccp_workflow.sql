@@ -64,7 +64,7 @@ declare
     'reheating', 'hot_cold_holding_buffet', 'sous_vide_cook_chill_rop', 'food_preparation_thawing',
     'raw_fish_sushi_shellfish', 'dishwasher_ware_washing_temperature'];
 begin
-  data := p_data - 'verified' - 'supervisor' - 'limitFlag';   -- review identity comes only from review_record
+  data := p_data - 'verified' - 'supervisor' - 'limitFlag' - 'lateEntry';   -- review identity comes only from review_record
   if trim(coalesce(data ->> 'authority', '')) <> '' or trim(coalesce(data ->> 'actionOwner', '')) <> '' then
     raise exception 'authority and action owner come from the reviewer and the corrective action, not from typed text' using errcode = '22023';
   end if;
@@ -206,7 +206,10 @@ begin
   select (now() at time zone timezone)::date, backdate_days into v_tz_today, v_days
   from public.properties where id = new.property_id;
   if new.amends_id is null and new.record_date < v_tz_today - v_days then
-    raise exception 'record date is older than the % days allowed for late entry', v_days using errcode = '22023';
+    if new.record_date < v_tz_today - 31 or length(trim(coalesce(new.data ->> 'lateReason', ''))) < 5 then
+      raise exception 'record date is older than the % days allowed: up to 31 days needs a late-entry reason', v_days using errcode = '22023';
+    end if;
+    new.data := new.data || jsonb_build_object('lateEntry', (v_tz_today - new.record_date)::text || ' days late');
   end if;
   perform pg_advisory_xact_lock(7771002, hashtext(new.property_id::text));
   if coalesce(new.data ->> 'time', '') <> '' and exists (select 1 from public.haccp_records r where r.property_id = new.property_id and r.outlet_id = new.outlet_id
@@ -230,11 +233,21 @@ begin
 end $$;
 revoke all on function public.records_before_insert() from public, anon, authenticated, service_role;
 
+create or replace function private.same_actor(p uuid) returns void
+language plpgsql stable set search_path = '' as $$
+begin
+  if p is not null and p is distinct from auth.uid() then
+    raise exception 'the signed-in account changed: nothing was saved' using errcode = 'PT401';
+  end if;
+end $$;
+revoke all on function private.same_actor(uuid) from public, anon, authenticated, service_role;
+
 create or replace function public.create_record(p_property uuid, p_outlet uuid, p_type text, p_date date, p_data jsonb,
-  p_client_id uuid, p_amends uuid default null) returns uuid
+  p_client_id uuid, p_amends uuid default null, p_actor uuid default null) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare v_id uuid; o public.haccp_records;
 begin
+  perform private.same_actor(p_actor);
   if auth.uid() is null or not public.has_role_for_outlet(p_property, p_outlet,
        array['employee', 'supervisor', 'food_safety_manager', 'admin']::public.app_role[]) then
     raise exception 'not allowed for this outlet' using errcode = '42501';
@@ -246,7 +259,7 @@ begin
   if found then
     if exists (select 1 from public.haccp_record_versions v join public.haccp_records h on h.id = v.record_id
                where v.record_id = v_id and v.version = 1
-               and ((v.data - array['by', 'limit', 'limitFlag']) <> (p_data - array['by', 'limit', 'limitFlag', 'verified', 'supervisor'])
+               and ((v.data - array['by', 'limit', 'limitFlag', 'lateEntry']) <> (p_data - array['by', 'limit', 'limitFlag', 'lateEntry', 'verified', 'supervisor'])
                     or h.property_id <> p_property or h.outlet_id <> p_outlet or h.record_type <> p_type or h.record_date <> p_date)) then
       raise exception 'this client id was already used for different data' using errcode = 'PT409';
     end if;
@@ -309,10 +322,12 @@ begin
 end $$;
 revoke all on function private.lock_record(uuid, integer) from public, anon, authenticated, service_role;
 
-create or replace function public.amend_record(p_id uuid, p_expected_version integer, p_data jsonb, p_reason text) returns integer
+create or replace function public.amend_record(p_id uuid, p_expected_version integer, p_data jsonb, p_reason text,
+  p_actor uuid default null) returns integer
 language plpgsql security definer set search_path = '' as $$
 declare r public.haccp_records; v_fsm boolean; v_data jsonb; v_dev boolean;
 begin
+  perform private.same_actor(p_actor);
   r := private.lock_record(p_id, p_expected_version);
   if r.status = 'voided' or r.superseded_by is not null then raise exception 'voided or superseded records cannot be amended' using errcode = '42501'; end if;
   if length(trim(coalesce(p_reason, ''))) < 5 then raise exception 'an amendment reason of at least 5 characters is required' using errcode = '22023'; end if;
@@ -322,6 +337,7 @@ begin
   end if;
   select d.data, d.deviation into v_data, v_dev from private.prepare_record(r.property_id, r.outlet_id, r.record_type,
     r.record_date, p_data || jsonb_build_object('by', r.data ->> 'by')) d;
+  if r.data ? 'lateEntry' then v_data := v_data || jsonb_build_object('lateEntry', r.data ->> 'lateEntry'); end if;
   perform set_config('app.workflow', 'on', true);
   -- once a deviation, always reviewed as a deviation
   update public.haccp_records set data = v_data, current_version = r.current_version + 1, status = 'submitted',
@@ -332,10 +348,11 @@ begin
 end $$;
 
 create or replace function public.review_record(p_id uuid, p_expected_version integer, p_decision public.review_decision,
-  p_comment text default '') returns void
+  p_comment text default '', p_actor uuid default null) returns void
 language plpgsql security definer set search_path = '' as $$
 declare r public.haccp_records;
 begin
+  perform private.same_actor(p_actor);
   if not public.aal2() then raise exception 'review requires multi-factor sign-in' using errcode = '42501'; end if;
   r := private.lock_record(p_id, p_expected_version);
   if not public.has_role_for_outlet(r.property_id, r.outlet_id, array['supervisor', 'food_safety_manager']::public.app_role[]) then
@@ -347,6 +364,9 @@ begin
   if exists (select 1 from public.haccp_record_versions v where v.record_id in (select private.chain(p_id)) and v.changed_by = auth.uid())
      or exists (select 1 from public.haccp_records h where h.id in (select private.chain(p_id)) and h.created_by = auth.uid()) then
     raise exception 'you cannot review a record you created or edited' using errcode = '42501';
+  end if;
+  if r.data ? 'lateEntry' and not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
+    raise exception 'a late entry must be reviewed by a Food Safety Manager' using errcode = '42501';
   end if;
   if r.data ? 'limitFlag' and not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
     raise exception 'a check that no approved limit covers must be reviewed by a Food Safety Manager' using errcode = '42501';
@@ -367,10 +387,12 @@ begin
   perform set_config('app.workflow', 'off', true);
 end $$;
 
-create or replace function public.void_record(p_id uuid, p_expected_version integer, p_reason text) returns void
+create or replace function public.void_record(p_id uuid, p_expected_version integer, p_reason text,
+  p_actor uuid default null) returns void
 language plpgsql security definer set search_path = '' as $$
 declare r public.haccp_records;
 begin
+  perform private.same_actor(p_actor);
   r := private.lock_record(p_id, p_expected_version);
   if not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
     raise exception 'only a Food Safety Manager of this outlet can void' using errcode = '42501';
@@ -378,8 +400,8 @@ begin
   if r.status = 'voided' then raise exception 'record already voided' using errcode = 'PT409'; end if;
   if r.superseded_by is not null then raise exception 'void the latest correction of this record first' using errcode = 'PT409'; end if;
   if length(trim(coalesce(p_reason, ''))) < 5 then raise exception 'a void reason of at least 5 characters is required' using errcode = '22023'; end if;
-  if r.is_deviation and (r.created_by = auth.uid() or exists (select 1 from public.haccp_record_versions v
-       where v.record_id = p_id and v.changed_by = auth.uid())) then
+  if r.is_deviation and exists (select 1 from public.haccp_record_versions v
+       where v.record_id in (select private.chain(p_id)) and v.changed_by = auth.uid()) then
     raise exception 'another Food Safety Manager must void a deviation you recorded' using errcode = '42501';
   end if;
   perform set_config('app.workflow', 'on', true);
@@ -389,10 +411,12 @@ begin
   perform set_config('app.workflow', 'off', true);
 end $$;
 
-create or replace function public.create_corrective_action(p_record uuid, p_description text, p_owner uuid, p_due timestamptz) returns uuid
+create or replace function public.create_corrective_action(p_record uuid, p_description text, p_owner uuid, p_due timestamptz,
+  p_actor uuid default null) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare r public.haccp_records; v_id uuid;
 begin
+  perform private.same_actor(p_actor);
   select * into r from public.haccp_records where id = p_record for update;
   if not found or not public.has_role_for_outlet(r.property_id, r.outlet_id, array['supervisor', 'food_safety_manager']::public.app_role[]) then
     raise exception 'not allowed' using errcode = '42501';
@@ -418,10 +442,11 @@ create trigger ca_no_truncate before truncate on public.corrective_actions for e
 
 -- open -> in_progress (root cause) -> verified (effectiveness) -> closed; verified -> in_progress when not effective.
 create or replace function public.advance_corrective_action(p_id uuid, p_expected public.action_status,
-  p_to public.action_status, p_note text) returns void
+  p_to public.action_status, p_note text, p_actor uuid default null) returns void
 language plpgsql security definer set search_path = '' as $$
 declare c public.corrective_actions; v_outlet uuid; v_sup boolean; v_fsm boolean; v_note text := trim(coalesce(p_note, ''));
 begin
+  perform private.same_actor(p_actor);
   select * into c from public.corrective_actions where id = p_id for update;
   if not found then raise exception 'corrective action not found' using errcode = 'P0002'; end if;
   select outlet_id into v_outlet from public.haccp_records where id = c.record_id and property_id = c.property_id;
@@ -503,6 +528,18 @@ create trigger properties_guard_trg before insert or update on public.properties
 create trigger outlets_guard_trg before update on public.outlets for each row execute function public.master_guard();
 create trigger memberships_roles_guard_trg before insert or update on public.memberships for each row execute function public.master_guard();
 
+-- The name shown on records is set by the owner or an administrator, never by the person themselves.
+create or replace function public.profile_name_guard() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is not null and new.full_name is distinct from old.full_name and new.id = auth.uid() and not public.is_owner() then
+    raise exception 'your display name is managed by the owner or an administrator' using errcode = '42501';
+  end if;
+  return new;
+end $$;
+revoke all on function public.profile_name_guard() from public, anon, authenticated, service_role;
+create trigger profiles_name_guard_trg before update on public.profiles for each row execute function public.profile_name_guard();
+
 -- API callers cannot choose timestamps (H16).
 create or replace function public.server_created_at() returns trigger
 language plpgsql set search_path = '' as $$
@@ -557,16 +594,16 @@ begin
   end loop;
 end $$;
 
-revoke all on function public.create_record(uuid, uuid, text, date, jsonb, uuid, uuid),
-  public.amend_record(uuid, integer, jsonb, text), public.review_record(uuid, integer, public.review_decision, text),
-  public.void_record(uuid, integer, text), public.create_corrective_action(uuid, text, uuid, timestamptz),
-  public.advance_corrective_action(uuid, public.action_status, public.action_status, text),
+revoke all on function public.create_record(uuid, uuid, text, date, jsonb, uuid, uuid, uuid),
+  public.amend_record(uuid, integer, jsonb, text, uuid), public.review_record(uuid, integer, public.review_decision, text, uuid),
+  public.void_record(uuid, integer, text, uuid), public.create_corrective_action(uuid, text, uuid, timestamptz, uuid),
+  public.advance_corrective_action(uuid, public.action_status, public.action_status, text, uuid),
   public.set_critical_limit(uuid, uuid, text, text, text, numeric, numeric, text)
   from public, anon, authenticated, service_role;
-grant execute on function public.create_record(uuid, uuid, text, date, jsonb, uuid, uuid),
-  public.amend_record(uuid, integer, jsonb, text), public.review_record(uuid, integer, public.review_decision, text),
-  public.void_record(uuid, integer, text), public.create_corrective_action(uuid, text, uuid, timestamptz),
-  public.advance_corrective_action(uuid, public.action_status, public.action_status, text),
+grant execute on function public.create_record(uuid, uuid, text, date, jsonb, uuid, uuid, uuid),
+  public.amend_record(uuid, integer, jsonb, text, uuid), public.review_record(uuid, integer, public.review_decision, text, uuid),
+  public.void_record(uuid, integer, text, uuid), public.create_corrective_action(uuid, text, uuid, timestamptz, uuid),
+  public.advance_corrective_action(uuid, public.action_status, public.action_status, text, uuid),
   public.set_critical_limit(uuid, uuid, text, text, text, numeric, numeric, text)
   to authenticated;
 commit;

@@ -11,6 +11,8 @@ psql -d postgres -qc "create database anchored template $DB"
 ok 'first checkpoint is anchored' "$(run bash "$A" anchor anchored "$log")" accepted
 ok 'second checkpoint chains to the first' "$(run bash "$A" anchor anchored "$log")" accepted
 ok 'the log verifies against the database' "$(run bash "$A" verify anchored "$log")" accepted
+latest="$(tail -n 1 "$log" | cut -f5)"; head -n 1 "$log" > "$W/short.log"
+ok 'removed last lines are detected with the signature kept elsewhere' "$(run bash "$A" verify anchored "$W/short.log" "$latest")" refused
 sed '1s/"/ /' "$log" > "$W/edited.log"
 ok 'an edited anchor log is detected' "$(run bash "$A" verify anchored "$W/edited.log")" refused
 tail -n +2 "$log" > "$W/cut.log"

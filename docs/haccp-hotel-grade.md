@@ -34,12 +34,19 @@ Commands: see section 9. The real-backend suite is `tests/supabase-real/` (**NOT
 | Owner (`admin_roles`) | properties, FSM/admin/auditor roles, integrity and checkpoint functions | always |
 
 A site needs at least two Food Safety Managers, or deviations one of them records or owns cannot be voided or closed.
-Who typed a record is taken from the signed-in session, never from text. A queued entry typed without a confirmed
+The account that saved a record comes from the signed-in session (the page also sends the account it believes it is, and
+the database refuses a mismatch). The readable name is `profiles.full_name`, which its owner cannot change; the record
+card shows the first 8 characters of the account id beside it. A queued entry typed without a confirmed
 session belongs to nobody until a signed-in person claims it; it is then marked `captured: signed-out`. The claim is
 that person's statement: a shared device cannot prove who typed.
 
+Offline limits: once the session token cannot be confirmed (expired while offline), new entries have no owner and must be
+claimed. A browser may still evict the queue despite the persistence request; an entry is safe only once sent.
+Memberships and `require_mfa_for_entry` have no screen: the owner sets them in the database.
+
 ## 5. Food-safety content
-No limits are shipped. A Food Safety Manager enters each limit with its source. Under a limit, "Compliant" needs a
+No limits are shipped. A Food Safety Manager enters each limit with its source. Records older than the property's late-entry window (7 days by default) and up to 31 days need a reason,
+are marked late and only a Food Safety Manager reviews them. Under a limit, "Compliant" needs a
 reading; a check no limit covers is flagged for the manager. Record types for traceability, mock recall, product hold,
 water, ice and effectiveness verification require identifying fields only; no pass mark or recovery percentage is
 implied. `trace_lot(property, lot)` lists records naming a lot. It matches the typed lot text: a mistyped lot is not found.
@@ -53,7 +60,7 @@ implied. `trace_lot(property, lot)` lists records naming a lot. It matches the t
 | Forged values | server validation, approved limits | A false but plausible reading cannot be detected. |
 | API abuse with a stolen token | no direct table writes, MFA for sensitive actions | Employee entry without MFA unless the property requires it. |
 | Database owner / service key / Supabase staff | hash chain, live-vs-audit comparison, anchors signed with a key held elsewhere | **The owner can disable triggers and rewrite everything.** Only history up to the last anchor kept outside their reach is detectable; entries made and removed between anchors are not. |
-| Loss of the project | encrypted off-server copies | Loses everything after the last copy (up to 6 h with the sample timer). Auth users and project settings are not in the dump. |
+| Loss of the project | encrypted off-server copies | Loses everything after the last copy (up to 6 h with the sample timer). Project settings are not in the dump; whether a full dump of a Supabase database (including `auth`) restores is unproven. |
 | Malicious code change | CI, branch ruleset (not yet applied) | A single owner can bypass or edit the ruleset. |
 | Device lost before sync | on-device queue | Unsent entries are lost with the device or cleared browser data. |
 

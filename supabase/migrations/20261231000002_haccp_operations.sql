@@ -12,7 +12,7 @@ declare
     'parameter','checkTime','start','end','instrument','calDue','qty','hold','authority','actionOwner','actionDue',
     'effectiveness','chemical','concentration','contact','recipe','allergen','ticket','delivery','expiry','prepared',
     'discard','transport','lab','action','root','prevent','follow','evidence','notes',
-    'qtyRecovered','reference','captured','limitFlag'];
+    'qtyRecovered','reference','captured','limitFlag','lateReason','lateEntry'];
   k text;
 begin
   if jsonb_typeof(p_data) <> 'object' or pg_column_size(p_data) >= 20000 then

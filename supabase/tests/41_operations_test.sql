@@ -70,6 +70,22 @@ select pg_temp.login('b4', 'aal1') \g /dev/null
 select pg_temp.refused($$select pg_temp.entry('other')$$, 'requires multi-factor', 'a property can require MFA for entry');
 select pg_temp.login('b4', 'aal2') \g /dev/null
 select pg_temp.ok(pg_temp.entry('other') is not null, 'and accepts the same entry with MFA');
+-- review round 3
+set role authenticated;
+select pg_temp.login('b4') \g /dev/null
+select pg_temp.refused($$select public.create_record('10000000-0000-0000-0000-0000000000b1', '20000000-0000-0000-0000-0000000000b1', 'other', current_date - 1,
+  jsonb_build_object('date', (current_date - 1)::text, 'station', 'Hot', 'result', 'Observation'), gen_random_uuid(), null, '00000000-0000-0000-0000-0000000000b3')$$,
+  'account changed', 'a record meant for another account is refused');
+select pg_temp.refused($$update public.profiles set full_name = 'Someone Else' where id = '00000000-0000-0000-0000-0000000000b4'$$, '', 'a user cannot rename themselves');
+create function pg_temp.late(days int, reason text) returns uuid language sql as $f$
+  select public.create_record('10000000-0000-0000-0000-0000000000b1', '20000000-0000-0000-0000-0000000000b1', 'other', current_date - days,
+    jsonb_build_object('date', (current_date - days)::text, 'station', 'Hot', 'result', 'Observation', 'lateReason', reason, 'lateEntry', 'spoof'), gen_random_uuid()) $f$;
+select pg_temp.refused($$select pg_temp.late(12, '')$$, 'late-entry reason', 'an old record without a reason is refused');
+select pg_temp.refused($$select pg_temp.late(40, 'network was down')$$, 'late-entry reason', 'nothing older than 31 days is accepted');
+insert into t values ('late', pg_temp.late(12, 'network was down'));
+select pg_temp.ok((select data ->> 'lateEntry' like '% days late' from public.haccp_records where id = (select v from t where k = 'late')::uuid), 'a late entry is marked by the server');
+select pg_temp.login('b3') \g /dev/null
+select pg_temp.refused($$select public.review_record((select v from t where k = 'late')::uuid, 1, 'approved', '')$$, 'late entry', 'a supervisor cannot approve a late entry');
 reset role;
 select set_config('request.jwt.claims', '', false) \g /dev/null
 select pg_temp.ok((select count(*) from public.verify_integrity()) = 0, 'history verifies after the operations tests');

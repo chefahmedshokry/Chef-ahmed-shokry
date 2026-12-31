@@ -18,16 +18,16 @@ const FIELDS = ['time', 'station', 'shift', 'service', 'area', 'item', 'supplier
   'sample', 'reading', 'unit', 'limit', 'result', 'disposition', 'parameter', 'checkTime', 'start', 'end', 'instrument', 'calDue',
   'qty', 'qtyRecovered', 'reference', 'hold', 'actionDue', 'effectiveness', 'chemical', 'concentration', 'contact', 'recipe',
   'allergen', 'ticket', 'delivery', 'expiry', 'prepared', 'discard', 'transport', 'lab', 'action', 'root', 'prevent', 'follow',
-  'evidence', 'notes'];
+  'evidence', 'notes', 'lateReason'];
 const LABELS = { time: 'Time · الوقت', station: 'Station · المحطة', result: 'Result · النتيجة', unit: 'Unit · الوحدة',
   reading: 'Reading · القراءة', disposition: 'Disposition · التصرف', action: 'Action · الإجراء', notes: 'Notes · ملاحظات',
-  item: 'Item · الصنف', lot: 'Lot · التشغيلة', qty: 'Quantity · الكمية', qtyRecovered: 'Quantity recovered · الكمية المستردة', reference: 'Record reference · رقم السجل المرجعي', checkTime: 'Measured at · وقت القياس', parameter: 'Parameter · المعيار' };
+  item: 'Item · الصنف', lateReason: 'Late-entry reason · سبب التأخير', lot: 'Lot · التشغيلة', qty: 'Quantity · الكمية', qtyRecovered: 'Quantity recovered · الكمية المستردة', reference: 'Record reference · رقم السجل المرجعي', checkTime: 'Measured at · وقت القياس', parameter: 'Parameter · المعيار' };
 const CHOICES = { result: ['Compliant', 'Deviation', 'Observation'], unit: ['C', 'F'],
   shift: ['AM', 'PM', 'Night', 'Event'], disposition: ['Released', 'Held', 'Reworked', 'Discarded', 'Returned', 'Pending QA', 'Not applicable'] };
 const el = (tag, text, parent) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (parent) parent.append(n); return n; };
 const say = text => { $('status').textContent = text; };
 
-let client, user, outlets = [], amending = null, resending = null, sending = false, again = false;
+let shown = 200, client, user, outlets = [], amending = null, resending = null, sending = false, again = false;
 const LAST_USER = 'chefAhmed.haccpCentral.lastUser';
 const session = async () => { try { return (await client.auth.getSession()).data?.session || null; } catch { return null; } };
 
@@ -76,9 +76,9 @@ async function send() {
       if (entry.userId === null) { unclaimed++; continue; }
       if (entry.refused) { refused++; continue; }
       let response;
-      try { response = await client.rpc('create_record', entry.args); } catch (error) { response = { error }; }
+      try { response = await client.rpc('create_record', { ...entry.args, p_actor: entry.userId }); } catch (error) { response = { error }; }
       if (!response.error) { await drop(entry.clientId); sent++; }
-      else if (offline(response) || (response.error.code === '42501' && !await session())) waiting++;
+      else if (offline(response) || response.error.code === 'PT401' || (response.error.code === '42501' && !await session())) waiting++;
       else if (await stored(clientId)) { entry.refused = response.error.message; await put(entry); refused++; }
     }
   } finally { sending = false; }
@@ -141,15 +141,16 @@ async function save(event) {
     const reason = prompt('Reason for the correction · سبب التعديل');
     if (!reason) return;
     let response;
-    try { response = await client.rpc('amend_record', { p_id: amending.id, p_expected_version: amending.current_version, p_data: data, p_reason: reason }); }
+    try { response = await client.rpc('amend_record', { p_actor: user.id, p_id: amending.id, p_expected_version: amending.current_version, p_data: data, p_reason: reason }); }
     catch (error) { response = { error }; }
     if (response.error) return say('Not saved; your text is still in the form · لم يُحفظ؛ النص ما زال في النموذج: ' + response.error.message);
     reset(); say('Correction saved · حُفظ التعديل'); return showRecords();
   }
+  if (resending && sending) return say('Sending is in progress; try again in a moment · الإرسال جارٍ، أعد المحاولة بعد لحظة');
   const clientId = resending || crypto.randomUUID();
   const earlier = resending && await stored(resending);
   if (earlier && earlier.args.p_data.captured) data.captured = earlier.args.p_data.captured;
-  const entry = { clientId, userId: resending ? user.id : null, args: { p_property: outlet.property_id, p_outlet: outlet.id, p_type: $('type').value,
+  const entry = { clientId, userId: null, args: { p_property: outlet.property_id, p_outlet: outlet.id, p_type: $('type').value,
     p_date: data.date, p_data: data, p_client_id: clientId, p_amends: null } };
   // stored before anything that can be slow: a reload while the session is being checked loses nothing
   await put(entry);
@@ -162,24 +163,27 @@ async function save(event) {
 
 async function call(name, args) {
   let response;
-  try { response = await client.rpc(name, args); } catch (error) { response = { error }; }
+  try { response = await client.rpc(name, { ...args, p_actor: user.id }); } catch (error) { response = { error }; }
   say(response.error ? 'Refused · رُفض: ' + response.error.message : 'Done · تم');
   if (!response.error || response.error.code === 'PT409') await showRecords(response.error ? $('status').textContent : '');
 }
 
 async function showRecords(keepStatus) {
+  let query = client.from('haccp_records').select('*');
+  if ($('filter').value) query = query.eq('status', $('filter').value);
   const [records, actions] = await Promise.all([
-    client.from('haccp_records').select('*').order('created_at', { ascending: false }).limit(200),
+    query.order('created_at', { ascending: false }).limit(shown),
     client.from('corrective_actions').select('*').order('created_at', { ascending: true }).limit(1000)]);
   if (records.error) return say('Could not load records · تعذر تحميل السجلات: ' + records.error.message);
   const box = $('records'); box.textContent = '';
   for (const r of records.data) {
     const card = el('article', `${r.record_no} · v${r.current_version} · ${r.status}${r.is_deviation ? ' · DEVIATION انحراف' : ''}` +
-      `${r.superseded_by ? ' · superseded' : ''}\n${r.record_type} · ${r.record_date}\n` +
+      `${r.superseded_by ? ' · superseded' : ''}\n${r.record_type} · ${r.record_date}\nrecorded by ${r.data.by} [${String(r.created_by).slice(0, 8)}]\n` +
       Object.entries(r.data).map(([k, v]) => `${k}: ${v}`).join('\n') + (r.voided_reason ? `\nvoided: ${r.voided_reason}` : ''), box);
     card.dataset.id = r.id;
     const button = (label, action) => { el('button', label, card).onclick = action; };
     const ask = (question, then) => () => { const answer = prompt(question); if (answer) then(answer); };
+    button('History · السجل', () => history(r, card).catch(error => say('Could not load history · تعذر تحميل السجل: ' + error.message)));
     if (r.status !== 'voided' && !r.superseded_by) {
       button('Correct · تعديل', () => {
         amending = r; fill({ p_outlet: r.outlet_id, p_type: r.record_type, p_date: r.record_date, p_data: r.data });
@@ -207,7 +211,39 @@ async function showRecords(keepStatus) {
     }
   }
   if (!records.data.length) el('p', 'No records · لا توجد سجلات', box);
+  $('older').hidden = records.data.length < shown;
   if (keepStatus) say(keepStatus);
+}
+
+// every version and every review, with who and why
+async function history(r, card) {
+  const [versions, reviews] = await Promise.all([
+    client.from('haccp_record_versions').select('*').eq('record_id', r.id).order('version', { ascending: true }),
+    client.from('record_reviews').select('*').eq('record_id', r.id).order('reviewed_at', { ascending: true })]);
+  if (versions.error || reviews.error) throw new Error((versions.error || reviews.error).message);
+  card.querySelector('.history')?.remove();
+  const box = el('div', undefined, card); box.className = 'history';
+  for (const v of versions.data) el('div', `v${v.version} · ${v.changed_at || ''} · [${String(v.changed_by).slice(0, 8)}] · ${v.reason}\n` +
+    Object.entries(v.data).map(([k, x]) => `${k}: ${x}`).join('; '), box);
+  for (const v of reviews.data) el('div', `${v.decision} v${v.version} · ${v.reviewed_at || ''} · ${v.reviewer_role || ''} [${String(v.reviewer).slice(0, 8)}] ${v.comment || ''}`, box);
+}
+
+// M1: limits are approved and lots are traced here; the database decides who may
+async function approveLimit(event) {
+  event.preventDefault();
+  const outlet = outlets.find(o => o.id === $('outlet').value), number = id => $(id).value === '' ? null : Number($(id).value);
+  const { error } = await client.rpc('set_critical_limit', { p_property: outlet.property_id, p_outlet: $('limitAll').checked ? null : outlet.id,
+    p_type: $('type').value, p_parameter: $('limitParameter').value, p_unit: $('limitUnit').value, p_min: number('limitMin'), p_max: number('limitMax'), p_source: $('limitSource').value });
+  say(error ? 'Refused · رُفض: ' + error.message : 'Limit approved · اعتُمد الحد');
+  if (!error) $('limitForm').reset();
+}
+async function trace() {
+  const outlet = outlets.find(o => o.id === $('outlet').value);
+  const { data, error } = await client.rpc('trace_lot', { p_property: outlet.property_id, p_lot: $('traceLot').value });
+  const box = $('traceResult'); box.textContent = '';
+  if (error) return say('Refused · رُفض: ' + error.message);
+  for (const r of data) el('article', `${r.record_no} · ${r.record_date} · ${r.record_type} · ${r.status}\n${r.data.item || ''} · ${r.data.disposition || ''}`, box);
+  if (!data.length) el('p', 'No record names this lot · لا سجل بهذه التشغيلة', box);
 }
 
 async function master() {
@@ -220,6 +256,7 @@ async function master() {
 }
 
 async function start() {
+  navigator.storage?.persist?.().catch(() => {});   // ask the browser not to evict the queue
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('haccp-sw.js').catch(() => {});
   client = getClient();
   user = (await session())?.user;
@@ -227,7 +264,7 @@ async function start() {
   else {
     // keep accepting entries for the person who was signed in here within the last day; sending needs a sign-in
     const last = JSON.parse(localStorage.getItem(LAST_USER) || 'null');
-    if (last && Date.now() - last.at < 864e5) {
+    if (last) {           // entries made now have no owner, so an old sign-in is not a risk
       user = { id: last.id }; $('signin').hidden = false;
       el('p', 'Not signed in. Entries are kept on this device without an owner; after sign-in the person who typed each one must claim it. · غير مسجل الدخول: تُحفظ الإدخالات على الجهاز بلا صاحب، وبعد الدخول يجب أن يؤكد كاتبها أنها له.', $('signin'));
     }
@@ -260,6 +297,11 @@ async function start() {
   $('cancel').onclick = reset;
   $('send').onclick = async () => { for (const e of await queued()) if (e.refused) { delete e.refused; await put(e); } await send(); };
   $('reload').onclick = () => showRecords();
+  $('filter').onchange = () => showRecords();
+  $('older').onclick = () => { shown += 200; showRecords(); };
+  $('print').onclick = () => print();
+  $('limitForm').addEventListener('submit', event => approveLimit(event).catch(error => say('Not saved · لم يُحفظ: ' + error.message)));
+  $('traceGo').onclick = () => trace().catch(error => say('Could not trace · تعذر التتبع: ' + error.message));
   addEventListener('online', send);
   $('app').hidden = false;
   say('Ready · جاهز');

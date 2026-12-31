@@ -24,6 +24,7 @@ function run(uid, call) {
   try {
     if (call.rpc) {
       const args = Object.entries(call.args).map(([k, v]) => `${ident(k)} => ${lit(v)}`).join(', ');
+      if (call.rpc === 'trace_lot') return { data: JSON.parse(asUser(uid, `select coalesce(json_agg(x), '[]') from public.trace_lot(${args}) x`)), error: null };   // rows, as PostgREST returns them
       return { data: asUser(uid, `select public.${ident(call.rpc)}(${args})`), error: null };
     }
     const cols = call.cols === '*' ? '*' : call.cols.split(',').map(ident).join(',');
@@ -197,6 +198,21 @@ const P = '10000000-0000-0000-0000-000000000001', OUT = '20000000-0000-0000-0000
     check('the first user\'s entry is sent under their own account', await until(() => count(`data->>'notes' = 'queued by first user' and created_by = '${U.E}'`) === 1));
     await e.page.waitForSelector('#app:not([hidden])');
 
+    // another account signs in while a batch is being sent: the rest must not go out under its name
+    await e.context.setOffline(true);
+    await enter(e.page, 'first of two'); await until(async () => (await e.page.textContent('#outbox')).includes('first of two'));
+    await enter(e.page, 'second of two'); await until(async () => (await e.page.textContent('#outbox')).includes('second of two'));
+    await e.page.evaluate(u => { const real = window.__db; window.__db = async (uid, call) => { const r = await real(uid, call);
+      if (call.rpc === 'create_record') { window.__db = real; localStorage.setItem('testUser', u); } return r; }; }, U.S);
+    await e.context.setOffline(false);
+    await until(() => count("data->>'notes' in ('first of two', 'second of two')") >= 1);
+    await new Promise(r => setTimeout(r, 2000));
+    check('no queued entry is recorded under the account that signed in mid-send', count(`data->>'notes' in ('first of two', 'second of two') and created_by <> '${U.E}'`) === 0);
+    await e.page.evaluate(u => localStorage.setItem('testUser', u), U.E);
+    await e.page.goto(base); await e.page.waitForSelector('#app:not([hidden])');
+    check('both are recorded under their author once that account is back', await until(() => count(`data->>'notes' in ('first of two', 'second of two') and created_by = '${U.E}'`) === 2));
+    await until(async () => await e.page.textContent('#outbox') === '');
+
     // approval against a stale screen
     const s = await device(U.S);
     const card = (page, text) => page.locator('#records article', { hasText: text });
@@ -229,6 +245,21 @@ const P = '10000000-0000-0000-0000-000000000001', OUT = '20000000-0000-0000-0000
     await card(f.page, 'lost response').locator('button', { hasText: 'Void' }).click();
     check('void keeps the record with its reason', await until(() => count("status = 'voided' and voided_reason = 'entered twice by mistake'") === 1));
 
+    await f.page.click('#reload');
+    await card(f.page, 'online entry corrected').locator('button', { hasText: 'History' }).click();
+    check('history shows both versions, the reason and the review', await until(async () => {
+      const t = await card(f.page, 'online entry corrected').locator('.history').textContent().catch(() => '');
+      return t.includes('typing mistake') && t.includes('v1') && t.includes('approved v2') && t.includes('supervisor'); }));
+    await f.page.selectOption('#type', 'reheating');
+    await f.page.fill('#limitMin', '1'); await f.page.fill('#limitSource', 'browser test fixture only');
+    await f.page.click('#limitForm button[type=submit]');
+    check('a manager approves a limit from the page', await until(() => sql("select count(*) from public.critical_limits where record_type = 'reheating' and active") === '1'));
+    await f.page.selectOption('#type', 'traceability');
+    await f.page.fill('#f_station', 'Store'); await f.page.selectOption('#f_result', 'Observation'); await f.page.fill('#f_item', 'fish'); await f.page.fill('#f_lot', 'B-9');
+    await f.page.click('#form button[type=submit]');
+    await until(() => count("data->>'lot' = 'B-9'") === 1);
+    await f.page.fill('#traceLot', 'b-9'); await f.page.click('#traceGo');
+    check('a lot is traced from the page', await until(async () => (await f.page.textContent('#traceResult')).includes('fish')));
     check('database history verifies after all browser actions', sql('select count(*) from public.verify_integrity()') === '0');
     check('no script errors', errors.length === 0 || (console.log(errors), false));
   } finally {

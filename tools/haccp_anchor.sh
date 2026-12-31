@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # External anchoring of the audit chain. Run it from a machine (or account) that the database owner does NOT control.
 #   tools/haccp_anchor.sh anchor <database> <anchor-log>   append a signed checkpoint after checking all earlier ones
-#   tools/haccp_anchor.sh verify <database> <anchor-log>   check the log itself and every checkpoint against the database
+#   tools/haccp_anchor.sh verify <database> <anchor-log> [latest-signature]
+#       check the log and every checkpoint; only the signature kept elsewhere reveals removed last lines
 # HACCP_ANCHOR_KEY_FILE: file holding the signing key (never store it on the database host).
 # Prints the latest signature: send it somewhere append-only (WORM bucket, a second person's mailbox).
 set -euo pipefail
@@ -14,7 +15,7 @@ sign() { python3 -I -c 'import hmac,hashlib,sys; print(hmac.new(open(sys.argv[1]
 check_log() {   # every line: seq <tab> time <tab> previous-mac <tab> checkpoint-json <tab> mac
   local n=0 prev=start seq at before json mac
   [ -e "$log" ] || return 0
-  while IFS=$'\t' read -r seq at before json mac; do
+  while IFS=$'\t' read -r seq at before json mac || [ -n "$seq" ]; do
     n=$((n + 1))
     [ "$seq" = "$n" ] && [ "$before" = "$prev" ] && [ "$mac" = "$(printf '%s\t%s\t%s\t%s' "$seq" "$at" "$before" "$json" | sign)" ] \
       || { echo "anchor log is damaged or forged at line $n" >&2; return 1; }
@@ -37,6 +38,7 @@ case "$cmd" in
   verify)
     [ -s "$log" ] || { echo "no anchor log" >&2; exit 1; }
     check_log
+    [ -z "${4:-}" ] || [ "$(tail -n 1 "$log" | cut -f5)" = "$4" ] || { echo "the log does not end with the expected signature: lines were removed" >&2; exit 1; }
     echo "verified $(wc -l < "$log") checkpoints; latest $(tail -n 1 "$log" | cut -f5)" ;;
   *) echo "usage: $0 anchor|verify <database> <anchor-log>" >&2; exit 2 ;;
 esac
