@@ -147,7 +147,8 @@ select t4.ok((select status = 'approved' from public.haccp_records where id = t4
 -- ---------- review findings
 select t4.who('E', 'aal1');
 select t4.fails($q$select t4.mk('receiving_supplier_approval', '{"result":"Compliant","reading":"25","unit":"C"}')$q$, '22023', 'receiving 25 against max 5 cannot be Compliant');
-insert into t4.ids values ('nr', t4.mk('receiving_supplier_approval', '{"result":"Compliant","item":"rice","limitFlag":"spoofed"}'));
+select t4.fails($q$select t4.mk('receiving_supplier_approval', '{"result":"Compliant","item":"raw chicken"}')$q$, '22023', 'under a limit, a delivery without a temperature cannot be Compliant');
+insert into t4.ids values ('nr', t4.mk('receiving_supplier_approval', '{"result":"Observation","item":"rice","limitFlag":"spoofed"}'));
 select t4.ok((select data ->> 'limitFlag' like 'no reading%' from public.haccp_records where id = t4.id('nr')), 'a delivery without a temperature is stored and flagged');
 select t4.who('S');
 select t4.fails($q$select public.review_record(t4.id('nr'), 1, 'approved')$q$, '42501', 'a flagged record needs a Food Safety Manager');

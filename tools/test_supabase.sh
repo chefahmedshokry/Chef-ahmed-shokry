@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the Supabase migrations and tests against a throw-away local PostgreSQL (15+). Never a remote one.
 #   database "baseline": migrations up to 20261225 + the original tests 10, 20, 30, 31, unchanged
-#   database "hardened": every migration + tests 30, 31, 40 + real concurrent sessions + backup/restore
+#   database "hardened": every migration + tests 30, 31, 40, 41 + real concurrent sessions + backup/restore
 # Test 10 and 20 call the pre-hardening signatures, so they describe the baseline only; test 40 covers the new ones.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -36,6 +36,6 @@ tests() { db="$1"; shift; for t in "$@"; do echo "[$db] test: $t"; run "$db" "$R
 migrate baseline 20261226
 tests baseline 10_rls_workflow_test.sql 20_security_regression_test.sql 30_content_aal2_test.sql 31_restrictive_aal2_write_guard_test.sql
 migrate hardened
-tests hardened 30_content_aal2_test.sql 31_restrictive_aal2_write_guard_test.sql 40_hardening_test.sql
+tests hardened 30_content_aal2_test.sql 31_restrictive_aal2_write_guard_test.sql 40_hardening_test.sql 41_operations_test.sql
 bash "$ROOT/supabase/tests/50_concurrency.sh" hardened
 bash "$ROOT/supabase/tests/60_backup_restore.sh" hardened "$W"

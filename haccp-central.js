@@ -16,12 +16,12 @@ language();
 $('lang').onclick = () => { lang = lang === 'ar' ? 'en' : 'ar'; language(); };
 const FIELDS = ['time', 'station', 'shift', 'service', 'area', 'item', 'supplier', 'lot', 'origin', 'equipment', 'ccp', 'method',
   'sample', 'reading', 'unit', 'limit', 'result', 'disposition', 'parameter', 'checkTime', 'start', 'end', 'instrument', 'calDue',
-  'qty', 'hold', 'authority', 'actionOwner', 'actionDue', 'effectiveness', 'chemical', 'concentration', 'contact', 'recipe',
+  'qty', 'qtyRecovered', 'reference', 'hold', 'actionDue', 'effectiveness', 'chemical', 'concentration', 'contact', 'recipe',
   'allergen', 'ticket', 'delivery', 'expiry', 'prepared', 'discard', 'transport', 'lab', 'action', 'root', 'prevent', 'follow',
   'evidence', 'notes'];
 const LABELS = { time: 'Time · الوقت', station: 'Station · المحطة', result: 'Result · النتيجة', unit: 'Unit · الوحدة',
   reading: 'Reading · القراءة', disposition: 'Disposition · التصرف', action: 'Action · الإجراء', notes: 'Notes · ملاحظات',
-  item: 'Item · الصنف', checkTime: 'Measured at · وقت القياس', parameter: 'Parameter · المعيار' };
+  item: 'Item · الصنف', lot: 'Lot · التشغيلة', qty: 'Quantity · الكمية', qtyRecovered: 'Quantity recovered · الكمية المستردة', reference: 'Record reference · رقم السجل المرجعي', checkTime: 'Measured at · وقت القياس', parameter: 'Parameter · المعيار' };
 const CHOICES = { result: ['Compliant', 'Deviation', 'Observation'], unit: ['C', 'F'],
   shift: ['AM', 'PM', 'Night', 'Event'], disposition: ['Released', 'Held', 'Reworked', 'Discarded', 'Returned', 'Pending QA', 'Not applicable'] };
 const el = (tag, text, parent) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (parent) parent.append(n); return n; };
@@ -46,7 +46,9 @@ async function tx(mode, work) {
     t.onerror = t.onabort = () => { base.close(); reject(t.error); };
   });
 }
-const queued = async () => (await tx('readonly', s => s.getAll())).filter(e => e.userId === user.id);
+// userId null = typed while this account was not confirmed as signed in; someone must claim it explicitly
+const queued = async () => (await tx('readonly', s => s.getAll())).filter(e => e.userId === user.id || e.userId === null);
+const stored = id => tx('readonly', s => s.get(id));
 const put = entry => tx('readwrite', s => s.put(entry));
 const drop = id => tx('readwrite', s => s.delete(id));
 
@@ -57,51 +59,61 @@ const offline = response => !navigator.onLine || !response.error.code || /fetch|
 async function send() {
   if (sending) { again = true; return; }
   sending = true;
-  let sent = 0, waiting = 0, refused = 0;
+  let sent = 0, waiting = 0, refused = 0, unclaimed = 0;
   try {
     // never send without this user's live session: the server would refuse an anonymous call
     const live = await session();
-    if (!live || live.user.id !== user.id) {
+    if (live && live.user.id !== user.id) return location.reload();   // someone else signed in in another tab
+    if (!live) {
       $('signin').hidden = false;
       await showOutbox();
       return say('Sign in to send the waiting entries · سجّل الدخول لإرسال الإدخالات المنتظرة');
     }
     $('signin').hidden = true;
-    for (const entry of await queued()) {
-      if (entry.signedOut) {
-        if (!confirm(`This entry was typed while nobody was signed in. Send it as ${live.user.email || live.user.id}?\nهذا الإدخال كُتب دون تسجيل دخول. هل ترسله باسمك؟\n${entry.args.p_type} · ${entry.args.p_date} · ${entry.args.p_data.notes || ''}`)) { waiting++; continue; }
-        delete entry.signedOut; await put(entry);
-      }
+    for (const { clientId } of await queued()) {
+      const entry = await stored(clientId);        // it may have been discarded or edited meanwhile
+      if (!entry) continue;
+      if (entry.userId === null) { unclaimed++; continue; }
       if (entry.refused) { refused++; continue; }
       let response;
       try { response = await client.rpc('create_record', entry.args); } catch (error) { response = { error }; }
       if (!response.error) { await drop(entry.clientId); sent++; }
       else if (offline(response) || (response.error.code === '42501' && !await session())) waiting++;
-      else { entry.refused = response.error.message; await put(entry); refused++; }
+      else if (await stored(clientId)) { entry.refused = response.error.message; await put(entry); refused++; }
     }
   } finally { sending = false; }
   await showOutbox();
-  say(`Sent ${sent} · waiting ${waiting} · refused ${refused} — أُرسل ${sent} · ينتظر ${waiting} · رُفض ${refused}`);
+  say(`Sent ${sent} · waiting ${waiting} · refused ${refused} · unclaimed ${unclaimed} — أُرسل ${sent} · ينتظر ${waiting} · رُفض ${refused} · بلا صاحب ${unclaimed}`);
   if (sent) await showRecords();
   if (again) { again = false; await send(); }
 }
 
 async function showOutbox() {
   const box = $('outbox'); box.textContent = '';
-  const signedIn = !!await session();
+  const live = await session(), signedIn = !!live && live.user.id === user.id;
   for (const entry of await queued()) {
-    // without a session the content stays hidden: the device may be shared
+    // without this account's session the content stays hidden: the device may be shared
+    const unclaimed = entry.userId === null;
     const card = el('article', `${entry.args.p_type} · ${entry.args.p_date}\n${signedIn ? JSON.stringify(entry.args.p_data) + '\n' : ''}` +
-      (entry.refused ? 'Refused by the server · رفضه الخادم: ' + entry.refused : 'Waiting for a connection · بانتظار الاتصال'), box);
+      (unclaimed ? 'Not attributed to anyone yet · لم يُنسب لأحد بعد'
+        : entry.refused ? 'Refused by the server · رفضه الخادم: ' + entry.refused : 'Waiting for a connection · بانتظار الاتصال'), box);
+    if (!signedIn) continue;
     const discard = () => el('button', 'Discard · احذف', card).onclick = async () => { if (confirm('Discard this unsent entry? · حذف هذا الإدخال غير المرسل؟')) { await drop(entry.clientId); await showOutbox(); } };
-    if (signedIn && !entry.refused) discard();
-    if (entry.refused && signedIn) {
+    if (unclaimed) {
+      el('button', 'I typed this: send it as me · أنا كتبته: أرسله باسمي', card).onclick = async () => {
+        if (!confirm(`Send this entry as ${live.user.email || live.user.id}? · إرسال هذا الإدخال باسمك؟`)) return;
+        const current = await stored(entry.clientId);
+        if (!current || current.userId !== null) return showOutbox();
+        current.userId = user.id; current.args.p_data.captured = 'signed-out';
+        await put(current); await showOutbox(); await send();
+      };
+    } else if (entry.refused) {
       card.className = 'bad';
       el('button', 'Edit and resend · عدّل وأعد الإرسال', card).onclick = () => {
         reset(); resending = entry.clientId; fill(entry.args); $('cancel').hidden = false;
       };
-      discard();
     }
+    discard();
   }
 }
 
@@ -135,9 +147,17 @@ async function save(event) {
     reset(); say('Correction saved · حُفظ التعديل'); return showRecords();
   }
   const clientId = resending || crypto.randomUUID();
-  await put({ clientId, userId: user.id, signedOut: !await session(), args: { p_property: outlet.property_id, p_outlet: outlet.id, p_type: $('type').value,
-    p_date: data.date, p_data: data, p_client_id: clientId, p_amends: null } });
-  reset(); await showOutbox(); await send();
+  const earlier = resending && await stored(resending);
+  if (earlier && earlier.args.p_data.captured) data.captured = earlier.args.p_data.captured;
+  const entry = { clientId, userId: resending ? user.id : null, args: { p_property: outlet.property_id, p_outlet: outlet.id, p_type: $('type').value,
+    p_date: data.date, p_data: data, p_client_id: clientId, p_amends: null } };
+  // stored before anything that can be slow: a reload while the session is being checked loses nothing
+  await put(entry);
+  reset();
+  // attribute it only if this page's account is confirmed quickly; a token refresh can take many seconds
+  const live = await Promise.race([session(), new Promise(done => setTimeout(done, 1500, null))]);
+  if (entry.userId === null && live && live.user.id === user.id) { entry.userId = user.id; await put(entry); }
+  await showOutbox(); send().catch(error => say('Not sent · لم يُرسل: ' + error.message));
 }
 
 async function call(name, args) {
@@ -203,13 +223,13 @@ async function start() {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('haccp-sw.js').catch(() => {});
   client = getClient();
   user = (await session())?.user;
-  if (user) localStorage.setItem(LAST_USER, JSON.stringify({ id: user.id, email: user.email, at: Date.now() }));
+  if (user) localStorage.setItem(LAST_USER, JSON.stringify({ id: user.id, at: Date.now() }));
   else {
     // keep accepting entries for the person who was signed in here within the last day; sending needs a sign-in
     const last = JSON.parse(localStorage.getItem(LAST_USER) || 'null');
     if (last && Date.now() - last.at < 864e5) {
       user = { id: last.id }; $('signin').hidden = false;
-      el('p', `Not signed in. Entries go to the queue of ${last.email || 'the last user of this device'} and are sent only after sign-in and confirmation. · غير مسجل الدخول: تُحفظ الإدخالات في طابور ${last.email || 'آخر مستخدم'} ولا تُرسل إلا بعد الدخول والتأكيد.`, $('signin'));
+      el('p', 'Not signed in. Entries are kept on this device without an owner; after sign-in the person who typed each one must claim it. · غير مسجل الدخول: تُحفظ الإدخالات على الجهاز بلا صاحب، وبعد الدخول يجب أن يؤكد كاتبها أنها له.', $('signin'));
     }
   }
   if (!user) { $('signin').hidden = false; return say('Sign in first · سجّل الدخول أولًا'); }
@@ -228,7 +248,15 @@ async function start() {
   for (const o of outlets) el('option', o.name, $('outlet')).value = o.id;
   for (const t of lists.t) el('option', `${t.label_en} · ${t.label_ar}`, $('type')).value = t.code;
   reset();
-  $('form').addEventListener('submit', event => save(event).catch(error => say('Not saved · لم يُحفظ: ' + error.message)));
+  const submit = $('form').querySelector('[type=submit]');
+  let saving = false;
+  $('form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (saving) return;                 // a second tap must not create a second entry
+    saving = true; submit.disabled = true;
+    const done = () => { saving = false; submit.disabled = false; };
+    save(event).catch(error => say('Not saved · لم يُحفظ: ' + error.message)).finally(done);
+  });
   $('cancel').onclick = reset;
   $('send').onclick = async () => { for (const e of await queued()) if (e.refused) { delete e.refused; await put(e); } await send(); };
   $('reload').onclick = () => showRecords();

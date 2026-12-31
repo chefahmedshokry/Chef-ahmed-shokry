@@ -37,6 +37,9 @@ create trigger critical_limits_audit after insert or update or delete on public.
 -- Gap-free numbers per property: the counter rolls back with a rejected insert (L7).
 create table private.record_counters (property_id uuid not null, day date not null, n integer not null, primary key (property_id, day));
 revoke all on private.record_counters from public, anon, authenticated, service_role;
+-- A short code that is unique per property; a prefix of the property id could collide between two properties.
+create table private.property_codes (property_id uuid primary key, code integer generated always as identity unique);
+revoke all on private.property_codes from public, anon, authenticated, service_role;
 
 create or replace function private.num(p text) returns numeric
 language sql immutable set search_path = '' as $$
@@ -56,12 +59,18 @@ create or replace function private.prepare_record(p_property uuid, p_outlet uuid
 language plpgsql stable security definer set search_path = '' as $$
 declare
   v_tz text; v_now timestamp; v_time time; v_check time; v_prep text; v_res text; v_unit text; v_val numeric;
-  v_lim public.critical_limits; v_has_lim boolean; v_has_any boolean; v_out boolean := false; k text; v text;
+  v_lim public.critical_limits; v_has_lim boolean; v_ref text; v_has_any boolean; v_out boolean := false; k text; v text;
   temp_types constant text[] := array['chiller_freezer_cold_room', 'cooking_core_temperature', 'cooling_blast_chilling',
     'reheating', 'hot_cold_holding_buffet', 'sous_vide_cook_chill_rop', 'food_preparation_thawing',
     'raw_fish_sushi_shellfish', 'dishwasher_ware_washing_temperature'];
 begin
   data := p_data - 'verified' - 'supervisor' - 'limitFlag';   -- review identity comes only from review_record
+  if trim(coalesce(data ->> 'authority', '')) <> '' or trim(coalesce(data ->> 'actionOwner', '')) <> '' then
+    raise exception 'authority and action owner come from the reviewer and the corrective action, not from typed text' using errcode = '22023';
+  end if;
+  if data ? 'captured' and data ->> 'captured' <> 'signed-out' then
+    raise exception 'field captured is not valid' using errcode = '22023';
+  end if;
   perform public.check_record_data(data, p_date);
   if not exists (select 1 from public.record_types t where t.code = p_type and t.active) then
     raise exception 'record type is unknown or inactive' using errcode = '22023';
@@ -110,6 +119,12 @@ begin
   v_has_any := exists (select 1 from public.critical_limits l where l.active and l.property_id = p_property
     and l.record_type = p_type and (l.outlet_id is null or l.outlet_id = p_outlet));
   if v_has_any and not (p_type = any (temp_types)) and trim(coalesce(data ->> 'reading', '')) = '' then
+    -- Compliant without a reading is possible only for a named parameter that no limit (nor a catch-all) covers
+    if v_res = 'ok' and (trim(coalesce(data ->> 'parameter', '')) = '' or exists (select 1 from public.critical_limits l
+         where l.active and l.property_id = p_property and l.record_type = p_type and (l.outlet_id is null or l.outlet_id = p_outlet)
+           and lower(trim(l.parameter)) in ('', lower(trim(data ->> 'parameter'))))) then
+      raise exception 'an approved limit covers this check: enter the reading, or record Observation or Deviation' using errcode = '22023';
+    end if;
     data := data || jsonb_build_object('limitFlag', 'no reading although an approved limit exists for this check');
   elsif p_type = any (temp_types) or v_has_any then
     v_unit := upper(replace(trim(coalesce(data ->> 'unit', '')), '°', ''));
@@ -147,6 +162,23 @@ begin
   end if;
 
   deviation := v_res = 'dev';
+  -- record types whose meaning depends on particular fields (no limit or percentage is implied)
+  foreach k in array case p_type
+      when 'traceability' then array['item', 'lot']
+      when 'mock_recall' then array['item', 'lot', 'qty', 'qtyRecovered', 'start', 'end']
+      when 'product_hold' then array['item', 'lot', 'disposition']
+      when 'water_quality' then array['sample', 'method']
+      when 'ice_quality' then array['sample', 'method']
+      when 'effectiveness_verification' then array['reference', 'method']
+      else array[]::text[] end loop
+    if length(trim(coalesce(data ->> k, ''))) = 0 then raise exception '% needs field %', p_type, k using errcode = '22023'; end if;
+  end loop;
+  v_ref := trim(data ->> 'reference');
+  if p_type = 'effectiveness_verification' and not exists (select 1 from public.corrective_actions c
+       join public.haccp_records h on h.id = c.record_id
+       where c.property_id = p_property and h.record_no = v_ref) then
+    raise exception 'reference must be the record number of a record with a corrective action in this property' using errcode = '22023';
+  end if;
   if deviation then
     foreach k in array array['action', 'disposition'] loop
       if length(trim(coalesce(data ->> k, ''))) = 0 then raise exception 'a deviation needs field %', k using errcode = '22023'; end if;
@@ -165,7 +197,7 @@ revoke all on function private.display_name(uuid) from public, anon, authenticat
 -- Runs for every insert, including a direct one by the database owner.
 create or replace function public.records_before_insert() returns trigger
 language plpgsql security definer set search_path = '' as $$
-declare v_day date := (now() at time zone 'UTC')::date; v_n integer; p record; v_tz_today date; v_days integer;
+declare v_day date := (now() at time zone 'UTC')::date; v_n integer; v_code integer; p record; v_tz_today date; v_days integer;
 begin
   new.created_by := auth.uid();
   new.data := new.data || jsonb_build_object('by', private.display_name(new.created_by));
@@ -184,7 +216,11 @@ begin
   end if;
   insert into private.record_counters as c (property_id, day, n) values (new.property_id, v_day, 1)
   on conflict (property_id, day) do update set n = c.n + 1 returning n into v_n;
-  new.record_no := 'HACCP-' || to_char(v_day, 'YYYYMMDD') || '-' || left(new.property_id::text, 8) || '-' || lpad(v_n::text, 5, '0');
+  select c.code into v_code from private.property_codes c where c.property_id = new.property_id;
+  if not found then                     -- serialised by the advisory lock above
+    insert into private.property_codes (property_id) values (new.property_id) returning code into v_code;
+  end if;
+  new.record_no := 'HACCP-' || to_char(v_day, 'YYYYMMDD') || '-P' || v_code || '-' || lpad(v_n::text, 5, '0');
   new.status := 'submitted';
   new.current_version := 1;
   new.created_at := now();

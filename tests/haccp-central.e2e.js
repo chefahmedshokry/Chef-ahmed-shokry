@@ -46,7 +46,8 @@ const FAKE = `globalThis.supabase = { createClient() {
     return r;
   };
   return {
-    auth: { getSession: async () => ({ data: { session: uid() && !localStorage.getItem('testExpired') ? { user: { id: uid() } } : null } }) },
+    auth: { getSession: async () => { const slow = Number(localStorage.getItem('testSlowSession') || 0); if (slow) await new Promise(r => setTimeout(r, slow));
+      return { data: { session: uid() && !localStorage.getItem('testExpired') ? { user: { id: uid() } } : null } }; } },
     rpc: (rpc, args) => net({ rpc, args }),
     from: table => { const call = { table, cols: '*', eq: [] };
       const q = { select: c => (call.cols = c, q), eq: (k, v) => (call.eq.push([k, v]), q), order: (k, o) => (call.order = [k, !o || o.ascending !== false], q),
@@ -81,7 +82,7 @@ const P = '10000000-0000-0000-0000-000000000001', OUT = '20000000-0000-0000-0000
   const device = async uid => {
     const context = await browser.newContext();
     await context.exposeFunction('__db', run);
-    await context.addInitScript(u => localStorage.setItem('testUser', u), uid);
+    await context.addInitScript(u => { if (!localStorage.getItem('testUser')) localStorage.setItem('testUser', u); }, uid);
     const page = await context.newPage();
     page.on('pageerror', e => errors.push(e.message));
     page.on('dialog', d => (d.type() === 'prompt' ? (answers.length ? d.accept(answers.shift()) : d.dismiss()) : d.accept()));
@@ -147,13 +148,53 @@ const P = '10000000-0000-0000-0000-000000000001', OUT = '20000000-0000-0000-0000
     await e.page.reload();
     await e.page.waitForSelector('#app:not([hidden])');
     await enter(e.page, 'expired session entry');
-    check('with an expired session the entry is queued as waiting', await until(async () => (await e.page.textContent('#outbox')).includes('Waiting for a connection')) && count("data->>'notes' = 'expired session entry'") === 0);
+    check('with an expired session the entry is queued as waiting', await until(async () => (await e.page.textContent('#outbox')).includes('Not attributed')) && count("data->>'notes' = 'expired session entry'") === 0);
     check('a signed-out screen does not show the queued content', !(await e.page.textContent('#outbox')).includes('expired session entry') && (await e.page.textContent('#signin')).includes('Not signed in'));
-    let asked = '';
-    e.page.on('dialog', d => { if (d.message().includes('nobody was signed in')) asked = d.message(); });
     await e.page.evaluate(() => localStorage.removeItem('testExpired'));
     await e.page.reload();
-    check('it is sent after signing in again, and only after confirmation', await until(() => count("data->>'notes' = 'expired session entry'") === 1) && asked.includes('expired session entry'));
+    await e.page.waitForSelector('#app:not([hidden])');
+    const claim = page => page.locator('#outbox button', { hasText: 'I typed this' });
+    await claim(e.page).waitFor();
+    await e.page.click('#send');
+    await new Promise(r => setTimeout(r, 500));
+    check('an entry typed while signed out is never sent on its own', count("data->>'notes' = 'expired session entry'") === 0);
+    await claim(e.page).click();
+    check('it is sent once claimed, and marked as captured signed out', await until(() => count("data->>'notes' = 'expired session entry' and data->>'captured' = 'signed-out'") === 1));
+
+    // a slow session check must not lose the entry, and a second tap must not duplicate it
+    await e.page.evaluate(() => localStorage.setItem('testSlowSession', '8000'));
+    await enter(e.page, 'slow session entry');
+    await e.page.evaluate(() => { const f = document.getElementById('form'); f.requestSubmit(); f.requestSubmit(); });
+    const stored = () => e.page.evaluate(() => new Promise(done => { const o = indexedDB.open('chefAhmed.haccpCentral', 1);
+      o.onsuccess = () => { const r = o.result.transaction('outbox').objectStore('outbox').getAll(); r.onsuccess = () => done(r.result); }; }));
+    check('the entry is on disk before the session check returns', await until(async () => (await stored()).some(x => x.args.p_data.notes === 'slow session entry'), 1000));
+    check('extra taps add no second entry', (await stored()).length === 1);
+    await e.page.reload();
+    await e.page.evaluate(() => localStorage.removeItem('testSlowSession'));
+    await e.page.reload();
+    await e.page.waitForSelector('#app:not([hidden])');
+    check('a reload during Save keeps the entry', await until(async () => (await e.page.textContent('#outbox')).includes('slow session entry')));
+    await claim(e.page).click();
+    check('and it can then be sent once', await until(() => count("data->>'notes' = 'slow session entry'") === 1));
+
+    // shared device: another person signs in while this person's tab is still open
+    await e.context.setOffline(true);
+    await enter(e.page, 'queued by first user');
+    await until(async () => (await e.page.textContent('#outbox')).includes('queued by first user'));
+    await e.page.evaluate(u => localStorage.setItem('testUser', u), U.S);
+    await enter(e.page, 'typed in a stale tab');
+    await until(async () => (await stored()).some(x => x.args.p_data.notes === 'typed in a stale tab'));
+    await new Promise(r => setTimeout(r, 2000));   // the stale tab reloads itself once it sees the other account
+    await e.context.setOffline(false);
+    await e.page.goto(base);
+    await e.page.waitForSelector('#app:not([hidden])');
+    const box = () => e.page.textContent('#outbox');
+    check('the second user sees the unattributed entry but not the first user\'s queue', await until(async () => (await box()).includes('typed in a stale tab')) && !(await box()).includes('queued by first user'));
+    check('nothing was sent under the wrong name', count("data->>'notes' in ('typed in a stale tab', 'queued by first user')") === 0);
+    await e.page.locator('#outbox button', { hasText: 'Discard' }).click();
+    await e.page.evaluate(u => localStorage.setItem('testUser', u), U.E);
+    await e.page.reload();
+    check('the first user\'s entry is sent under their own account', await until(() => count(`data->>'notes' = 'queued by first user' and created_by = '${U.E}'`) === 1));
     await e.page.waitForSelector('#app:not([hidden])');
 
     // approval against a stale screen

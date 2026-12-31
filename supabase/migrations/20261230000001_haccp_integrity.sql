@@ -69,6 +69,15 @@ begin
 end $$;
 revoke all on function public.audit_row() from public, anon, authenticated, service_role;
 
+-- The integrity comparison identifies an owner-registry row by user_id, so there must be exactly one per user.
+do $$
+begin
+  if not exists (select 1 from pg_index i join pg_attribute a on a.attrelid = i.indrelid and a.attnum = i.indkey[0]
+                 where i.indrelid = 'public.admin_roles'::regclass and i.indisunique and i.indnkeyatts = 1
+                   and i.indpred is null and a.attname = 'user_id') then
+    raise exception 'HACCP migration blocked: public.admin_roles needs a unique index on user_id alone';
+  end if;
+end $$;
 -- L8: changes to the owner registry are audited.
 create trigger admin_roles_audit after insert or update or delete on public.admin_roles
   for each row execute function public.audit_row();
