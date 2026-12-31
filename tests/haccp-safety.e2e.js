@@ -194,6 +194,24 @@ const OTHER = 'Other / أخرى / أخرى';
     await p.check('#hLocal');
     check('no warning once saved', !(await risky()));
     await c.close();
+
+    // M17: the device logbook opens without a connection
+    // service workers need http, so the files are served locally for this part
+    const files = require('fs'), root = path.resolve(__dirname, '..');
+    const server = require('http').createServer((req, res) => {
+      const file = path.join(root, path.normalize(decodeURIComponent(req.url.split('?')[0])));
+      if (!file.startsWith(root + path.sep) || !files.existsSync(file) || !files.statSync(file).isFile()) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'content-type': { '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' }[path.extname(file)] || 'text/html; charset=utf-8' });
+      res.end(files.readFileSync(file));
+    });
+    await new Promise(r => server.listen(0, '127.0.0.1', r));
+    const off = await browser.newContext(), q = await off.newPage();
+    await q.goto(`http://127.0.0.1:${server.address().port}/haccp-records.html`);
+    await q.evaluate(() => navigator.serviceWorker.ready);
+    await off.setOffline(true);
+    await q.reload();
+    check('the device logbook reopens offline, styled', await q.locator('#haccpForm').count() === 1 && await q.evaluate(() => [...document.styleSheets].some(x => x.href && x.href.endsWith('library.css') && x.cssRules.length > 0)));
+    await off.close(); server.close();
   } finally {
     await browser.close();
   }

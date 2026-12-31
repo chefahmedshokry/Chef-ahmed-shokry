@@ -43,7 +43,7 @@
 <div class="haccp-field"><label for="hLimit"><span lang="en">Site-approved limit</span><span lang="ar">الحد المعتمد بالمنشأة</span></label><input id="hLimit" maxlength="160"></div>
 <div class="haccp-field"><label for="hResult"><span lang="en">Result</span><span lang="ar">النتيجة</span></label><select id="hResult"><option value="">— Choose / اختر —</option><option value="Compliant / مطابق">Compliant / مطابق</option><option value="Deviation / انحراف">Deviation / انحراف</option><option value="Observation / ملاحظة">Observation / ملاحظة</option></select></div>
 <div class="haccp-field"><label for="hBy"><span lang="en">Recorded by</span><span lang="ar">اسم مسجل البيانات</span></label><input id="hBy" maxlength="100" required></div>
-<div class="haccp-field"><label for="hVerified"><span lang="en">Verified by</span><span lang="ar">تمت المراجعة بواسطة</span></label><input id="hVerified" maxlength="100"></div><div class="haccp-field"><label for="hOutlet"><span lang="en">Outlet</span><span lang="ar">المنفذ / الفندق أو المطعم</span></label><input id="hOutlet" maxlength="120" placeholder="Main kitchen / مطبخ رئيسي"></div>
+<div class="haccp-field"><label for="hVerified"><span lang="en">Verified by</span><span lang="ar">تمت المراجعة بواسطة</span> <small>(typed name, not verified · اسم مكتوب غير موثّق)</small></label><input id="hVerified" maxlength="100"></div><div class="haccp-field"><label for="hOutlet"><span lang="en">Outlet</span><span lang="ar">المنفذ / الفندق أو المطعم</span></label><input id="hOutlet" maxlength="120" placeholder="Main kitchen / مطبخ رئيسي"></div>
 <div class="haccp-field"><label for="hStation"><span lang="en">Kitchen / station</span><span lang="ar">المطبخ / المحطة</span></label><input id="hStation" maxlength="120" placeholder="Garde manger, pastry, butcher, hot line..."></div>
 <div class="haccp-field"><label for="hShift"><span lang="en">Shift</span><span lang="ar">الوردية</span></label><select id="hShift"><option value="">— Choose / اختر —</option><option>AM / صباحي</option><option>PM / مسائي</option><option>Night / ليلي</option><option>Event / Banquet / مناسبات</option><option>Other / أخرى</option></select></div>
 <div class="haccp-field"><label for="hService"><span lang="en">Service period</span><span lang="ar">فترة الخدمة</span></label><select id="hService"><option>Breakfast / إفطار</option><option>Lunch / غداء</option><option>Dinner / عشاء</option><option>Room service / خدمة الغرف</option><option>Buffet / بوفيه</option><option>Banquet / حفلات</option><option>Production / تحضير</option></select></div>
@@ -220,4 +220,5 @@ function buildPrint(){var box=$('hPrintAll');box.textContent='';var h=document.c
 window.addEventListener('beforeprint',function(){sync();buildPrint()});
 })();
 </script>
+<script src="haccp-offline.js"></script>
 </body></html>

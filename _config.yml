@@ -5,6 +5,7 @@ exclude:
   - haccp-central.html
   - haccp-central.js
   - haccp-sw.js
+  - haccp-offline.js
   - supabase
   - docs
   - tools

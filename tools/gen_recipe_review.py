@@ -268,7 +268,9 @@ Scope: {n} structured recipes loaded from `tools/content_*.py`. This register re
 - **Kitchen-tested:** a real trial was performed, all required measurements were recorded in `docs/kitchen-test-log.csv`, and the owner approved the status change.
 - **Not tested:** no qualifying trial is recorded. Current qualifying count: **{tested_count} of {n}**.
 
-Ingredient quantities, yields, preparation/cooking times, temperatures and culinary ratios remain estimates unless independently sourced or measured. A paper arithmetic check cannot establish a safe process.
+Ingredient quantities, yields, preparation/cooking times, temperatures and culinary ratios remain estimates unless independently sourced or measured. A paper arithmetic check cannot establish a safe process. Paper review, inclusion in this register and an estimated yield do not establish a successful kitchen trial, microbiological safety, regulatory compliance or a validated shelf life.
+
+**Correction history:** earlier versions of this report added ml and g as though they were interchangeable and described the result as an input weight. That arithmetic was invalid.
 
 ## Calculation method and limitations
 
