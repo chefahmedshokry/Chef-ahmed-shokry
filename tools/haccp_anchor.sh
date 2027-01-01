@@ -38,7 +38,7 @@ case "$cmd" in
   verify)
     [ -s "$log" ] || { echo "no anchor log" >&2; exit 1; }
     check_log
-    [ -z "${4:-}" ] || [ "$(tail -n 1 "$log" | cut -f5)" = "$4" ] || { echo "the log does not end with the expected signature: lines were removed" >&2; exit 1; }
+    [ -z "${4:-}" ] || [ "$(tail -n 1 "$log" | cut -f5)" = "$4" ] || { echo "the log does not end with the expected signature: lines were removed, or the kept signature is not the latest one" >&2; exit 1; }
     echo "verified $(wc -l < "$log") checkpoints; latest $(tail -n 1 "$log" | cut -f5)" ;;
   *) echo "usage: $0 anchor|verify <database> <anchor-log>" >&2; exit 2 ;;
 esac

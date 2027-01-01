@@ -34,6 +34,7 @@ Commands: see section 9. The real-backend suite is `tests/supabase-real/` (**NOT
 | Owner (`admin_roles`) | properties, FSM/admin/auditor roles, integrity and checkpoint functions | always |
 
 A site needs at least two Food Safety Managers, or deviations one of them records or owns cannot be voided or closed.
+If one manager records a deviation and a second corrects it, only a third can void the correction.
 The account that saved a record comes from the signed-in session (the page also sends the account it believes it is, and
 the database refuses a mismatch). The readable name is `profiles.full_name`, which its owner cannot change; the record
 card shows the first 8 characters of the account id beside it. A queued entry typed without a confirmed
@@ -106,5 +107,8 @@ The full site checks are the steps of `.github/workflows/phase-2-validation.yml`
 - Branch protection, password settings, Pages setting, backup host, domain: owner actions above.
 - Water/ice and traceability/recall: separate types added; the old combined types remain for history.
 - Effectiveness verification is a record that references a real corrective action; it has no schedule or reminder.
+- An approved limit can be replaced (same type, outlet and parameter) but not listed or withdrawn from a screen; a limit
+  entered under a mistyped parameter stays active until the owner deactivates it in the database.
+- Record history shows account id prefixes, not reviewer names.
 - Imported device-logbook records cannot be reviewed, corrected or voided on the device page.
 - Owner integrity functions are not available to auditors (they span all properties).

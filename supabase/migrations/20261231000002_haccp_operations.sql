@@ -44,14 +44,19 @@ insert into public.record_types (code, label_en, label_ar) values
   ('effectiveness_verification', 'Effectiveness verification', 'التحقق من فاعلية الإجراء')
 on conflict (code) do nothing;
 
--- Every record of the property that names a lot, for tracing and recall. Row security applies to the caller.
+-- Every record of the property that names a lot. Only roles that read the whole property may trace, so that a
+-- partial answer is never shown as "no record". Row security still applies to the caller.
 create or replace function public.trace_lot(p_property uuid, p_lot text) returns setof public.haccp_records
-language sql stable security invoker set search_path = '' as $$
-  select r.* from public.haccp_records r
-  where r.property_id = p_property and length(trim(p_lot)) > 0
-    and lower(trim(r.data ->> 'lot')) = lower(trim(p_lot))
-  order by r.record_date, r.created_at
-$$;
+language plpgsql stable security invoker set search_path = '' as $$
+begin
+  if not public.has_role(p_property, array['supervisor', 'food_safety_manager', 'auditor']::public.app_role[]) then
+    raise exception 'tracing needs a property-wide supervisor, Food Safety Manager or auditor' using errcode = '42501';
+  end if;
+  return query select r.* from public.haccp_records r
+    where r.property_id = p_property and length(trim(p_lot)) > 0
+      and lower(trim(r.data ->> 'lot')) = lower(trim(p_lot))
+    order by r.record_date, r.created_at;
+end $$;
 revoke all on function public.trace_lot(uuid, text) from public, anon, authenticated, service_role;
 grant execute on function public.trace_lot(uuid, text) to authenticated;
 

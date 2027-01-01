@@ -42,7 +42,10 @@ select pg_temp.entry('ice_quality', '{"sample":"ice machine","method":"lab"}') \
 select pg_temp.entry('product_hold', '{"item":"salmon","lot":"l-77","disposition":"Held"}') \g /dev/null
 select pg_temp.refused($$select pg_temp.entry('mock_recall', '{"item":"salmon","lot":"L-77","qty":"10"}')$$, 'needs field qtyRecovered', 'a mock recall without the recovered quantity is refused');
 select pg_temp.entry('mock_recall', '{"item":"salmon","lot":"L-77","qty":"10","qtyRecovered":"9","start":"10:00","end":"11:00"}') \g /dev/null
+select pg_temp.refused($$select * from public.trace_lot('10000000-0000-0000-0000-0000000000b1', 'L-77')$$, 'property-wide', 'a role that cannot read the whole property cannot trace');
+select pg_temp.login('b3') \g /dev/null
 select pg_temp.ok((select count(*) from public.trace_lot('10000000-0000-0000-0000-0000000000b1', 'L-77')) = 3, 'a lot is traced across record types regardless of letter case');
+select pg_temp.login('b4') \g /dev/null
 select pg_temp.refused($$select pg_temp.entry('effectiveness_verification', '{"reference":"HACCP-none","method":"recheck"}')$$, 'corrective action', 'effectiveness verification must reference a real corrective action');
 select pg_temp.refused($$select pg_temp.entry('other', '{"authority":"Chef Somebody"}')$$, 'not from typed text', 'a typed authority is refused');
 select pg_temp.refused($$select pg_temp.entry('other', '{"captured":"by magic"}')$$, 'captured is not valid', 'the capture marker accepts one value only');
@@ -86,6 +89,13 @@ insert into t values ('late', pg_temp.late(12, 'network was down'));
 select pg_temp.ok((select data ->> 'lateEntry' like '% days late' from public.haccp_records where id = (select v from t where k = 'late')::uuid), 'a late entry is marked by the server');
 select pg_temp.login('b3') \g /dev/null
 select pg_temp.refused($$select public.review_record((select v from t where k = 'late')::uuid, 1, 'approved', '')$$, 'late entry', 'a supervisor cannot approve a late entry');
+select pg_temp.login('b4') \g /dev/null
+insert into t values ('fixed', public.create_record('10000000-0000-0000-0000-0000000000b1', '20000000-0000-0000-0000-0000000000b1', 'other', current_date - 12,
+  jsonb_build_object('date', (current_date - 12)::text, 'station', 'Hot', 'result', 'Observation'), gen_random_uuid(), (select v from t where k = 'late')::uuid));
+select pg_temp.ok((select data ? 'lateEntry' from public.haccp_records where id = (select v from t where k = 'fixed')::uuid), 'a replacement of a late entry stays marked late');
+select pg_temp.login('b3') \g /dev/null
+select pg_temp.refused($$select public.review_record((select v from t where k = 'fixed')::uuid, 1, 'approved', '')$$, 'late entry', 'and a supervisor cannot approve the replacement either');
+select pg_temp.refused($$select public.set_critical_limit('10000000-0000-0000-0000-0000000000b1', null, 'reheating', '', 'C', 1, null, 'stale tab', '00000000-0000-0000-0000-0000000000b2')$$, 'account changed', 'a limit typed by another account is refused');
 reset role;
 select set_config('request.jwt.claims', '', false) \g /dev/null
 select pg_temp.ok((select count(*) from public.verify_integrity()) = 0, 'history verifies after the operations tests');

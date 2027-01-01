@@ -168,12 +168,26 @@ async function call(name, args) {
   if (!response.error || response.error.code === 'PT409') await showRecords(response.error ? $('status').textContent : '');
 }
 
+// The server returns at most a page per request, so read page by page until enough or nothing is left.
+async function pages(query, wanted) {
+  const data = [];
+  while (data.length < wanted) {
+    const page = await query().range(data.length, data.length + 199);
+    if (page.error) return page;
+    data.push(...page.data);
+    if (page.data.length < 200) break;
+  }
+  return { data };
+}
+
 async function showRecords(keepStatus) {
-  let query = client.from('haccp_records').select('*');
-  if ($('filter').value) query = query.eq('status', $('filter').value);
   const [records, actions] = await Promise.all([
-    query.order('created_at', { ascending: false }).limit(shown),
-    client.from('corrective_actions').select('*').order('created_at', { ascending: true }).limit(1000)]);
+    pages(() => {
+      const query = client.from('haccp_records').select('*');
+      return ($('filter').value ? query.eq('status', $('filter').value) : query).order('created_at', { ascending: false });
+    }, shown),
+    pages(() => client.from('corrective_actions').select('*').order('created_at', { ascending: false }), Infinity)]);
+  if (actions.error) return say('Could not load corrective actions · تعذر تحميل الإجراءات: ' + actions.error.message);
   if (records.error) return say('Could not load records · تعذر تحميل السجلات: ' + records.error.message);
   const box = $('records'); box.textContent = '';
   for (const r of records.data) {
@@ -232,7 +246,7 @@ async function history(r, card) {
 async function approveLimit(event) {
   event.preventDefault();
   const outlet = outlets.find(o => o.id === $('outlet').value), number = id => $(id).value === '' ? null : Number($(id).value);
-  const { error } = await client.rpc('set_critical_limit', { p_property: outlet.property_id, p_outlet: $('limitAll').checked ? null : outlet.id,
+  const { error } = await client.rpc('set_critical_limit', { p_actor: user.id, p_property: outlet.property_id, p_outlet: $('limitAll').checked ? null : outlet.id,
     p_type: $('type').value, p_parameter: $('limitParameter').value, p_unit: $('limitUnit').value, p_min: number('limitMin'), p_max: number('limitMax'), p_source: $('limitSource').value });
   say(error ? 'Refused · رُفض: ' + error.message : 'Limit approved · اعتُمد الحد');
   if (!error) $('limitForm').reset();

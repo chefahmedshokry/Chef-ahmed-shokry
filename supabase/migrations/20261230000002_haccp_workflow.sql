@@ -205,6 +205,10 @@ begin
   from private.prepare_record(new.property_id, new.outlet_id, new.record_type, new.record_date, new.data) d;
   select (now() at time zone timezone)::date, backdate_days into v_tz_today, v_days
   from public.properties where id = new.property_id;
+  if new.amends_id is not null then
+    new.data := new.data || (select coalesce(jsonb_object_agg(e.key, e.value), '{}'::jsonb)
+      from public.haccp_records o, jsonb_each(o.data) e where o.id = new.amends_id and e.key in ('lateEntry', 'captured'));
+  end if;
   if new.amends_id is null and new.record_date < v_tz_today - v_days then
     if new.record_date < v_tz_today - 31 or length(trim(coalesce(new.data ->> 'lateReason', ''))) < 5 then
       raise exception 'record date is older than the % days allowed: up to 31 days needs a late-entry reason', v_days using errcode = '22023';
@@ -259,7 +263,7 @@ begin
   if found then
     if exists (select 1 from public.haccp_record_versions v join public.haccp_records h on h.id = v.record_id
                where v.record_id = v_id and v.version = 1
-               and ((v.data - array['by', 'limit', 'limitFlag', 'lateEntry']) <> (p_data - array['by', 'limit', 'limitFlag', 'lateEntry', 'verified', 'supervisor'])
+               and ((v.data - array['by', 'limit', 'limitFlag', 'lateEntry', 'captured']) <> (p_data - array['by', 'limit', 'limitFlag', 'lateEntry', 'captured', 'verified', 'supervisor'])
                     or h.property_id <> p_property or h.outlet_id <> p_outlet or h.record_type <> p_type or h.record_date <> p_date)) then
       raise exception 'this client id was already used for different data' using errcode = 'PT409';
     end if;
@@ -338,6 +342,7 @@ begin
   select d.data, d.deviation into v_data, v_dev from private.prepare_record(r.property_id, r.outlet_id, r.record_type,
     r.record_date, p_data || jsonb_build_object('by', r.data ->> 'by')) d;
   if r.data ? 'lateEntry' then v_data := v_data || jsonb_build_object('lateEntry', r.data ->> 'lateEntry'); end if;
+  if r.data ? 'captured' then v_data := v_data || jsonb_build_object('captured', r.data ->> 'captured'); end if;
   perform set_config('app.workflow', 'on', true);
   -- once a deviation, always reviewed as a deviation
   update public.haccp_records set data = v_data, current_version = r.current_version + 1, status = 'submitted',
@@ -365,7 +370,8 @@ begin
      or exists (select 1 from public.haccp_records h where h.id in (select private.chain(p_id)) and h.created_by = auth.uid()) then
     raise exception 'you cannot review a record you created or edited' using errcode = '42501';
   end if;
-  if r.data ? 'lateEntry' and not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
+  if exists (select 1 from public.haccp_records h where h.id in (select private.chain(p_id)) and h.data ? 'lateEntry')
+     and not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
     raise exception 'a late entry must be reviewed by a Food Safety Manager' using errcode = '42501';
   end if;
   if r.data ? 'limitFlag' and not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
@@ -482,10 +488,11 @@ begin
 end $$;
 
 create or replace function public.set_critical_limit(p_property uuid, p_outlet uuid, p_type text, p_parameter text,
-  p_unit text, p_min numeric, p_max numeric, p_source text) returns uuid
+  p_unit text, p_min numeric, p_max numeric, p_source text, p_actor uuid default null) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare v_id uuid;
 begin
+  perform private.same_actor(p_actor);
   if not public.has_role_for_outlet(p_property, p_outlet, array['food_safety_manager']::public.app_role[]) then
     raise exception 'only a Food Safety Manager (with multi-factor sign-in) can approve limits' using errcode = '42501';
   end if;
@@ -598,12 +605,12 @@ revoke all on function public.create_record(uuid, uuid, text, date, jsonb, uuid,
   public.amend_record(uuid, integer, jsonb, text, uuid), public.review_record(uuid, integer, public.review_decision, text, uuid),
   public.void_record(uuid, integer, text, uuid), public.create_corrective_action(uuid, text, uuid, timestamptz, uuid),
   public.advance_corrective_action(uuid, public.action_status, public.action_status, text, uuid),
-  public.set_critical_limit(uuid, uuid, text, text, text, numeric, numeric, text)
+  public.set_critical_limit(uuid, uuid, text, text, text, numeric, numeric, text, uuid)
   from public, anon, authenticated, service_role;
 grant execute on function public.create_record(uuid, uuid, text, date, jsonb, uuid, uuid, uuid),
   public.amend_record(uuid, integer, jsonb, text, uuid), public.review_record(uuid, integer, public.review_decision, text, uuid),
   public.void_record(uuid, integer, text, uuid), public.create_corrective_action(uuid, text, uuid, timestamptz, uuid),
   public.advance_corrective_action(uuid, public.action_status, public.action_status, text, uuid),
-  public.set_critical_limit(uuid, uuid, text, text, text, numeric, numeric, text)
+  public.set_critical_limit(uuid, uuid, text, text, text, numeric, numeric, text, uuid)
   to authenticated;
 commit;

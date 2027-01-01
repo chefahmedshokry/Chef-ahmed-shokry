@@ -32,6 +32,7 @@ function run(uid, call) {
     if (call.eq.length) q += ' where ' + call.eq.map(([k, v]) => `${ident(k)} = ${lit(v)}`).join(' and ');
     if (call.order) q += ` order by ${ident(call.order[0])} ${call.order[1] ? 'asc' : 'desc'}`;
     if (call.limit) q += ` limit ${Number(call.limit)}`;
+    if (call.offset) q += ` offset ${Number(call.offset)}`;
     return { data: JSON.parse(asUser(uid, `select coalesce(json_agg(x), '[]') from (${q}) x`)), error: null };
   } catch (e) {
     const m = String(e.stderr || e.message).match(/ERROR:\s+([0-9A-Z]{5}):\s*(.*)/);
@@ -52,7 +53,7 @@ const FAKE = `globalThis.supabase = { createClient() {
     rpc: (rpc, args) => net({ rpc, args }),
     from: table => { const call = { table, cols: '*', eq: [] };
       const q = { select: c => (call.cols = c, q), eq: (k, v) => (call.eq.push([k, v]), q), order: (k, o) => (call.order = [k, !o || o.ascending !== false], q),
-        limit: n => (call.limit = n, q), then: (a, b) => net(call).then(a, b) }; return q; } };
+        limit: n => (call.limit = n, q), range: (a, b) => (call.offset = a, call.limit = b - a + 1, q), then: (a, b) => net(call).then(a, b) }; return q; } };
 } };`;
 
 const U = { O: '00000000-0000-0000-0000-0000000000a0', E: '00000000-0000-0000-0000-0000000000a4', S: '00000000-0000-0000-0000-0000000000a3', F: '00000000-0000-0000-0000-0000000000a2' };
