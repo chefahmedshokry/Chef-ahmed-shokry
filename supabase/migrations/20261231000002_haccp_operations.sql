@@ -49,7 +49,7 @@ on conflict (code) do nothing;
 create or replace function public.trace_lot(p_property uuid, p_lot text) returns setof public.haccp_records
 language plpgsql stable security invoker set search_path = '' as $$
 begin
-  if not public.has_role(p_property, array['supervisor', 'food_safety_manager', 'auditor']::public.app_role[]) then
+  if not (public.is_owner() or public.has_role(p_property, array['supervisor', 'food_safety_manager', 'auditor']::public.app_role[])) then
     raise exception 'tracing needs a property-wide supervisor, Food Safety Manager or auditor' using errcode = '42501';
   end if;
   return query select r.* from public.haccp_records r

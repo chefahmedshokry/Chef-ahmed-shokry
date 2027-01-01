@@ -374,7 +374,9 @@ begin
      and not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
     raise exception 'a late entry must be reviewed by a Food Safety Manager' using errcode = '42501';
   end if;
-  if r.data ? 'limitFlag' and not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
+  -- a flag on any earlier version or replaced record still needs the manager, even if the values were changed since
+  if exists (select 1 from public.haccp_record_versions v where v.record_id in (select private.chain(p_id)) and v.data ? 'limitFlag')
+     and not public.has_role_for_outlet(r.property_id, r.outlet_id, array['food_safety_manager']::public.app_role[]) then
     raise exception 'a check that no approved limit covers must be reviewed by a Food Safety Manager' using errcode = '42501';
   end if;
   if r.is_deviation then

@@ -96,6 +96,14 @@ select pg_temp.ok((select data ? 'lateEntry' from public.haccp_records where id 
 select pg_temp.login('b3') \g /dev/null
 select pg_temp.refused($$select public.review_record((select v from t where k = 'fixed')::uuid, 1, 'approved', '')$$, 'late entry', 'and a supervisor cannot approve the replacement either');
 select pg_temp.refused($$select public.set_critical_limit('10000000-0000-0000-0000-0000000000b1', null, 'reheating', '', 'C', 1, null, 'stale tab', '00000000-0000-0000-0000-0000000000b2')$$, 'account changed', 'a limit typed by another account is refused');
+select pg_temp.login('b2') \g /dev/null
+select public.set_critical_limit('10000000-0000-0000-0000-0000000000b1', null, 'reheating', 'soup', 'C', 1, null, 'test fixture only') \g /dev/null
+select pg_temp.login('b4') \g /dev/null
+insert into t values ('flag', pg_temp.entry('reheating', '{"parameter":"sauce","reading":"40","unit":"C"}'));
+select public.amend_record((select v from t where k = 'flag')::uuid, 1, jsonb_build_object('date', (current_date - 1)::text, 'station', 'Hot', 'result', 'Observation', 'parameter', 'soup', 'reading', '80', 'unit', 'C'), 'changed the check') \g /dev/null
+select pg_temp.login('b3') \g /dev/null
+select pg_temp.refused($$select public.review_record((select v from t where k = 'flag')::uuid, 2, 'approved', '')$$, 'Food Safety Manager', 'amending away a limit flag does not avoid the manager review');
+
 reset role;
 select set_config('request.jwt.claims', '', false) \g /dev/null
 select pg_temp.ok((select count(*) from public.verify_integrity()) = 0, 'history verifies after the operations tests');
