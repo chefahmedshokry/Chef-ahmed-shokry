@@ -8,14 +8,8 @@
 1. Use the existing Supabase project only after backing it up and completing the live-schema reconciliation below. Do **not** create a second project unless you explicitly choose to migrate the whole site.
 2. **Authentication → Providers → Email:** turn **off** "Allow new users to sign up" (accounts are created only by invitation). Turn on "Confirm email".
 3. **Authentication → Multi-factor:** enable TOTP (authenticator app). Owner, Food Safety Manager and Administrator sessions require MFA (`aal2`); the database refuses their actions without it.
-4. **SQL Editor:** do not run the migrations until the review branch is approved and the existing project schema has been reconciled. The reviewed sequence is migrations `01` through `07`; migrations `06` and `07` are security-hardening follow-ups, not a substitute for checking which earlier migrations have already been applied. Never rerun an already-applied migration blindly.
-5. **Create yourself:** Authentication → Users → Add user (your email). Then in the SQL editor run, replacing the email:
-   ```sql
-   update public.profiles set active = true, full_name = 'Chef Ahmed Shokry'
-   where id = (select id from auth.users where email = 'YOUR-EMAIL');
-   -- Your existing public.admin_roles row already grants the owner role; do not create another owner registry.
-   ```
-   (Run this only after the HACCP schema has been installed and confirm the profile row exists.) Then enrol your authenticator app and verify the session reaches AAL2.
+4. **SQL Editor:** do not run any migration until the branch is approved, the live schema and applied-migration list have been reconciled, and a restore-tested backup exists. The sequence is every file in `migrations/` in name order, not only `01`-`07`. Never rerun an applied migration blindly.
+5. **Accounts (not yet tested on a hosted project):** `20270101000001_haccp_onboarding.sql` gives every existing account an inactive profile. The owner enrols TOTP at `auth/setup-mfa.html`, then activates accounts at `auth/staff-accounts.html` (an SQL editor session cannot). Staff enrol at `auth/staff-mfa.html`. Memberships are still added by SQL.
 6. Send me **only** two public values from Project Settings → API: the **Project URL** and the **anon (publishable) key**. The `service_role` / secret key must never be sent, committed or put in the site.
 
 ## What I will do after step 6 (not done yet)
