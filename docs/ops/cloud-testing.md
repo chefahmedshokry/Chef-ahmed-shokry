@@ -1,6 +1,8 @@
 # Cloud testing from a phone
 
-Status: **written, not yet run on GitHub**. Nothing here is evidence until a run has finished and its report says so.
+Status (2027-01-02): the three secret-free jobs **passed on GitHub** at commit `0c8b7e4`; the local-stack drill reported
+135 verified, 0 failed, 0 not run. That is a Supabase stack in containers, **not a hosted project**: hosted staging has
+not been run. Each later commit needs its own green run.
 
 ## What runs
 Workflow `.github/workflows/content-aal2-regression.yml` (shown as "Content AAL2 security regression").
@@ -51,6 +53,9 @@ second run needs a new empty project. Delete the two keys from GitHub when finis
 - `tools/haccp_hosted_backup.sh backup|restore` uses `supabase db dump`, then checks the audit checkpoint and a
   fingerprint (row counts, RLS, grants, policies, triggers).
 - Rollback means restoring the backup taken before the migrations. There are no down migrations.
+- **Do not restore with the plain `psql` commands alone.** In the drill, that left locked-down functions (for example
+  `append_version`) executable by `anon`, because a new database grants new objects to the API roles. The script
+  revokes those default grants in the target first. Seen on the local stack; not tried on a hosted project.
 - For production (not decided): backups to private storage, encrypted before leaving the machine, on a schedule,
   with a drill each month. The free plan has no automatic backups. The drill here is not a backup of production.
 - Not covered by a database dump: Auth settings, API keys, Storage files.
