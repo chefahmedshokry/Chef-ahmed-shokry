@@ -47,7 +47,7 @@ SQL
       [ "$problems" = 0 ] || { echo "restored data fails verification ($problems problems)" >&2; exit 1; }
     fi
     q -f "$ROOT/haccp_fingerprint.sql" > "$dir/fingerprint.restored.txt"
-    diff "$dir/fingerprint.txt" "$dir/fingerprint.restored.txt" || { echo "restored database differs from the source (rows, grants, policies or triggers)" >&2; exit 1; }
+    diff "$dir/fingerprint.txt" "$dir/fingerprint.restored.txt" >&2 || { echo "restored database differs from the source (rows, grants, policies or triggers)" >&2; exit 1; }
     echo "restore verified" ;;
   *) echo "usage: $0 backup|restore <db-url> <directory>" >&2; exit 2 ;;
 esac

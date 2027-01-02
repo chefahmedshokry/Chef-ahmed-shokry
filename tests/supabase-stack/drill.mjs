@@ -25,7 +25,7 @@ const secrets = [];
 const redact = value => {
   let text = typeof value === 'string' ? value : JSON.stringify(value);
   for (const s of secrets.filter(Boolean)) text = text.split(s).join('***');
-  return String(text).replace(/eyJ[\w.-]+/g, '***').replace(/postgres(ql)?:\/\/\S+/g, '***').slice(0, 600);
+  return String(text).replace(/eyJ[\w.-]+/g, '***').replace(/postgres(ql)?:\/\/\S+/g, '***').slice(0, 2500);
 };
 const must = (ok, what, detail) => { record(what, ok, detail); if (!ok) throw new Error('cannot continue after: ' + what); };
 
@@ -241,7 +241,7 @@ try { await main(); }
 catch (error) {
   // Database errors first. CONTEXT and DETAIL lines are left out: they can quote a whole row.
   const lines = String(error.stderr || '').split('\n');
-  const errors = lines.filter(l => /(ERROR|FATAL|GUARD):|refus|fails verification|differs from/.test(l)).map(l => l.replace(/^psql:\S*\/([^\/\s]+):/, '$1:'));
+  const errors = lines.filter(l => /(ERROR|FATAL|GUARD):|refus|fails verification|differs from|^[<>] /.test(l)).map(l => l.replace(/^psql:\S*\/([^\/\s]+):/, '$1:'));
   const rest = lines.filter(l => l && !/CONTEXT:|DETAIL:|^COPY /.test(l)).slice(-4);
   stopped = redact((errors.length ? errors : [error.message.split('\n')[0], ...rest]).join(' | '));
   results.push({ phase, name: 'stopped', status: 'FAILED', detail: stopped });
