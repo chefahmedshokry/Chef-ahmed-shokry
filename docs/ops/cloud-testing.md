@@ -26,25 +26,12 @@ A push of `fix/haccp-real-backend` starts the secret-free jobs by itself. To run
 
 If the button is missing, use Safari's "Request Desktop Website".
 
-## Hosted staging (blocked until a project slot is free)
-Needs a disposable project. In its dashboard: sign-ups off, TOTP on, set a database password.
-Then in GitHub: Settings, Environments, New environment `haccp-staging`; under "Deployment branches" allow only
-`fix/haccp-real-backend`; add these **environment secrets**:
-
-| Secret | Where in Supabase |
-|---|---|
-| `HACCP_STAGING_REF` | Project Settings, General, Reference ID |
-| `HACCP_STAGING_POOLER_HOST` | Connect, Session pooler, host only |
-| `HACCP_STAGING_DB_PASSWORD` | the password you set |
-| `HACCP_STAGING_ANON_KEY` | Project Settings, API keys (anon) |
-| `HACCP_STAGING_SERVICE_ROLE_KEY` | Project Settings, API keys (service_role), **staging only** |
-
-Run the workflow with suite `staging` and type `DISPOSABLE`. The drill refuses a database that is not empty, so a
-second run needs a new empty project. Delete the two keys from GitHub when finished.
+## Hosted staging
+Secrets, branch and phone steps: `staging-validation.md`.
 
 ## Safety rules built in
 - `tools/haccp_guard.mjs` allows only the local stack or the project in `HACCP_STAGING_REF`, and refuses the
-  production and older test project refs even if named. It cannot recognise production under a new ref.
+  production ref even if named (and, except on `staging/haccp-preview`, the older test project). It cannot recognise production under a new ref.
 - The drill requires an empty database. Restore refuses a non-empty target.
 - Only `report.md` and `report.json` are uploaded. The repository is public: **never upload a dump**.
 - No job deletes, pauses or creates a Supabase project.

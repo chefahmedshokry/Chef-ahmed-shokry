@@ -12,23 +12,43 @@
 في سجلات آخر 24 ساعة (ما قبلها لم يُفحص). إعدادات الموقع لا تشير إليه.
 النسخة الاحتياطية: **لا توجد**، ولا توجد بيانات تطبيق لنسخها. إعدادات Auth والمفاتيح لا يشملها أي dump.
 
-## المقترح: استخدام المشروع القديم نفسه كـStaging (يحتاج موافقة)
-لا إيقاف ولا إنشاء، ويبقى مكان لاستعادة الإنتاج (حد الخطة المجانية مشروعان نشطان).
-يلزم عندها حذف معرّفه من قائمة المنع في `tools/haccp_guard.mjs` وتعديل اختباره.
+## المعتمد (2027-01-02): المشروع القديم هو Staging
+معرّفه أُزيل من قائمة المنع **على فرع `staging/haccp-preview` فقط**؛ على `fix/haccp-real-backend` ما زال ممنوعاً.
+الإنتاج ممنوع على الفرعين. لا إيقاف ولا إنشاء لأي مشروع.
 
-## خطة الإيقاف المؤقت (بديل، دون حذف، يحتاج موافقة مستقلة)
-1. طابق الاسم والمعرّف أعلاه في لوحة Supabase.
-2. أعد فحص أنه فارغ، وأنه لا خدمة تستخدمه.
-3. Project Settings ثم General ثم Pause project.
-4. الاستعادة من اللوحة بزر Resume/Restore. صفحات وثائق Supabase تذكر مدداً مختلفة (90 يوماً أو سنة)؛ اعتمد ما تعرضه لوحتك.
+## الأسرار الخمسة
+المكان: GitHub، بيئة `haccp-staging` (Environment secrets، لا Repository secrets)، ومقيدة بفرع
+`staging/haccp-preview`. القيم من مشروع **Staging فقط**. لا تُرسل في أي محادثة أو تقرير أو ملف.
 
-## الترتيب
-1. على مشروع Staging: أوقف التسجيل العام (sign-ups)، فعّل TOTP.
-2. أضف أسرار بيئة `haccp-staging` في GitHub (انظر `cloud-testing.md`) وشغّل الـdrill. **يشترط قاعدة فارغة**، لذلك يسبق أي اختبار يدوي.
-3. ابنِ نسخة المعاينة على فرع مستقل `staging/haccp-preview`:
-   `python3 tools/staging_preview.py <نسخة> <ref> <publishable-key>`، ثم ادفعه (يحتاج موافقة). Vercel ينشئ Preview فقط.
-   لا متغيرات بيئة: الموقع ثابت بلا خطوة بناء، فالإعداد ملف داخل فرع المعاينة.
-4. أنشئ حسابين وهميين من لوحة Staging (مالك وموظف)، وامنح المالك الدور بأمر SQL على Staging فقط.
+| الاسم | ما هو | من يستخدمه | حساسيته |
+|---|---|---|---|
+| `HACCP_STAGING_REF` | `wichktbqcwagdolsppgn` | الفحص والـdrill | غير سري |
+| `HACCP_STAGING_POOLER_HOST` | اسم مضيف Session pooler فقط | الفحص والـdrill | منخفضة |
+| `HACCP_STAGING_DB_PASSWORD` | كلمة مرور قاعدة Staging | الفحص والـdrill | **سري** |
+| `HACCP_STAGING_ANON_KEY` | مفتاح anon | الـdrill | عام بطبيعته |
+| `HACCP_STAGING_SERVICE_ROLE_KEY` | مفتاح service_role | الـdrill: إنشاء حسابات وهمية | **سري جداً، يتجاوز RLS** |
+
+بعد انتهاء الاختبار احذف السرّين الأخيرين الحساسين (كلمة المرور وservice_role) من GitHub.
+
+## خطوات الهاتف (Safari) بالترتيب
+قد تختلف أسماء القوائم قليلاً.
+1. Supabase، مشروع `chef-ahmed-shokry-haccp-test` (تأكد من المعرّف): Authentication، أوقف
+   **Allow new users to sign up**؛ ثم Multi-Factor وتأكد أن TOTP مفعّل.
+2. عيّن كلمة مرور قاعدة البيانات (Database settings، Reset password). خذ Session pooler host من زر Connect،
+   والمفتاحين من API Keys (تبويب legacy).
+3. GitHub، المستودع: Settings، Environments، New environment باسم `haccp-staging`؛
+   Deployment branches: اختر Selected وأضف `staging/haccp-preview` فقط؛ ثم أضف الأسرار الخمسة.
+4. Actions، **Content AAL2 security regression**، Run workflow، الفرع `staging/haccp-preview`،
+   suite = `staging-restore-check`، confirm = `DISPOSABLE`. (تجربة استعادة تُلغى في النهاية؛ تبقى القاعدة فارغة.)
+5. **فقط إذا نجحت** الخطوة 4: شغّل مرة أخرى بـsuite = `staging`. (اختبارات Supabase المستضاف؛ تترك
+   الجداول وحسابات وهمية في Staging.)
+6. بعدها الاختبار اليدوي على رابط المعاينة: أنشئ حسابين وهميين من Authentication، Users؛ ودور المالك يُمنح
+   بأمر SQL على Staging فقط.
+
+## حدود تجربة الاستعادة
+تنفّذ أوامر السكربت وفحوصه داخل معاملة واحدة ثم تلغيها. تثبت أن الاستعادة تمر بصلاحيات المشروع المستضاف
+وأن النتيجة تطابق المصدر، ولا تثبت استعادة محفوظة (commit). قيم التسلسلات الموجودة مسبقاً في `auth` لا تتراجع.
+الاستعادة المحفوظة على مشروع مستضاف تحتاج قاعدة فارغة بعد الـdrill، أي مسحاً يحتاج موافقة مستقلة.
 
 ## اختبار iPhone (Safari) على رابط المعاينة
 سجّل لكل بند: نجح / فشل / لم يُختبر، مع صورة عند الفشل. بيانات وهمية فقط.
