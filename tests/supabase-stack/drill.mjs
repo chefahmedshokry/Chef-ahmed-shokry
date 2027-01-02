@@ -233,7 +233,11 @@ async function main() {
 
 try { await main(); }
 catch (error) {
-  stopped = redact([error.message, error.stderr?.toString()].filter(Boolean).join(' | '));
+  // Database errors first. CONTEXT and DETAIL lines are left out: they can quote a whole row.
+  const lines = String(error.stderr || '').split('\n');
+  const errors = lines.filter(l => /(ERROR|FATAL|GUARD):|refus|fails verification|differs from/.test(l)).map(l => l.replace(/^psql:\S*\/([^\/\s]+):/, '$1:'));
+  const rest = lines.filter(l => l && !/CONTEXT:|DETAIL:|^COPY /.test(l)).slice(-4);
+  stopped = redact((errors.length ? errors : [error.message.split('\n')[0], ...rest]).join(' | '));
   results.push({ phase, name: 'stopped', status: 'FAILED', detail: stopped });
   console.log('FAIL ' + phase + ': ' + stopped);
 }
