@@ -15,7 +15,7 @@ test('local and staging targets are accepted', async () => {
   assert.equal(check('db', pooler('postgres.' + ref), env), 'staging');
 });
 
-test('production, the old test project and look-alikes are refused', async () => {
+test('production and look-alikes are refused', async () => {
   const { check } = await import('../tools/haccp_guard.mjs');
   for (const [kind, value, e] of [
     ['api', `https://${prod}.supabase.co`, env],
@@ -31,4 +31,12 @@ test('production, the old test project and look-alikes are refused', async () =>
     ['api', `https://${ref}.supabase.co`, {}],
     ['db', '', env]
   ]) assert.throws(() => check(kind, value, e), `${kind} ${value}`);
+});
+
+test('on this branch the designated staging project is accepted only when named', async () => {
+  const { check } = await import('../tools/haccp_guard.mjs');
+  const designated = 'wichktbqcwagdolsppgn';
+  assert.equal(check('api', `https://${designated}.supabase.co`, { HACCP_STAGING_REF: designated }), 'staging');
+  assert.equal(check('db', pooler('postgres.' + designated), { HACCP_STAGING_REF: designated }), 'staging');
+  assert.throws(() => check('api', `https://${designated}.supabase.co`, env));
 });

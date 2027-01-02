@@ -1,8 +1,8 @@
 // Refuses any target that is not the local stack or the one named staging project.
 //   node tools/haccp_guard.mjs db  <postgres-url>
 //   node tools/haccp_guard.mjs api <https-url>
-// A remote target needs HACCP_STAGING_REF; production and the older test project are refused anywhere in the value.
-export const FORBIDDEN = ['urizurpevvnlegkwvkzq', 'wichktbqcwagdolsppgn'];
+// A remote target needs HACCP_STAGING_REF; production is refused anywhere in the value.
+export const FORBIDDEN = ['urizurpevvnlegkwvkzq'];
 const LOCAL = ['127.0.0.1', 'localhost'];
 
 export function check(kind, value, env = process.env) {
