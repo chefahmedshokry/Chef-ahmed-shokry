@@ -31,7 +31,13 @@ case "$cmd" in
   restore)
     ( cd "$dir" && sha256sum -c --quiet SHA256SUMS )
     [ "$(q -c "select count(*) from pg_tables where schemaname in ('public','private')")" = 0 ] || { echo "target is not empty: refusing" >&2; exit 1; }
-    psql "$url" -X -q -v ON_ERROR_STOP=1 --single-transaction -f "$dir/schema.sql" \
+    # A new Supabase database grants every new object to the API roles. The dump only lists what the source granted,
+    # so without this, functions and tables the source had locked down come back callable by anon.
+    psql "$url" -X -q -v ON_ERROR_STOP=1 --single-transaction \
+      -c 'alter default privileges for role postgres in schema public revoke all on tables from anon, authenticated, service_role' \
+      -c 'alter default privileges for role postgres in schema public revoke all on sequences from anon, authenticated, service_role' \
+      -c 'alter default privileges for role postgres in schema public revoke all on functions from anon, authenticated, service_role' \
+      -f "$dir/schema.sql" \
       -c 'set session_replication_role = replica' -f "$dir/data.sql" >/dev/null
     # the dump leaves out the auth schema, so the trigger HACCP puts on it is recreated here
     q <<'SQL'
