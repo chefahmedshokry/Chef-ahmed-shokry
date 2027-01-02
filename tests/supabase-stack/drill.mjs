@@ -241,6 +241,12 @@ for (const p of phases) if (!results.some(r => r.phase === p)) results.push({ ph
 const count = s => results.filter(r => r.status === s).length;
 const report = { mode, commit: env.GITHUB_SHA || null, at: new Date().toISOString(), verified: count('VERIFIED'), failed: count('FAILED'), notRun: count('NOT RUN'), results };
 writeFileSync(join(out, 'report.json'), JSON.stringify(report, null, 2));
+// Annotations can be read through the GitHub API without downloading the report; details are already redacted.
+if (env.GITHUB_ACTIONS) {
+  const line = text => String(text).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  console.log(`::notice title=Drill counts::VERIFIED ${report.verified} FAILED ${report.failed} NOT RUN ${report.notRun}`);
+  for (const r of results.filter(r => r.status === 'FAILED').slice(0, 9)) console.log(`::error title=Drill ${r.phase}::${line(r.name + (r.detail ? ': ' + r.detail : ''))}`);
+}
 writeFileSync(join(out, 'report.md'), [`# HACCP ${mode} drill`, `Commit ${report.commit || 'unknown'} · ${report.at}`,
   `**VERIFIED ${report.verified} · FAILED ${report.failed} · NOT RUN ${report.notRun}**`, '', '| Phase | Check | Result |', '|---|---|---|',
   ...results.map(r => `| ${r.phase} | ${r.name} | ${r.status}${r.detail ? ': ' + r.detail.replace(/[|\n\r]/g, ' ') : ''} |`), ''].join('\n'));
