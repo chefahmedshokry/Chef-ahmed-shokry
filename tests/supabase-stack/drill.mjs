@@ -36,7 +36,17 @@ function localStack() {
   secrets.push(map.ANON_KEY, map.SERVICE_ROLE_KEY);
   return { url: map.API_URL, anon: map.ANON_KEY, service: map.SERVICE_ROLE_KEY, db: map.DB_URL };
 }
-const freshStack = () => { cli('stop', '--no-backup'); cli('start'); return localStack(); };
+// A restarted stack is not ready at once, and connections kept open to the old one are dead.
+async function freshStack() {
+  cli('stop', '--no-backup'); cli('start');
+  const stack = localStack();
+  for (let attempt = 1; ; attempt++) {
+    try { if ((await fetch(stack.url + '/auth/v1/health', { headers: { apikey: stack.anon }, signal: AbortSignal.timeout(5000) })).ok) return stack; }
+    catch (error) { if (attempt >= 30) throw error; }
+    if (attempt >= 30) throw new Error('the restarted stack did not become ready');
+    await new Promise(r => setTimeout(r, 2000));
+  }
+}
 
 let target;
 const psql = (args, input) => execFileSync('psql', [target.db, '-X', '-v', 'ON_ERROR_STOP=1', '-qtA', ...args], { encoding: 'utf8', input, stdio: ['pipe', 'pipe', 'pipe'] }).trim();
@@ -223,14 +233,14 @@ async function main() {
   record('backup with data, checkpoint and fingerprint', existsSync(join(out, 'private/after/checkpoint.json')));
 
   phase = 'restore';
-  target = freshStack();
+  target = await freshStack();
   backup('restore', target.db, join(out, 'private/after'));
   record('restored into a fresh stack: checkpoint, rows, grants, policies and triggers match', true);
   const back = await signIn(employee);
   record('a restored account signs in', Boolean(back.token));
 
   phase = 'rollback';
-  target = freshStack();
+  target = await freshStack();
   backup('restore', target.db, join(out, 'private/before'));
   record('rolled back to the pre-HACCP backup: state matches', true);
   record('no HACCP tables remain', psql(['-c', "select to_regclass('public.haccp_records') is null"]) === 't');
