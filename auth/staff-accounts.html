@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Staff accounts | HACCP</title><link rel="stylesheet" href="./auth.css"></head>
+<body><main class="shell"><div class="brand">CHEF AHMED SHOKRY<small>OWNER · حسابات الفريق</small></div><section class="panel"><h1>Staff accounts · حسابات الفريق</h1><p>Activate only people you know. Roles are added separately. · فعّل من تعرفه فقط. الأدوار تُضاف منفصلة.</p><div id="list"></div><div id="status" class="status hidden" role="status" aria-live="polite"></div><div class="links"><a href="./owner.html">Owner · المالك</a><a href="../haccp-central.html">HACCP records · السجلات</a></div></section></main>
+<script type="module">
+import {getClient,showMessage,requireOwnerAal2} from "./shared.js";
+const list=document.getElementById("list"),status=document.getElementById("status"),supabase=getClient();
+const add=(parent,tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;parent.append(node);return node;};
+async function load(){
+  const {data,error}=await supabase.rpc("owner_accounts");if(error)throw error;
+  list.replaceChildren();
+  for(const account of data){
+    const box=add(list,"div");add(box,"p",account.email+" — "+(account.active?"active · مفعّل":"not active · غير مفعّل"));
+    const name=add(box,"input");name.value=account.full_name;name.maxLength=160;name.setAttribute("aria-label","Name · الاسم "+account.email);
+    const button=add(box,"button",account.active?"Deactivate · إيقاف":"Activate · تفعيل");
+    button.addEventListener("click",async()=>{button.disabled=true;try{
+      if(!confirm((account.active?"Deactivate ":"Activate ")+account.email+"?"))return;
+      const r=await supabase.from("profiles").update({active:!account.active,full_name:name.value.trim()}).eq("id",account.id).select("id");
+      if(r.error)throw r.error;if(r.data.length!==1)throw new Error("Nothing was changed. · لم يتغير شيء.");
+      await load();showMessage(status,"Saved · تم الحفظ");
+    }catch(err){showMessage(status,err.message,true);}finally{button.disabled=false;}});
+  }
+}
+requireOwnerAal2(supabase).then(load).catch(err=>showMessage(status,err.message,true));
+</script></body></html>

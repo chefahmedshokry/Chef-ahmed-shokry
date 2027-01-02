@@ -10,7 +10,7 @@ HACCP Central Records · سجلات الهاسب المركزية
 The official copy is the central database. This device only holds entries waiting to be sent. · النسخة الرسمية في قاعدة البيانات المركزية، وهذا الجهاز يحتفظ فقط بالإدخالات التي تنتظر الإرسال.
 Loading… · جارٍ التحميل…
 Sign in · تسجيل الدخول
-Multi-factor verification · التحقق الثنائي · Device-only logbook · دفتر الجهاز
+Two-step verification · التحقق بخطوتين · Device-only logbook · دفتر الجهاز
 New record · سجل جديد
 Outlet · المنفذ
 Record type · نوع السجل
@@ -56,8 +56,8 @@ value: limitAll = on
 #main
 index.html
 haccp-center.html
-auth/login.html
-auth/verify-mfa.html
+auth/login.html?next=haccp
+auth/staff-mfa.html
 haccp-records.html
 --- anchors
 lang

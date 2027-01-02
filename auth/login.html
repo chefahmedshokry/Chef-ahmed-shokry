@@ -21,7 +21,9 @@ form.addEventListener("submit",async event=>{
     if(error) throw error;
     const {data:aal,error:aalError}=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
     if(aalError) throw aalError;
-    if(aal.nextLevel==="aal2"&&aal.currentLevel!=="aal2") location.assign("./verify-mfa.html");
+    // HACCP staff return to the records page; a fixed target, never a URL taken from the address bar
+    if(new URLSearchParams(location.search).get("next")==="haccp") location.assign("../haccp-central.html");
+    else if(aal.nextLevel==="aal2"&&aal.currentLevel!=="aal2") location.assign("./verify-mfa.html");
     else if(aal.currentLevel==="aal2") location.assign("./owner.html");
     else location.assign("./setup-mfa.html");
   } catch(error) {

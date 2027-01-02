@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Two-step verification | HACCP</title><link rel="stylesheet" href="./auth.css"></head>
+<body><main class="shell"><div class="brand">CHEF AHMED SHOKRY<small>HACCP STAFF · التحقق بخطوتين</small></div><section class="panel"><h1>Two-step verification · التحقق بخطوتين</h1><p>Use an authenticator app on your phone. · استخدم تطبيق المصادقة على هاتفك.</p>
+<div id="enrol" class="hidden"><p>1. Add this account to your authenticator app. · أضف الحساب إلى تطبيق المصادقة.</p><p><a id="open">Open in authenticator app · فتح في تطبيق المصادقة</a></p><img id="qr" class="qr" alt="QR code for the authenticator app"><p id="secret" class="muted"></p><p>2. Enter the code it shows. · اكتب الرمز الظاهر.</p></div>
+<div id="entry" class="hidden"><label for="code">Six-digit code · رمز من ستة أرقام</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"><button id="verify">Verify · تحقق</button></div>
+<div id="status" class="status hidden" role="status" aria-live="polite"></div><div class="links"><a href="../haccp-central.html">HACCP records · السجلات</a><a href="./login.html?next=haccp">Sign in · تسجيل الدخول</a></div></section></main>
+<script type="module">
+import {getClient,showMessage} from "./shared.js";
+const $=id=>document.getElementById(id),status=$("status");
+const supabase=getClient();
+let factorId=null;
+const show=id=>$(id).classList.remove("hidden");
+const hide=id=>$(id).classList.add("hidden");
+const done=()=>{hide("enrol");hide("entry");showMessage(status,"Verified for this sign-in. · تم التحقق. Return to HACCP records · ارجع إلى السجلات.");};
+async function prepare(){
+  const {data:{user},error}=await supabase.auth.getUser();
+  if(error||!user)throw new Error("Sign in first · سجّل الدخول أولًا");
+  const level=await supabase.auth.mfa.getAuthenticatorAssuranceLevel();if(level.error)throw level.error;
+  if(level.data.currentLevel==="aal2")return done();
+  const listed=await supabase.auth.mfa.listFactors();if(listed.error)throw listed.error;
+  const verified=listed.data.totp.find(f=>f.status==="verified");
+  if(verified){factorId=verified.id;show("entry");return;}
+  // an enrolment that was started and never finished would block a new one
+  for(const old of (listed.data.all||[]).filter(f=>f.factor_type==="totp"&&f.status!=="verified")){const r=await supabase.auth.mfa.unenroll({factorId:old.id});if(r.error)throw r.error;}
+  const enrolled=await supabase.auth.mfa.enroll({factorType:"totp",friendlyName:"HACCP "+new Date().toISOString()});if(enrolled.error)throw enrolled.error;
+  factorId=enrolled.data.id;$("qr").src=enrolled.data.totp.qr_code;$("open").href=enrolled.data.totp.uri;
+  $("secret").textContent="Setup key · مفتاح الإعداد: "+enrolled.data.totp.secret+" — keep it private · لا تشاركه";
+  show("enrol");show("entry");
+}
+$("verify").addEventListener("click",async()=>{const button=$("verify");button.disabled=true;try{
+  const challenge=await supabase.auth.mfa.challenge({factorId});if(challenge.error)throw challenge.error;
+  const checked=await supabase.auth.mfa.verify({factorId,challengeId:challenge.data.id,code:$("code").value.trim()});if(checked.error)throw checked.error;
+  $("secret").textContent="";$("qr").removeAttribute("src");$("open").removeAttribute("href");done();
+}catch(err){showMessage(status,err.message,true);}finally{button.disabled=false;}});
+prepare().catch(err=>showMessage(status,err.message,true));
+</script></body></html>
