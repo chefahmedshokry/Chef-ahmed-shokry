@@ -2,6 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
+      "fix/haccp-hotel-grade": false,
+      "fix/haccp-real-backend": false,
       "phase-1-fixes": false,
       "phase-2": false,
       "feature/chef-profile": false,

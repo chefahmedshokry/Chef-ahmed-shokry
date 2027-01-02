@@ -66,7 +66,9 @@ jobs:
         run: node --test tests/numbers.test.js tests/content.test.js tests/search.test.js tests/terminology.test.js
 
       - name: Validate HACCP records logbook
-        run: node tests/haccp-records.test.js
+        run: |
+          node tests/haccp-records.test.js
+          node --test tests/haccp-guard.test.js
 
       - name: Run browser regression tests
         run: |
@@ -76,6 +78,7 @@ jobs:
           node tests/links.e2e.js
           node tests/stage2.e2e.js
           node tests/auth.e2e.js
+          node tests/staff-pages.e2e.js
           node tests/profile.e2e.js
           node tests/haccp-import.e2e.js
           node tests/haccp-fields.e2e.js
