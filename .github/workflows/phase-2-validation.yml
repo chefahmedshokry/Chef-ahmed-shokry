@@ -79,6 +79,7 @@ jobs:
           node tests/stage2.e2e.js
           node tests/auth.e2e.js
           node tests/staff-pages.e2e.js
+          node tests/staging-preview.e2e.js
           node tests/profile.e2e.js
           node tests/haccp-import.e2e.js
           node tests/haccp-fields.e2e.js

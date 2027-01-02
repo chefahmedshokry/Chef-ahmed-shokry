@@ -14,7 +14,9 @@ const { createClient } = globalThis.supabase;
 // Preview copies use the live database, so they may read and sign in but not change anything.
 // This guards against accidental changes from the pages. It is not a server-side permission.
 const host = location.hostname;
-const isPreview = /\.(vercel|netlify)\.app$/.test(host) && host !== "chef-ahmed-shokry.vercel.app";
+// A preview built for a separate staging project may write; one that points at production stays read-only.
+const isPreview = /\.(vercel|netlify)\.app$/.test(host) && host !== "chef-ahmed-shokry.vercel.app"
+  && SUPABASE_URL.includes("urizurpevvnlegkwvkzq");
 const PREVIEW_POSTS = /^\/auth\/v1\/(token|logout|factors\/[^/]+\/(challenge|verify))$/;
 
 function previewFetch(input, init) {
