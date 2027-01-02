@@ -187,14 +187,20 @@ async function main() {
   returned('auditor with MFA reads', await one(auditor), 1);
   returned('auditor without MFA reads nothing', await one(weak.auditor), 0);
   refused('auditor cannot create', await rpc(auditor, 'create_record', entry()), '42501');
-  refused('auditor cannot approve', await review(auditor, first.data), '42501');
+  // lock_record answers "not found" to anyone without a writing role, so it does not reveal that a record exists
+  const state = async () => JSON.stringify((await http(`/rest/v1/haccp_records?select=status,current_version&id=eq.${first.data}`, { token: manager.token })).data);
+  const approved = await state();
+  refused('auditor cannot approve', await review(auditor, first.data), 'P0002');
+  record('the record is unchanged after the auditor attempt', (await state()) === approved, approved);
 
   phase = 'isolation';
   const theirs = await rpc(employeeb, 'create_record', entry(b));
   must(theirs.ok, 'property B records', theirs);
   for (const u of [employee, supervisor, manager, admin, auditor]) returned(u.name + ' of A cannot read B', await http(`/rest/v1/haccp_records?select=id&id=eq.${theirs.data}`, { token: u.token }), 0);
   returned('Manager of B cannot read A', await one(managerb), 0);
-  refused('Manager of B cannot void in A', await rpc(managerb, 'void_record', { p_id: first.data, p_expected_version: 1, p_reason: 'cross property' }), '42501');
+  const untouched = await state();
+  refused('Manager of B cannot void in A', await rpc(managerb, 'void_record', { p_id: first.data, p_expected_version: 1, p_reason: 'cross property' }), 'P0002');
+  record('the record is unchanged after the other property tried', untouched.includes('approved') && (await state()) === untouched, untouched);
   refused('employee of A cannot create in B', await rpc(employee, 'create_record', entry(b)), '42501');
   record('Manager of A voids with a reason', (await rpc(manager, 'void_record', { p_id: first.data, p_expected_version: 1, p_reason: 'drill cleanup' })).ok);
   returned('history remains after voiding', await http(`/rest/v1/haccp_record_versions?select=version&record_id=eq.${first.data}`, { token: manager.token }), 1);

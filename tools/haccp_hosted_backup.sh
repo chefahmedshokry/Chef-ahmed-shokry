@@ -23,7 +23,8 @@ case "$cmd" in
     fi
     supabase db dump --db-url "$url" -f "$dir/roles.sql" --role-only
     supabase db dump --db-url "$url" -f "$dir/schema.sql"
-    supabase db dump --db-url "$url" -f "$dir/data.sql" --use-copy --data-only
+    # as in Supabase's backup guide: these Storage-owned tables cannot be written back by the postgres role
+    supabase db dump --db-url "$url" -f "$dir/data.sql" --use-copy --data-only -x storage.buckets_vectors -x storage.vector_indexes
     q -f "$ROOT/haccp_fingerprint.sql" > "$dir/fingerprint.txt"
     ( cd "$dir" && sha256sum -- * > SHA256SUMS )
     echo "backup written" ;;
