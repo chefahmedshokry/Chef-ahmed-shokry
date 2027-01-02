@@ -10,10 +10,10 @@ on:
   workflow_dispatch:
     inputs:
       suite:
-        description: "local: no secrets. staging: disposable Supabase project"
+        description: "local: no secrets. staging-restore-check first, then staging"
         type: choice
         default: local
-        options: [local, staging]
+        options: [local, staging-restore-check, staging]
       confirm:
         description: "For staging only, type DISPOSABLE"
         type: string
@@ -164,3 +164,49 @@ jobs:
             ${{ runner.temp }}/drill/report.md
             ${{ runner.temp }}/drill/report.json
           retention-days: 30
+
+  staging-restore-check:
+    if: github.event_name == 'workflow_dispatch' && inputs.suite == 'staging-restore-check' && inputs.confirm == 'DISPOSABLE'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: haccp-staging
+    concurrency:
+      group: haccp-staging
+      cancel-in-progress: false
+    env:
+      HACCP_MODE: local
+      HACCP_STAGING_REF: ${{ secrets.HACCP_STAGING_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.121.0
+      - name: Install the PostgreSQL 17 client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install --yes postgresql-client-17
+          echo /usr/lib/postgresql/17/bin >> "$GITHUB_PATH"
+      - name: Start an empty local Supabase stack
+        shell: bash
+        run: bash tools/haccp_ci_stack.sh "$RUNNER_TEMP/stack"
+      - name: Make a synthetic backup on a local stack
+        shell: bash
+        run: |
+          env -u HACCP_STAGING_REF node tests/supabase-stack/drill.mjs "$RUNNER_TEMP/stack" "$RUNNER_TEMP/drill"
+      - name: Dry-run restore into the empty staging database (rolled back)
+        shell: bash
+        env:
+          HACCP_STAGING_POOLER_HOST: ${{ secrets.HACCP_STAGING_POOLER_HOST }}
+          HACCP_STAGING_DB_PASSWORD: ${{ secrets.HACCP_STAGING_DB_PASSWORD }}
+          HACCP_RESTORE_DRY_RUN: "1"
+        run: |
+          url="$(node -e 'const e=process.env;process.stdout.write(`postgresql://postgres.${e.HACCP_STAGING_REF}:${encodeURIComponent(e.HACCP_STAGING_DB_PASSWORD)}@${e.HACCP_STAGING_POOLER_HOST}:5432/postgres?sslmode=require`)')"
+          echo "::add-mask::$url"
+          bash tools/haccp_hosted_backup.sh restore "$url" "$RUNNER_TEMP/drill/private/after"
+          echo "::notice title=Staging restore check::dry run verified, target left empty"
+          echo "Hosted restore dry run: verified and rolled back." >> "$GITHUB_STEP_SUMMARY"

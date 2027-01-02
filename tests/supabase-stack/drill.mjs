@@ -234,6 +234,10 @@ async function main() {
 
   phase = 'restore';
   target = await freshStack();
+  process.env.HACCP_RESTORE_DRY_RUN = '1';
+  backup('restore', target.db, join(out, 'private/after'));
+  delete process.env.HACCP_RESTORE_DRY_RUN;
+  record('restore dry run verifies and leaves the target empty', psql(['-c', "select to_regclass('public.haccp_records') is null"]) === 't');
   backup('restore', target.db, join(out, 'private/after'));
   record('restored into a fresh stack: checkpoint, rows, grants, policies and triggers match', true);
   const back = await signIn(employee);
